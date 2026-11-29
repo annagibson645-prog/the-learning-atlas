@@ -18,7 +18,9 @@ const trackers = import.meta.glob('../../data/trackers/*.html', {
 });
 const tracker = trackers[`../../data/trackers/${curriculum.slug}.html`];
 if (typeof tracker === 'string') {
-  return new Response(tracker, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  const favicon = `<link rel="icon" type="image/svg+xml" href="${import.meta.env.BASE_URL}favicon.svg">`;
+  const html = tracker.replace(/<head(?:\s[^>]*)?>/i, (head) => head + favicon);
+  return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
 // Split a week's HTML into the focus line (first <p>) and the rest
