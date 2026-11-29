@@ -72,6 +72,7 @@
 
 html {
   scroll-padding-top: 90px;
+  overscroll-behavior-x: none;
   min-height: 100%;
 }
 
@@ -86,7 +87,7 @@ body {
     radial-gradient(1px 1px at 97px 80px, var(--star), transparent 60%),
     radial-gradient(1.5px 1.5px at 150px 140px, var(--star), transparent 60%);
   background-size: auto, 170px 170px, 230px 230px, 310px 310px;
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -203,9 +204,8 @@ main.page-main {
   position: absolute;
   top: -110px;
   left: 50%;
-  width: 620px;
-  max-width: none;
-  margin-left: -310px;
+  width: min(620px, 100%);
+  transform: translateX(-50%);
   color: var(--gold);
   opacity: 0.1;
   pointer-events: none;
@@ -372,7 +372,7 @@ a.b.solid {
 
 .search-input {
   flex: 1;
-  min-width: 220px;
+  min-width: min(220px, 100%);
   font: 400 1rem var(--body);
   padding: 11px 16px;
   color: var(--text);
@@ -386,6 +386,7 @@ a.b.solid {
 }
 
 .select-input {
+  max-width: 100%;
   font: 500 0.76rem var(--cap);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -525,7 +526,7 @@ a.b.solid {
 /* Curriculum Cards Grid */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr));
   gap: 20px;
 }
 
