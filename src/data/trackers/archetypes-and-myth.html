@@ -1,0 +1,341 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Archetypes and Myth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Work+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f3f0ec; --panel: #fbfaf8; --ink: #33323a; --dim: #6b6870; --line: #e3dfd9;
+  --u1: #9fb3c8; --u1l: #e3e9f0; --u2: #c79d96; --u2l: #f0e3e0; --u3: #9db497; --u3l: #e4ece2;
+  --done: #5f7f63;
+  --disp: 'Marcellus', Georgia, serif; --serif: 'Crimson Pro', Georgia, serif; --sans: 'Work Sans', 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 20px; line-height: 1.6; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid #4a6da8; outline-offset: 2px; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 40px 28px 80px; }
+.layout { display: grid; grid-template-columns: 540px minmax(0, 1fr); gap: 40px; align-items: start; }
+.left { position: sticky; top: 18px; }
+h1 { font-family: var(--disp); font-weight: 400; font-size: clamp(40px, 5vw, 62px); line-height: 1.02; margin: 0 0 10px; letter-spacing: .01em; }
+.q { font-style: italic; font-size: 19px; line-height: 1.5; margin: 0 0 10px; }
+.tally { font-family: var(--sans); font-size: 13.5px; color: var(--dim); margin: 0 0 6px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.tally b { color: var(--ink); font-weight: 600; }
+.savenote { margin: 8px 0 0; padding: 9px 12px; background: #f3ead2; color: #4a3d1c; border-radius: 8px; font-family: var(--sans); font-size: 14px; }
+
+/* the wheel */
+svg.wheel { display: block; width: 100%; height: auto; margin-top: 6px; }
+.wheel .rim { fill: none; stroke: #ddd8d1; stroke-width: 16; }
+.wheel .seg { fill: none; stroke-width: 16; stroke-linecap: butt; }
+.wheel .thr { stroke: #b9b3aa; stroke-width: 1; stroke-dasharray: 3 6; }
+.wheel .zone { font-family: var(--serif); font-style: italic; font-size: 14px; fill: var(--dim); text-anchor: middle; }
+.wheel .ulab { font-family: var(--disp); font-size: 15px; fill: var(--ink); text-anchor: middle; letter-spacing: .04em; }
+.wheel .wk { cursor: pointer; }
+.wheel .wk .tab { fill: var(--panel); stroke: #b8b2a9; stroke-width: 1.2; }
+.wheel .wk.done .tab { fill: var(--done); stroke: var(--done); }
+.wheel .wk.sel .tab { stroke: var(--ink); stroke-width: 2.4; }
+.wheel .wk .n { font-family: var(--sans); font-weight: 600; font-size: 12.5px; fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.wheel .wk.done .n { fill: #fff; }
+.wheel .wk .st { font-family: var(--serif); font-size: 15.5px; fill: var(--ink); pointer-events: none; }
+.wheel .wk .th { font-family: var(--sans); font-size: 12px; fill: var(--dim); pointer-events: none; }
+.wheel .wk .hit { fill: transparent; }
+.wheel .wk:hover .tab { stroke: var(--ink); }
+.wheel .wk:focus { outline: none; }
+.wheel .wk:focus-visible .tab { stroke: #4a6da8; stroke-width: 3; }
+.wheel .centre-big { font-family: var(--disp); font-size: 34px; fill: var(--ink); text-anchor: middle; }
+.wheel .centre-sm { font-family: var(--sans); font-size: 12px; fill: var(--dim); text-anchor: middle; }
+
+/* the reading column */
+.right { min-height: 600px; }
+.intro { background: var(--panel); border-radius: 18px; padding: 30px 34px; }
+.intro h2 { font-family: var(--disp); font-weight: 400; font-size: 30px; margin: 0 0 10px; }
+.intro p { margin: 0 0 12px; max-width: 38em; }
+.ulist { margin-top: 18px; display: grid; gap: 12px; }
+.ublock { border-radius: 14px; padding: 14px 18px 8px; background: var(--ul); }
+.ublock h3 { font-family: var(--disp); font-weight: 400; font-size: 21px; margin: 0 0 2px; }
+.ublock p { font-family: var(--sans); font-size: 13.5px; color: var(--dim); margin: 0 0 8px; }
+.ublock button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; width: 100%; padding: 7px 0; border-top: 1px solid rgba(51,50,58,.1); font-size: 18.5px; line-height: 1.3; }
+.ublock button b { font-family: var(--sans); font-size: 13px; color: var(--dim); font-weight: 600; padding-top: 3px; }
+.ublock button i { font-family: var(--sans); font-style: normal; font-size: 12.5px; color: var(--dim); padding-top: 3px; }
+.ublock button.done i { color: var(--done); font-weight: 600; }
+.ublock button:focus-visible { outline: 2px solid #4a6da8; outline-offset: 2px; }
+.ublock button:hover span { text-decoration: underline; text-decoration-color: rgba(51,50,58,.3); text-underline-offset: 4px; }
+
+.week { background: var(--panel); border-radius: 18px; overflow: hidden; }
+.whead { padding: 26px 34px 20px; background: var(--ul); }
+.wtop { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; font-family: var(--sans); font-size: 13.5px; color: var(--dim); }
+.wnav { display: flex; gap: 8px; flex-wrap: wrap; }
+.wnav button { font-family: var(--sans); font-size: 14px; font-weight: 500; background: rgba(251,250,248,.8); color: var(--ink); border: 1px solid rgba(51,50,58,.15); border-radius: 999px; padding: 7px 14px; cursor: pointer; min-height: 40px; }
+.wnav button[disabled] { opacity: .35; cursor: default; }
+.whead h2 { font-family: var(--disp); font-weight: 400; font-size: clamp(30px, 3.6vw, 42px); line-height: 1.08; margin: 12px 0 4px; }
+.whead .who { font-style: italic; font-size: 19px; color: var(--dim); margin: 0 0 10px; }
+.whead .focus { font-size: 21px; line-height: 1.5; margin: 0; }
+.prog { font-family: var(--sans); font-size: 13.5px; color: var(--dim); margin: 14px 0 0; }
+.prog i { display: block; height: 5px; max-width: 320px; background: rgba(255,255,255,.75); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+.prog i s { display: block; height: 100%; background: var(--done); text-decoration: none; }
+.wbody { padding: 10px 34px 30px; }
+.wbody h3 { font-family: var(--disp); font-weight: 400; font-size: 23px; margin: 24px 0 4px; }
+.wbody h3 small { font-family: var(--sans); font-size: 12.5px; color: var(--dim); margin-left: 8px; }
+.wbody p, .wbody ol { margin: 0 0 10px; }
+.wbody ol { padding-left: 22px; }
+.practice { background: var(--ul); border-radius: 12px; padding: 12px 16px; }
+.it { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.bw { position: relative; display: inline-block; }
+.bw input { position: absolute; opacity: 0; width: 26px; height: 26px; margin: 0; }
+.bx { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid #9a968f; border-radius: 7px; background: #fff; margin-top: 3px; }
+.bw input:checked + .bx { background: var(--done); border-color: var(--done); }
+.bw input:checked + .bx::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.4px 2.4px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.bw input:focus-visible + .bx { outline: 2px solid #4a6da8; outline-offset: 2px; }
+.it .k { font-family: var(--sans); font-size: 12px; color: var(--dim); display: block; }
+.it .t { display: block; font-size: 19.5px; line-height: 1.3; font-weight: 600; }
+.it.main .t { font-size: 23px; }
+.it .t a { text-decoration-color: #c9c4bc; text-underline-offset: 4px; }
+.it .t a:hover { text-decoration-color: var(--ink); }
+.it .m { display: block; font-family: var(--sans); font-size: 13px; color: var(--dim); margin-top: 3px; line-height: 1.45; }
+.it .nn { display: block; font-size: 17px; font-style: italic; color: var(--dim); margin-top: 3px; line-height: 1.45; }
+.opt { font-family: var(--sans); font-size: 11px; color: var(--dim); border: 1px solid #d4cfc8; border-radius: 999px; padding: 1px 8px; margin-left: 8px; vertical-align: 2px; font-weight: 400; font-style: normal; }
+.it input:checked ~ .tx .t { color: var(--dim); }
+.sub2 { font-family: var(--sans); font-size: 13.5px; color: var(--dim); }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 14px; }
+.fields label { font-family: var(--sans); font-size: 13.5px; color: var(--dim); display: block; }
+.fields input, .fields select, .fields textarea { display: block; width: 100%; margin-top: 4px; font-family: var(--serif); font-size: 18px; color: var(--ink); background: #fff; border: 1px solid #d4cfc8; border-radius: 10px; padding: 8px 11px; }
+.fields .wide { grid-column: 1 / -1; }
+.fields textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+.more { margin-top: 46px; }
+.fold { border-top: 1px solid #dcd7d0; }
+.fold:last-child { border-bottom: 1px solid #dcd7d0; }
+.fold summary { cursor: pointer; padding: 15px 0; font-family: var(--disp); font-size: 22px; }
+.fold > :not(summary) { margin: 0 0 18px; max-width: 46em; }
+.fold li { margin-bottom: 8px; }
+
+@media (max-width: 1080px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .left { position: static; max-width: 560px; margin: 0 auto; }
+}
+@media (max-width: 640px) {
+  body { font-size: 19px; }
+  .wrap { padding: 24px 14px 60px; }
+  .wheel .wk .th { display: none; }
+  .intro, .whead, .wbody { padding-left: 16px; padding-right: 16px; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<main class="wrap">
+  <div class="layout">
+    <aside class="left">
+      <h1>Archetypes and Myth</h1>
+      <p class="q" id="question"></p>
+      <div class="tally" id="tally"></div>
+      <p class="savenote" id="savenote" hidden></p>
+      <svg class="wheel" id="wheel" viewBox="-70 10 700 540" role="group" aria-label="The hero's journey wheel: twelve weeks in three arcs"></svg>
+    </aside>
+    <section class="right" id="right" aria-live="polite"></section>
+  </div>
+  <div class="more" id="more"></div>
+</main>
+
+<script id="data" type="application/json">{"title": "Archetypes and Myth", "question": "Are there universal patterns under the world's myths and in the human psyche, as Jung and Campbell believed, or do we find them only because we go looking?", "outcomes": ["Explain Jung's collective unconscious and the main archetypes (shadow, anima and animus, mother, trickster, the Self) and how Jungians after him developed them.", "Describe the hero's journey and test it against myths from many cultures.", "Explain Eliade's sacred time, Propp's folktale functions and Levi-Strauss's structural method, and how each finds pattern differently.", "Show how Hollywood turned Campbell's monomyth into a screenwriting template.", "Weigh the critics (folklorists, feminists, historians of religion) and decide how far the patterns are found or imposed."], "units": [{"id": 1, "name": "Departure: the archetypes", "blurb": "Jung, the ego and the Self, von Franz on the psyche, and Hillman's daimon."}, {"id": 2, "name": "Initiation: the patterns", "blurb": "The Great Mother, the hero's journey, sacred time and the folktale's hidden structure."}, {"id": 3, "name": "Return: the code and its critics", "blurb": "Levi-Strauss's code, Hollywood's monomyth, the theorists' critics, and the heroine."}], "weeks": [{"n": 1, "unit": 1, "short": "Jung", "stage": "The call", "thinker": "Carl Jung", "title": "The collective unconscious", "focus": "What did Jung mean by a collective unconscious, and how do the shadow, the anima and animus, the mother and the trickster show up in dreams and myths?", "practice": "Keep a dream or daydream log for the week. At the end, mark any figure that seems older or larger than your own life.", "items": [{"id": "w1-b", "kind": "book", "title": "Man and His Symbols", "by": "Carl G. Jung and associates", "meta": "Doubleday, 1964, about 320 pp, illustrated", "url": "https://openlibrary.org/search?q=Man+and+His+Symbols+Jung", "hrs": 7.0, "note": "Jung's own introduction for general readers, written with von Franz and others. Used instead of The Archetypes and the Collective Unconscious (Collected Works 9.1), which is far denser. Confirmed via Open Library (1964).", "optional": false}, {"id": "w1-v1", "kind": "video", "title": "Carl Jung and the Archetypes", "by": "Dr Kevin Lu, The Weekend University", "meta": "1:10:05", "url": "https://www.youtube.com/watch?v=3tuqiTMSzkU", "hrs": 1.17, "note": "A university lecture by a Jungian scholar. New, not on your list.", "optional": false}, {"id": "w1-v2", "kind": "video", "title": "The Collective Unconscious and the Archetypes", "by": "True Sage", "meta": "8:59", "url": "https://www.youtube.com/watch?v=Xu3IV_UxC-M", "hrs": 0.15, "note": "A short explainer.", "optional": false}, {"id": "w1-v3", "kind": "video", "title": "Carl Jung's Collective Unconscious and Archetypes (Postmodern Crisis 2)", "by": "Political Philosophy", "meta": "24:59", "url": "https://www.youtube.com/watch?v=EcgTkle2VPs", "hrs": 0.42, "note": "A lecture-style explainer.", "optional": true}, {"id": "w1-v4", "kind": "video", "title": "The Archetypes and the Collective Unconscious (Part 1)", "by": "shawngaran", "meta": "18:01", "url": "https://www.youtube.com/watch?v=pyEVyWGyqy8", "hrs": 0.3, "note": "A reading-group style lecture.", "optional": true}, {"id": "w1-a1", "kind": "article", "title": "Carl Jung's Theory of Archetypes Explained", "by": "TheCollector", "meta": "TheCollector", "url": "https://www.thecollector.com/archetypes-theory-carl-jung/", "hrs": 0.3, "note": "A short, clear overview. New, not on your list.", "optional": false}, {"id": "w1-a2", "kind": "article", "title": "Archetypes of the Collective Unconscious", "by": "C. G. Jung", "meta": "Collected Works 9.1 (Princeton University Press)", "url": "https://doi.org/10.1515/9781400850969.3", "hrs": 1.5, "note": "Jung's own founding essay, from the volume on your list. Dense; may need library access.", "optional": true}, {"id": "w1-q", "kind": "quiz", "title": "Quiz for week 1", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 1' to Claude. Record your score in Your record."}, {"id": "w1-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What, for Jung, is the difference between the personal and the collective unconscious?", "Which archetype do you recognise most easily in your own life?", "What evidence does Jung offer, and how would a sceptic answer it?"], "essay": {"words": 800, "main": "Argue whether Jung's archetypes are discoveries about the mind or useful stories about it, using Man and His Symbols.", "alt": ["Craft: describe one dream or myth figure as an archetype, in Jung's way.", "Personal myth: what figure keeps returning in your dreams or stories?"]}, "hrs": 10.4}, {"n": 2, "unit": 1, "short": "Edinger", "stage": "Crossing the threshold", "thinker": "Edward F. Edinger", "title": "The ego and the Self", "focus": "How does the ego separate from the deeper Self, run into it again, and slowly make peace with it, and what does individuation look like across a life?", "practice": "Draw a simple line of your life so far and mark the times you felt cut off from yourself and the times you felt whole.", "items": [{"id": "w2-b", "kind": "book", "title": "Ego and Archetype: Individuation and the Religious Function of the Psyche", "by": "Edward F. Edinger", "meta": "Putnam / Shambhala, 1972, about 304 pp", "url": "https://openlibrary.org/search?q=Ego+and+Archetype+Edinger", "hrs": 7.0, "note": "The clearest Jungian map of individuation. Confirmed via Open Library (1972). Edinger's alchemy book is in your Inner Furnace course; this one is not.", "optional": false}, {"id": "w2-p1", "kind": "podcast", "title": "Book Review: Ego and Archetype by Edward Edinger", "by": "Discover + Heal + Grow: The Taproot Therapy Podcast", "meta": "20:38", "url": "https://www.youtube.com/watch?v=pG2QZv6ephQ", "hrs": 0.34, "note": "A therapist talks through the book. New, not on your list.", "optional": false}, {"id": "w2-q", "kind": "quiz", "title": "Quiz for week 2", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 2' to Claude. Record your score in Your record."}, {"id": "w2-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What is the ego-Self axis, and what happens when it breaks?", "Why does Edinger call this a religious function?", "Where in myth do you see the ego's inflation and fall?"], "essay": {"words": 800, "main": "Argue what Edinger means by individuation, using one myth and one moment from your own life.", "alt": ["Craft: retell the story of Icarus or Adam as a story of the ego and the Self.", "Personal myth: when did you feel most inflated, and what brought you down?"]}, "hrs": 9.1}, {"n": 3, "unit": 1, "short": "Von Franz", "stage": "The road of trials", "thinker": "Marie-Louise von Franz", "title": "Von Franz and the archetypal psyche", "focus": "How did Jung's closest collaborator read fairy tales, dreams and number as windows on the archetypes?", "practice": "Read one fairy tale you loved as a child and write down who in it might stand for the shadow, the helper and the Self.", "items": [{"id": "w3-b", "kind": "book", "title": "Archetypal Dimensions of the Psyche", "by": "Marie-Louise von Franz", "meta": "Shambhala, 1997, about 405 pp", "url": "https://www.goodreads.com/book/show/566085.Archetypal_Dimensions_of_the_Psyche", "hrs": 9.0, "note": "Your pick: essays on archetypes, fairy tales, number and the psyche. Confirmed via Open Library (1997). Von Franz's alchemy books are in your Inner Furnace course; this one is not.", "optional": false}, {"id": "w3-b2", "kind": "book", "title": "Women Who Run With the Wolves: Myths and Stories of the Wild Woman Archetype", "by": "Clarissa Pinkola Estes", "meta": "Ballantine, 1992, about 500 pp", "url": "https://openlibrary.org/search?q=Women+Who+Run+With+the+Wolves", "hrs": 11.0, "note": "From your list. Long, so optional.", "optional": true}, {"id": "w3-v1", "kind": "video", "title": "Marie-Louise von Franz and the Interpretation of Fairy Tales Explained", "by": "BackwardsCompatible", "meta": "8:25", "url": "https://www.youtube.com/watch?v=FElhDW89_bM", "hrs": 0.14, "note": "A short explainer.", "optional": false}, {"id": "w3-v2", "kind": "video", "title": "Fairy Tales as Archetypal Bedrock", "by": "Carl Jung Depth Psychology Reading Group", "meta": "6:26", "url": "https://www.youtube.com/watch?v=RwXzmhpWYYs", "hrs": 0.11, "note": "A short reading-group talk.", "optional": false}, {"id": "w3-v3", "kind": "video", "title": "Living with Synchronicity: Jung and von Franz", "by": "The Jungian Aion", "meta": "38:28", "url": "https://www.youtube.com/watch?v=-GPVHHStUfg", "hrs": 0.64, "note": "On von Franz's work with Jung. New, not on your list.", "optional": true}, {"id": "w3-q", "kind": "quiz", "title": "Quiz for week 3", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 3' to Claude. Record your score in Your record."}, {"id": "w3-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Why did von Franz think fairy tales show the archetypes more purely than myths?", "What does she say about number as an archetype?", "Which of her essays changed how you see a story you know?"], "essay": {"words": 800, "main": "Argue what von Franz adds to Jung's idea of the archetypes, using two of her essays.", "alt": ["Craft: interpret one short fairy tale in von Franz's style.", "Personal myth: which fairy tale have you been living out?"]}, "hrs": 11.1}, {"n": 4, "unit": 1, "short": "Hillman", "stage": "The guide", "thinker": "James Hillman", "title": "Hillman and the daimon", "focus": "What did Hillman mean by the soul's code, the idea that each life carries an image or calling from the start?", "practice": "Write down three things you loved or were drawn to as a child, and ask whether they point to the same calling.", "items": [{"id": "w4-b", "kind": "book", "title": "The Soul's Code: In Search of Character and Calling", "by": "James Hillman", "meta": "Random House, 1996, about 334 pp", "url": "https://openlibrary.org/search?q=The+Soul%27s+Code+Hillman", "hrs": 7.0, "note": "Hillman's most readable book, the 'acorn theory' of the daimon. Confirmed via Open Library (1996). Your prompt asked for Hillman; his alchemy book is in your Inner Furnace course, this one is not.", "optional": false}, {"id": "w4-b2", "kind": "book", "title": "The Inner World of Trauma: Archetypal Defenses of the Personal Spirit", "by": "Donald Kalsched", "meta": "Routledge, 1996, about 230 pp", "url": "https://openlibrary.org/search?q=Inner+World+of+Trauma+Kalsched", "hrs": 6.0, "note": "From your list. A clinical book on archetypal protector figures. Optional.", "optional": true}, {"id": "w4-v1", "kind": "video", "title": "James Hillman: Destiny and the Acorn Theory", "by": "chrisbreen2648 (talk by Hillman)", "meta": "55:57", "url": "https://www.youtube.com/watch?v=X3DDMkFm_1E", "hrs": 0.93, "note": "Hillman himself on the acorn theory. New, not on your list.", "optional": false}, {"id": "w4-a1", "kind": "article", "title": "Obituary: James Hillman (1926-2011)", "by": "ATOL: Art Therapy OnLine", "meta": "Goldsmiths, University of London, 2011", "url": "https://journals.gold.ac.uk/index.php/atol/article/view/306", "hrs": 0.3, "note": "A short account of his life and ideas.", "optional": false}, {"id": "w4-q", "kind": "quiz", "title": "Quiz for week 4", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 4' to Claude. Record your score in Your record."}, {"id": "w4-s", "kind": "essay", "title": "Unit essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Departure essay. Using weeks 1 to 4, write about what an archetype is for Jung, Edinger, von Franz and Hillman, and where they disagree."}, "guiding": ["What is the 'acorn', and how does Hillman argue for it?", "How does Hillman's archetypal psychology differ from Jung's?", "Does the idea of a calling feel true to your life?"], "essay": {"words": 800, "main": "Argue whether Hillman's acorn theory is a theory of the psyche or a myth about it, using The Soul's Code.", "alt": ["Craft: write the 'acorn' of a famous life in Hillman's style.", "Personal myth: what calling showed itself early in your life?"]}, "hrs": 10.5}, {"n": 5, "unit": 2, "short": "Neumann", "stage": "Meeting the goddess", "thinker": "Erich Neumann", "title": "The Great Mother", "focus": "How did Neumann trace the Great Mother through art and myth, from the nurturing to the terrible, and is she really one figure?", "practice": "Find three images of mother goddesses from different cultures (online or in a book) and note what they share and what they do not.", "items": [{"id": "w5-b", "kind": "book", "title": "The Great Mother: An Analysis of the Archetype", "by": "Erich Neumann", "meta": "Princeton University Press (Bollingen), 1955, about 380 pp plus plates", "url": "https://www.goodreads.com/book/show/1282241.The_Great_Mother", "hrs": 8.5, "note": "The classic study of the feminine archetype through world art. Dense in places; the plates help. Your prompt asked for Neumann. Confirmed via Open Library (1955).", "optional": false}, {"id": "w5-v1", "kind": "video", "title": "Mother Consciousness and the Great Mother Archetypes", "by": "Dr. Victoria Shackelford", "meta": "1:29:05", "url": "https://www.youtube.com/watch?v=vgQzIb8sp7U", "hrs": 1.48, "note": "A long lecture on Neumann's Great Mother. New, not on your list.", "optional": false}, {"id": "w5-a1", "kind": "article", "title": "Erich Neumann", "by": "Encyclopaedia Britannica", "meta": "Britannica", "url": "https://www.britannica.com/biography/Erich-Neumann", "hrs": 0.2, "note": "A short biography. The site blocks automated checks.", "optional": true}, {"id": "w5-q", "kind": "quiz", "title": "Quiz for week 5", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 5' to Claude. Record your score in Your record."}, {"id": "w5-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What are the two faces of the Great Mother for Neumann?", "Is it fair to see Kali, Isis and the Virgin Mary as one archetype?", "What do the critics say Neumann's scheme leaves out?"], "essay": {"words": 800, "main": "Argue whether the Great Mother is one archetype or many goddesses, using Neumann and two images.", "alt": ["Craft: describe one goddess image as Neumann would read it.", "Personal myth: which side of the mother, nurturing or terrible, shaped you more?"]}, "hrs": 11.8}, {"n": 6, "unit": 2, "short": "Campbell", "stage": "The ordeal", "thinker": "Joseph Campbell", "title": "The hero's journey", "focus": "What is Campbell's monomyth of departure, initiation and return, and does it really fit Gilgamesh, Odysseus, the Buddha and Maui?", "practice": "Map one film or novel you love onto Campbell's stages, and note every place it does not fit.", "items": [{"id": "w6-b", "kind": "book", "title": "The Hero with a Thousand Faces", "by": "Joseph Campbell", "meta": "Pantheon / Princeton University Press, 1949, about 416 pp", "url": "https://www.goodreads.com/book/show/588138.The_Hero_with_a_Thousand_Faces", "hrs": 9.0, "note": "The founding text of the monomyth. Confirmed via Open Library (1949).", "optional": false}, {"id": "w6-v1", "kind": "video", "title": "The Power of Myth 01: The Hero's Adventure", "by": "Bill Moyers and Joseph Campbell (upload by Robert K Brzoza)", "meta": "57:32", "url": "https://www.youtube.com/watch?v=ntWLq6U5YWE", "hrs": 0.96, "note": "Episode 1 of the 1988 television series, uploaded by a viewer.", "optional": false}, {"id": "w6-v2", "kind": "video", "title": "The Hero's Journey by Joseph Campbell (PNTV)", "by": "Brian Johnson", "meta": "18:26", "url": "https://www.youtube.com/watch?v=OMSEdn2RiUo", "hrs": 0.31, "note": "A summary of the book's big ideas.", "optional": false}, {"id": "w6-p1", "kind": "podcast", "title": "Episode 124: The Hero's Journey with Joseph Campbell, Part 3", "by": "Midnight, On Earth", "meta": "runtime not shown on the page", "url": "https://open.spotify.com/episode/6VHMxSdOCiEBeVWo1C0oiu", "hrs": 0.8, "note": "A podcast episode from your list.", "optional": true}, {"id": "w6-a1", "kind": "article", "title": "The 'hero's journey' isn't as universal as you think", "by": "Big Think", "meta": "Big Think", "url": "https://bigthink.com/high-culture/monomyth-heros-journey-campbell/", "hrs": 0.4, "note": "A short critique to read alongside Campbell. The site blocks automated checks.", "optional": false}, {"id": "w6-q", "kind": "quiz", "title": "Quiz for week 6", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 6' to Claude. Record your score in Your record."}, {"id": "w6-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What are the three great stages of the journey, and what happens in each?", "Which of Campbell's examples fit best, and which does he bend to fit?", "Why has the hero's journey been so popular?"], "essay": {"words": 800, "main": "Test the monomyth against one myth Campbell uses and one he does not, and argue how universal it really is.", "alt": ["Craft: retell your own week as a hero's journey.", "Personal myth: what threshold have you crossed that changed you?"]}, "hrs": 12.5}, {"n": 7, "unit": 2, "short": "Eliade", "stage": "The sacred centre", "thinker": "Mircea Eliade", "title": "Sacred time and the eternal return", "focus": "How do myth and ritual, for Eliade, break out of ordinary time and return people to the moment of creation?", "practice": "Notice one ritual in your week (a holiday, a meal, a morning habit) and write how it makes time feel different.", "items": [{"id": "w7-b", "kind": "book", "title": "The Sacred and the Profane: The Nature of Religion", "by": "Mircea Eliade", "meta": "Harcourt Brace, 1957 (English 1959), about 256 pp", "url": "https://www.goodreads.com/book/show/28024.The_Sacred_and_the_Profane", "hrs": 5.5, "note": "Eliade's most readable book. Other Eliade books are in your Sacred Time, Journeys to Heaven and Long Fire courses; this one is not.", "optional": false}, {"id": "w7-v1", "kind": "video", "title": "The Sacred and the Profane | Mircea Eliade", "by": "Seeker to Seeker", "meta": "9:10", "url": "https://www.youtube.com/watch?v=7_tVf5kUH70", "hrs": 0.15, "note": "A short explainer.", "optional": false}, {"id": "w7-v2", "kind": "video", "title": "Mircea Eliade's The Sacred and the Profane: Key Concepts", "by": "Research-Hub", "meta": "35:24", "url": "https://www.youtube.com/watch?v=RxLrDDYzTOo", "hrs": 0.59, "note": "A lecture on the book's main ideas.", "optional": false}, {"id": "w7-a1", "kind": "article", "title": "Mircea Eliade", "by": "Encyclopaedia Britannica", "meta": "Britannica", "url": "https://www.britannica.com/biography/Mircea-Eliade", "hrs": 0.3, "note": "A short biography, including the controversy over his politics. The site blocks automated checks.", "optional": true}, {"id": "w7-q", "kind": "quiz", "title": "Quiz for week 7", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 7' to Claude. Record your score in Your record."}, {"id": "w7-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Eliade mean by sacred space and sacred time?", "Why does myth always go back to beginnings?", "What has modern life lost, in his view, and is he right?"], "essay": {"words": 800, "main": "Argue whether Eliade's 'eternal return' still happens in modern life, using his book and one ritual you know.", "alt": ["Craft: describe a festival as a return to the beginning of the world.", "Personal myth: what ritual takes you out of ordinary time?"]}, "hrs": 8.0}, {"n": 8, "unit": 2, "short": "Propp", "stage": "The reward", "thinker": "Vladimir Propp", "title": "The hidden structure of the folktale", "focus": "How did Propp find the same 31 moves in a hundred Russian fairy tales, and is that a different kind of pattern from Jung's?", "practice": "Take one fairy tale and list its moves in Propp's way (lack, departure, test, helper, struggle, return), with no symbols, only actions.", "items": [{"id": "w8-b", "kind": "book", "title": "Morphology of the Folktale", "by": "Vladimir Propp, translated by Laurence Scott", "meta": "University of Texas Press, 1968 (Russian 1928), about 134 pp", "url": "https://openlibrary.org/search?q=Morphology+of+the+Folktale+Propp", "hrs": 3.5, "note": "The classic study of tale structure. Your prompt asked for Propp; this fills week 8, which had no book in your list (it was a 'myth lab' week). Confirmed via Open Library.", "optional": false}, {"id": "w8-v1", "kind": "video", "title": "Philosophy and Narrative: Propp and Morphology of the Folktale", "by": "The Lost Signals", "meta": "46:38", "url": "https://www.youtube.com/watch?v=nmrZqQCeMkA", "hrs": 0.78, "note": "A lecture on Propp. New, not on your list.", "optional": false}, {"id": "w8-a1", "kind": "article", "title": "Vladimir Propp: Morphology of the Folk Tale (study page)", "by": "Eric S. Rabkin, University of Michigan", "meta": "University of Michigan course page", "url": "https://websites.umich.edu/~esrabkin/Propp.htm", "hrs": 0.3, "note": "A plain list of Propp's 31 functions to keep beside the book. The site blocks automated checks.", "optional": false}, {"id": "w8-a2", "kind": "article", "title": "Trickster tale", "by": "Encyclopaedia Britannica", "meta": "Britannica", "url": "https://www.britannica.com/art/trickster-tale", "hrs": 0.3, "note": "Tricksters across world folklore, for this week's comparison. The site blocks automated checks.", "optional": true}, {"id": "w8-q", "kind": "quiz", "title": "Quiz for week 8", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 8' to Claude. Record your score in Your record."}, {"id": "w8-s", "kind": "essay", "title": "Unit essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Initiation essay. Using weeks 5 to 8, compare how Neumann, Campbell, Eliade and Propp each find a pattern in myth, and which pattern seems most real to you."}, "guiding": ["What is a 'function' for Propp?", "How is Propp's pattern different from Campbell's?", "Can a pattern of actions tell us anything about the mind?"], "essay": {"words": 800, "main": "Argue whether Propp's structure or Jung's archetypes better explain why fairy tales feel alike, using both.", "alt": ["Craft: write a new short fairy tale that follows Propp's functions in order.", "Personal myth: what 'lack' set your own story in motion?"]}, "hrs": 6.9}, {"n": 9, "unit": 3, "short": "Levi-Strauss", "stage": "The road back", "thinker": "Claude Levi-Strauss", "title": "Cracking the code of myth", "focus": "How did Levi-Strauss read myths like musical scores built from opposites (raw and cooked, nature and culture), and how does that differ from Jung?", "practice": "Pick a story you know and list its pairs of opposites. Then write what the story does to bring them together.", "items": [{"id": "w9-b", "kind": "book", "title": "Myth and Meaning: Cracking the Code of Culture", "by": "Claude Levi-Strauss", "meta": "University of Toronto Press / Schocken, 1978, about 54 to 72 pp", "url": "https://www.goodreads.com/book/show/754174.Myth_and_Meaning", "hrs": 2.0, "note": "Five short radio talks; his most accessible book. Short, so this week is lighter. Confirmed via Open Library (1978).", "optional": false}, {"id": "w9-v1", "kind": "video", "title": "Why are religions and myths so similar? Claude Levi-Strauss's Structuralism", "by": "good to think with", "meta": "14:12", "url": "https://www.youtube.com/watch?v=DIa9B8ncALQ", "hrs": 0.24, "note": "A clear explainer. New, not on your list.", "optional": false}, {"id": "w9-a1", "kind": "article", "title": "Little Orphan Annie and Levi-Strauss: The Myth and the Method", "by": "Ellen Rhoads", "meta": "Journal of American Folklore, 86(342), 1973", "url": "https://doi.org/10.2307/539358", "hrs": 1.0, "note": "Structural analysis tried on a comic strip, to show how the method works. Replaces Levi-Strauss's own 1955 essay from your list, since he already has the book this week. May need library access.", "optional": false}, {"id": "w9-q", "kind": "quiz", "title": "Quiz for week 9", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 9' to Claude. Record your score in Your record."}, {"id": "w9-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What is a 'mytheme'?", "Why does Levi-Strauss compare myth to music?", "Does structuralism leave room for meaning, or only for form?"], "essay": {"words": 800, "main": "Argue what Levi-Strauss's method reveals that Jung's cannot, using Myth and Meaning and the Rhoads article.", "alt": ["Craft: analyse a modern film by its opposites in Levi-Strauss's way.", "Personal myth: what opposites does your own life story try to reconcile?"]}, "hrs": 5.0}, {"n": 10, "unit": 3, "short": "Vogler", "stage": "Resurrection", "thinker": "Christopher Vogler", "title": "Hollywood and the modern monomyth", "focus": "How did a Disney story memo turn Campbell's scholarship into the template behind Star Wars, The Lion King and countless films?", "practice": "Watch one film you know well and mark Vogler's twelve stages with timestamps.", "items": [{"id": "w10-b", "kind": "book", "title": "The Writer's Journey: Mythic Structure for Writers", "by": "Christopher Vogler", "meta": "Michael Wiese Productions, 1992 (3rd ed. 2007), about 315 to 450 pp", "url": "https://www.goodreads.com/book/show/173302.The_Writer_s_Journey", "hrs": 8.0, "note": "Your pick: the screenwriter's version of the hero's journey. Fills week 10, which had no book in your list. Confirmed via Open Library (1992).", "optional": false}, {"id": "w10-v1", "kind": "video", "title": "Mastering the Monomyth: Exploring the Hero's Journey with Chris Vogler", "by": "The Successful Screenwriter", "meta": "41:16", "url": "https://www.youtube.com/watch?v=NeZP0bPh6DU", "hrs": 0.69, "note": "An interview with Vogler.", "optional": false}, {"id": "w10-p1", "kind": "podcast", "title": "Movies, Myth and The Hero with a Thousand Faces", "by": "mikehill.design (The Power of Film, episode 1)", "meta": "35:29", "url": "https://www.youtube.com/watch?v=G-HpSGq-sGw", "hrs": 0.59, "note": "On The Matrix and Star Wars.", "optional": false}, {"id": "w10-q", "kind": "quiz", "title": "Quiz for week 10", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 10' to Claude. Record your score in Your record."}, {"id": "w10-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How does Vogler change Campbell's stages for film?", "What do the archetypes (mentor, shadow, trickster) become on screen?", "Has the template made films better, or all the same?"], "essay": {"words": 800, "main": "Argue whether Vogler's template has helped or harmed storytelling, using one film that follows it and one that does not.", "alt": ["Craft: outline an original story in Vogler's twelve stages.", "Personal myth: who has been the mentor figure in your life?"]}, "hrs": 11.1}, {"n": 11, "unit": 3, "short": "The critics", "stage": "Return with the elixir", "thinker": "Robert A. Segal and the critics", "title": "The theorists and their critics", "focus": "What do historians of religion and folklorists say is wrong with the search for universal patterns, and what survives their critique?", "practice": "Write down the single strongest objection to Jung or Campbell you have met in this course, then the best reply to it.", "items": [{"id": "w11-b", "kind": "book", "title": "Myth: A Very Short Introduction", "by": "Robert A. Segal", "meta": "Oxford University Press, 2004, about 170 pp", "url": "https://openlibrary.org/search?q=Myth+A+Very+Short+Introduction+Segal", "hrs": 3.5, "note": "A short, sharp survey of every major theory of myth and its weak points. Replaces The Power of Myth, since Campbell already has a book in week 6; the Moyers series is still here as video. Confirmed via Open Library (2004).", "optional": false}, {"id": "w11-v1", "kind": "video", "title": "UO Today with Robert Segal", "by": "Oregon Humanities Center", "meta": "28:30", "url": "https://www.youtube.com/watch?v=VlCQz5mkle4", "hrs": 0.48, "note": "An interview with Segal. New, not on your list.", "optional": false}, {"id": "w11-v2", "kind": "video", "title": "Mythbusting the Monomyth: The Shortcomings of Joseph Campbell's Theory", "by": "Story Marc", "meta": "7:42", "url": "https://www.youtube.com/watch?v=PMgACHDEGug", "hrs": 0.13, "note": "A short critique. New, not on your list.", "optional": false}, {"id": "w11-v3", "kind": "video", "title": "The Power of Myth (full audiobook)", "by": "Joseph Campbell with Bill Moyers (upload by Vincent Bagnall)", "meta": "2:33:52", "url": "https://www.youtube.com/watch?v=6IeTx1RkCsk", "hrs": 2.56, "note": "From your list. Long, and a viewer's upload, so optional.", "optional": true}, {"id": "w11-a1", "kind": "article", "title": "The Man Behind the Myth: Should We Question the Hero's Journey?", "by": "Los Angeles Review of Books", "meta": "Los Angeles Review of Books", "url": "https://lareviewofbooks.org/article/the-man-behind-the-myth-should-we-question-the-heros-journey/", "hrs": 0.5, "note": "A readable critique of Campbell. New, not on your list.", "optional": false}, {"id": "w11-a2", "kind": "article", "title": "Folkloristics in the Twenty-First Century", "by": "Alan Dundes", "meta": "Journal of American Folklore, 118(470), 2005", "url": "https://doi.org/10.1353/jaf.2005.0044", "hrs": 1.0, "note": "The folklorist's famous complaint about Campbell and the monomyth. From your list; confirmed via Crossref. May need library access.", "optional": false}, {"id": "w11-q", "kind": "quiz", "title": "Quiz for week 11", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 11' to Claude. Record your score in Your record."}, {"id": "w11-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Segal see as the weakness of each theory?", "Why do folklorists distrust Campbell?", "After the critics, what is left of the idea of archetypes?"], "essay": {"words": 800, "main": "Argue what survives of Jung and Campbell after the critics, using Segal and Dundes.", "alt": ["Craft: write a short exchange between Campbell and a folklorist.", "Personal myth: which belief of yours did you keep after hearing the best case against it?"]}, "hrs": 7.4}, {"n": 12, "unit": 3, "short": "Tatar", "stage": "Master of two worlds", "thinker": "Maria Tatar", "title": "The heroine with 1,001 faces", "final": true, "focus": "What does the hero's journey leave out, and what do tricksters, truth-tellers and heroines from Scheherazade to Wonder Woman add?", "practice": "Go back to your dream log from week 1. Write what you now think it shows, using any two thinkers from the course.", "items": [{"id": "w12-b", "kind": "book", "title": "The Heroine with 1,001 Faces", "by": "Maria Tatar", "meta": "Liveright, 2021, about 368 pp", "url": "https://openlibrary.org/search?q=The+Heroine+with+1001+Faces+Tatar", "hrs": 8.0, "note": "A Harvard folklorist answers Campbell with the heroine's story. Confirmed via Open Library (2021).", "optional": false}, {"id": "w12-v1", "kind": "video", "title": "Maria Tatar discussing The Heroine with 1001 Faces with Moira Weigel", "by": "Harvard Book Store", "meta": "57:40", "url": "https://www.youtube.com/watch?v=of4osoB1I0g", "hrs": 0.96, "note": "A book talk. New, not on your list.", "optional": false}, {"id": "w12-a1", "kind": "article", "title": "Harvard scholar celebrates heroines", "by": "Harvard Gazette", "meta": "Harvard Gazette, November 2021", "url": "https://news.harvard.edu/gazette/story/2021/11/harvard-scholar-celebrates-heroines/", "hrs": 0.3, "note": "An interview with Tatar. Replaces 'Why the Hero's Journey Doesn't Fit Every Story' from your list, which could not be found.", "optional": false}, {"id": "w12-q", "kind": "quiz", "title": "Quiz for week 12", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 12' to Claude. Record your score in Your record."}, {"id": "w12-e", "kind": "essay", "title": "Final project (about 2,500 words)", "by": "", "meta": "", "url": "", "hrs": 4.0, "note": "Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Where does Tatar say Campbell's hero leaves women out?", "What kinds of heroism does she find instead?", "Is there one pattern under the world's stories, or many?"], "essay": {"words": 2500, "main": "Final project. Are there universal patterns under the world's myths and in the psyche, or do we find them because we look? Answer in 2,000 to 2,500 words, using at least one thinker from each unit.", "alt": ["Craft: write a myth of your own that follows a heroine's path instead of a hero's.", "Personal myth: what pattern have you found in your own life story through this course?"]}, "hrs": 13.6}], "unconfirmed": ["Changes to your list. Your two picks are in: von Franz's Archetypal Dimensions of the Psyche (week 3) and Vogler's The Writer's Journey (week 10). Your list had only ten books, with no book in weeks 8 and 10; week 8 is now Propp's Morphology of the Folktale, which your prompt asked for.", "Swapped: Jung's Collected Works 9.1 became Man and His Symbols (far more readable; one essay from 9.1 stays as an optional reading). Schneider's book on sacred geometry and number became Neumann's The Great Mother, since it was about number symbolism rather than myth. The Power of Myth book became Segal's Myth: A Very Short Introduction, because Campbell already has a book in week 6 (the Moyers series stays as video). Estes and Kalsched are optional, Estes because of length.", "Your list's 15 articles had no links and were all unconfirmed. I found 12 real ones instead, each checked: Jung's own essay (De Gruyter), Rhoads on Levi-Strauss and Dundes on folkloristics (both via Crossref), the LA Review of Books and Big Think critiques, the Harvard Gazette Tatar interview, the Goldsmiths Hillman obituary, TheCollector, the Michigan Propp page and three Britannica entries. Levi-Strauss's and Segal's own articles were left out because each already has the book that week.", "Dropped from your list: the 'Archetypes and the Planets' podcast (an astrology show) and the Hero's Journey Podcast (a whole show, not an episode). Added: Kevin Lu on Jung, a podcast on Edinger, Hillman on the acorn theory, a lecture on the Great Mother, The Lost Signals on Propp, good to think with on Levi-Strauss, Segal's interview, a monomyth critique and Tatar's book talk.", "All YouTube videos were checked for title, channel, runtime and language. The Power of Myth episode and audiobook are viewers' uploads, not the official releases. The Midnight, On Earth episode page was confirmed, but its runtime is not shown.", "Cross-course check: Eliade, Edinger, von Franz and Hillman appear in your Sacred Time, Inner Furnace and other courses, but with different books. No book is repeated.", "Several sites block automated checks (Britannica, Big Think, the Michigan page). Page counts are estimates. Nothing has been read or watched."], "avgHours": "10"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'archetypes-myth-v1';
+  var S = blank();
+  var cur = null;
+  var COL = { 1: ['var(--u1)', 'var(--u1l)', '#9fb3c8'], 2: ['var(--u2)', 'var(--u2l)', '#c79d96'], 3: ['var(--u3)', 'var(--u3l)', '#9db497'] };
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    return b;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  function wk(n) { return D.weeks.filter(function (w) { return w.n === n; })[0]; }
+  function unit(id) { return D.units.filter(function (x) { return x.id === id; })[0]; }
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function totals() {
+    var d = 0, n = 0, wkd = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wkd++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    return { d: d, n: n, wk: wkd, mins: mins, avg: qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null };
+  }
+
+  /* ---------- the wheel ---------- */
+  var CX = 280, CY = 280, R = 150;
+  function pt(a, r) { var t = (a - 90) * Math.PI / 180; return [CX + r * Math.cos(t), CY + r * Math.sin(t)]; }
+  function arc(a0, a1, r) { var p0 = pt(a0, r), p1 = pt(a1, r), big = (a1 - a0) > 180 ? 1 : 0; return 'M' + p0[0].toFixed(1) + ' ' + p0[1].toFixed(1) + ' A' + r + ' ' + r + ' 0 ' + big + ' 1 ' + p1[0].toFixed(1) + ' ' + p1[1].toFixed(1); }
+  function drawWheel() {
+    var h = '<circle class="rim" cx="' + CX + '" cy="' + CY + '" r="' + R + '"/>';
+    D.weeks.forEach(function (w, k) {
+      var a0 = k * 30 - 15 + 1.5, a1 = k * 30 + 15 - 1.5;
+      h += '<path class="seg" id="sg' + w.n + '" d="' + arc(a0, a1, R) + '" stroke="' + COL[w.unit][2] + '" pathLength="1" stroke-dasharray="0 1"/>';
+    });
+    h += '<line class="thr" x1="' + (CX - R - 20) + '" y1="' + CY + '" x2="' + (CX + R + 20) + '" y2="' + CY + '"/>';
+    h += '<text class="zone" x="' + CX + '" y="' + (CY - 86) + '">the known world</text><text class="zone" x="' + CX + '" y="' + (CY + 66) + '">the unknown</text>';
+    h += '<text class="centre-big" id="cbig" x="' + CX + '" y="' + (CY - 14) + '"></text><text class="centre-sm" id="csm" x="' + CX + '" y="' + (CY + 30) + '"></text>';
+    D.units.forEach(function (u, i) {
+      var mid = (i * 4 + 1.5) * 30, p = pt(mid, R - 46);
+      h += '<text class="ulab" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 5).toFixed(1) + '">' + esc(u.name.split(':')[0]) + '</text>';
+    });
+    D.weeks.forEach(function (w, k) {
+      var a = k * 30, p = pt(a, R), lp = pt(a, R + 36), right = Math.sin(a * Math.PI / 180) > 0.2, left = Math.sin(a * Math.PI / 180) < -0.2;
+      var anc = right ? 'start' : left ? 'end' : 'middle', dx = right ? 22 : left ? -22 : 0, dy = (!right && !left) ? (Math.cos(a * Math.PI / 180) > 0 ? -10 : 18) : 0;
+      h += '<g class="wk" id="wk' + w.n + '" data-w="' + w.n + '" tabindex="0" role="button" aria-label="Week ' + w.n + ', ' + esc(w.title) + '">' +
+        '<rect class="hit" x="' + (Math.min(p[0], lp[0]) - 60) + '" y="' + (Math.min(p[1], lp[1]) - 26) + '" width="' + (Math.abs(p[0] - lp[0]) + 120) + '" height="' + (Math.abs(p[1] - lp[1]) + 52) + '"/>' +
+        '<rect class="tab" x="' + (p[0] - 15) + '" y="' + (p[1] - 12) + '" width="30" height="24" rx="6"/>' +
+        '<text class="n" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 4.5).toFixed(1) + '">' + w.n + '</text>' +
+        '<text class="st" text-anchor="' + anc + '" x="' + (lp[0] + dx - (right ? 22 : left ? -22 : 0) * 0.4).toFixed(1) + '" y="' + (lp[1] + dy).toFixed(1) + '">' + esc(w.stage) + '</text>' +
+        '<text class="th" text-anchor="' + anc + '" x="' + (lp[0] + dx - (right ? 22 : left ? -22 : 0) * 0.4).toFixed(1) + '" y="' + (lp[1] + dy + 15).toFixed(1) + '">' + esc(w.short) + '</text></g>';
+    });
+    $('wheel').innerHTML = h;
+    updateWheel();
+  }
+  function updateWheel() {
+    D.weeks.forEach(function (w) {
+      var p = wp(w).p, s = $('sg' + w.n), g = $('wk' + w.n);
+      s.setAttribute('stroke-dasharray', p + ' 1');
+      g.classList.toggle('done', p >= 1); g.classList.toggle('sel', cur === w.n);
+      g.setAttribute('aria-pressed', cur === w.n ? 'true' : 'false');
+    });
+    var t = totals();
+    $('cbig').textContent = t.wk + ' / 12';
+    $('csm').textContent = 'weeks completed';
+    $('tally').innerHTML = '<span><b>' + t.d + ' of ' + t.n + '</b> items done</span><span><b>' + (Math.round(t.mins / 6) / 10) + '</b> hours logged</span><span>Average quiz <b>' + (t.avg === null ? 'none yet' : t.avg + '%') + '</b></span><span>About <b>' + D.avgHours + '</b> hours a week</span>';
+  }
+
+  /* ---------- the reading column ---------- */
+  var KIND = { book: 'Book', video: 'Video', podcast: 'Podcast', article: 'Reading', quiz: 'Quiz', essay: 'Essay' };
+  function tm(i) { return i.hrs ? (i.hrs < 1 ? Math.max(1, Math.round(i.hrs * 60)) + ' min' : i.hrs + ' h') : ''; }
+  function itHTML(i, main) {
+    var meta = [i.by, i.meta === i.by ? '' : i.meta, tm(i)].filter(Boolean).join('. ');
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="it' + (main ? ' main' : '') + '"><span class="bw"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="bx"></span></span>' +
+      '<span class="tx"><span class="k">' + KIND[i.kind] + '</span><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      (meta ? '<span class="m">' + esc(meta) + '</span>' : '') + (i.note ? '<span class="nn">' + esc(i.note) + '</span>' : '') + '</span></label>';
+  }
+  function progHTML(w) { var p = wp(w); return p.d + ' of ' + p.n + ' required items done. About ' + w.hrs + ' hours of required work.<i><s style="width:' + Math.round(p.p * 100) + '%"></s></i>'; }
+  function introHTML() {
+    return '<div class="intro"><h2>The journey</h2><p>The wheel is Joseph Campbell\'s diagram of the hero\'s journey: departure from the known world, initiation in the unknown, and the return. Each of your twelve weeks sits at a stage on it, and its arc fills in as you finish the week.</p><p>Click a week on the wheel or a title below. Nothing is open until you do.</p><div class="ulist">' +
+      D.units.map(function (u) {
+        return '<div class="ublock" style="--ul:' + COL[u.id][1] + '"><h3>' + esc(u.name) + '</h3><p>' + esc(u.blurb) + '</p>' + D.weeks.filter(function (w) { return w.unit === u.id; }).map(function (w) {
+          var p = wp(w); return '<button type="button" class="' + (p.p >= 1 ? 'done' : '') + '" data-w="' + w.n + '"><b>' + w.n + '</b><span>' + esc(w.title) + '</span><i>' + (p.p >= 1 ? 'Done' : p.d ? p.d + ' of ' + p.n : '') + '</i></button>';
+        }).join('') + '</div>';
+      }).join('') + '</div></div>';
+  }
+  function weekHTML(w) {
+    var u = unit(w.unit);
+    var books = w.items.filter(function (i) { return i.kind === 'book'; });
+    var media = w.items.filter(function (i) { return i.kind === 'video' || i.kind === 'podcast'; });
+    var reads = w.items.filter(function (i) { return i.kind === 'article'; });
+    var tasks = w.items.filter(function (i) { return i.kind === 'quiz' || i.kind === 'essay'; });
+    var essay = w.synth
+      ? '<h3>Unit essay<small>about ' + w.synth.words + ' words, in place of the weekly essay</small></h3><p>' + esc(w.synth.prompt) + '</p><p class="sub2">Or answer one of these at the same length:</p><p>' + esc(w.essay.main) + '</p>' + w.essay.alt.map(function (a) { return '<p>' + esc(a) + '</p>'; }).join('')
+      : '<h3>' + (w.final ? 'Final project' : 'Essay') + '<small>about ' + w.essay.words + ' words</small></h3><p>' + esc(w.essay.main) + '</p>' + w.essay.alt.map(function (a) { return '<p>' + esc(a) + '</p>'; }).join('');
+    return '<article class="week" style="--ul:' + COL[w.unit][1] + '"><div class="whead"><div class="wtop"><span>Week ' + w.n + ' of 12, ' + esc(u.name) + ' (stage: ' + esc(w.stage.toLowerCase()) + ')</span><span class="wnav">' +
+      '<button type="button" data-go="' + (w.n - 1) + '"' + (w.n === 1 ? ' disabled' : '') + '>Previous</button><button type="button" data-go="' + (w.n + 1) + '"' + (w.n === 12 ? ' disabled' : '') + '>Next</button><button type="button" data-close="1">Close</button></span></div>' +
+      '<h2>' + esc(w.title) + '</h2><p class="who">' + esc(w.thinker) + '</p><p class="focus">' + esc(w.focus) + '</p><p class="prog" id="prog">' + progHTML(w) + '</p></div>' +
+      '<div class="wbody"><h3>Read' + (books.length > 1 ? '<small>one main book, the other optional</small>' : '') + '</h3>' + books.map(function (b, k) { return itHTML(b, k === 0); }).join('') +
+      (media.length ? '<h3>Watch and listen</h3>' + media.map(function (i) { return itHTML(i); }).join('') : '') +
+      (reads.length ? '<h3>Shorter readings</h3>' + reads.map(function (i) { return itHTML(i); }).join('') : '') +
+      '<h3>Try this</h3><div class="practice">' + esc(w.practice) + '</div>' +
+      '<h3>Questions</h3><ol>' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol>' + essay + tasks.map(function (i) { return itHTML(i); }).join('') +
+      '<h3>Your record</h3><div class="fields">' +
+      '<label for="qs' + w.n + '">Quiz score, percent<input id="qs' + w.n + '" data-f="q" data-w="' + w.n + '" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es' + w.n + '">Essay status<select id="es' + w.n + '" data-f="e" data-w="' + w.n + '">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ms' + w.n + '">Minutes spent<input id="ms' + w.n + '" data-f="m" data-w="' + w.n + '" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label class="wide" for="ns' + w.n + '">Notes<textarea id="ns' + w.n + '" data-f="t" data-w="' + w.n + '">' + esc(S.t[w.n] || '') + '</textarea></label></div></div></article>';
+  }
+  function renderRight() { $('right').innerHTML = cur ? weekHTML(wk(cur)) : introHTML(); updateWheel(); }
+  function openWeek(n) {
+    cur = n; renderRight();
+    var r = $('right').getBoundingClientRect();
+    if (r.top < 0 || window.innerWidth <= 1080) { try { window.scrollTo({ top: r.top + window.scrollY - 14, behavior: 'smooth' }); } catch (e) {} }
+  }
+  function closeWeek() { cur = null; renderRight(); }
+  function renderMore() {
+    var m = '';
+    m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>How to run the course</summary><p>One main book a week, in three parts that follow the hero\'s journey: departure, initiation and return. Open a week from the wheel or the list, tick each item as you finish it, try the exercise, and fill in your record. Each week\'s arc on the wheel fills as you go. Optional items do not count toward finishing a week. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Weeks 4 and 8 end a part with a unit essay in place of the weekly essay; week 12 is the final project.</p></details>';
+    m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    $('more').innerHTML = m;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.closest('[data-close]')) { closeWeek(); return; }
+    var go = t.closest('[data-go]'); if (go && !go.disabled) { openWeek(Number(go.getAttribute('data-go'))); return; }
+    var w = t.closest('.wk, .ublock button'); if (w) openWeek(Number(w.getAttribute('data-w')));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && cur) { closeWeek(); return; }
+    var g = e.target && e.target.closest ? e.target.closest('.wk') : null;
+    if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openWeek(Number(g.getAttribute('data-w'))); }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id'), n = Number(id.split('-')[0].slice(1));
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      var pr = $('prog'); if (pr) pr.innerHTML = progHTML(wk(n));
+      updateWheel(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e') { S.e[t.getAttribute('data-w')] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t.getAttribute && t.getAttribute('data-f'), n = t.getAttribute && t.getAttribute('data-w');
+    if (!f || f === 'e') return;
+    if (f === 'q') { if (t.value === '') delete S.q[n]; else S.q[n] = Math.max(0, Math.min(100, Number(t.value))); }
+    else if (f === 'm') { if (t.value === '') delete S.m[n]; else S.m[n] = Math.max(0, Number(t.value)); }
+    else if (f === 't') { if (t.value === '') delete S.t[n]; else S.t[n] = t.value; }
+    updateWheel(); queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    $('question').textContent = D.question;
+    drawWheel(); renderRight(); renderMore();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        updateWheel();
+        if (!(document.activeElement && $('right').contains(document.activeElement) && document.activeElement.matches('input,textarea,select'))) renderRight();
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+
+</body></html>

@@ -11,6 +11,16 @@ export function getStaticPaths() {
 
 const { curriculum } = Astro.props;
 
+const trackers = import.meta.glob('../../data/trackers/*.html', {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+});
+const tracker = trackers[`../../data/trackers/${curriculum.slug}.html`];
+if (typeof tracker === 'string') {
+  return new Response(tracker, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
 // Split a week's HTML into the focus line (first <p>) and the rest
 function splitWeekHtml(html: string): { focus: string; body: string } {
   const firstP = html.indexOf('</p>');

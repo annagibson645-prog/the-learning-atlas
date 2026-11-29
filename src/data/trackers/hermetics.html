@@ -1,0 +1,460 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Hermetic Ascent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --stone:#D8D8D1;      /* limestone ostracon */
+  --stone-2:#CBCBC2;
+  --paper:#E8E8E2;
+  --kohl:#17181B;       /* scribe's ink */
+  --kohl-2:#4A4C52;
+  --blue:#2B5A9B;       /* Egyptian blue pigment */
+  --blue-soft:#9DB5D6;
+  --malachite:#1D7556;  /* done */
+  --orpiment:#C9971C;   /* current sphere */
+  --ochre:#9A3B2B;      /* warning / optional-less accents */
+  --line:rgba(23,24,27,.18);
+  --serif:'Alegreya',Georgia,serif;
+  --sans:'Instrument Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --stone:#14161A;--stone-2:#1C1F25;--paper:#1A1D22;--kohl:#E4E4DC;--kohl-2:#A4A6AC;
+    --blue:#7FA6DE;--blue-soft:#2A3F61;--malachite:#4BB68F;--orpiment:#E0B542;--ochre:#D9806E;
+    --line:rgba(228,228,220,.2);
+  }
+}
+:root[data-theme="dark"]{
+  --stone:#14161A;--stone-2:#1C1F25;--paper:#1A1D22;--kohl:#E4E4DC;--kohl-2:#A4A6AC;
+  --blue:#7FA6DE;--blue-soft:#2A3F61;--malachite:#4BB68F;--orpiment:#E0B542;--ochre:#D9806E;
+  --line:rgba(228,228,220,.2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--stone);color:var(--kohl);font-family:var(--serif);font-size:18px;line-height:1.55}
+a{color:var(--blue);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orpiment);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+.layout{display:grid;gap:32px;padding:24px 0 80px}
+@media(min-width:960px){.layout{grid-template-columns:360px 1fr;gap:56px;align-items:start;padding-top:40px}.aside{position:sticky;top:24px}}
+
+/* ascent diagram */
+.aside h1{font-size:2.4rem;line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+.aside .sub{margin:0 0 20px;color:var(--kohl-2);font-style:italic}
+.rings{width:100%;max-width:340px;display:block;margin:0 auto 12px}
+.rings circle.r{fill:none;stroke:var(--line);stroke-width:1}
+.rings circle.r.done{fill:var(--blue-soft);stroke:var(--blue)}
+.rings circle.r.now{fill:none;stroke:var(--orpiment);stroke-width:3}
+.rings .earth{fill:var(--kohl)}
+.stage{font-size:1.15rem;margin:8px 0 2px;font-weight:500}
+.stage b{font-weight:700}
+.stagenote{color:var(--kohl-2);font-size:.95rem;margin:0 0 16px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 18px}
+.stat{border-top:2px solid var(--kohl);padding-top:6px}
+.stat span{display:block;font-family:var(--sans);font-size:.78rem;color:var(--kohl-2)}
+.stat strong{font-size:1.6rem;font-weight:500;line-height:1.1}
+.sphere-list{list-style:none;margin:0 0 18px;padding:0;font-size:.95rem;columns:2;column-gap:12px}
+.sphere-list li{padding:1px 0;color:var(--kohl-2)}
+.sphere-list li.done{color:var(--kohl)}
+.sphere-list li.done::before{content:"\2713\00a0";color:var(--malachite)}
+.sphere-list li.now{color:var(--kohl);font-weight:700}
+.sphere-list li.now::before{content:"\25B8\00a0";color:var(--orpiment)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button.t{font-family:var(--sans);font-size:.85rem;padding:8px 12px;background:transparent;border:1px solid var(--kohl);color:var(--kohl);cursor:pointer;border-radius:2px}
+button.t:hover{background:var(--kohl);color:var(--stone)}
+
+/* main */
+.question{font-size:1.5rem;line-height:1.3;margin:0 0 12px;font-weight:500}
+.lede{margin:0 0 8px;max-width:62ch}
+.outcomes{margin:12px 0 20px;padding-left:1.2em;max-width:62ch}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--sans);font-size:.85rem;margin:0 0 28px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.ancient{background:var(--kohl)}
+.dot.scholar{background:var(--blue)}
+.dot.reception{background:var(--orpiment)}
+.dot.popular{background:transparent;border:2px solid var(--kohl-2)}
+.unit{margin:34px 0 10px}
+.unit h2{font-size:1.5rem;margin:0;font-weight:700}
+.unit p{margin:2px 0 0;color:var(--kohl-2);font-style:italic}
+details.week{border-top:1px solid var(--line)}
+details.week:last-of-type{border-bottom:1px solid var(--line)}
+details.week>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:14px 0}
+details.week>summary::-webkit-details-marker{display:none}
+.wn{font-family:var(--sans);font-size:.85rem;color:var(--kohl-2);min-width:4.2em}
+.wt{font-size:1.2rem;font-weight:700;line-height:1.25}
+.wc{font-family:var(--sans);font-size:.85rem;color:var(--kohl-2);white-space:nowrap}
+.wc.full{color:var(--malachite);font-weight:600}
+.wbar{grid-column:1/-1;height:3px;background:var(--line);margin-top:-6px}
+.wbar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+.wbar i.full{background:var(--malachite)}
+.wbody{padding:2px 0 24px 0}
+@media(min-width:640px){.wbody{padding-left:calc(4.2em + 14px)}}
+.focus{font-style:italic;margin:0 0 14px;max-width:62ch}
+.wbody h3{font-size:1rem;margin:18px 0 6px;font-family:var(--sans);font-weight:600}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:8px 0;border-bottom:1px dotted var(--line)}
+.item input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--malachite);cursor:pointer}
+.item label{cursor:pointer;display:block}
+.item .ti{font-weight:500}
+.item.checked .ti{text-decoration:line-through;text-decoration-color:var(--kohl-2);color:var(--kohl-2)}
+.meta{display:block;font-family:var(--sans);font-size:.82rem;color:var(--kohl-2);margin-top:1px}
+.meta .tag{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+.opt{font-family:var(--sans);font-size:.75rem;border:1px solid var(--kohl-2);padding:0 5px;border-radius:2px;margin-left:6px;color:var(--kohl-2)}
+.note{display:block;font-size:.95rem;margin-top:3px;max-width:60ch}
+.gq{margin:0;padding-left:1.2em;max-width:60ch}
+.gq li{margin:3px 0}
+.track{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:16px;padding:12px;background:var(--paper);border:1px solid var(--line)}
+.track label{font-family:var(--sans);font-size:.8rem;color:var(--kohl-2);display:grid;gap:3px}
+.track input,.track select{font:inherit;font-family:var(--sans);font-size:.95rem;padding:6px 8px;background:var(--stone);color:var(--kohl);border:1px solid var(--kohl-2);border-radius:2px;width:100%}
+.ask{font-family:var(--sans);font-size:.85rem;color:var(--kohl-2);margin:8px 0 0;max-width:62ch}
+.ask code{font-family:inherit;background:var(--paper);padding:0 4px}
+.sources{margin-top:48px;padding-top:16px;border-top:2px solid var(--kohl);max-width:66ch}
+.sources h2{font-size:1.3rem;margin:0 0 6px}
+.sources p,.sources li{font-size:.98rem}
+footer{font-family:var(--sans);font-size:.8rem;color:var(--kohl-2);margin-top:30px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.wc{display:none}details.week>summary{grid-template-columns:auto 1fr}.sphere-list{columns:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="layout">
+
+<aside class="aside">
+  <h1>Hermetics</h1>
+  <p class="sub">Twelve weeks from the Moon to the Ennead</p>
+  <svg class="rings" viewBox="0 0 340 340" role="img" aria-label="Nine concentric spheres, filled as your course progress rises" id="rings"></svg>
+  <p class="stage" id="stage"></p>
+  <p class="stagenote" id="stagenote"></p>
+  <div class="stats">
+    <div class="stat"><span>Complete</span><strong id="sPct">0%</strong></div>
+    <div class="stat"><span>Tasks done</span><strong id="sDone">0</strong></div>
+    <div class="stat"><span>Hours logged</span><strong id="sHrs">0</strong></div>
+  </div>
+  <ol class="sphere-list" id="spheres"></ol>
+  <div class="tools">
+    <button class="t" id="expand">Open all weeks</button>
+    <button class="t" id="theme">Switch light or dark</button>
+    <button class="t" id="reset">Reset progress</button>
+  </div>
+</aside>
+
+<main>
+  <p class="question">What do the ancient Hermetic texts actually say, and how did later centuries remake Hermes?</p>
+  <p class="lede">Start with the surviving writings attributed to Hermes Trismegistus and the world of Roman Egypt that produced them. Then follow the figure of Hermes into Arabic learning, medieval Latin alchemy and the Renaissance. You read, watch and write every week. Ten hours a week is the plan, and the heaviest weeks say so.</p>
+  <ul class="outcomes">
+    <li>Separate the ancient texts from what later readers, and modern occult books, made of them.</li>
+    <li>Explain the competing readings of Hermetic practice: rebirth, ascent, ritual and community.</li>
+    <li>Trace how Hermes passed through Arabic and Latin traditions to Renaissance magic.</li>
+    <li>Judge a claim about "authentic" Hermetics by asking who wrote it down, when, and what they wanted.</li>
+  </ul>
+  <div class="key" aria-label="Evidence key">
+    <span><i class="dot ancient"></i>Ancient text</span>
+    <span><i class="dot scholar"></i>Modern scholarship</span>
+    <span><i class="dot reception"></i>Later reception or modern occult</span>
+    <span><i class="dot popular"></i>Popular or companion, check its framing</span>
+  </div>
+  <div id="weeks"></div>
+
+  <section class="sources">
+    <h2>What was checked</h2>
+    <p>The list of 10 books, 20 videos and 10 articles comes from your PDF. In this session I confirmed the following in library or publisher records: Copenhaver, Fowden, Ebeling, Bull and Hanegraaff's Esotericism and the Academy as books; Chlup's article; Hanegraaff's 2022 book; the YouTube titles for most of the Hanegraaff lectures, the Principe, Newman, Copenhaver and Ficino videos; the 2008 Hanegraaff article (open access) and a catalogue record for his 2015 article. I also confirmed that the Modern Hermeticist video titles appear on the creator's index pages.</p>
+    <ul>
+      <li>Not independently checked: Picknett and Prince's The Forbidden Universe (added by you as a core book; popular and contested), Litwa, Salaman and others, van Bladel and Yates as books; Kingsley's, Hamvas's and Bull's 2017 to 2025 articles; and the runtime and content of the YouTube videos. Titles come from your PDF.</li>
+      <li>English sources only. Two non-English items from your original list (a French book and a Norwegian article) were replaced in week 8.</li>
+      <li>Videos in the "Extra" shelf</li> are not on your list. I confirmed they exist; I have not watched them.</li>
+      <li>The Modern Hermeticist videos link to the creator's index. Find the title on the page.</li>
+      <li>Reconstructions of Hermetic communities and rituals are scholarly arguments, not settled fact.</li>
+    </ul>
+  </section>
+  <footer>Progress is saved in this browser only. Ask Claude for <code>quiz week N</code>, <code>essay</code> or <code>submit</code> when you are ready.</footer>
+</main>
+
+</div>
+</div>
+
+<script>
+/* ---------- course data ---------- */
+const YT = id => 'https://www.youtube.com/watch?v=' + id;
+const MH1 = 'https://themodernhermeticist.com/category/video/';
+const MH2 = 'https://themodernhermeticist.com/category/video/page/2/';
+const BULL = 'https://www4.uib.no/en/find-employees/christian-hervik.bull';
+const wc = q => 'https://search.worldcat.org/search?q=' + encodeURIComponent(q);
+
+const B = (id,title,by,note,q,extra={}) => Object.assign({id,type:'book',ev:'scholar',title,by,note,link:wc(q||title)},extra);
+const V = (id,title,by,note,link,ev='scholar',extra={}) => Object.assign({id,type:'video',title,by,note,link,ev},extra);
+const A = (id,title,by,note,link,ev='scholar',extra={}) => Object.assign({id,type:'article',title,by,note,link,ev},extra);
+
+const WEEKS = [
+ {unit:0,title:'What counts as Hermetic?',focus:'Which texts do scholars call Hermetic, and why is the word so slippery?',
+  gq:['What separates the philosophical Hermetica from the technical ones on astrology and alchemy?','Why does Copenhaver open with a long introduction before any text?'],
+  items:[
+   V('v1','Corpus Hermeticum: Introduction to Hermes Trismegistus and Hermetic Philosophy','ESOTERICA','Start here for the texts, their attribution and later influence.',YT('kHHTt6Yiv5U')),
+   V('v3','What is Hermeticism?','Let’s Talk Religion, 2021','A broad introduction separating philosophical from technical Hermetica.',YT('zoPtrb2eMCQ')),
+   V('v5','What Do We Mean by Hermetic? How the early printing of…','ESOTERICA','Why "Hermetic" became so expansive a label.',YT('7JDEP3y9SdY')),
+   A('a1','Ancient Hermetism and Esotericism','Christian H. Bull, Aries 15.1 (2015) 109–135','How secrecy, initiation and claims to higher knowledge can be studied historically.','https://doi.org/10.1163/15700593-01501008'),
+   B('b1a','Hermetica, part 1: introduction, notes and Corpus Hermeticum I to IX','Brian P. Copenhaver, Cambridge University Press (1992)','Read Poimandres (CH I) twice. This is the book to own. Weeks 1 and 2 cover it whole.','Copenhaver Hermetica Corpus Hermeticum Asclepius',{ev:'ancient'}),
+   {id:'x1',type:'article',title:'Corpus Hermeticum I (Poimandres): background page',by:'Harvard Center for the Study of World Religions',note:'Short reliable orientation to CH I.',link:'https://cswr.hds.harvard.edu/news/2026/02/13/corpus-hermeticum-i',ev:'scholar',optional:true}
+  ]},
+ {unit:0,title:'The Corpus read closely',focus:'What does it mean to be "reborn" in Corpus Hermeticum XIII, and what does the Asclepius predict for Egypt?',
+  gq:['Who is speaking to whom in CH XIII, and what is the setting of the teaching?','Why would anyone write the lament for Egypt in the Asclepius?'],
+  items:[
+   B('b1b','Hermetica, part 2: Corpus Hermeticum X to XVIII and the Latin Asclepius','Brian P. Copenhaver, Cambridge University Press (1992)','Finish the book. Mark every passage about practice, ritual, hymn or vision.','Copenhaver Hermetica Corpus Hermeticum Asclepius',{ev:'ancient'}),
+   A('a7','Prophesying the Demise of Egyptian Religion in Late Antiquity: The Perfect Discourse and Antoninus in Canopus','Christian H. Bull (2021)','Context for the Asclepius lament. Listed in Bull’s university publication record; find the article there.',BULL),
+   V('v4','What is Hermeticism?','ReligionForBreakfast, 2024','A second introduction. Compare how it explains Hermetic cosmology and the human place in it.',YT('COYJi9CKrGI'),'popular'),
+   V('v19','The Gnosis of Hermes Trismegistus: Corpus Hermeticum (summary)','Overview video','Text-focused overview. Check its framing against Copenhaver.',YT('GBHRzSC7uNs'),'popular'),
+   V('v20','Corpus Hermeticum Audiobook with Music: complete text','Listening companion','Not a commentary. Compare its wording with Copenhaver and do not treat the edition as authoritative.',YT('P03-unYILuQ'),'popular'),
+   {id:'x2',type:'article',title:'Corpus Hermeticum XIII: background page',by:'Harvard Center for the Study of World Religions',note:'Listed in your PDF’s source notes. Not opened by me.',link:'https://cswr.hds.harvard.edu/news/2026/07/07/corpus-hermeticum-xiii',ev:'scholar',optional:true}
+  ]},
+ {unit:0,title:'Egypt, Greece and the late pagan mind',focus:'In what religious and intellectual world did the Hermetic texts make sense?',
+  gq:['What does Fowden mean by treating Hermetism as a "way", and how does that compare with a school?','Which evidence is solid and which is inference?'],
+  review:'Unit review essay (longer): one claim from Fowden that changes how you read Corpus Hermeticum I or XIII.',
+  items:[
+   B('b2','The Egyptian Hermes: A Historical Approach to the Late Pagan Mind','Garth Fowden, Cambridge University Press (1986); Princeton paperback (1993)','The foundational historical study of late-antique Egypt and Hermetism. Read the whole book.','Fowden The Egyptian Hermes'),
+   A('a3','Poimandres: The Etymology of the Name and the Origins of the Hermetica','Peter Kingsley, Journal of the Warburg and Courtauld Institutes 56 (1993) 1–24','A philological argument about the name Poimandres and Egyptian roots. Debated.','https://doi.org/10.2307/751362'),
+   V('v16','The 42 Books of Hermes','The Modern Hermeticist','Source-oriented talk on the ancient picture of a larger Hermetic library. Find the title on the index page.',MH2,'reception'),
+   V('v18','Hermetic Excerpts from Iamblichus','The Modern Hermeticist','Hermetic material in a later philosophical setting. Find the title on the index page.',MH2,'reception')
+  ]},
+ {unit:1,title:'A second voice: the Way of Hermes',focus:'What changes when you read the same Hermetic treatises in a different translation, plus the Definitions?',
+  gq:['Where do Salaman and Copenhaver translate the same line differently, and why?','What do the Armenian Definitions add that the Greek Corpus lacks?'],
+  items:[
+   B('b3','The Way of Hermes: The Corpus Hermeticum and The Definitions of Hermes Trismegistus to Asclepius','Clement Salaman, Dorine van Oyen, William D. Wharton, Jean-Pierre Mahé (1999)','Read alongside Copenhaver, not instead of him. The Definitions come from Armenian.','Salaman van Oyen Wharton Mahe The Way of Hermes',{ev:'ancient'}),
+   V('v17','Ancient Teachings of Hermes','The Modern Hermeticist','Supplementary source reading. Find the title on the index page.',MH2,'reception')
+  ]},
+ {unit:1,title:'Beyond the Corpus: fragments and the Eighth and Ninth',focus:'What do fragments, testimonies and the Nag Hammadi Hermetica add, or complicate?',
+  gq:['What can the Discourse on the Eighth and the Ninth tell you that the Corpus cannot?','How much do we really know about who gathered to hear these texts?'],
+  items:[
+   B('b4','Hermetica II: The Excerpts of Stobaeus, Papyrus Fragments, and Ancient Testimonies','M. David Litwa, Cambridge University Press (2018)','Fragments and testimonies that complicate simple accounts of Hermetism.','Litwa Hermetica II Stobaeus',{ev:'ancient'}),
+   V('v2','Corpus Hermeticum II: Hermetic Fragments and Testimonies','ESOTERICA','Nag Hammadi Hermetica, Stobaean excerpts, Armenian definitions, papyri, testimonies.',YT('MKtQRlAEjF8')),
+   V('v6','The Reception of Hermes Trismegistus: M. David Litwa, #21','Interview','The limits of our evidence about Hermetic communities.',YT('dUTyycLoyjw')),
+   A('a4','Visionary Experience and Ritual Realism in the Ascent of the Discourse on the Eighth and the Ninth (NHC VI,6)','Christian H. Bull, Gnosis: Journal of Gnostic Studies 2 (2017) 169–193','Do the ascent narratives reflect ritual and visionary practice? Find the article via Bull’s publication record.',BULL),
+   A('a5','Monkey Business: Magical Vowels and Cosmic Levels in the Discourse on the Eighth and the Ninth (NHC VI,6)','Christian H. Bull, Studi e materiali di storia delle religioni 83 (2017) 75–94','Close study of the vowel sequences. Find the article via Bull’s publication record.',BULL)
+  ]},
+ {unit:1,title:'Priests, communities and the Way of Hermes',focus:'Did Egyptian priests run initiatory groups, and how strong is the evidence?',
+  gq:['Name the strongest and the weakest link in Bull’s chain of argument.','How would Fowden respond to Bull?'],
+  heavy:'Heaviest reading week: the book runs over 500 pages. Skim the survey chapters if you must, but finish the chapters on the Way of Hermes.',
+  items:[
+   B('b5','The Tradition of Hermes Trismegistus: The Egyptian Priestly Figure as a Teacher of Hellenized Wisdom','Christian H. Bull, Brill (2018)','A major argument for Egyptian priestly settings and an initiatory "Way of Hermes".','Bull The Tradition of Hermes Trismegistus Brill')
+  ]},
+ {unit:1,title:'Altered states of knowledge',focus:'Do the Hermetic texts describe real transformative experience, and is Hanegraaff’s reading persuasive?',
+  gq:['What would count as evidence against Hanegraaff’s claim that the highest knowledge needs an altered state?','Where do Hanegraaff and Bull agree?'],
+  review:'Unit review essay (longer): Bull against Hanegraaff on initiation, community and experience.',
+  items:[
+   B('b6','Hermetic Spirituality and the Historical Imagination: Altered States of Knowledge in Late Antiquity','Wouter J. Hanegraaff, Cambridge University Press (2022)','Spiritual training, rebirth, divine knowledge and embodiment. An influential reading, not a consensus.','Hanegraaff Hermetic Spirituality and the Historical Imagination'),
+   V('v7','Hermetic Spirituality with Prof Wouter Hanegraaff','Angela’s Symposium','Accessible discussion of his interpretation.',YT('RocoS-vOGFk')),
+   V('v8','Lecture: Hermetic Spirituality and Altered States of Knowledge','Wouter J. Hanegraaff','A longer presentation of the argument.',YT('MGaK-A2NsGE')),
+   V('v9','87: Wouter Hanegraaff, Hermetic Spirituality and the Historical Imagination','Extended book interview','His method: spirituality, historical imagination, altered states.',YT('7AyVkUD-5XE')),
+   V('v10','Daimonic Devices: Hermetic Exorcism and the Alteration of Consciousness','Wouter Hanegraaff, Occulture conference lecture','Advanced: daimons, embodiment and liberation.',YT('ThBwunOAWDw')),
+   {id:'x3',type:'article',title:'Altered States of Knowledge: The Attainment of Gnosis in the Hermetica',by:'Wouter J. Hanegraaff, International Journal of the Platonic Tradition 2 (2008) 128–163',note:'The article behind the book. Open access through the University of Amsterdam repository.',link:'https://dare.uva.nl/id/be14e4cc-4477-4120-aa39-c9b4e0a110d1',ev:'scholar',optional:true}
+  ]},
+ {unit:2,title:'Rejected knowledge: Hermes and the academy',focus:'Why did scholars push Hermetic and esoteric material to the margins, and what does that do to the word "authentic"?',
+  gq:['Which assumptions about "real" religion or science led scholars to exclude Hermetic texts?','How does Chlup’s reading of Hermetic language as ritual change what a "teaching" is?'],
+  items:[
+   B('b9','Esotericism and the Academy: Rejected Knowledge in Western Culture','Wouter J. Hanegraaff, Cambridge University Press (2012)','How academics and intellectuals have treated esotericism since the Renaissance. Replaces the French title on your original list; English only.','Hanegraaff Esotericism and the Academy Cambridge'),
+   A('a10','The Ritualization of Language in the Hermetica','Radek Chlup, Aries 7.2 (2007) 133–159','Hermetic hymns and sentences as formal ritual language. Replaces the Norwegian article on your original list.','https://doi.org/10.1163/157005907X202336')
+  ]},
+ {unit:2,title:'Hermes through the ages',focus:'How was Hermes understood in different periods, and why did that keep changing?',
+  gq:['Which period’s Hermes is furthest from the Corpus, and what did it need him to be?','How does a medieval Hermetic text differ in kind from Corpus Hermeticum?'],
+  items:[
+   B('b7','The Secret History of Hermes Trismegistus: Hermeticism from Ancient to Modern Times','Florian Ebeling, Cornell University Press (2007)','An accessible scholarly overview of how Hermes and his writings were understood across periods.','Ebeling The Secret History of Hermes Trismegistus'),
+   V('v15','The Six Principles of Hermes Mercurius Triplex: Medieval Hermetica','The Modern Hermeticist','A medieval text; note how it differs from ancient philosophical Hermetica. Find it on the index page.',MH1,'reception'),
+   V('v11','Hermetic Philosophy and Western Esotericism: A Conversation','Wouter J. Hanegraaff interview','Places Hermetic literature in the academic study of esotericism.',YT('YspHnt4Suc0')),
+   A('a9','“Lest Mysteries of Such Greatness Come to the Greeks”: Divine Revelation and Distorted Teachings in Hermetica','Endre Ádám Hamvas, Religions 17.2 (2026) article 197','Open access. Sacred language, written against oral teaching, secrecy and translation.','https://www.mdpi.com/2077-1444/17/2/197'),
+   V('e1','Marsilio Ficino and the Hermetic Writings: Loving the World and Perfecting Nature in the Renaissance','Extra, not on your list','Ficino’s Latin Pimander and why it mattered.',YT('NpE4UF1yFlI'),'scholar',{optional:true})
+  ]},
+ {unit:2,title:'The Arabic Hermes, alchemy and the Emerald Tablet',focus:'How did Hermes become a prophet and the father of alchemy in Arabic and Latin learning?',
+  gq:['What changed when Hermes became a prophet of science?','Why is the Emerald Tablet not a substitute for the Corpus?'],
+  items:[
+   B('b8','The Arabic Hermes: From Pagan Sage to Prophet of Science','Kevin van Bladel, Oxford University Press (2009)','How the figure and legends of Hermes entered Arabic intellectual traditions.','van Bladel The Arabic Hermes'),
+   A('a6','Wicked Angels and the Good Demon: The Origins of Alchemy According to the Physica of Hermes','Christian H. Bull, Gnosis: Journal of Gnostic Studies 3 (2018) 3–33','Hermetic alchemy, Zosimus, the Watchers and Agathodaimon. Find it via Bull’s publication record.',BULL),
+   A('a8','Hermes Medicus: Astral Healing in the Technical Hermetica','Christian H. Bull (2025)','Broadens the list to technical Hermetica and astral medicine. Find it via Bull’s publication record.',BULL),
+   V('v13','The Hermetic Sufis of Medieval Spain','Let’s Talk Religion','A case study in Islamic reception that shows why the "Hermetic" label needs care.',YT('IvtNj5Ugskg')),
+   V('v14','The Emerald Tablet (Latin and English, Thomas Taylor trans.)','The Modern Hermeticist','A primary-text reading of its later transmission. Not a substitute for its Arabic textual history. Find it on the index page.',MH1,'reception'),
+   V('e2','The Re-Discovery of Alchemy: Conversation with Prof. Lawrence M. Principe','Extra, not on your list','A historian of chemistry on what alchemists actually did.',YT('xr8ULbzGquI'),'scholar',{optional:true}),
+   V('e3','Why Did Isaac Newton Believe in Alchemy?','William R. Newman, extra, not on your list','Newton’s alchemy in historical context.',YT('NUhL1cli4ug'),'scholar',{optional:true})
+  ]},
+ {unit:2,title:'Renaissance reception and the Yates problem',focus:'How much of the "Hermetic tradition" was Renaissance invention, and how much was inherited?',
+  gq:['What did Yates claim, and which part of the claim did later research take apart?','What did Casaubon’s dating change, and what did it leave alone?'],
+  review:'Unit review essay (longer): was there a Hermetic tradition before the Renaissance named it?',
+  items:[
+   B('b10','Giordano Bruno and the Hermetic Tradition','Frances A. Yates (1964)','A landmark for Renaissance reception. Read critically: later research revised its account.','Yates Giordano Bruno and the Hermetic Tradition',{ev:'reception'}),
+   B('b11','The Forbidden Universe: The Occult Origins of Science and the Search for the Mind of God','Lynn Picknett and Clive Prince, Constable (2011; publisher not confirmed here)','Argues that Hermetic magic and Neoplatonism shaped Copernicus, Kepler, Galileo and Newton. A popular book whose stronger claims historians dispute, so read it against Yates and Hanegraaff.','Picknett Prince The Forbidden Universe The Occult Origins of Science and the Search for the Mind of God',{ev:'popular',optional:true}),
+   A('a2','How Hermetic was Renaissance Hermetism?','Wouter J. Hanegraaff, Aries 15.2 (2015) 179–209','Essential for separating ancient texts from Renaissance interpretation and reassessing Yates.','https://doi.org/10.1163/15700593-01502001'),
+   V('v12','Hidden Traditions and Hermetic Thought','Prof. Dr. Wouter J. Hanegraaff interview','Hermeticism, Renaissance Platonism, alchemy and related traditions.',YT('inv_UJl4sxc')),
+   V('e4','HoP 367: Brian Copenhaver on Renaissance Magic','History of Philosophy podcast, extra, not on your list','Copenhaver on how Ficino and others understood magic.',YT('9CkHsu_xX10'),'scholar',{optional:true})
+  ]},
+ {unit:2,title:'Final project',focus:'Answer the course question, using sources from across all three units.',
+  gq:['Which ancient claim in your essay is evidence, and which is scholarly reconstruction?','What would you read next?'],
+  final:true,
+  items:[
+   {id:'f1',type:'task',title:'Re-read Corpus Hermeticum I and XIII in Copenhaver and in Salaman',by:'Your own pass',note:'Mark what you now read differently.',ev:'ancient'},
+   {id:'f2',type:'task',title:'Outline the final project and bring it to Claude for feedback',by:'Your own work',note:'Thesis, five sources, one objection you cannot fully answer.',ev:'scholar'},
+   {id:'f3',type:'task',title:'Final project: 3,000 to 4,000 words answering the course question',by:'Your own work',note:'Cite sources from at least four different weeks.',ev:'scholar'},
+   B('xK','The Kybalion','Three Initiates, 1908','Read as a modern occult book, not an ancient source. Attribution to William Walker Atkinson is widely accepted, not documented beyond doubt.','The Kybalion Three Initiates',{ev:'reception',optional:true})
+  ]}
+];
+
+const UNITS = [
+ {n:'Unit 1: The texts and their world',d:'Weeks 1 to 3'},
+ {n:'Unit 2: Practice, community and experience',d:'Weeks 4 to 7'},
+ {n:'Unit 3: Hermes through time',d:'Weeks 8 to 12'}
+];
+const SPHERES = [
+ ['Moon','You have started. The first sphere is the nearest to earth.'],
+ ['Mercury','Hermes’ own planet. The ground work is done.'],
+ ['Venus','Past the first quarter. The texts are becoming familiar.'],
+ ['Sun','Halfway through the lower spheres, with Hermetic rebirth in view.'],
+ ['Mars','Arguments between scholars now matter more than summaries.'],
+ ['Jupiter','Well into the debates, reception and later Hermes.'],
+ ['Saturn','The last of the seven planetary spheres.'],
+ ['Ogdoad','The eighth sphere, beyond the planets, in the Discourse on the Eighth and the Ninth.'],
+ ['Ennead','The ninth. The course is complete.']
+];
+
+/* ---------- state ---------- */
+const KEY = 'hermetics-course-v1';
+let S = {checks:{},mins:{},quiz:{},essay:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+
+const TYPE_LABEL = {book:'Book',article:'Article',video:'Video',task:'Task'};
+const EV_LABEL = {ancient:'Ancient text',scholar:'Modern scholarship',reception:'Later reception',popular:'Popular or companion'};
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function weekRequired(w, i){
+  const req = w.items.filter(x => !x.optional).map(x => 'i:'+x.id);
+  req.push('q:'+i, 'e:'+i);
+  return req;
+}
+function isDone(key){
+  if (key.startsWith('i:')) return !!S.checks[key.slice(2)];
+  if (key.startsWith('q:')) return S.quiz[key.slice(2)] !== undefined && S.quiz[key.slice(2)] !== '';
+  if (key.startsWith('e:')) return ['Submitted','Revised'].includes(S.essay[key.slice(2)]);
+}
+
+/* ---------- render ---------- */
+const weeksEl = document.getElementById('weeks');
+function render(){
+  let html = '', lastUnit = -1;
+  WEEKS.forEach((w,i)=>{
+    if (w.unit !== lastUnit){
+      html += `<div class="unit"><h2>${UNITS[w.unit].n}</h2><p>${UNITS[w.unit].d}</p></div>`;
+      lastUnit = w.unit;
+    }
+    let open = ''; try { if (localStorage.getItem('hc-open-'+i) === '1') open = ' open'; } catch(e){}
+    html += `<details class="week" data-w="${i}"${open}>
+      <summary><span class="wn">Week ${i+1}</span><span class="wt">${esc(w.title)}</span><span class="wc" id="wc${i}"></span><div class="wbar"><i id="wb${i}"></i></div></summary>
+      <div class="wbody">
+        <p class="focus">${esc(w.focus)}</p>
+        ${w.heavy ? `<p class="ask"><strong>Heavy week.</strong> ${esc(w.heavy)}</p>`:''}
+        <h3>Material</h3>
+        <ul class="items">${w.items.map(it=>itemHTML(it)).join('')}</ul>
+        <h3>Guiding questions</h3>
+        <ol class="gq">${w.gq.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+        <h3>Quiz and essay</h3>
+        <p class="ask">${w.final ? 'The final project is your essay.' : (w.review ? esc(w.review) : 'Essay: 800 to 1,200 words on one of three prompts (argument, craft, personal myth).')} Ask Claude: <code>quiz week ${i+1}</code> or <code>essay week ${i+1}</code>.</p>
+        <div class="track">
+          <label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-k="quiz" data-w="${i}" value="${esc(S.quiz[i] ?? '')}"></label>
+          <label>Essay<select data-k="essay" data-w="${i}">${['Not started','Drafting','Submitted','Revised'].map(o=>`<option${(S.essay[i]||'Not started')===o?' selected':''}>${o}</option>`).join('')}</select></label>
+          <label>Minutes logged<input type="number" min="0" step="5" inputmode="numeric" data-k="mins" data-w="${i}" value="${esc(S.mins[i] ?? '')}"></label>
+        </div>
+      </div></details>`;
+  });
+  weeksEl.innerHTML = html;
+  update();
+}
+function itemHTML(it){
+  const checked = S.checks[it.id] ? ' checked' : '';
+  const kind = it.type==='task' ? '' : `<span class="tag">${TYPE_LABEL[it.type]}</span>`;
+  const title = it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title);
+  return `<li class="item${S.checks[it.id]?' checked':''}" data-id="${it.id}">
+    <input type="checkbox" id="c-${it.id}" data-id="${it.id}"${checked}>
+    <label for="c-${it.id}"><span class="ti">${title}</span>${it.optional?'<span class="opt">optional</span>':''}
+    <span class="meta">${kind}<span class="tag"><i class="dot ${it.ev}"></i>${EV_LABEL[it.ev]}</span>${esc(it.by||'')}</span>
+    ${it.note?`<span class="note">${esc(it.note)}</span>`:''}</label></li>`;
+}
+
+function update(){
+  let total=0, done=0, hrs=0;
+  WEEKS.forEach((w,i)=>{
+    const keys = weekRequired(w,i);
+    const d = keys.filter(isDone).length;
+    total += keys.length; done += d;
+    const el = document.getElementById('wc'+i), bar = document.getElementById('wb'+i);
+    el.textContent = d+' of '+keys.length; el.classList.toggle('full', d===keys.length);
+    bar.style.width = (100*d/keys.length)+'%'; bar.classList.toggle('full', d===keys.length);
+    hrs += Number(S.mins[i]||0);
+  });
+  const pct = Math.round(100*done/total);
+  document.getElementById('sPct').textContent = pct+'%';
+  document.getElementById('sDone').textContent = done+' of '+total;
+  document.getElementById('sHrs').textContent = (hrs/60).toFixed(1);
+  drawRings(pct);
+}
+
+function drawRings(pct){
+  const cur = pct>=100 ? 8 : Math.min(8, Math.floor(pct/100*9));
+  const cx=170, cy=170, maxR=160, minR=26, n=9;
+  let svg = '';
+  for (let k=n-1;k>=0;k--){
+    const r = minR + (maxR-minR)*(k+1)/n;
+    const cls = k<cur ? 'r done' : (k===cur ? 'r now' : 'r');
+    svg += `<circle class="${cls}" cx="${cx}" cy="${cy}" r="${r.toFixed(1)}"/>`;
+  }
+  svg += `<circle class="earth" cx="${cx}" cy="${cy}" r="6"/>`;
+  const rr = minR + (maxR-minR)*(cur+1)/n;
+  svg += `<circle cx="${cx}" cy="${(cy-rr).toFixed(1)}" r="7" fill="var(--orpiment)" stroke="var(--kohl)" stroke-width="1.5"/>`;
+  document.getElementById('rings').innerHTML = svg;
+  const [name,note] = SPHERES[cur];
+  document.getElementById('stage').innerHTML = pct===0 ? 'On the ground, below the <b>Moon</b>' : 'You are in the sphere of the <b>'+name+'</b>';
+  document.getElementById('stagenote').textContent = pct===0 ? 'Tick a task to begin the ascent. Seven planetary spheres, then the Ogdoad and the Ennead.' : note;
+  document.getElementById('spheres').innerHTML = SPHERES.map((s,k)=>`<li class="${k<cur?'done':(k===cur&&pct>0?'now':'')}">${s[0]}</li>`).join('');
+}
+
+/* ---------- events ---------- */
+weeksEl.addEventListener('change', e=>{
+  const t = e.target;
+  if (t.matches('input[type=checkbox]')){
+    S.checks[t.dataset.id] = t.checked; t.closest('.item').classList.toggle('checked', t.checked);
+  } else if (t.dataset.k){
+    const w = t.dataset.w, k = t.dataset.k;
+    if (k==='quiz') S.quiz[w] = t.value===''? '' : Math.max(0,Math.min(100,Number(t.value)));
+    if (k==='mins') S.mins[w] = t.value;
+    if (k==='essay') S.essay[w] = t.value;
+  }
+  save(); update();
+});
+weeksEl.addEventListener('input', e=>{
+  const t=e.target; if (t.dataset.k==='mins'){ S.mins[t.dataset.w]=t.value; save(); update(); }
+});
+weeksEl.addEventListener('toggle', e=>{
+  const d = e.target; if (d.matches('details.week')){ try{ localStorage.setItem('hc-open-'+d.dataset.w, d.open?'1':'0'); }catch(x){} }
+}, true);
+document.getElementById('expand').addEventListener('click', ()=>{
+  const all = [...document.querySelectorAll('details.week')]; const open = all.some(d=>!d.open);
+  all.forEach(d=>d.open=open); document.getElementById('expand').textContent = open ? 'Close all weeks' : 'Open all weeks';
+});
+document.getElementById('theme').addEventListener('click', ()=>{
+  const r = document.documentElement; const dark = getComputedStyle(r).getPropertyValue('--stone').trim()==='#14161A';
+  r.setAttribute('data-theme', dark ? 'light' : 'dark');
+});
+document.getElementById('reset').addEventListener('click', ()=>{
+  if (confirm('Reset all progress in this browser? This cannot be undone.')){
+    S = {checks:{},mins:{},quiz:{},essay:{}}; save(); render();
+  }
+});
+render();
+</script>
+</body>
+</html>
+
+</body></html>
