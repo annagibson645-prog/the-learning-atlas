@@ -1,0 +1,354 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Islamic History and the Golden Age</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Hanken+Grotesk:wght@300;400;500&display=swap">
+<style>
+/* Layout: an open manuscript. It opens on the contents; tabs along the top turn to any week.
+   Each week is a two-page spread (reading on the left, questions and writing on the right); on a phone the two pages stack.
+   Pages change instantly. No animation anywhere. */
+:root{
+  --bg:#090E27;--page:#111B42;--panel:#111B42;--ink:#EEE8D6;--mist:#AEB5D0;--faint:#7C88B0;
+  --accent:#C8A24B;--accent-hi:#E3C679;--lapis:#4C6BE0;
+  --line:rgba(227,198,121,.18);--line2:rgba(227,198,121,.38);--scrim:rgba(4,7,20,.7);--field:rgba(255,255,255,.04);
+  --gild:linear-gradient(180deg,#F1DC9C,#C8A24B 55%,#8E6C22);
+  --display:"Amiri","Cambria","Palatino Linotype",Georgia,serif;--sans:"Hanken Grotesk","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#E3E8F5;--page:#F9F7EF;--panel:#F9F7EF;--ink:#17204D;--mist:#4B5784;--faint:#7580A6;
+  --accent:#B8892B;--accent-hi:#1F3A93;--lapis:#1F3A93;
+  --line:rgba(31,58,147,.16);--line2:rgba(31,58,147,.34);--scrim:rgba(20,28,70,.45);--field:rgba(31,58,147,.05);
+  --gild:linear-gradient(180deg,#E6BF5A,#B8892B 55%,#8A6414);color-scheme:light;}}
+:root[data-theme="light"]{
+  --bg:#E3E8F5;--page:#F9F7EF;--panel:#F9F7EF;--ink:#17204D;--mist:#4B5784;--faint:#7580A6;
+  --accent:#B8892B;--accent-hi:#1F3A93;--lapis:#1F3A93;
+  --line:rgba(31,58,147,.16);--line2:rgba(31,58,147,.34);--scrim:rgba(20,28,70,.45);--field:rgba(31,58,147,.05);
+  --gild:linear-gradient(180deg,#E6BF5A,#B8892B 55%,#8A6414);color-scheme:light;}
+/* ---- shared by every course app: week panel, items, forms. Theme comes from tokens set by each app. ---- */
+*{box-sizing:border-box}
+html,body{margin:0}
+a{color:var(--accent-hi);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent-hi);outline-offset:3px}
+button{font:inherit;color:inherit}
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40}
+.scrim[hidden]{display:none}
+.sheet{position:fixed;top:0;bottom:0;right:0;width:min(640px,100%);z-index:50;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-left:1px solid var(--line2)}
+.sheet[hidden]{display:none}
+.sh-in{padding:calc(env(safe-area-inset-top,0px) + 20px) max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 56px) 26px}
+.sh-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--faint);font-size:14px}
+.close{background:transparent;border:1px solid var(--line2);border-radius:999px;padding:8px 20px;cursor:pointer;font-size:14px;color:var(--ink)}
+.close:hover{border-color:var(--accent-hi)}
+.sheet .kick{margin:24px 0 0;color:var(--accent-hi);font-size:15px}
+.sheet h2{margin:2px 0 12px;font-family:var(--display);font-weight:600;font-size:clamp(32px,7vw,44px);line-height:1.05;color:var(--ink);text-wrap:balance}
+.sheet .fq{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:20px;line-height:1.4}
+.sheet .meta{margin:0;color:var(--mist);font-size:14px}
+.sheet h3{margin:34px 0 8px;font-family:var(--display);font-style:italic;font-weight:500;font-size:22px;color:var(--accent-hi);display:flex;align-items:center;gap:14px}
+.sheet h3::after{content:"";flex:1;height:1px;background:var(--line2)}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:6px 5px 0 5px;border:1.5px solid var(--line2);border-radius:1px;transform:rotate(45deg);background:transparent;display:block;cursor:pointer}
+input[type=checkbox]:hover{border-color:var(--accent-hi)}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.item .nm{font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+.item .nm a{color:var(--ink);text-decoration:none}
+.item .nm a:hover{color:var(--accent-hi);text-decoration:underline}
+.item.done .nm a{color:var(--faint);text-decoration:line-through}
+.item>div{min-width:0}
+.item .sub{color:var(--faint);font-size:13.5px;margin-top:2px}
+.kind{display:inline-block;font-size:12.5px;font-weight:500;color:var(--accent-hi);margin-right:8px}
+.opt{font-size:12.5px;color:var(--mist);margin-left:8px}
+.gq{margin:0;padding-left:20px;display:grid;gap:10px;font-family:var(--display);font-size:19px;line-height:1.4}
+.cb{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;align-items:center}
+.fld{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px;color:var(--mist);font-size:14.5px}
+.fld input[type=number]{width:88px;background:transparent;border:1px solid var(--line2);border-radius:8px;color:var(--ink);padding:7px 10px;font:inherit}
+textarea{width:100%;min-height:96px;background:var(--field);border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:12px 14px;font:inherit;resize:vertical}
+.prompt{margin:10px 0 0;font-family:var(--display);font-size:19px;line-height:1.45}
+.alt{margin:8px 0 0;color:var(--mist);font-size:15px}
+.hint{color:var(--faint);font-size:13.5px;margin:8px 0 0}
+.themebtn{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:6px 16px;font-size:14px;cursor:pointer;color:var(--ink)}
+.themebtn:hover{border-color:var(--accent-hi)}
+details.how{margin-top:64px;border-top:1px solid var(--line);padding-top:20px}
+details.how summary{cursor:pointer;color:var(--mist);font-size:15px}
+details.how div{margin-top:14px;color:var(--mist);font-size:15.5px;max-width:70ch}
+details.how h4{margin:20px 0 4px;color:var(--accent-hi);font-family:var(--display);font-style:italic;font-weight:500;font-size:21px}
+details.how ul{margin:6px 0 0;padding-left:20px}
+details.how li{margin:5px 0}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.62;
+  padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px));padding-block:0 64px;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1120px;margin-inline:auto;padding-top:calc(env(safe-area-inset-top,0px) + 54px)}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line2) transparent;padding:0 2px 10px;margin:0 0 12px;-webkit-overflow-scrolling:touch}
+.tab{flex:none;position:relative;min-width:44px;height:40px;padding:0 14px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);font-family:var(--display);font-size:19px;cursor:pointer;overflow:hidden}
+.tab:hover{border-color:var(--accent-hi)}
+.tab[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#1B1405}
+.tab i{position:absolute;left:0;right:0;bottom:0;height:var(--f,0%);background:var(--accent);opacity:.35}
+.tab span{position:relative}
+.spread{display:grid;grid-template-columns:1fr 1fr;position:relative}
+.leaf{position:relative;background:var(--page);border:1px solid var(--line2);padding:36px 40px 40px;min-width:0;box-shadow:inset 0 0 0 7px var(--page),inset 0 0 0 8px var(--line)}
+.leaf:first-child{border-right:0}
+.leaf:last-child{border-left:1px solid var(--line)}
+.spread::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:36px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(0,0,0,.18),transparent);pointer-events:none}
+.leaf>*:first-child{margin-top:0}
+.corner{position:absolute;width:12px;height:12px;border:1.5px solid var(--accent);transform:rotate(45deg);background:var(--page)}
+.corner.a{left:-7px;top:-7px}.corner.b{right:-7px;top:-7px}.corner.c{left:-7px;bottom:-7px}.corner.d{right:-7px;bottom:-7px}
+.leaf:first-child .corner.b,.leaf:first-child .corner.d{display:none}
+.leaf:last-child .corner.a,.leaf:last-child .corner.c{display:none}
+
+/* cover and contents */
+.ar{margin:0;font-family:var(--display);font-size:clamp(46px,7vw,76px);line-height:1.2;text-align:center;background:var(--gild);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cover h1{margin:6px 0 0;font-family:var(--display);font-weight:700;font-size:clamp(32px,5vw,50px);line-height:1.08;text-align:center;text-wrap:balance}
+.cover .q{margin:16px auto 0;max-width:30ch;text-align:center;font-family:var(--display);font-style:italic;font-size:clamp(19px,2.6vw,23px);line-height:1.4;color:var(--mist);text-wrap:balance}
+.star{display:block;width:min(240px,64%);margin:22px auto 6px}
+.pct{margin:0;text-align:center;font-family:var(--display);font-size:20px;color:var(--mist)}
+.pct b{font-size:38px;font-weight:700;color:var(--accent-hi);margin-right:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}
+.stat b{display:block;font-family:var(--display);font-size:25px;font-weight:700;line-height:1.15}
+.stat span{color:var(--mist);font-size:13.5px}
+.contents h3{margin:0 0 2px;font-family:var(--display);font-style:italic;font-weight:400;font-size:26px;color:var(--accent-hi);display:block}
+.contents h3::after{display:none}
+.contents .unit{margin:26px 0 8px;font-family:var(--display);font-style:italic;color:var(--mist);font-size:19px}
+.toc{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:2px 12px;align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 2px;cursor:pointer;color:inherit}
+.toc:hover{background:var(--field)}
+.toc .no{font-family:var(--display);font-size:22px;color:var(--accent-hi)}
+.toc .t{font-family:var(--display);font-size:21px;font-weight:700;line-height:1.2}
+.toc .c{font-size:13.5px;color:var(--mist);white-space:nowrap}
+.toc .bar{grid-column:2 / span 2;height:3px;background:var(--line)}
+.toc .bar i{display:block;height:100%;background:var(--accent);width:0}
+
+/* a week */
+.folio{margin:0;font-family:var(--display);font-size:clamp(58px,8vw,88px);line-height:1;background:var(--gild);-webkit-background-clip:text;background-clip:text;color:transparent}
+.leaf .kick{margin:8px 0 0}
+.leaf h2{margin:2px 0 10px;font-family:var(--display);font-weight:700;font-size:clamp(30px,4.4vw,42px);line-height:1.08;text-wrap:balance}
+.leaf h3{margin-top:30px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:16px}
+.pager button{background:var(--panel);border:1px solid var(--line2);padding:10px 20px;font-family:var(--display);font-size:19px;cursor:pointer;color:var(--ink)}
+.pager button:hover{border-color:var(--accent-hi)}
+.pager button[hidden]{display:none}
+
+@media (max-width:820px){
+  .wrap{padding-top:calc(env(safe-area-inset-top,0px) + 50px)}
+  .spread{grid-template-columns:1fr}
+  .spread::after{display:none}
+  .leaf{padding:26px 20px 30px}
+  .leaf:first-child{border-right:1px solid var(--line2);border-bottom:0}
+  .leaf:last-child{border-left:1px solid var(--line2);border-top:1px solid var(--line)}
+  .corner.b,.corner.d{display:block!important}.leaf:last-child .corner.a,.leaf:last-child .corner.c{display:block!important}
+  .leaf:first-child .corner.c,.leaf:first-child .corner.d,.leaf:last-child .corner.a,.leaf:last-child .corner.b{display:none!important}
+  .stats{grid-template-columns:1fr 1fr}
+}
+</style>
+
+<button class="themebtn" id="themebtn" type="button" aria-label="Switch between light and dark">Light</button>
+
+<main class="wrap">
+  <nav class="tabs" id="tabs" aria-label="Contents and weeks"></nav>
+  <div class="spread" id="spread"></div>
+  <div class="pager" id="pager"><button id="prev" type="button">‹ Back</button><button id="next" type="button">Next ›</button></div>
+
+  <details class="how">
+    <summary>What you will be able to do, how it was built, and what is not confirmed</summary>
+    <div>
+      <h4>By the end you will be able to</h4>
+      <ul id="outcomes"></ul>
+      <h4>How it was built</h4>
+      <p><span id="nb"></span> required books and <span id="nv"></span> videos, about <span id="hrs"></span> of reading and watching in all. Anna's twelve books anchor the plan: ten are required (Starr's <em>Lost Enlightenment</em> takes two weeks) and two are optional deeper reads (Kennedy's <em>When Baghdad Ruled the Muslim World</em> and Starr's <em>The Genius of Their Age</em>). Seven more books from the earlier plan are optional on the later weeks (Dunn, Maalouf, Weatherford, Menocal, Irwin, Haddawy, Rubenstein). Every book was checked for author, title, publisher and year, and every video for channel, length and language.</p>
+      <p>If you only want a three-book path, read <em>The Great Arab Conquests</em> (Week 1), <em>The Great Caliphs</em> (Week 3) and <em>The House of Wisdom</em> (Week 5), with the videos around them.</p>
+      <p>Most weeks are 8 to 10 hours of reading and watching plus a 15 minute quiz and a 45 minute essay. Weeks 6, 7, 10 and 11 run to about 10 to 11 hours because Starr, Berkey and El-Hibri are denser; read the optional items only when you have room. Week 12 is lighter to leave room for the final project.</p>
+      <h4>Not confirmed</h4>
+      <ul>
+        <li>English was judged from titles and YouTube language tags, not by listening. Two Urdu-language videos were dropped. A few videos have no language tag.</li>
+        <li>The videos come from YouTube history channels, not broadcasters: Kings and Generals, Epic History, History Dose, Extra History and others. Treat them as popular retellings and check them against the books. PBS's <em>Islam: Empire of Faith</em> is a re-upload on a personal channel.</li>
+        <li>Page counts vary by edition: Hawting 146 to 176, Berkey 286 to 304, El-Hibri 330 to 360, Starr's <em>Lost Enlightenment</em> 634 to 680. Reading hours are estimates.</li>
+        <li>Hawting, Berkey, El-Hibri and Starr are written for scholars. They are in because Anna chose them, and the weeks are sized for the slower reading.</li>
+        <li>Al-Andalus, the Crusades, Ibn Battuta and the Mongols appear as optional books and videos, not weeks, to keep the course on the early caliphates and Baghdad.</li>
+      </ul>
+      <p>Ticks, quiz scores, minutes and notes are saved in this browser only.</p>
+    </div>
+  </details>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" hidden></aside>
+
+<script>
+(function(){
+"use strict";
+var COURSE={"key": "islamic-v1", "title": "Islamic History and the Golden Age", "question": "How did Arab armies, Muslim scholars and rulers build a civilization that kept, tested and added to the world's knowledge, and why did the golden age end?", "outcomes": ["Explain how the early Arab conquests and the Umayyad dynasty created an empire.", "Describe Abbasid Baghdad, its caliphs, its courts and the House of Wisdom.", "Name the great scientists, philosophers and travelers of the age, in Baghdad and in Central Asia, and what each added.", "Explain how Islam as a religion and a society took shape over several centuries.", "Explain how the Mongol conquest ended the Abbasid caliphate, and judge the story of a golden age and its decline."]};
+var UNITS=[{"name": "Conquest and the first dynasty", "weeks": [1, 2]}, {"name": "Baghdad and its caliphs", "weeks": [3, 4, 5]}, {"name": "Minds beyond Baghdad", "weeks": [6, 7, 8, 9]}, {"name": "Faith, empire and the end", "weeks": [10, 11]}, {"name": "Putting it together", "weeks": [12]}];
+var W=[{"n": 1, "title": "The great conquests", "q": "How did Arab armies conquer an empire in a single century, and what did they build on?", "date": "", "items": [["kennedy1", 540, "Hugh Kennedy", "The Great Arab Conquests: How the Spread of Islam Changed the World We Live In", "narrative history", 0, "b", "Da Capo Press, 2007 · 421 pages"], ["p-G6dZw3k_U", 28, "Epic History", "How did Islam become a global religion?", "explainer", 0, "v", ""], ["FVkTzYmoIoI", 22, "Kings and Generals", "Battle of Siffin 657 - Rise of the Umayyad Caliphate - DOCUMENTARY", "documentary", 0, "v", ""], ["RDR9nq6vcKs", 20, "Kings and Generals", "Muslim Conquests: Eastern Roman Perspective DOCUMENTARY", "documentary", 0, "v", ""], ["r2cEIDZwG5M", 113, "Kings and Generals", "Early Muslim Expansion - Khalid, Yarmouk, al-Qadisiyyah DOCUMENTARY", "documentary", 1, "v", ""]], "gq": ["Why were the Byzantine and Persian empires so easy to beat?", "What did the conquerors do with the lands they took, and how did they pay for it?", "How do the Muslim and Greek accounts of the same battles differ?"], "essay": "In about 600 words explain one reason the conquests succeeded and one reason they lasted.", "alts": ["Argument: Were the conquests driven by religion, loot, or a collapse next door?", "Craft: How does Kennedy keep a story of many battles clear?"], "final": false}, {"n": 2, "title": "The first dynasty", "q": "How did the Umayyads turn a conquest state into an empire, and why did they fall?", "date": "", "items": [["hawting", 330, "G. R. Hawting", "The First Dynasty of Islam: The Umayyad Caliphate AD 661–750", "scholarly history (short)", 0, "b", "Croom Helm, 1986 · 176 pages"], ["pM35Y27j4I8", 13, "Declassified Timeline", "The Umayyad Caliphate: How One Dynasty Built the Largest Empire in 90 Years", "explainer", 0, "v", ""], ["gteP2lmh42U", 23, "Kings and Generals", "Second Civil War in the Caliphate - Early Muslim Expansion DOCUMENTARY", "documentary", 0, "v", ""], ["KcLpPv9T0CA", 22, "Kings and Generals", "Siege of Constantinople 717-718 - Early Muslim Expansion 4K DOCUMENTARY", "documentary", 0, "v", ""], ["56TlmrLQDLQ", 23, "Empires of Islam", "The Umayyad Caliphate Explained: Rise and Fall in 23 Minutes", "explainer", 0, "v", ""], ["hvyHW9fXCvg", 18, "Kings and Generals", "Abbasid Revolution - How the Umayyad Caliphate Fell DOCUMENTARY", "documentary", 0, "v", ""], ["S5v0oO7GCmM", 39, "Standart", "The Glories of Islamic Art E01", "documentary", 0, "v", ""]], "gq": ["What did the Umayyads inherit, and what did they invent?", "How did the civil wars shape the dynasty?", "Why do the later Abbasid writers blacken the Umayyads, and how does Hawting read around them?"], "essay": "In about 600 words judge why the Umayyad dynasty fell, using Hawting and one video.", "alts": ["Argument: Was the Umayyad state an Arab empire or an Islamic one?", "Craft: How does a short scholarly book handle thin sources?"], "final": false}, {"n": 3, "title": "The great caliphs", "q": "What made Abbasid civilization different, and how did cities, trade and scholarship fit together?", "date": "", "items": [["bennison", 420, "Amira K. Bennison", "The Great Caliphs: The Golden Age of the ‘Abbasid Empire", "scholarly history (readable)", 0, "b", "Yale University Press, 2009 · 250 pages"], ["7B5J7nQEp0Y", 22, "Epic History", "Rise of the Abbasids: Islam's Mightiest Dynasty", "documentary", 0, "v", ""], ["O8hhwSn1iaU", 47, "Epic History", "The Abbasids: Islam's Golden Age (All Parts)", "documentary", 0, "v", ""], ["LnVl9AsoraE", 19, "Kings and Generals", "Medieval Baghdad: Rise and Fall of the City of Peace - DOCUMENTARY", "documentary", 0, "v", ""], ["7EKtVx2A6d4", 71, "The Royal Institution", "A history of Islam and science - with Timothy Winter", "lecture", 0, "v", ""], ["kennedy2", 450, "Hugh Kennedy", "When Baghdad Ruled the Muslim World: The Rise and Fall of Islam’s Greatest Dynasty", "narrative history", 1, "b", "Da Capo Press, 2004 · 326 pages"]], "gq": ["How does Bennison tie politics, cities, trade and religion together?", "What does she say about the place of Christians, Jews and others in Abbasid society?", "Which parts of the golden-age picture does she qualify?"], "essay": "In about 600 words describe Abbasid civilization as a system, using Bennison's categories.", "alts": ["Argument: Was Abbasid unity real or imagined?", "Craft: How does a thematic history differ from a narrative one?"], "final": false}, {"n": 4, "title": "The caliph's splendor", "q": "What was Harun al-Rashid's Baghdad like, and what do the stories get wrong?", "date": "", "items": [["bobrick", 360, "Benson Bobrick", "The Caliph’s Splendor: Islam and the West in the Golden Age of Baghdad", "popular history", 0, "b", "Simon and Schuster, 2012 · 284 pages"], ["To61I___sn4", 41, "Religious stories", "Harun al-Rashid: Baghdad’s Golden Age", "documentary", 0, "v", ""], ["pQZ61W0wKoE", 30, "Lamppost Education Initiative", "The Reign of Harun al-Rashid", "documentary", 0, "v", ""], ["OcMFwazVJaU", 19, "Al Muqaddimah", "Harun al-Rashid, The Golden Prime", "explainer", 0, "v", ""], ["Hz0VviPR07U", 49, "Penn Museum", "Great Myths and Legends: The Arabian Nights: Medieval Fantasy and Modern Forgery", "lecture", 0, "v", ""], ["VH9UhfRKAOc", 9, "Kings and Generals", "Battle of Talas 751 - Abbasid - Tang War DOCUMENTARY", "documentary", 0, "v", ""]], "gq": ["How much of the legend of Harun al-Rashid is in the Arabian Nights, and how much in the chronicles?", "What did Charlemagne's embassy want from Baghdad?", "How did the Barmakid family rise and fall?"], "essay": "In about 600 words separate the Harun of the chronicles from the Harun of the stories.", "alts": ["Argument: Was Harun a great caliph or a lucky one?", "Craft: How does Bobrick weave a court into a story?"], "final": false}, {"n": 5, "title": "The House of Wisdom", "q": "What did the translation movement actually translate, and who paid for it?", "date": "", "items": [["alkhalili", 450, "Jim Al-Khalili", "The House of Wisdom: How Arabic Science Saved Ancient Knowledge and Gave Us the Renaissance", "popular science history", 0, "b", "Penguin Press, 2011 · 336 pages"], ["2FAWAbGDxGA", 30, "The Great Courses", "History of the Islamic Golden Age", "lecture", 0, "v", ""], ["Hm4Sg086uLg", 17, "Invicta", "The Islamic Golden Age and The House of Wisdom DOCUMENTARY", "documentary", 0, "v", ""], ["5cPzNmtoZDU", 12, "Be Smart", "The Forgotten Origin of the Scientific Method", "explainer", 0, "v", ""], ["E0lnu6eW8Jw", 19, "Science meets History !", "Masterpiece : The Book of Optics by al-Haytham", "explainer", 0, "v", ""]], "gq": ["Who commissioned the translations, and what did they want?", "Which of the claims about 'saving' ancient knowledge does Al-Khalili qualify?", "What did Ibn al-Haytham do that the Greeks did not?"], "essay": "In about 600 words say what the House of Wisdom was and was not, using two sources that differ on how much it mattered.", "alts": ["Argument: Did Arabic science save Greek knowledge or add to it?", "Craft: How does a physicist write history?"], "final": false}, {"n": 6, "title": "Lost enlightenment, part one", "q": "What was Central Asia's role in the scientific and intellectual life of the Islamic world?", "date": "", "items": [["starr1", 600, "S. Frederick Starr", "Lost Enlightenment: Central Asia’s Golden Age from the Arab Conquest to Tamerlane (first half)", "scholarly history", 0, "b", "Princeton University Press, 2013 · 317 pages"], ["6qnD3Maj8Q0", 27, "IslamiCity", "Biruni Ep 1: The Other Side of The River - Uzbekistan, The Cradle of Civilization", "documentary", 0, "v", ""], ["bKoke2l2smM", 41, "Audio Documentary", "The First Anthropologist: Al-Biruni’s Masterpiece on India", "documentary", 0, "v", ""]], "gq": ["Why did Khwarazm and Transoxiana produce so many great minds?", "What was al-Biruni's method, and why does Starr rate it?", "How does Starr's thesis change the standard story of Baghdad?"], "essay": "In about 600 words explain Starr's thesis and test it against one scientist.", "alts": ["Argument: Is 'Central Asia' a better center for the Golden Age than Baghdad?", "Craft: How does Starr use geography as an argument?"], "final": false}, {"n": 7, "title": "Lost enlightenment, part two", "q": "Why did the learning of Central Asia end?", "date": "", "items": [["starr2", 600, "S. Frederick Starr", "Lost Enlightenment (second half)", "scholarly history", 0, "b", "Princeton University Press, 2013 · 317 pages"], ["bkGeTj06x5c", 30, "Hidden Science", "Ulug Beg Observatory: The 15th-Century Observatory That Measured the Stars Without Telescopes", "documentary", 0, "v", ""], ["92-440OR2ik", 13, "History Dose", "The Mongol Destruction of the Khwarazmian Empire", "documentary", 0, "v", ""], ["starr3", 540, "S. Frederick Starr", "The Genius of Their Age: Ibn Sina, Biruni, and the Lost Enlightenment", "scholarly biography (optional deeper read on Ibn Sina and al-Biruni)", 1, "b", "Oxford University Press, 2023 · 312 pages"]], "gq": ["Which causes of decline does Starr stress, and which does he play down?", "What did Ulugh Beg's observatory achieve, and who ended it?", "What survives of the age today?"], "essay": "In about 600 words weigh the causes of decline Starr gives against one alternative.", "alts": ["Argument: Was the end a conquest, a drought, or a change of mind?", "Personal myth: What lost thing of yours would you want a historian to find?"], "final": false}, {"n": 8, "title": "Lost history", "q": "Which Muslim scientists, thinkers and artists are missing from the usual story, and why?", "date": "", "items": [["morgan", 402, "Michael Hamilton Morgan", "Lost History: The Enduring Legacy of Muslim Scientists, Thinkers, and Artists", "popular history", 0, "b", "National Geographic, 2007 · 301 pages"], ["Xio0V7KfYvs", 21, "Behind Eye", "Islamic Golden Age: The Breakthroughs We Forgot About", "explainer", 0, "v", ""], ["vg9Fl8bQm3E", 45, "Parable - Free History Documentaries", "How Islamic Science Built The Modern World", "documentary", 0, "v", ""], ["mYkCOV5SLro", 21, "Hikma History", "Rise Of The Fatimid Caliphate (909-1021)", "documentary", 0, "v", ""]], "gq": ["Which figures in Morgan's book were new to you, and why?", "How does the book treat the line between fact and cheerleading?", "What is the difference between Cairo's and Baghdad's contributions?"], "essay": "In about 600 words choose one scientist from the book and say what they added and who forgot them.", "alts": ["Argument: Is 'lost' the right word, or was it ignored?", "Craft: How does a popular book celebrate without overclaiming?"], "final": false}, {"n": 9, "title": "Thirty lives", "q": "What does a collection of biographies show about Islamic civilization that a political history cannot?", "date": "", "items": [["robinson", 408, "Chase F. Robinson", "Islamic Civilization in Thirty Lives: The First 1,000 Years", "popular history", 0, "b", "Thames and Hudson, 2016 · 272 pages"], ["XH0YwsOSuxY", 79, "Let's Talk Religion", "Ibn Sina (Avicenna) - The Greatest Muslim Philosopher?", "lecture", 0, "v", ""], ["SHFwqfHAPX4", 54, "Tactical Legends", "Al-Khwarizmi: The Genius Who Created Algebra — The Forgotten Father of Modern Science", "documentary", 0, "v", ""], ["OY2Bg-nYyTg", 27, "Let's Talk Religion", "Ibn Rushd (Averroes) - Champion of Reason", "lecture", 0, "v", ""], ["dunn", 480, "Ross E. Dunn", "The Adventures of Ibn Battuta: A Muslim Traveler of the 14th Century", "popular biography (optional)", 1, "b", "University of California Press, 1986 · 357 pages"], ["HdlxlYjyf0w", 46, "Extra History", "Ibn Battuta", "explainer", 1, "v", ""]], "gq": ["Which of the thirty lives surprised you, and what did it add?", "How does Robinson choose his subjects, and who is missing?", "What is the advantage of history told through people?"], "essay": "In about 600 words choose three of the lives and say what they show together.", "alts": ["Argument: Who should be the thirty-first life?", "Personal myth: Which of these lives would you have wanted to know?"], "final": false}, {"n": 10, "title": "The formation of Islam", "q": "How did Islam take shape as a religion and a society over many centuries, not in a single moment?", "date": "", "items": [["berkey", 540, "Jonathan P. Berkey", "The Formation of Islam: Religion and Society in the Near East, 600–1800", "scholarly history", 0, "b", "Cambridge University Press, 2003 · 304 pages"], ["IU474AW-mdg", 54, "Another View on Islam (EN/FR/AR)", "Islam - Empire of Faith (Part 1)", "documentary", 0, "v", ""], ["XDYpt96aO68", 17, "The Islamic History Hub", "What REALLY Caused the Split Between Sunni and Shia Muslims", "explainer", 0, "v", ""], ["TpcbfxtdoI8", 13, "CrashCourse", "Islam, the Quran, and the Five Pillars: Crash Course World History", "explainer", 0, "v", ""], ["maalouf", 390, "Amin Maalouf", "The Crusades Through Arab Eyes", "history from chronicles (optional)", 1, "b", "Saqi Books, 1984 · 293 pages"], ["WAlKh5sePJw", 48, "Extra History", "Saladin & the 3rd Crusade", "explainer", 1, "v", ""]], "gq": ["How did the early Muslim community and its scholars decide what counted as authoritative?", "What did the Sunni and Shia split come to mean, and when?", "How did ordinary people experience religion, apart from the scholars?"], "essay": "In about 600 words explain how one institution (law schools, Sufi orders, madrasas) shaped Islamic society.", "alts": ["Argument: Is it right to speak of a single 'Islamic civilization'?", "Craft: How does Berkey handle religion and society together?"], "final": false}, {"n": 11, "title": "The Abbasid caliphate", "q": "How did the Abbasid caliphate last five centuries, and was its end in 1258 a collapse or a long decline?", "date": "", "items": [["elhibri", 630, "Tayeb El-Hibri", "The Abbasid Caliphate: A History", "scholarly history", 0, "b", "Cambridge University Press, 2021 · 330 pages"], ["TPKX6K2u8Tc", 12, "History Dose", "The Mongol Destruction of Baghdad", "documentary", 0, "v", ""], ["sgeTrVfx2rc", 27, "Epic History", "Baghdad Burns: Fall of the Abbasids", "documentary", 0, "v", ""], ["K59YdccsRu4", 15, "History Dose", "The Battle of 'Ain Jalut", "documentary", 1, "v", ""], ["weatherford", 420, "Jack Weatherford", "Genghis Khan and the Making of the Modern World", "popular history (optional)", 1, "b", "Crown, 2004 · 352 pages"]], "gq": ["What did the caliph's authority consist of once the real power was elsewhere?", "How does El-Hibri question the story of golden age followed by decline?", "What happened in Baghdad in 1258, and which sources say so?"], "essay": "In about 600 words judge whether the Abbasid caliphate declined or transformed, using El-Hibri.", "alts": ["Argument: Was 1258 an end or an excuse?", "Craft: How does a scholarly history keep five centuries together?"], "final": false}, {"n": 12, "title": "The end of the age", "q": "How did the Muslim golden age end, and what does it still mean? Answer in your own words.", "date": "", "items": [["q9kPHLsvVGU", 106, "Dr. Roy Casagranda", "Why Did the Islamic Golden Age End? – Dr. Roy", "lecture", 0, "v", ""], ["MpcgXTnd_74", 19, "How So", "The Islamic World: 1000 Years in 18 Minutes", "explainer", 0, "v", ""], ["murz2Q03EDs", 13, "Hikma History", "Why Did Islamic Civilisation Decline So Drastically?", "explainer", 0, "v", ""], ["menocal", 420, "Maria Rosa Menocal", "The Ornament of the World: How Muslims, Jews and Christians Created a Culture of Tolerance in Medieval Spain", "popular history (optional)", 1, "b", "Little, Brown, 2002 · 315 pages"], ["irwin", 300, "Robert Irwin", "The Alhambra", "art and architecture (optional)", 1, "b", "Profile Books, 2004 · 213 pages"], ["haddawy", 318, "Husain Haddawy", "The Arabian Nights II: Sindbad and Other Popular Stories", "stories (optional)", 1, "b", "W. W. Norton, 1995 · 266 pages"], ["rubenstein", 510, "Richard E. Rubenstein", "Aristotle’s Children", "popular history (optional)", 1, "b", "Harcourt, 2003 · 384 pages"], ["kwtn0OD1aYU", 56, "unOrdinaryWorld", "Córdoba, Al-Andalus & the Ornament of the World", "documentary", 1, "v", ""]], "gq": ["Which reasons for the end of the golden age did you find strongest?", "Which claims about the age did you stop repeating?", "What would you want to read next?"], "essay": "Final project, about 2,500 words: answer the course question using at least one source from every unit. Mark each claim as documented, argued or legend.", "alts": ["Format option: a ten-minute talk script with the same evidence marking.", "Format option: a one-page timeline with five turning points and a source for each."], "final": true}];
+
+/* ---- shared engine. The app script defines renderPage(). Nothing here animates or depends on an animation finishing. ---- */
+var TAGS={documentary:"documentary",lecture:"lecture",explainer:"explainer",interview:"interview",film:"film",primary:"primary source"};
+W.forEach(function(w){
+  w.req=w.items.filter(function(i){return !i[5];});
+  w.min=w.req.reduce(function(a,i){return a+i[1];},0);
+  w.total=w.req.length+2;
+});
+var TOTAL=W.reduce(function(a,w){return a+w.total;},0);
+var TOTALMIN=W.reduce(function(a,w){return a+w.min;},0);
+var NBOOK=0,NVID=0;W.forEach(function(w){w.req.forEach(function(i){if(i[6]==="b")NBOOK++;else NVID++;});});
+var ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+var S={c:{},q:{},qs:{},e:{},m:{},n:{}};
+try{var raw=localStorage.getItem(COURSE.key);if(raw){var p0=JSON.parse(raw);if(p0&&typeof p0==="object"){for(var k0 in S){if(p0[k0]&&typeof p0[k0]==="object")S[k0]=p0[k0];}}}}catch(e){}
+function save(){try{localStorage.setItem(COURSE.key,JSON.stringify(S));}catch(e){}}
+function itemKey(w,i){return w.n+":"+i[0];}
+function weekDone(w){var d=0;w.req.forEach(function(i){if(S.c[itemKey(w,i)])d++;});if(S.q[w.n])d++;if(S.e[w.n])d++;return d;}
+function allDone(){return W.reduce(function(a,w){return a+weekDone(w);},0);}
+function minDone(){var m=0;W.forEach(function(w){w.req.forEach(function(i){if(S.c[itemKey(w,i)])m+=i[1];});});return m;}
+function fmt(min){var h=Math.floor(min/60),m=Math.round(min%60);return h?(h+"h "+(m<10?"0":"")+m+"m"):(m+"m");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function unitOf(n){for(var i=0;i<UNITS.length;i++){if(UNITS[i].weeks.indexOf(n)>-1)return UNITS[i].name;}return "";}
+function stats(){
+  var qs=[],k;for(k in S.qs){var v=parseFloat(S.qs[k]);if(!isNaN(v)&&S.q[k])qs.push(v);}
+  var logged=0;for(k in S.m){var mm=parseFloat(S.m[k]);if(!isNaN(mm))logged+=mm;}
+  return {done:allDone(),pct:Math.round(allDone()/TOTAL*100),weeks:W.filter(function(w){return weekDone(w)===w.total;}).length,
+    avg:qs.length?Math.round(qs.reduce(function(a,b){return a+b;},0)/qs.length)+"%":"none yet",logged:Math.round(logged),mdone:minDone()};
+}
+
+/* theme */
+var root=document.documentElement,themeBtn=document.getElementById("themebtn");
+function isLight(){var t=root.getAttribute("data-theme");if(t==="light")return true;if(t==="dark")return false;try{return window.matchMedia("(prefers-color-scheme: light)").matches;}catch(e){return false;}}
+function syncBtn(){if(themeBtn)themeBtn.textContent=isLight()?"Dark":"Light";}
+try{var th=localStorage.getItem(COURSE.key+"-theme");if(th==="light"||th==="dark")root.setAttribute("data-theme",th);}catch(e){}
+syncBtn();
+if(themeBtn)themeBtn.addEventListener("click",function(){var nx=isLight()?"dark":"light";root.setAttribute("data-theme",nx);try{localStorage.setItem(COURSE.key+"-theme",nx);}catch(e){}syncBtn();if(window.onTheme)onTheme();});
+try{window.matchMedia("(prefers-color-scheme: light)").addEventListener("change",syncBtn);}catch(e){}
+
+/* panel: shows and hides instantly */
+var sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim"),openN=0,lastEl=null;
+function itemHTML(w,i){
+  var on=!!S.c[itemKey(w,i)],isB=i[6]==="b";
+  var href=isB?"https://openlibrary.org/search?q="+encodeURIComponent(i[3]+" "+i[2]):"https://www.youtube.com/watch?v="+i[0];
+  var sub=isB?esc(i[2])+" · "+esc(i[7])+" · about "+fmt(i[1])+" of reading":esc(i[2])+" · "+i[1]+" min · "+esc(TAGS[i[4]]||i[4]);
+  return '<li class="item'+(on?' done':'')+'"><input type="checkbox" data-item="'+esc(itemKey(w,i))+'" aria-label="Done: '+esc(i[3])+'"'+(on?' checked':'')+'>'+
+   '<div><div class="nm"><span class="kind">'+(isB?'Read':'Watch')+'</span><a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(i[3])+'</a>'+(i[5]?'<span class="opt">optional</span>':'')+'</div><div class="sub">'+sub+'</div></div></li>';
+}
+function weekParts(w){
+  var n=w.n,req=w.req,opt=w.items.filter(function(i){return i[5];});
+  return {
+   top:'<p class="kick">Week '+ROMAN[n-1]+(w.date?' · '+esc(w.date):'')+'</p><h2 id="sheet-title">'+esc(w.title)+'</h2><p class="fq">'+esc(w.q)+'</p>'+
+    '<p class="meta">'+req.length+' items, about '+fmt(w.min)+' · quiz 15 min · '+(w.final?'final project about 4 hours':'essay about 45 min')+'</p>',
+   read:'<h3>Read and watch</h3><ul class="items">'+req.map(function(i){return itemHTML(w,i);}).join("")+'</ul>'+(opt.length?'<h3>Optional</h3><ul class="items">'+opt.map(function(i){return itemHTML(w,i);}).join("")+'</ul>':''),
+   think:'<h3>Think while you read</h3><ol class="gq">'+w.gq.map(function(q){return '<li>'+esc(q)+'</li>';}).join("")+'</ol>',
+   quiz:'<h3>Quiz</h3><label class="cb"><input type="checkbox" id="quiz-done"'+(S.q[n]?' checked':'')+'><span>Quiz taken</span></label>'+
+    '<div class="fld"><label for="quiz-score">Score (percent)</label><input type="number" id="quiz-score" min="0" max="100" inputmode="numeric" value="'+esc(S.qs[n]==null?"":S.qs[n])+'"></div>'+
+    '<p class="hint">Tell Claude "quiz week '+n+'" and it will write eight questions from this week.</p>',
+   essay:'<h3>'+(w.final?'Final project':'Essay')+'</h3><label class="cb"><input type="checkbox" id="essay-done"'+(S.e[n]?' checked':'')+'><span>'+(w.final?'Final project submitted for feedback':'Essay submitted for feedback')+'</span></label>'+
+    '<p class="prompt">'+esc(w.essay)+'</p>'+w.alts.map(function(a){return '<p class="alt">'+esc(a)+'</p>';}).join("")+'<p class="hint">Paste your draft to Claude and say "submit week '+n+'".</p>',
+   notes:'<h3>Time and notes</h3><div class="fld" style="margin-top:0"><label for="mins">Minutes logged this week</label><input type="number" id="mins" min="0" inputmode="numeric" value="'+esc(S.m[n]==null?"":S.m[n])+'"></div>'+
+    '<p class="hint" style="margin:16px 0 8px">One thing I will write, make or do:</p><textarea id="note" aria-label="Notes for week '+n+'">'+esc(S.n[n]||"")+'</textarea>'
+  };
+}
+function weekHTML(w){
+  var p=weekParts(w);
+  return '<div class="sh-in"><div class="sh-top"><span>'+esc(unitOf(w.n))+'</span><button class="close" id="close" type="button">Close</button></div>'+p.top+p.read+p.think+p.quiz+p.essay+p.notes+'</div>';
+}
+function openWeek(n,from){
+  var w=W[n-1];openN=n;lastEl=from||null;
+  sheet.innerHTML=weekHTML(w);sheet.hidden=false;scrim.hidden=false;sheet.scrollTop=0;
+  try{document.getElementById("close").focus({preventScroll:true});}catch(e){}
+}
+function closeSheet(){
+  if(!openN)return;var n=openN;openN=0;sheet.hidden=true;scrim.hidden=true;
+  var t=document.querySelector('[data-w="'+n+'"]');if(t){try{t.focus({preventScroll:true});}catch(e){}}
+}
+scrim.addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&openN)closeSheet();});
+sheet.addEventListener("click",function(e){if(e.target.id==="close")closeSheet();});
+function bindWeek(el){
+el.addEventListener("change",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.dataset&&t.dataset.item){if(t.checked)S.c[t.dataset.item]=1;else delete S.c[t.dataset.item];var li=t.closest(".item");if(li)li.classList.toggle("done",t.checked);}
+  else if(t.id==="quiz-done"){if(t.checked)S.q[n]=1;else delete S.q[n];}
+  else if(t.id==="essay-done"){if(t.checked)S.e[n]=1;else delete S.e[n];}
+  else return;
+  save();refresh();
+});
+el.addEventListener("input",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.id==="quiz-score"){var v=t.value===""?null:Math.max(0,Math.min(100,parseFloat(t.value)));if(v==null||isNaN(v))delete S.qs[n];else S.qs[n]=v;}
+  else if(t.id==="mins"){if(t.value==="")delete S.m[n];else S.m[n]=Math.max(0,parseFloat(t.value)||0);}
+  else if(t.id==="note"){if(t.value==="")delete S.n[n];else S.n[n]=t.value;}
+  else return;
+  save();if(window.renderStats)renderStats();
+});
+}
+bindWeek(sheet);
+function refresh(){renderPage();}
+
+var AR=["١","٢","٣","٤","٥","٦","٧","٨","٩","١٠","١١","١٢"];
+var cur=0;
+var spread=document.getElementById("spread"),tabsEl=document.getElementById("tabs"),prev=document.getElementById("prev"),next=document.getElementById("next");
+document.getElementById("outcomes").innerHTML=COURSE.outcomes.map(function(o){return "<li>"+esc(o)+"</li>";}).join("");
+document.getElementById("nb").textContent=NBOOK;document.getElementById("nv").textContent=NVID;document.getElementById("hrs").textContent=fmt(TOTALMIN);
+var corners='<i class="corner a"></i><i class="corner b"></i><i class="corner c"></i><i class="corner d"></i>';
+bindWeek(spread);
+
+function starSVG(p){
+  var pts=function(r,a){var o=[];for(var k=0;k<4;k++){var t=(a+k*90-90)*Math.PI/180;o.push((Math.cos(t)*r).toFixed(1)+","+(Math.sin(t)*r).toFixed(1));}return o.join(" ");};
+  var y=(95-190*p).toFixed(1);
+  return '<svg class="star" viewBox="-100 -100 200 200" role="img" aria-label="An eight-pointed star that fills with gold as you progress"><defs><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F1DC9C"/><stop offset=".55" stop-color="#C8A24B"/><stop offset="1" stop-color="#8E6C22"/></linearGradient><clipPath id="sc"><rect x="-100" y="'+y+'" width="200" height="200"/></clipPath></defs>'+
+   '<g fill="none" stroke-width="1.6" style="stroke:var(--accent)"><polygon points="'+pts(92,0)+'"/><polygon points="'+pts(92,45)+'"/><polygon points="'+pts(58,0)+'" stroke-width="1"/><polygon points="'+pts(58,45)+'" stroke-width="1"/></g>'+
+   '<g clip-path="url(#sc)" fill="url(#gd)" opacity=".92"><polygon points="'+pts(92,0)+'"/><polygon points="'+pts(92,45)+'"/></g>'+
+   '<g fill="none" stroke-width="1.6" style="stroke:var(--accent-hi)"><polygon points="'+pts(92,0)+'"/><polygon points="'+pts(92,45)+'"/></g></svg>';
+}
+function coverHTML(){
+  var s=stats();
+  var left='<div class="cover">'+corners+'<p class="ar" lang="ar" dir="rtl">دار الحكمة</p><h1>'+esc(COURSE.title)+'</h1><p class="q">'+esc(COURSE.question)+'</p>'+starSVG(s.pct/100)+
+   '<p class="pct"><b>'+s.pct+'%</b>illuminated</p>'+
+   '<div class="stats"><div class="stat"><b>'+s.done+' of '+TOTAL+'</b><span>boxes ticked</span></div><div class="stat"><b>'+s.weeks+' of 12</b><span>weeks finished</span></div>'+
+   '<div class="stat"><b>'+fmt(s.mdone)+'</b><span>of '+fmt(TOTALMIN)+' read and watched</span></div><div class="stat"><b>'+s.avg+'</b><span>quiz average</span></div></div></div>';
+  var right='<div class="contents">'+corners+'<h3>Contents</h3>';
+  UNITS.forEach(function(u){
+    right+='<p class="unit">'+esc(u.name)+'</p>';
+    u.weeks.forEach(function(n){
+      var w=W[n-1],d=weekDone(w),f=Math.round(d/w.total*100);
+      right+='<button class="toc" data-w="'+n+'" aria-label="Open week '+n+': '+esc(w.title)+', '+d+' of '+w.total+' done"><span class="no">'+ROMAN[n-1]+'</span><span class="t">'+esc(w.title)+'</span><span class="c">'+d+'/'+w.total+' · '+fmt(w.min)+'</span><span class="bar"><i style="width:'+f+'%"></i></span></button>';
+    });
+  });
+  right+='</div>';
+  return '<section class="leaf">'+left+'</section><section class="leaf">'+right+'</section>';
+}
+function weekPage(n){
+  var w=W[n-1],p=weekParts(w);
+  return '<section class="leaf">'+corners+'<p class="folio" lang="ar">'+AR[n-1]+'</p>'+p.top+p.read+'</section><section class="leaf">'+corners+p.think+p.quiz+p.essay+p.notes+'</section>';
+}
+function renderTabs(){
+  var h='<button class="tab" data-p="0"'+(cur===0?' aria-current="page"':'')+'><span>Contents</span></button>';
+  W.forEach(function(w){var f=Math.round(weekDone(w)/w.total*100);h+='<button class="tab" data-p="'+w.n+'" style="--f:'+f+'%"'+(cur===w.n?' aria-current="page"':'')+' aria-label="Week '+w.n+': '+esc(w.title)+'"><i></i><span>'+ROMAN[w.n-1]+'</span></button>';});
+  tabsEl.innerHTML=h;
+}
+function renderPager(){
+  prev.hidden=cur===0;next.hidden=cur===12;
+  prev.textContent=cur===1?"‹ Contents":"‹ Back";next.textContent=cur===0?"Begin ›":"Next ›";
+  document.getElementById("pager").style.display=cur===0&&false?"none":"flex";
+}
+function renderPage(){
+  renderTabs();renderPager();
+  if(cur===0)spread.innerHTML=coverHTML();
+}
+window.renderStats=function(){renderTabs();};
+function go(i,scroll){
+  cur=Math.max(0,Math.min(12,i));openN=cur;
+  spread.innerHTML=cur===0?coverHTML():weekPage(cur);
+  renderTabs();renderPager();
+  if(scroll!==false){var top=tabsEl.getBoundingClientRect().top+window.pageYOffset-56;window.scrollTo(0,Math.max(0,top));}
+}
+tabsEl.addEventListener("click",function(e){var b=e.target.closest(".tab");if(b)go(parseInt(b.dataset.p,10));});
+spread.addEventListener("click",function(e){var b=e.target.closest(".toc");if(b)go(parseInt(b.dataset.w,10));});
+prev.addEventListener("click",function(){go(cur-1);});
+next.addEventListener("click",function(){go(cur+1);});
+document.addEventListener("keydown",function(e){
+  var t=e.target&&e.target.tagName;if(t==="INPUT"||t==="TEXTAREA")return;
+  if(e.key==="ArrowRight")go(cur+1,false);else if(e.key==="ArrowLeft")go(cur-1,false);
+});
+openN=0;
+go(0,false);
+})();
+</script>
+
+</body></html>

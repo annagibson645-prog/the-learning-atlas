@@ -1,0 +1,377 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Serpent's Many Skins</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700&display=swap">
+<style>
+/* Design plan.
+   Colour: deep teal ink (#0C1A1F), panel teal, bone-white text, and an iridescent skin of jade, teal, violet and copper,
+   the sheen of a rainbow boa. Type: Gloock for headings (high-contrast, sinuous), Figtree for reading.
+   Layout: a long serpent crosses the top of the page and grows a diamond-scaled skin as items are ticked; the weeks hang
+   from a spine of diamond links below it. A finished week turns its link iridescent: a new skin. Weeks open in place. */
+:root {
+  --bg: #0C1A1F;
+  --panel: #12262C;
+  --ink: #EAF1ED;
+  --muted: #8FA9A6;
+  --line: #234149;
+  --jade: #5CD0B0;
+  --teal: #2E9FA0;
+  --violet: #9A86F0;
+  --copper: #E3985C;
+  --on: #07161A;
+  --skin: linear-gradient(135deg, #5CD0B0 0%, #2E9FA0 38%, #9A86F0 70%, #E3985C 100%);
+  --serif: 'Gloock', Georgia, 'Times New Roman', serif;
+  --sans: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #E8F1EE; --panel: #F6FBF9; --ink: #0E2A2F; --muted: #476462; --line: #BBD2CC;
+    --jade: #12896B; --teal: #16808A; --violet: #5A45C8; --copper: #B3601F; --on: #FFFFFF;
+    --skin: linear-gradient(135deg, #12896B 0%, #16808A 38%, #5A45C8 70%, #B3601F 100%); color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #E8F1EE; --panel: #F6FBF9; --ink: #0E2A2F; --muted: #476462; --line: #BBD2CC;
+  --jade: #12896B; --teal: #16808A; --violet: #5A45C8; --copper: #B3601F; --on: #FFFFFF;
+  --skin: linear-gradient(135deg, #12896B 0%, #16808A 38%, #5A45C8 70%, #B3601F 100%); color-scheme: light;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6;
+  padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px));
+  padding-block: 0 80px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--jade); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--jade); outline-offset: 3px; }
+
+/* Hero */
+.top { padding: clamp(36px, 7vw, 84px) 0 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 48px; align-items: end; }
+.top h1 { font-size: clamp(54px, 9.5vw, 118px); line-height: .92; letter-spacing: -0.015em; }
+.top .side { padding-bottom: 8px; }
+.top .question { font-size: clamp(18px, 2vw, 21px); line-height: 1.5; max-width: 40ch; }
+.top .facts { font-size: 15px; color: var(--muted); margin-top: 12px; }
+.serpent { margin-top: 10px; }
+.serpent svg { width: 100%; height: auto; display: block; overflow: visible; }
+.shed { fill: none; stroke: var(--line); stroke-width: 30; stroke-linecap: round; opacity: .75; }
+.shed-edge { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 2 8; stroke-linecap: round; opacity: .8; }
+.skin { fill: none; stroke-width: 30; stroke-linecap: round; }
+.s-head { fill: url(#iri); }
+.s-eye { fill: var(--on); }
+.s-tongue { stroke: var(--copper); stroke-width: 2.6; fill: none; stroke-linecap: round; transform-box: fill-box; transform-origin: 0% 50%; animation: flick 3.6s ease-in-out infinite; }
+@keyframes flick { 0%, 78%, 100% { transform: scaleX(1); } 84% { transform: scaleX(1.5); } 90% { transform: scaleX(.8); } }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 8px 0 26px; border-bottom: 1px solid var(--line); }
+.stat b { font-family: var(--serif); font-weight: 400; font-size: 42px; line-height: 1.05; display: block; font-variant-numeric: tabular-nums; background: var(--skin); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat span { font-size: 15px; color: var(--muted); }
+.savenote { font-size: 15px; color: var(--copper); margin-top: 8px; }
+
+/* The spine */
+.spine { position: relative; margin-top: 18px; }
+.spine::before { content: ""; position: absolute; left: 31px; top: 0; bottom: 0; width: 2px; background: var(--line); }
+.unit-head { display: grid; grid-template-columns: 64px minmax(0, 1fr); padding: 46px 0 6px; position: relative; }
+.unit-head > div { grid-column: 2; }
+.bands { display: flex; gap: 4px; margin-bottom: 14px; }
+.bands i { display: block; height: 8px; width: 36px; transform: skewX(-24deg); }
+.bands i:nth-child(1) { background: var(--copper); } .bands i:nth-child(2) { background: var(--jade); } .bands i:nth-child(3) { background: var(--violet); }
+.unit-head h2 { font-size: clamp(30px, 4.4vw, 44px); line-height: 1.05; }
+.unit-head p { font-size: 15.5px; color: var(--muted); margin-top: 4px; max-width: 54ch; }
+.wk { position: relative; display: grid; grid-template-columns: 64px minmax(0, 1fr); }
+.mk { position: absolute; left: 17px; top: 30px; width: 28px; height: 28px; transform: rotate(45deg); background: var(--bg); border: 2px solid var(--muted); border-radius: 3px; overflow: hidden; }
+.mk::after { content: ""; position: absolute; inset: 0; background: var(--skin); transform-origin: 0 100%; transform: scaleY(var(--p, 0)); }
+.wk.done .mk { border-color: var(--jade); box-shadow: 0 0 0 4px color-mix(in srgb, var(--jade) 18%, transparent); }
+.wk-main { grid-column: 2; min-width: 0; border-top: 1px solid var(--line); }
+.wk:first-of-type .wk-main { border-top: 0; }
+.wk-head { width: 100%; display: grid; grid-template-columns: 64px minmax(0, 1fr) auto 22px; gap: 0 14px; align-items: start; text-align: left; background: none; border: 0; padding: 22px 0 18px; cursor: pointer; }
+.wk-head:hover .ttl { text-decoration: underline; text-decoration-color: var(--jade); text-underline-offset: 5px; }
+.wk .n { font-family: var(--serif); font-size: 56px; line-height: .9; color: var(--line); }
+.wk.done .n { background: var(--skin); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wk .ttl { display: block; font-family: var(--serif); font-size: 27px; line-height: 1.15; }
+.wk .foc { display: block; font-size: 16px; color: var(--muted); line-height: 1.45; margin-top: 5px; max-width: 52ch; }
+.wk .prog { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 6px; }
+.wk.done .prog { color: var(--jade); font-weight: 700; }
+.chev { width: 10px; height: 10px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .18s ease; justify-self: end; margin-top: 12px; }
+.wk-head[aria-expanded="true"] .chev { transform: rotate(-135deg); margin-top: 18px; }
+.panel { padding: 4px 0 40px 78px; max-width: 800px; }
+.panel .meta { font-size: 15px; color: var(--muted); }
+.grp { margin-top: 26px; }
+.grp h3 { font-size: 28px; margin-bottom: 4px; }
+.item { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.boxwrap { position: relative; width: 24px; height: 24px; margin-top: 3px; }
+.item input { position: absolute; inset: 0; opacity: 0; width: 24px; height: 24px; margin: 0; cursor: pointer; }
+.item .check { display: block; width: 24px; height: 24px; border: 2px solid var(--muted); border-radius: 3px; position: relative; }
+.item input:checked + .check { background: var(--jade); border-color: var(--jade); }
+.item input:checked + .check::after { content: ""; position: absolute; left: 6px; top: 1px; width: 7px; height: 13px; border: solid var(--on); border-width: 0 3px 3px 0; transform: rotate(40deg); }
+.item input:focus-visible + .check { outline: 3px solid var(--jade); outline-offset: 3px; }
+.item .t { display: block; font-size: 19px; line-height: 1.35; font-weight: 500; }
+.item .m { display: block; font-size: 15px; color: var(--muted); line-height: 1.4; margin-top: 3px; }
+.item .nn { display: block; font-size: 16px; margin-top: 6px; }
+.item input:checked ~ .itemtext .t { opacity: .6; }
+.opt { font-size: 13px; font-weight: 400; border: 1px solid var(--muted); border-radius: 3px; padding: 0 6px; margin-left: 8px; color: var(--muted); white-space: nowrap; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; margin-top: 26px; }
+.card h3 { font-size: 26px; margin-bottom: 6px; }
+.card ol { padding-left: 1.2em; margin: 6px 0 0; }
+.card li { margin-bottom: 8px; }
+.card .sub { font-size: 15px; color: var(--muted); }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
+.fields label { display: grid; gap: 5px; font-size: 15px; color: var(--muted); }
+.fields .wide { grid-column: 1 / -1; }
+.fields input, .fields select, .fields textarea { font: inherit; font-size: 17px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 9px 11px; width: 100%; }
+.fields textarea { min-height: 120px; resize: vertical; }
+.fields input:focus, .fields select:focus, .fields textarea:focus { border-color: var(--jade); outline: none; }
+
+.more { margin-top: 44px; }
+details.fold { border-top: 1px solid var(--line); padding: 14px 0 6px; }
+details.fold summary { cursor: pointer; font-family: var(--serif); font-size: 26px; padding-bottom: 8px; }
+details.fold > :not(summary) { max-width: 68ch; }
+details.fold ul { padding-left: 1.2em; margin: 6px 0 12px; }
+details.fold li { margin-bottom: 8px; }
+
+@media (prefers-reduced-motion: reduce) { .s-tongue { animation: none; } .chev { transition: none; } }
+@media (max-width: 760px) {
+  body { font-size: 17.5px; }
+  .top { grid-template-columns: minmax(0, 1fr); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .spine::before { left: 19px; }
+  .unit-head, .wk { grid-template-columns: 40px minmax(0, 1fr); }
+  .mk { left: 7px; top: 28px; width: 24px; height: 24px; }
+  .wk-head { grid-template-columns: 44px minmax(0, 1fr) 20px; gap: 0 10px; }
+  .wk-head .prog { display: none; }
+  .wk .n { font-size: 42px; }
+  .wk .ttl { font-size: 24px; }
+  .panel { padding-left: 0; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<main class="wrap">
+  <header class="top">
+    <h1>The Serpent's Many Skins</h1>
+    <div class="side">
+      <p class="question" id="question"></p>
+      <p class="facts" id="facts"></p>
+    </div>
+  </header>
+
+  <div class="serpent" id="serpent" aria-label="Your progress as a serpent growing a new skin"></div>
+  <div class="stats" id="stats"></div>
+  <p class="savenote" id="savenote" hidden></p>
+
+  <section class="spine" id="weeks" aria-label="The twelve weeks"></section>
+  <div class="more" id="more"></div>
+</main>
+
+<script id="data" type="application/json">{"title": "The Serpent's Many Skins", "question": "Why has the serpent been a symbol of life and of evil, of healing and of chaos, of wisdom and of the underworld, and what does each culture's serpent tell us about the people who drew it?", "outcomes": ["Trace how the Eden serpent, the bronze serpent and the dragons of the Hebrew Bible were read in ancient Judaism, Gnosticism and Christianity.", "Compare the serpent in Greek and Roman religion, Egyptian myth, Indian nāga and kundalini traditions, Mesoamerica, Aboriginal Australia and China, and say what each tradition's evidence supports.", "Separate what scholars can show about serpent symbols from claims of a single universal serpent meaning, including the Jungian reading.", "Explain the medical emblems (the rod of Asclepius and the caduceus) and the ouroboros with their evidence and their disputes.", "Check the symbolism against what snakes are and do, using the evolutionary and behavioural science, and write an account of the serpent you could publish."], "respect": "", "units": [{"id": 1, "name": "Eden and the long view", "blurb": "The serpent in the Garden, and a wide history of people and snakes."}, {"id": 2, "name": "Greece and the folk tale", "blurb": "Dragons and cults in Greece and Rome, and serpent stories from many places."}, {"id": 3, "name": "India", "blurb": "Kundalini as serpent power, and the nāgas."}, {"id": 4, "name": "Egypt, Australia and China", "blurb": "The ouroboros, the Rainbow Serpent and the Chinese dragon."}, {"id": 5, "name": "Readings and the real snake", "blurb": "Jung, Medusa, and what biology says about snakes."}], "weeks": [{"n": 1, "unit": 1, "title": "The serpent in the Garden", "focus": "How did a symbol of healing and wisdom become the devil in Christian reading, and is that the whole story?", "heavy": true, "items": [{"id": "w1-b", "kind": "book", "title": "The Good and Evil Serpent: How a Universal Symbol Became Christianized", "by": "James H. Charlesworth", "meta": "Yale University Press, 23 March 2010, 744 pp", "url": "https://yalebooks.yale.edu/book/9780300140828/the-good-and-evil-serpent/", "hrs": 16.5, "note": "A very large scholarly study centred on the Bible. The 'universal symbol' framing is debated. This is the longest book of the course, so week 1 is the heaviest."}, {"id": "w1-v1", "kind": "video", "title": "Lecture 3. The Hebrew Bible in Its Ancient Near Eastern Setting: Genesis 1-4 in Context", "by": "YaleCourses (Christine Hayes)", "meta": "47:43", "url": "https://www.youtube.com/watch?v=ANUD8IK12ms", "hrs": 0.8, "note": "A university lecture (2012) that puts the Eden story in its setting.", "optional": false}, {"id": "w1-a", "kind": "article", "title": "The Serpent in the Garden of Eden and its Background", "by": "John Day", "meta": "The Bible and Interpretation, 2015", "url": "https://bibleinterp.arizona.edu/articles/2015/04/day398028", "hrs": 1.0, "note": "A scholarly overview. Free to read.", "optional": false}, {"id": "w1-q", "kind": "quiz", "title": "Quiz for week 1", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 1' to Claude. Record your score in the Your record box."}, {"id": "w1-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did the serpent mean in the Eden story before Christians read it as the devil?", "What does 'a universal symbol' claim, and what evidence would test it?", "Where do the lecture and the book agree or differ about the story's setting?"], "essay": {"words": 800, "main": "Argue how far the Eden serpent was a symbol of evil before the Christian reading, using the book and the lecture.", "alt": ["Craft: summarise the serpent's role in Genesis 3 in 200 words without using the word 'devil'.", "Personal myth: what in your life was once a gift and is now a warning?"]}, "hrs": 20.1}, {"n": 2, "unit": 1, "title": "A long history of people and snakes", "focus": "What does a wide history of snakes in religion, art and science add to the Eden story?", "items": [{"id": "w2-b", "kind": "book", "title": "Slither: How Nature's Most Maligned Creatures Illuminate Our World", "by": "Stephen S. Hall", "meta": "Grand Central Publishing, 2025", "url": "https://www.hbgacademic.com/titles/stephen-s-hall/slither/9781538741337/", "hrs": 8.5, "note": "A recent general history of human relationships with snakes, across science, religion, art and culture. Page count not checked, so the time is an estimate."}, {"id": "w2-v1", "kind": "video", "title": "The Great Snake Debate", "by": "PBS Eons", "meta": "7:20", "url": "https://www.youtube.com/watch?v=gIvrGtgVtr8", "hrs": 0.12, "note": "A short science film (2018) on where snakes came from.", "optional": false}, {"id": "w2-a1", "kind": "article", "title": "Reconsidering the Nehushtan as a Magical Healing Device within the Geographical, Cultural, and Magico-Religious Context of the Ancient Near East", "by": "Gillian Williams and Mariette Harcombe", "meta": "Religions, 2023", "url": "https://www.mdpi.com/2077-1444/14/11/1404", "hrs": 1.0, "note": "A peer-reviewed reading of the bronze serpent of Numbers 21. Its proposed cultural links are arguments, not settled fact.", "optional": false}, {"id": "w2-a2", "kind": "article", "title": "Ophites", "by": "Tuomas Rasimus", "meta": "The Encyclopedia of Ancient History (Wiley), 2015", "url": "https://onlinelibrary.wiley.com/doi/10.1002/9781444338386.wbeah25059", "hrs": 0.5, "note": "A reference entry on the serpent-linked Gnostic groups. Their beliefs are known mostly from hostile ancient sources.", "optional": false}, {"id": "w2-a3", "kind": "article", "title": "On the Presence of Dragons in the Hebrew Bible", "by": "Jacob F. Love", "meta": "Jewish Bible Quarterly, 2024", "url": "https://www.jewishbible.org/articles/presence-of-dragons-in-the-hebrew-bible/", "hrs": 0.5, "note": "A discussion of how translators handle the Hebrew word tanin and related creatures.", "optional": false}, {"id": "w2-q", "kind": "quiz", "title": "Quiz for week 2", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 2' to Claude. Record your score in the Your record box."}, {"id": "w2-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What parts of the snake story does science explain and what parts does it leave to culture?", "What do the bronze serpent, the Ophites and the Hebrew Bible dragons have in common?", "Where does the book go beyond the articles, and is it on solid ground?"], "synth": {"words": 1000, "prompt": "Unit 1 essay. Using weeks 1 and 2, explain how a symbol of healing, wisdom and chaos came to stand for evil, and what the evidence cannot show."}, "essay": {"words": 800, "main": "Argue whether the serpent's later reputation as evil is the main thing to explain about it.", "alt": ["Craft: write a 300-word caption for a museum display on the bronze serpent.", "Personal myth: when has a thing you feared turned out to be useful?"]}, "hrs": 12.9}, {"n": 3, "unit": 2, "title": "Greek and Roman serpents", "focus": "What did serpents do in Greek and Roman cult, myth and medicine?", "items": [{"id": "w3-b", "kind": "book", "title": "Drakōn: Dragon Myth and Serpent Cult in the Greek and Roman Worlds", "by": "Daniel Ogden", "meta": "Oxford University Press, 2013", "url": "https://academic.oup.com/book/7752", "hrs": 11.0, "note": "An evidence-based study of serpent myths, cults and images. Confirmed via Open Library (the OUP page blocks automated checks). Page count not checked."}, {"id": "w3-v1", "kind": "video", "title": "The Surprising History of the Snake Symbol in Medicine", "by": "History of Simple Things", "meta": "8:28", "url": "https://www.youtube.com/watch?v=NV7Ub6vylN8", "hrs": 0.14, "note": "An independent channel (2026) on the medical snake symbol. Check it against the two medical articles.", "optional": false}, {"id": "w3-a1", "kind": "article", "title": "The Meaning of the Snake in the Ancient Greek World", "by": "D. Rodriguez-Perez", "meta": "Arts, 2020", "url": "https://ora.ox.ac.uk/objects/uuid%3Ae413e233-94c3-4b99-ad6e-a3c34026b053", "hrs": 1.0, "note": "A peer-reviewed article using vase painting and literary evidence, hosted by Oxford's repository.", "optional": false}, {"id": "w3-a2", "kind": "article", "title": "The Healing Staff: One Snake or a Pair? The Historical Roots of Medical Emblems", "by": "Luca Ravasio and Michele Augusto Riva", "meta": "Internal and Emergency Medicine, 2025", "url": "https://pubmed.ncbi.nlm.nih.gov/40439851/", "hrs": 0.75, "note": "A recent history of the rod of Asclepius and the caduceus. Only the abstract may be free on PubMed.", "optional": false}, {"id": "w3-a3", "kind": "article", "title": "Caduceus: A Medical Symbol of Deception, or Is There More to That?", "by": "George Katsaras and others", "meta": "Archives of Iranian Medicine, 2020", "url": "https://pubmed.ncbi.nlm.nih.gov/32894974/", "hrs": 0.75, "note": "An open-access essay on the caduceus. Its historical explanation is an argument, not a consensus.", "optional": false}, {"id": "w3-q", "kind": "quiz", "title": "Quiz for week 3", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 3' to Claude. Record your score in the Your record box."}, {"id": "w3-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did a serpent do for Asclepius, for Apollo at Delphi and in household cult?", "What do the two medical-emblem articles agree on, and where does the video go further?", "What counts as evidence for a serpent cult, and what is only a story?"], "essay": {"words": 800, "main": "Argue what the rod of Asclepius shows about how the Greeks thought of serpents and healing.", "alt": ["Craft: explain the difference between the rod of Asclepius and the caduceus in 150 words.", "Personal myth: what do you trust to heal you that others might fear?"]}, "hrs": 15.4}, {"n": 4, "unit": 2, "title": "Serpent stories from many places", "focus": "What do serpent stories across cultures share, and what do they not?", "items": [{"id": "w4-b", "kind": "book", "title": "Serpent's Tale: Snakes in Folklore and Literature", "by": "Edited by Gregory McNamee", "meta": "University of Georgia Press, 2000", "url": "https://www.ugapress.org/9780820322254/serpents-tale/", "hrs": 6.0, "note": "A cross-cultural anthology of serpent stories and writings. Page count not checked, so the time is an estimate."}, {"id": "w4-v1", "kind": "video", "title": "Can All Monsters Be Traced Back to Tiamat?", "by": "PBS Monstrum (Storied)", "meta": "10:07", "url": "https://www.pbs.org/video/can-all-monsters-be-traced-back-to-tiamat-swgd60/", "hrs": 0.17, "note": "A short PBS series episode (2022) on the Mesopotamian sea-serpent mother.", "optional": false}, {"id": "w4-v2", "kind": "video", "title": "Quetzalcoatl | The Feathered Serpent", "by": "Mythology Unleashed", "meta": "5:36", "url": "https://www.youtube.com/watch?v=sf4audviS3k", "hrs": 0.1, "note": "A retelling from a mythology channel (2021). Check it against your sources.", "optional": false}, {"id": "w4-v3", "kind": "video", "title": "In the Depths of Midgard: Jǫrmungandr (Midgard Serpent)", "by": "Jackson Crawford", "meta": "10:11", "url": "https://www.youtube.com/watch?v=fawKNTjeOWs", "hrs": 0.17, "note": "A scholar of Old Norse (2018) on the world serpent.", "optional": false}, {"id": "w4-q", "kind": "quiz", "title": "Quiz for week 4", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 4' to Claude. Record your score in the Your record box."}, {"id": "w4-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Which stories in the anthology could be called the same story, and which only look alike?", "How do the Tiamat, Quetzalcoatl and Jörmungandr videos treat the serpent differently: monster, god or world?", "What does an anthology hide by cutting stories out of their cultures?"], "synth": {"words": 1000, "prompt": "Unit 2 essay. Using weeks 3 and 4, compare how three cultures use the serpent, and say what would make the comparison fair."}, "essay": {"words": 800, "main": "Argue whether the world's serpent stories are best read as one story or many.", "alt": ["Craft: retell one story from the anthology in 250 words and say what you cut.", "Personal myth: what story do you tell about danger that you inherited?"]}, "hrs": 8.7}, {"n": 5, "unit": 3, "title": "Kundalini as serpent power", "focus": "How did a coiled serpent become a way of describing inner energy, and how old is the idea?", "items": [{"id": "w5-b", "kind": "book", "title": "The Serpent's Tale: Kundalini, Yoga, and the History of an Experience", "by": "Sravana Borkataky-Varma and Anya Foxen", "meta": "Columbia University Press, 2025", "url": "https://cup.columbia.edu/book/the-serpents-tale/9780231559430/", "hrs": 8.0, "note": "A recent historical study of kundalini traditions. Page count not checked, so the time is an estimate."}, {"id": "w5-v1", "kind": "video", "title": "The Serpent's Tale: Kundalini", "by": "SOAS Centre of Yoga Studies (Borkataky-Varma and Foxen)", "meta": "1:28:21", "url": "https://www.youtube.com/watch?v=I3sDnuJxPaU", "hrs": 1.5, "note": "A talk (2025) by the book's authors. This is the one author video in the course, kept because the book is new and the talk takes questions.", "optional": false}, {"id": "w5-q", "kind": "quiz", "title": "Quiz for week 5", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 5' to Claude. Record your score in the Your record box."}, {"id": "w5-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does 'serpent power' mean in the traditions the book follows, and how does it change over time?", "How does the history of an idea differ from the history of a practice?", "What did you learn from the authors' talk that the book does not say?"], "essay": {"words": 800, "main": "Argue what the serpent adds to the idea of kundalini, using the book and the talk.", "alt": ["Craft: explain kundalini in 200 words to someone who has only seen it in modern yoga classes.", "Personal myth: what energy in your life do you picture as coiled, waiting or rising?"]}, "hrs": 11.3}, {"n": 6, "unit": 3, "title": "The nāgas of India", "focus": "Who are the nāgas, and how did serpent worship in India change as religions changed?", "items": [{"id": "w6-b", "kind": "book", "title": "Snake Worship in India", "by": "G. Ravindran Nair", "meta": "Publications Division, Government of India, 8 September 2017", "url": "https://books.google.com/books/about/Snake_Worship_in_India.html?id=cm42DwAAQBAJ", "hrs": 3.5, "note": "An accessible overview of Indian serpent traditions. A short book. Check its broad claims against the articles."}, {"id": "w6-v1", "kind": "video", "title": "On the adoption of the cult of the serpent deities (nāgas) in Nepalese Buddhism", "by": "SOAS University of London", "meta": "48:51", "url": "https://www.youtube.com/watch?v=A6oB646OhM4", "hrs": 0.82, "note": "A university lecture (2026) on how nāga cults entered Buddhist practice.", "optional": false}, {"id": "w6-a1", "kind": "article", "title": "Cobra Deities and Divine Cobras: The Ambiguous Animality of Nāgas", "by": "Gerrit Lange", "meta": "Religions, 2019", "url": "https://www.mdpi.com/2077-1444/10/8/454", "hrs": 1.0, "note": "A cultural analysis of the nāgas, their images and their relation to animals.", "optional": false}, {"id": "w6-a2", "kind": "article", "title": "The Nāgas and Serpent-Worshippers in India", "by": "J. Kennedy", "meta": "Journal of the Royal Asiatic Society, 1891", "url": "https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/5-the-nagas-and-serpentworshippers-in-india/5219DC7D02B1725CF5AB112EF4DAFA9C", "hrs": 0.75, "note": "Colonial-era scholarship, kept as historiography. Read it for what earlier scholars believed, not as a current authority.", "optional": false}, {"id": "w6-q", "kind": "quiz", "title": "Quiz for week 6", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 6' to Claude. Record your score in the Your record box."}, {"id": "w6-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What are the nāgas in different texts: snakes, spirits, gods, or people?", "How do the lecture and Lange's article treat the nāga's animality?", "What did the 1891 article assume that later scholars would question?"], "synth": {"words": 1000, "prompt": "Unit 3 essay. Using weeks 5 and 6, explain how Indian traditions use the serpent for both a living animal cult and an inner energy."}, "essay": {"words": 800, "main": "Argue how the nāga cult and kundalini are related, and where the link is only an assumption.", "alt": ["Craft: write a 200-word museum label for a nāga stone.", "Personal myth: what do you protect that others do not see?"]}, "hrs": 8.4}, {"n": 7, "unit": 4, "title": "The ouroboros and Egypt", "focus": "What is the ouroboros, where does it come from, and what do the Egyptian serpents of chaos and protection show about it?", "items": [{"id": "w7-b", "kind": "book", "title": "Snakes in Myth, Magic, and History: The Story of a Human Obsession", "by": "Diane Morgan", "meta": "Praeger (listed by Google Books under Bloomsbury Academic), 2008, 190 pp", "url": "https://books.google.com/books/about/Snakes_in_Myth_Magic_and_History.html?hl=en&id=i8fKJJ4xhO0C", "hrs": 4.5, "note": "A broad popular survey across regions. A short book that is useful for orientation. Claims of a universal snake cult need support from other sources."}, {"id": "w7-a1", "kind": "article", "title": "The Egyptian Ouroboros: An Iconological and Theological Study", "by": "Dana Michael Reemes", "meta": "UCLA dissertation, 2015", "url": "https://escholarship.org/uc/item/6c0153p7", "hrs": 2.0, "note": "A research dissertation that questions some familiar 'eternity' readings of the ouroboros. Read the abstract, introduction and conclusion.", "optional": false}, {"id": "w7-a2", "kind": "article", "title": "The Ouroboros as an Auroral Phenomenon", "by": "Marinus Anthony van der Sluijs and Anthony L. Peratt", "meta": "Journal of Folklore Research, 2009", "url": "https://laro.lanl.gov/esploro/outputs/journalArticle/The-ouroboros-as-an-auroral-phenomenon/9916364361503761", "hrs": 1.0, "note": "A highly speculative astronomical theory of the ouroboros's origin. Read it against Reemes's material-history study.", "optional": false}, {"id": "w7-a3", "kind": "article", "title": "The Bremner-Rhind Papyrus: III: D. The Book of Overthrowing 'Apep", "by": "R. O. Faulkner", "meta": "Journal of Egyptian Archaeology, 1937", "url": "https://doi.org/10.2307/3854422", "hrs": 1.0, "note": "A scholar's translation of an Egyptian ritual against the chaos serpent Apep. A primary text in translation; the JSTOR copy may need library access.", "optional": false}, {"id": "w7-q", "kind": "quiz", "title": "Quiz for week 7", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 7' to Claude. Record your score in the Your record box."}, {"id": "w7-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did the Egyptians mean by the serpent Apep, and by the uraeus on a king's brow?", "What does Reemes's study change in the usual story of the ouroboros?", "Why is an auroral explanation attractive, and why does it need more than a resemblance?"], "essay": {"words": 800, "main": "Argue what the ouroboros originally meant, and what later ages added, using Reemes and the Apep ritual.", "alt": ["Craft: describe the ouroboros in 150 words without using the word 'eternity'.", "Personal myth: what cycle in your life would you draw as a serpent biting its tail?"]}, "hrs": 10.3}, {"n": 8, "unit": 4, "title": "The Rainbow Serpents", "focus": "How do Aboriginal Australian narratives and art portray rainbow serpents, and why is no single account enough?", "items": [{"id": "w8-b", "kind": "book", "title": "The Two Rainbow Serpents Travelling: Mura Track Narratives from the 'Corner Country'", "by": "Jeremy Beckett and Luise Hercus", "meta": "ANU Press (Aboriginal History Monograph 18), September 2009", "url": "https://press.anu.edu.au/publications/series/aboriginal-history/two-rainbow-serpents-travelling", "hrs": 6.0, "note": "Open-access, place-specific narratives with linguistic analysis. It describes one region. Page count not checked."}, {"id": "w8-v1", "kind": "video", "title": "The Rainbow Serpent", "by": "Screen Australia and the National Film and Sound Archive (First Australians)", "meta": "1:28", "url": "https://dl.nfsa.gov.au/module/1565/", "hrs": 0.03, "note": "A short clip in a digital learning module.", "optional": false}, {"id": "w8-v2", "kind": "video", "title": "The Rainbow Serpent", "by": "Weston Woods Studios (narrated by David Gulpilil)", "meta": "11:00", "url": "https://www.acmi.net.au/works/78396--the-rainbow-serpent/", "hrs": 0.2, "note": "A 1978 film held by ACMI. This link is a collection record; whether it can be streamed was not confirmed.", "optional": false}, {"id": "w8-a1", "kind": "article", "title": "The Rainbow Serpent as Visual Metaphor in Western Arnhem Land", "by": "Luke Taylor", "meta": "Oceania, 1990", "url": "https://onlinelibrary.wiley.com/doi/10.1002/j.1834-4461.1990.tb01559.x", "hrs": 1.0, "note": "A foundational regional study. Older ethnographic work, so read it in its context.", "optional": false}, {"id": "w8-a2", "kind": "article", "title": "Birth of the Rainbow Serpent in Arnhem Land Rock Art and Oral History", "by": "Paul S. C. Taçon, Meredith Wilson and Christopher Chippindale", "meta": "Archaeology in Oceania, 1996", "url": "https://onlinelibrary.wiley.com/doi/10.1002/j.1834-4453.1996.tb00355.x", "hrs": 1.0, "note": "Regional rock-art and oral-history scholarship.", "optional": false}, {"id": "w8-a3", "kind": "article", "title": "Rejecting the Rainbow Serpent: An Aboriginal Artist's Choice of the Christian God as Creator", "by": "Sallie Anderson", "meta": "The Australian Journal of Anthropology, 2001", "url": "https://onlinelibrary.wiley.com/doi/10.1111/j.1835-9310.2001.tb00078.x", "hrs": 1.0, "note": "A counterexample to treating Rainbow Serpent traditions as uniform.", "optional": false}, {"id": "w8-q", "kind": "quiz", "title": "Quiz for week 8", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 8' to Claude. Record your score in the Your record box."}, {"id": "w8-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What do the narratives, the rock art and the film each show, and what does each leave out?", "Why does the Anderson article matter for any claim about 'the' Rainbow Serpent?", "How would you describe a regional serpent tradition without making it stand for all of Australia?"], "essay": {"words": 800, "main": "Argue what can and cannot be said about 'the Rainbow Serpent', using at least two of the articles.", "alt": ["Craft: write a 200-word note on one narrative in the book, naming its region.", "Personal myth: what story of your own place would you tell first?"]}, "hrs": 11.0}, {"n": 9, "unit": 4, "title": "Chinese dragons", "focus": "How are Chinese dragons both like and unlike serpents, and what does that show about symbolism?", "items": [{"id": "w9-b", "kind": "book", "title": "Chinese Dragons (Images of Asia)", "by": "Roy Bates", "meta": "Oxford University Press, 2002", "url": "https://iucat.iu.edu/iue/5257938", "hrs": 3.0, "note": "A short illustrated introduction. Accessible, with limited specialist depth. The link is a library catalogue record."}, {"id": "w9-v1", "kind": "video", "title": "Envisioning Dragons and Dragon Kings", "by": "The Dunhuang Foundation", "meta": "53:37", "url": "https://www.youtube.com/watch?v=PmsrlyMJ5Ng", "hrs": 0.9, "note": "A lecture (2025) on dragon imagery and Dragon Kings in Chinese art.", "optional": false}, {"id": "w9-q", "kind": "quiz", "title": "Quiz for week 9", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 9' to Claude. Record your score in the Your record box."}, {"id": "w9-s", "kind": "essay", "title": "Unit synthesis essay (about 1500 words)", "by": "", "meta": "", "url": "", "hrs": 2.5, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Is a Chinese dragon a serpent, a dragon, or neither? What decides the answer?", "What do the book and the lecture each treat as the dragon's chief meaning?", "What did the earlier weeks teach you to ask before calling a symbol 'a serpent'?"], "synth": {"words": 1500, "prompt": "Unit 4 essay. Using weeks 7 to 9, compare the ouroboros, the Rainbow Serpent and the Chinese dragon, and say what each shows about regional meaning."}, "essay": {"words": 800, "main": "Argue whether a Chinese dragon should be counted as a serpent symbol.", "alt": ["Craft: write a 200-word museum caption for a dragon robe.", "Personal myth: what imagined creature has been a guardian for you?"]}, "hrs": 6.7}, {"n": 10, "unit": 5, "title": "The Jungian reading", "focus": "What does a psychological reading make of the serpent, and what can it not prove?", "items": [{"id": "w10-b", "kind": "book", "title": "The Wisdom of the Serpent: The Myths of Death, Rebirth, and Resurrection", "by": "Joseph L. Henderson and Maud Oakes", "meta": "Braziller 1963; Princeton/Bollingen reprint", "url": "https://www.jstor.org/stable/j.ctv131bwfw", "hrs": 6.0, "note": "A Jungian interpretation of serpent imagery. Dated and interpretive, so it offers a reading and not evidence of a universal meaning. The JSTOR page blocks automated checks; page count not checked."}, {"id": "w10-q", "kind": "quiz", "title": "Quiz for week 10", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 10' to Claude. Record your score in the Your record box."}, {"id": "w10-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does the book claim a serpent means to the mind, and what would count as evidence for it?", "Which weeks' evidence fits the Jungian reading, and which does not?", "What is the value of an interpretation that cannot be tested?"], "essay": {"words": 800, "main": "Argue whether the Jungian reading explains the serpent or only restates it.", "alt": ["Craft: apply the book's method to one serpent from the course, then note where it strains.", "Personal myth: what would a snake in your own dream stand for, and who told you so?"]}, "hrs": 7.8}, {"n": 11, "unit": 5, "title": "Medusa", "focus": "Was Medusa a serpent monster from the start, and what does the proposed astronomical explanation add?", "items": [{"id": "w11-b", "kind": "book", "title": "Medusa: Solving the Mystery of the Gorgon", "by": "Stephen R. Wilk", "meta": "Oxford University Press, 2000", "url": "https://academic.oup.com/book/46936", "hrs": 6.0, "note": "A study of Greek Gorgon imagery and its reception. Its astronomical explanation is speculative. Confirmed via Open Library (the OUP page blocks automated checks); page count not checked."}, {"id": "w11-v1", "kind": "video", "title": "The myth of Medusa", "by": "TED-Ed (Iseult Gillespie)", "meta": "5:46", "url": "https://www.youtube.com/watch?v=O18-FA83BaM", "hrs": 0.1, "note": "A short animated retelling (2025).", "optional": false}, {"id": "w11-q", "kind": "quiz", "title": "Quiz for week 11", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 11' to Claude. Record your score in the Your record box."}, {"id": "w11-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What do the oldest images of the Gorgon show, and where do the snakes appear?", "What is Wilk's astronomical proposal, and what evidence would be needed to support it?", "How does the TED-Ed telling change the story, and why?"], "essay": {"words": 800, "main": "Argue whether Medusa's serpents were original to the myth or added in later tellings.", "alt": ["Craft: describe a Gorgon image in 150 words, naming what you can see and what you infer.", "Personal myth: what has turned people to stone in your life, and what did you do about it?"]}, "hrs": 7.9}, {"n": 12, "unit": 5, "title": "The real snake", "focus": "What do snake biology and evolution say, and how well do the symbols fit the animal?", "final": true, "items": [{"id": "w12-b", "kind": "book", "title": "Snakes: The Evolution of Mystery in Nature", "by": "Harry W. Greene", "meta": "University of California Press, 1997", "url": "https://www.ucpress.edu/books/snakes/paper", "hrs": 8.5, "note": "A respected scientific synthesis of snake evolution, behaviour and ecology. Older. Page count not checked."}, {"id": "w12-v1", "kind": "video", "title": "What is venom? How snails and aphids are redefining science", "by": "Natural History Museum, London", "meta": "11:16", "url": "https://www.youtube.com/watch?v=Y7bh7Jw-LDU", "hrs": 0.19, "note": "A museum film (2026).", "optional": false}, {"id": "w12-v2", "kind": "video", "title": "The Evolution of Snakes", "by": "Bio-Sci at the University of Alberta (Dr. Michael Caldwell)", "meta": "1:05:19", "url": "https://www.youtube.com/watch?v=RG6vYuBYIl8", "hrs": 1.1, "note": "A university lecture (2017) by a palaeontologist.", "optional": false}, {"id": "w12-v3", "kind": "video", "title": "Primates and snakes, an 80 million year dialog?", "by": "Evolution 2015 (Harry Greene)", "meta": "12:20", "url": "https://www.youtube.com/watch?v=yD4Pl69W5xQ", "hrs": 0.2, "note": "A conference talk (2015) on why primates may react to snakes as they do. It is by the author of this week's book, on a different question.", "optional": false}, {"id": "w12-q", "kind": "quiz", "title": "Quiz for week 12", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 12' to Claude. Record your score in the Your record box."}, {"id": "w12-e", "kind": "essay", "title": "Final project (about 2,500 words)", "by": "", "meta": "", "url": "", "hrs": 4.0, "note": "Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Which symbolic claims in earlier weeks rest on something real about snakes, and which do not?", "What does the primate-and-snake talk suggest about why serpents matter to people at all?", "What is the strongest claim in your own answer, and what would overturn it?"], "essay": {"words": 2500, "main": "Final project. Answer the course question in 2,000 to 2,500 words, drawing on sources from at least four of the five units.", "alt": ["Craft: write a one-page version for a general reader.", "Personal myth: what has this course changed about how you see a snake, a symbol or yourself?"]}, "hrs": 14.3}], "unconfirmed": ["Page counts were read for Charlesworth (744) and Morgan (190). The other book times are estimates. Week 1 is about 20 hours because of Charlesworth, so it is the week to plan around or split across weeks 1 and 2.", "Charlesworth: the Yale page gives 23 March 2010. Open Library lists an earlier 2008 date for another edition.", "Morgan: Google Books lists Bloomsbury Academic (2008); Open Library lists ABC-CLIO and Praeger for the same book.", "Henderson and Oakes: first published by Braziller in 1963; the Princeton/Bollingen reprint year and the JSTOR page were not confirmed.", "Ogden and Wilk: the Oxford University Press pages block automated checks. Both books are confirmed in Open Library.", "The ACMI Weston Woods film (1978) is a collection record. Whether it can be streamed was not confirmed. The NFSA clip is only 1 minute 28 seconds.", "Quetzalcoatl video: a mythology channel's retelling, so the weakest video in the course. Swap it if you find a museum or university talk.", "Three independent channels (History of Simple Things, Mythology Unleashed, Jackson Crawford) exist and were read for runtime, but none was watched.", "Access: Faulkner (JSTOR), Kennedy (Cambridge) and the Wiley articles (Rasimus, Taylor, Taçon, Anderson) may need library access; Reemes's dissertation page blocked direct checks, but the archived page shows the title, author and year.", "Your list had these corrections: Kennedy is 1891, not 1913; the Ophites entry is by Tuomas Rasimus; the Nehushtan article is by Gillian Williams and Mariette Harcombe; the Rainbow Serpent refusal article is by Sallie Anderson; the dragons article is by Jacob F. Love; the Arnhem Land rock-art article is in Archaeology in Oceania (not Oceania) by Taçon, Wilson and Chippindale; the Greek snake article is a peer-reviewed Arts article by D. Rodriguez-Perez (2020), not an Oxford thesis.", "Removed from your list: the Spanish-language Salduie article (English-only rule), the two Vimeo ouroboros art clips (24 seconds and 2 minutes), the Eddie Woo ouroboros page (blocked), the two Natural History Museum venom clips (one kept), and the six video placeholders (10 to 15), which were replaced with verified items.", "Nothing has been read or watched. Every link, title, author, year and runtime was checked against the live page, a DOI record, PubMed, Open Library or YouTube metadata."], "avgHours": "11"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'serpent-v1';
+  var S = blank();
+  var open = {};
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    return b;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  function wk(n) { return D.weeks.filter(function (w) { return w.n === n; })[0]; }
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function totals() {
+    var d = 0, n = 0, wkd = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wkd++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    return { d: d, n: n, wk: wkd, mins: mins, avg: qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null, p: n ? d / n : 0 };
+  }
+
+  /* ---------- the serpent ---------- */
+  var PATH = 'M40 150 C150 20 260 20 360 120 S560 230 660 120 S850 10 960 100';
+  function buildSerpent() {
+    var s = '<svg viewBox="0 0 1000 250" role="img" id="serpsvg" aria-label="A serpent">' +
+      '<defs>' +
+      '<linearGradient id="iri" gradientUnits="userSpaceOnUse" x1="40" y1="0" x2="960" y2="0"><stop offset="0" stop-color="var(--jade)"/><stop offset=".4" stop-color="var(--teal)"/><stop offset=".72" stop-color="var(--violet)"/><stop offset="1" stop-color="var(--copper)"/></linearGradient>' +
+      '<pattern id="scales" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<rect width="22" height="22" fill="var(--bg)"/><rect x="1.8" y="1.8" width="18.4" height="18.4" rx="2" fill="url(#iri)"/></pattern>' +
+      '</defs>' +
+      '<path class="shed" d="' + PATH + '"/><path class="shed-edge" d="' + PATH + '" transform="translate(0 -15)"/><path class="shed-edge" d="' + PATH + '" transform="translate(0 15)"/>' +
+      '<path id="strack" d="' + PATH + '" fill="none" stroke="none"/>' +
+      '<path id="sbody" class="skin" d="' + PATH + '" stroke="url(#scales)" pathLength="1" stroke-dasharray="0 2"/>' +
+      '<path id="sbodyedge" class="skin" d="' + PATH + '" stroke="url(#iri)" stroke-width="2" pathLength="1" stroke-dasharray="0 2" opacity=".0"/>' +
+      '<g id="shead"></g></svg>';
+    $('serpent').innerHTML = s;
+  }
+  function updateSerpent(p) {
+    var tr = $('strack'), len = tr.getTotalLength();
+    var q = Math.max(0.012, Math.min(1, p));
+    $('sbody').setAttribute('stroke-dasharray', q + ' 2');
+    var at = len * q, a = tr.getPointAtLength(Math.min(at, len)), b = tr.getPointAtLength(Math.min(len, at + 4));
+    var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    $('shead').innerHTML = '<g transform="translate(' + a.x + ' ' + a.y + ') rotate(' + ang + ')">' +
+      '<path class="s-head" d="M-12 -19 C6 -22 28 -14 46 0 C28 14 6 22 -12 19 C-20 10 -20 -10 -12 -19 Z"/>' +
+      '<path class="s-eye" d="M12 -9 L19 -5 L12 -1 L8 -5 Z"/>' +
+      '<path class="s-tongue" d="M46 0 L66 0 L76 -8 M66 0 L76 8"/></g>';
+    $('serpsvg').setAttribute('aria-label', 'A serpent that has grown ' + Math.round(p * 100) + ' percent of its new skin.');
+  }
+
+  function renderTop() {
+    $('question').textContent = D.question;
+    var nb = 0, nv = 0, na = 0;
+    D.weeks.forEach(function (w) { w.items.forEach(function (i) { if (i.kind === 'book') nb++; if (i.kind === 'video') nv++; if (i.kind === 'article') na++; }); });
+    $('facts').textContent = D.weeks.length + ' weeks, ' + nb + ' books, ' + nv + ' videos, ' + na + ' articles. About ' + D.avgHours + ' hours a week on average.';
+    buildSerpent(); updateTop();
+  }
+  function updateTop() {
+    var t = totals();
+    updateSerpent(t.p);
+    $('stats').innerHTML =
+      '<div class="stat"><b>' + t.d + ' of ' + t.n + '</b><span>items done</span></div>' +
+      '<div class="stat"><b>' + t.wk + ' of ' + D.weeks.length + '</b><span>skins shed</span></div>' +
+      '<div class="stat"><b>' + (Math.round(t.mins / 6) / 10) + '</b><span>hours logged</span></div>' +
+      '<div class="stat"><b>' + (t.avg === null ? '–' : t.avg + '%') + '</b><span>average quiz score</span></div>';
+  }
+
+  /* ---------- the weeks ---------- */
+  function itemHTML(i) {
+    var meta = [i.by, i.meta].filter(Boolean).join(' · ');
+    var hrs = i.hrs ? (meta ? ' · ' : '') + 'about ' + (i.hrs < 1 ? Math.max(1, Math.round(i.hrs * 60)) + ' min' : i.hrs + ' h') : '';
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="item"><span class="boxwrap"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="check"></span></span>' +
+      '<span class="itemtext"><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      ((meta || hrs) ? '<span class="m">' + esc(meta) + esc(hrs) + '</span>' : '') +
+      (i.note ? '<span class="nn">' + esc(i.note) + '</span>' : '') + '</span></label>';
+  }
+  function group(title, items) { return items.length ? '<div class="grp"><h3>' + title + '</h3>' + items.map(itemHTML).join('') + '</div>' : ''; }
+  function panelHTML(w) {
+    var books = w.items.filter(function (i) { return i.kind === 'book'; });
+    var vids = w.items.filter(function (i) { return i.kind === 'video'; });
+    var arts = w.items.filter(function (i) { return i.kind === 'article'; });
+    var work = w.items.filter(function (i) { return i.kind === 'quiz' || i.kind === 'essay'; });
+    var h = '<p class="meta">About ' + w.hrs + ' hours' + (w.heavy ? ' · a heavy week' : '') + '</p>';
+    h += group('The book', books) + group('Videos', vids) + group('Articles', arts) + group('Quiz and writing', work);
+    h += '<div class="card"><h3>Questions to hold</h3><ol>' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></div>';
+    if (w.synth) {
+      h += '<div class="card"><h3>Unit synthesis essay</h3><p><b>About ' + w.synth.words + ' words. This replaces the weekly essay.</b> ' + esc(w.synth.prompt) + '</p>' +
+        '<p class="sub" style="margin-top:10px">Or answer one of these at the same length:</p><p style="margin-top:6px">' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p style="margin-top:8px">' + esc(a) + '</p>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="card"><h3>' + (w.final ? 'Final project' : 'Essay prompts') + '</h3><p><b>' + (w.final ? 'About ' : 'Main, about ') + w.essay.words + ' words.</b> ' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p style="margin-top:8px">' + esc(a) + '</p>'; }).join('') + '</div>';
+    }
+    h += '<div class="card"><h3>Your record</h3><div class="fields">' +
+      '<label for="qs' + w.n + '">Quiz score, percent<input id="qs' + w.n + '" data-f="q" data-w="' + w.n + '" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es' + w.n + '">Essay status<select id="es' + w.n + '" data-f="e" data-w="' + w.n + '">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ms' + w.n + '">Minutes spent<input id="ms' + w.n + '" data-f="m" data-w="' + w.n + '" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label class="wide" for="ns' + w.n + '">Notes<textarea id="ns' + w.n + '" data-f="t" data-w="' + w.n + '">' + esc(S.t[w.n] || '') + '</textarea></label></div></div>';
+    return h;
+  }
+  function renderWeeks() {
+    var h = '';
+    D.units.forEach(function (u) {
+      h += '<div class="unit-head"><div><div class="bands" aria-hidden="true"><i></i><i></i><i></i></div><h2>' + esc(u.name) + '</h2><p>' + esc(u.blurb) + '</p></div></div>';
+      D.weeks.filter(function (w) { return w.unit === u.id; }).forEach(function (w) {
+        var p = wp(w), isOpen = !!open[w.n];
+        h += '<div class="wk' + (p.p >= 1 ? ' done' : '') + '" id="wk' + w.n + '" data-week="' + w.n + '">' +
+          '<span class="mk" style="--p:' + p.p + '" aria-hidden="true"></span>' +
+          '<div class="wk-main"><button class="wk-head" aria-expanded="' + isOpen + '" aria-controls="p' + w.n + '">' +
+          '<span class="n">' + w.n + '</span>' +
+          '<span><span class="ttl">' + esc(w.title) + '</span><span class="foc">' + esc(w.focus) + '</span></span>' +
+          '<span class="prog">' + (p.p >= 1 ? 'shed' : p.d + ' of ' + p.n) + '</span><span class="chev" aria-hidden="true"></span></button>' +
+          '<div class="panel" id="p' + w.n + '"' + (isOpen ? '' : ' hidden') + '>' + (isOpen ? panelHTML(w) : '') + '</div></div></div>';
+      });
+    });
+    $('weeks').innerHTML = h;
+  }
+  function updateWeek(n) {
+    var w = wk(n), p = wp(w), el = $('wk' + n);
+    el.classList.toggle('done', p.p >= 1);
+    el.querySelector('.mk').style.setProperty('--p', p.p);
+    el.querySelector('.prog').textContent = p.p >= 1 ? 'shed' : p.d + ' of ' + p.n;
+  }
+  function renderMore() {
+    var m = '';
+    m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>How to run the course</summary><p>One whole book a week. Open a week, tick each item as you finish it, and log your quiz score, essay status and minutes. Each finished week turns its diamond into a new skin and the serpent grows. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Optional items do not count toward finishing a week. Weeks 2, 4, 6 and 9 end a unit and carry a synthesis essay in place of the weekly essay; week 12 is the final project.</p></details>';
+    m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    $('more').innerHTML = m;
+  }
+  function fullRender() { renderTop(); renderWeeks(); }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var hd = e.target.closest ? e.target.closest('.wk-head') : null;
+    if (!hd) return;
+    var n = Number(hd.closest('.wk').getAttribute('data-week')), p = $('p' + n), now = hd.getAttribute('aria-expanded') !== 'true';
+    open[n] = now; hd.setAttribute('aria-expanded', now ? 'true' : 'false');
+    if (now) { p.innerHTML = panelHTML(wk(n)); p.hidden = false; } else { p.hidden = true; p.innerHTML = ''; }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id'), n = Number(id.split('-')[0].slice(1));
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      updateWeek(n); updateTop(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e') { S.e[t.getAttribute('data-w')] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t.getAttribute && t.getAttribute('data-f'), n = t.getAttribute && t.getAttribute('data-w');
+    if (!f || f === 'e') return;
+    if (f === 'q') { if (t.value === '') delete S.q[n]; else S.q[n] = Math.max(0, Math.min(100, Number(t.value))); updateTop(); }
+    else if (f === 'm') { if (t.value === '') delete S.m[n]; else S.m[n] = Math.max(0, Number(t.value)); updateTop(); }
+    else if (f === 't') { if (t.value === '') delete S.t[n]; else S.t[n] = t.value; }
+    queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    fullRender(); renderMore();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        if (!(document.activeElement && $('weeks').contains(document.activeElement))) fullRender(); else updateTop();
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+
+</body></html>

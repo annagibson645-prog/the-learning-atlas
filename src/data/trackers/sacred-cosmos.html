@@ -1,0 +1,481 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sacred Cosmos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#050816; --paper:#F3F5FA; --paper-2:#E4E9F3; --ink:#101A33; --ink-2:#4A5672; --line:rgba(16,26,51,.22);
+  --c1:#9A6B00; --c2:#2A63B5; --c3:#A83A68; --c4:#1E7A5E; --good:#1E7A5E; --link:#2A63B5; --gold:#F2C14E; --edge:#C9D3E8;
+  --display:'Gloock',Georgia,serif; --sans:'Hanken Grotesk',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1730; --paper-2:#17213F; --ink:#EAF0FB; --ink-2:#A6B3CF; --line:rgba(234,240,251,.24); --edge:#2A3A66;
+    --c1:#F2C14E; --c2:#7FB2F0; --c3:#F08FB0; --c4:#6FD6B0; --good:#6FD6B0; --link:#8FBCF5;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1730; --paper-2:#17213F; --ink:#EAF0FB; --ink-2:#A6B3CF; --line:rgba(234,240,251,.24); --edge:#2A3A66;
+  --c1:#F2C14E; --c2:#7FB2F0; --c3:#F08FB0; --c4:#6FD6B0; --good:#6FD6B0; --link:#8FBCF5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;min-height:100vh}
+#field{position:fixed;inset:0;z-index:0;pointer-events:none}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.cstar:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.atlas{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:14px 12px 28px}
+.top{text-align:center;color:#EAF0FB;margin:0 0 4px}
+.top h1{color:#EAF0FB;font-size:clamp(2rem,6vw,3.2rem)}
+.top .sub{color:#B9C6E2;margin:2px 0 0}
+.topchart{display:block;width:100%;margin:2px auto 0}
+.topchart.wide{display:none;max-width:1100px}
+@media(min-width:760px){.topchart.wide{display:block}.topchart.narrow{display:none}}
+.topchart.narrow{max-width:440px}
+.topchart .line{stroke:#6E81B0;stroke-width:1.6;opacity:.7}
+.topchart .line.lit{stroke:var(--lc);opacity:1;stroke-width:2.4}
+.topchart .cstar{cursor:pointer}
+.topchart .core{stroke:#EAF0FB;stroke-width:1.5}
+.topchart .cstar:hover .core{stroke-width:3.4}
+.topchart .cstar.sel .core{stroke:#fff;stroke-width:3.6}
+.topchart .num{font-family:var(--sans);font-weight:600;font-size:15px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.topchart .cname{font-family:var(--display);font-size:17px;fill:#B9C6E2;text-anchor:start}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 10px}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;font-family:var(--sans);font-size:.82rem;font-weight:600;padding:6px 12px;border:1px solid #6E81B0;color:#C9D5EE;border-radius:3px}
+.tab:hover{background:rgba(255,255,255,.12)}
+.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tab.on{background:var(--tc,var(--gold));border-color:var(--tc,var(--gold));color:#0A1030}
+.spread{display:grid;grid-template-columns:1fr;background:var(--paper);border:1px solid var(--edge);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+@media(min-width:900px){.spread{grid-template-columns:1fr 1fr;background:linear-gradient(90deg,var(--paper) 0,var(--paper) 49.2%,var(--paper-2) 50%,var(--paper) 50.8%,var(--paper) 100%)}}
+.page{padding:26px 26px 30px;min-width:0}
+@media(min-width:900px){.page.l{border-right:1px solid var(--line)}}
+@media(max-width:899px){.page.r{border-top:1px dashed var(--line)}}
+.folio{font-size:.76rem;color:var(--ink-2);margin:0 0 6px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0}
+h1{font-size:clamp(2.6rem,8vw,4.2rem);line-height:1}
+h2{font-size:1.7rem;line-height:1.15}
+.sub{font-style:italic;color:var(--ink-2);margin:6px 0 14px}
+.question{font-family:var(--display);font-size:1.5rem;line-height:1.28;margin:0 0 10px}
+.outcomes{padding-left:1.2em}
+.note-box{border-left:4px solid var(--c1);padding:4px 0 4px 14px;margin:14px 0;font-size:.95rem}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.primary{background:var(--ink)}.dot.scholar{background:var(--c2)}.dot.debate{background:var(--c3)}.dot.doc{background:transparent;border:2px solid var(--c1)}.dot.popular{background:var(--c3);opacity:.55}
+.chart{display:block;width:100%;max-width:380px;margin:8px auto 0;background:#070C22;border:1px solid var(--edge)}
+.chart .line{stroke:#6E81B0;stroke-width:1.6;opacity:.75}
+.chart .line.lit{stroke:var(--lc);opacity:1;stroke-width:2.4}
+.chart .cstar{cursor:pointer}
+.chart .core{stroke:#EAF0FB;stroke-width:1.4}
+.chart .cstar:hover .core,.chart .cstar.sel .core{stroke-width:3.4}
+.chart .cstar.sel .core{stroke:#fff}
+.chart .num{font-family:var(--sans);font-weight:600;font-size:14px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.chart .lab{font-family:var(--sans);font-size:10.5px;fill:#B9C6E2;text-anchor:middle;pointer-events:none}
+.capt{list-style:none;margin:14px auto 0;padding:0;max-width:380px;font-size:.9rem}
+.capt li{padding:3px 0;border-bottom:1px dotted var(--line)}
+.capt b{display:inline-block;min-width:1.8em;font-family:var(--display);font-weight:400;font-size:1.05rem}
+.meter{height:6px;background:var(--line);margin:10px 0 2px}
+.meter i{display:block;height:100%;background:var(--tc);width:0}
+.cnt{font-size:.82rem;color:var(--ink-2);margin:0 0 10px}
+.wlist{list-style:none;margin:12px 0 0;padding:0}
+.wrow{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;padding:10px 6px;border-bottom:1px solid var(--line)}
+.wrow:hover{background:var(--paper-2)}
+.wrow:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.wrow .wn{font-family:var(--display);font-size:1.5rem;color:var(--tc);line-height:1}
+.wrow .wt{font-weight:600;line-height:1.3}
+.wrow .wc{font-size:.78rem;color:var(--ink-2);white-space:nowrap}
+.wrow.full .wc{color:var(--good);font-weight:600}
+.focus{font-style:italic;margin:6px 0 8px}
+.page h3{font-size:1rem;margin:18px 0 6px;font-weight:600}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:9px 0;border-bottom:1px dotted var(--line)}
+.item input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--good);cursor:pointer}
+.item label{cursor:pointer;display:block}
+.item .ti{font-weight:600}
+.item.checked .ti{text-decoration:line-through;text-decoration-color:var(--ink-2);color:var(--ink-2)}
+.meta{display:block;font-size:.82rem;color:var(--ink-2);margin-top:1px}
+.meta .tag{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+.opt{font-size:.75rem;border:1px solid var(--ink-2);padding:0 5px;border-radius:2px;margin-left:6px;color:var(--ink-2)}
+.note{display:block;font-size:.95rem;margin-top:3px}
+.gq{margin:0;padding-left:1.2em}.gq li{margin:3px 0}
+.track{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:14px;padding:12px;background:var(--paper-2);border:1px solid var(--line)}
+.track label{font-size:.8rem;color:var(--ink-2);display:grid;gap:3px}
+.track input,.track select{font:inherit;font-size:.95rem;padding:6px 8px;background:var(--paper);color:var(--ink);border:1px solid var(--ink-2);border-radius:2px;width:100%}
+.ask{font-size:.85rem;color:var(--ink-2);margin:8px 0 0}
+.ask code{font-family:inherit;background:var(--paper-2);padding:0 4px}
+button.t{font-family:var(--sans);font-size:.82rem;padding:7px 11px;background:transparent;border:1px solid var(--ink);color:var(--ink);cursor:pointer;border-radius:2px}
+button.t:hover{background:var(--ink);color:var(--paper)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin:14px 0 0}
+.stats span{display:block;font-size:.74rem;color:var(--ink-2)}
+.stats strong{font-family:var(--display);font-weight:400;font-size:1.7rem}
+.next{font-weight:600;margin:12px 0 0}
+.turn{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 4px 0;color:#C9D5EE;font-size:.85rem}
+.turn button.t{color:#EAF0FB;border-color:#6E81B0}
+.turn button.t:hover{background:rgba(255,255,255,.14);color:#fff}
+.turn button[disabled]{opacity:.35;cursor:default}
+.sources p,.sources li{font-size:.95rem}
+footer{font-size:.8rem;color:var(--ink-2);margin:20px 0 0}
+.fade{animation:in .22s ease-out}
+@keyframes in{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fade{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="atlas">
+  <header class="top"><h1>Sacred Cosmos</h1><p class="sub">Fourteen stars, four constellations, one question about the sky</p>
+    <svg class="topchart wide" id="topW" viewBox="0 0 980 270" role="group" aria-label="A star chart. Each star is a week of the course. Choose a star to open that week."></svg>
+    <svg class="topchart narrow" id="topN" viewBox="0 0 400 540" role="group" aria-label="A star chart. Each star is a week of the course. Choose a star to open that week."></svg></header>
+  <nav class="tabs" id="tabs" aria-label="Atlas sections"></nav>
+  <main class="spread" id="spread" aria-live="polite"></main>
+  <div class="turn"><button class="t" id="prev">Previous page</button><span id="where"></span><button class="t" id="nextp">Next page</button></div>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const YT = id => 'https://www.youtube.com/watch?v=' + id;
+const doi = d => 'https://doi.org/' + d;
+const wc = q => 'https://search.worldcat.org/search?q=' + encodeURIComponent(q);
+const mk = type => (id,title,by,note,link,ev,x) => Object.assign({id,type,title,by,note,link,ev:ev||'scholar'},x||{});
+const B = mk('book'), V = mk('video'), A = mk('article'), T = mk('text');
+const OPT = {optional:true,extra:true};
+
+const WEEKS = [
+ {unit:0,title:'Sky-watchers of the ancient world',focus:'How did people who had no telescopes line their tombs, temples and calendars up with the sky?',
+  gq:['What does Krupp say a sky-watcher needs to see, and what does he say a monument can and cannot prove?','Why would a society build a stone to catch one beam of light on one day of the year?'],
+  items:[
+   B('b1','Echoes of the Ancient Skies: The Astronomy of Lost Civilizations','E. C. Krupp, Harper & Row (1983; Dover reprint)','A survey of the sky-watching of Stonehenge, the Maya, the Egyptians, the Plains peoples and others, by a working astronomer.',wc('Krupp Echoes of the Ancient Skies The Astronomy of Lost Civilizations'),'scholar'),
+   V('v1','Winter Solstice at Newgrange: Inside the Passage Tomb','RTÉ News (broadcaster)','Footage of the winter sunrise entering the tomb in Ireland.',YT('ngADMns8W78'),'doc'),
+   V('v2','The Nebra Sky Disc: The World’s Oldest Image of the Sky','Dan Davis History (creator channel)','A creator documentary on the Bronze Age sky disc. Check its dating claims.',YT('ex3KvXeXTUg'),'doc'),
+   V('x1','Newgrange: Ireland’s Ancient Masterpiece','Geographics (creator channel)','A longer look at the monument.',YT('E90jKAmvsZk'),'doc',OPT)
+  ]},
+ {unit:0,title:'Babylon: reading the heavens',focus:'Why did the Babylonians treat the sky as a text the gods wrote, and how did that grow into mathematical astronomy?',
+  gq:['What did a Babylonian priest think an eclipse or a planet’s rising was telling him?','How can a practice built on omens produce careful measurement?'],
+  items:[
+   B('b2','The Heavenly Writing: Divination, Horoscopy, and Astronomy in Mesopotamian Culture','Francesca Rochberg, Cambridge University Press (2004)','A scholar’s history of how Mesopotamians read and calculated the heavens.',wc('Rochberg The Heavenly Writing Divination Horoscopy and Astronomy in Mesopotamian Culture Cambridge University Press'),'scholar'),
+   T('t1','Celestial Science in Mesopotamian Literature (chapter)','In Poetic Astronomy in the Ancient Near East, 2013, pp. 87–179 (author not shown in the Crossref record; check the book)','A book chapter on how Mesopotamian poems and myths use the sky.',doi('10.1515/9781575066936-004'),'scholar'),
+   V('v3','The Babylonian Map of the World with Irving Finkel','The British Museum (Curator’s Corner)','A curator reads a clay map that places the world inside a cosmic ocean.',YT('LUxFzh8r384'),'doc'),
+   V('v4','Multicultural Astronomy, Episode 04: Babylonian Astronomy, Star Catalogs','Introduction to Astronomy (channel)','A short introduction to the Babylonian star lists.',YT('XL_TteREhAU'),'doc')
+  ]},
+ {unit:0,title:'Egypt: the sky as a goddess',focus:'What did it mean for the Egyptians to say that the sky is a woman, and the sun travels through her body each night?',
+  heavy:'Allen’s book is short but dense. Read it slowly, with the chapter and the two articles beside it.',
+  gq:['How does the story of Nut swallowing the sun explain both a day and a death?','What are the decans, and what were they for?'],
+  items:[
+   B('b3','Genesis in Egypt: The Philosophy of Ancient Egyptian Creation Accounts','James P. Allen, Yale Egyptological Seminar (1988)','A scholar’s account of how the Egyptians described the making of the cosmos.',wc('Allen Genesis in Egypt The Philosophy of Ancient Egyptian Creation Accounts Yale Egyptological Seminar'),'scholar'),
+   A('a1','The Egyptian “Decans”','O. Neugebauer, Vistas in Astronomy 1 (1955) 47–51','A historian of ancient science on the star groups used as a night clock.',doi('10.1016/0083-6656(55)90011-8'),'scholar'),
+   A('a2','The Sky-Goddess Nut and the Night Journey of the Sun','Alexander Piankoff, The Journal of Egyptian Archaeology 20 (1934), from p. 57 (end page not shown in the record)','An early article on the sun’s night journey through the body of the sky-goddess.',doi('10.2307/3855003'),'scholar'),
+   V('v5','Nut: Goddess of the Sky','EpicHistoryNow (creator channel)','A short creator explainer on the myth. Check it against Allen.',YT('Q8xw-TGE2DI'),'doc'),
+   V('v6','The Egyptian Decans Explained: Ancient Egypt’s Cosmic Timekeepers','KNOWLEDGE POT (creator channel)','A short creator explainer on the decans. Check it against Neugebauer.',YT('bRxiV1v6j8k'),'doc')
+  ]},
+ {unit:0,title:'The Maya: the sky of the Popol Vuh',focus:'How does a people’s creation story tell them where the stars, the sun and the underworld are?',
+  review:'Unit review essay (longer): compare how Babylon, Egypt and the Maya each made the sky a source of order and meaning, and say what each one feared if the order failed.',
+  gq:['What do the Hero Twins do in the sky and the underworld, and what do they bring back?','How do a story and a calendar work together in Maya sky-watching?'],
+  items:[
+   B('b4','Popol Vuh: The Definitive Edition of the Mayan Book of the Dawn of Life and the Glories of Gods and Kings','Translated by Dennis Tedlock, Touchstone (1985; revised edition 1996)','The K’iche’ Maya creation book in translation, by an anthropologist who worked with K’iche’ readers.',wc('Tedlock Popol Vuh The Definitive Edition Mayan Book of the Dawn of Life Touchstone'),'primary'),
+   A('a3','The Role of Solar Observations in Developing the Preclassic Maya Calendar','Susan Milbrath, Latin American Antiquity 28.1 (2017) 88–104','How early Maya sky-watching shaped the calendar.',doi('10.1017/laq.2016.4'),'scholar'),
+   V('v7','Popol Vuh: The Creation Myth of the Maya (1989)','Film by Patricia Amlin, uploaded by Bat Guano (third-party upload)','An animated film of the story, using Maya art. It is an artist’s version, not a scholar’s.',YT('FHSOGryN-DA'),'doc'),
+   V('v8','The Creation Story of the Maya','SmithsonianNMAI (museum channel)','A short museum telling of the creation story.',YT('Jb5GKmEcJcw'),'doc')
+  ]},
+ {unit:1,title:'Pythagoras and the music of the spheres',focus:'Why did the Pythagoreans say the heavens make music, and what did they mean by saying that the world is made of number?',
+  heavy:'Pythagoras wrote nothing that survives. Kahn’s book separates what is reliably known from what later followers added. Treat the "music of the spheres" as a later development.',
+  gq:['What can be said about Pythagoras himself, and what is only a story from later writers?','What is a harmonic ratio, and why might it make the sky look like an instrument?'],
+  items:[
+   B('b5','Pythagoras and the Pythagoreans: A Brief History','Charles H. Kahn, Hackett (2001)','A scholar’s short history of the man, the brotherhood and their ideas about number and the heavens.',wc('Kahn Pythagoras and the Pythagoreans A Brief History Hackett'),'scholar'),
+   T('t2','The Harmony of the Spheres (chapter 8)','In Pythagoras and Early Pythagoreanism, University of Toronto Press (1966), pp. 123–133 (author not shown in the Crossref record; check the book)','A chapter on the origin of the idea that the planets make music.',doi('10.3138/9781487579791-010'),'scholar'),
+   V('v9','Pythagoras and the Music of the Spheres','Let’s Talk Religion (creator channel)','A creator talk. Check its claims against Kahn, who is cautious.',YT('piFiv3uF0ZQ'),'doc')
+  ]},
+ {unit:1,title:'Plato’s living cosmos',focus:'Why did Plato say the universe is a living, ordered being made by a craftsman who looked at a perfect pattern?',
+  heavy:'Aristotle, Eudoxus and Ptolemy also belong to this unit. Thomas Kuhn’s book in week 9 covers all three, so you can read his chapters 2 and 3 early if you want them now.',
+  gq:['What does the craftsman use as his model, and what does he make the planets for?','How does Plato link the order of the sky to the order of a human soul?'],
+  items:[
+   B('b6','Timaeus','Plato (translation not confirmed here; Zeyl and Waterfield are common)','The dialogue that gave the Greek world, and later the Muslim and Christian worlds, a picture of the cosmos as a living, ordered whole.',wc('Plato Timaeus translation Zeyl Waterfield'),'primary'),
+   V('v10','Ptolemy’s Geocentric Model','Science360, Beyond the Sky (channel)','A short video on the earth-centred model that later astronomers used for 1,400 years.',YT('CXwB5g_EcWc'),'doc'),
+   V('v11','Plato’s Timaeus: The Creation of the Cosmos Explained','The Curator’s Codex (creator channel)','A short creator summary. Use it to check you caught the outline.',YT('FfC3I-YeVnc'),'doc'),
+   B('x5','On the Heavens (De Caelo)','Aristotle (translation not confirmed here)','The book that fixed the earth at the centre and the heavens as perfect spheres, for readers who want the Greek model in its own words.',wc('Aristotle On the Heavens De Caelo translation'),'primary',OPT),
+   B('x6','Almagest','Ptolemy, translated by G. J. Toomer (translator and publisher not confirmed here)','The great Greek handbook of planetary astronomy. It is long and technical; read the opening chapters only if you try it.',wc('Ptolemy Almagest Toomer'),'primary',OPT)
+  ]},
+ {unit:1,title:'The astronomers of Islam',focus:'How did Muslim astronomers keep, correct and extend the Greek heavens, and how did their work reach Europe?',
+  heavy:'This is a living-tradition week for a Muslim reader. The course treats astronomy as history and does not weigh any faith’s claims.',
+  gq:['What did Muslim astronomers need the sky for, and how did that shape their questions?','What did they change about the Ptolemaic system, and who in Europe used it?'],
+  items:[
+   B('b7','Islamic Science and the Making of the European Renaissance','George Saliba, MIT Press (2007)','A historian argues that Arabic astronomy fed the European Renaissance.',wc('Saliba Islamic Science and the Making of the European Renaissance MIT Press'),'scholar'),
+   T('t3','From Tūn to Toruń: The Twists and Turns of the Ṭūsī-Couple (chapter)','F. Jamil Ragep, in Before Copernicus, McGill-Queen’s University Press (2017), pp. 161–197','A chapter on a device invented by Muslim astronomers and later found in Copernicus.',doi('10.1515/9780773550117-011'),'scholar'),
+   V('v12','Stargazers: Islamic Golden Age Astronomers','Spaceopedia (creator channel)','A creator documentary on the astronomers and their observatories.',YT('-zNlXwziiik'),'doc')
+  ]},
+ {unit:1,title:'The medieval cosmos',focus:'What did a medieval person think was above them, and how did the planets, the angels and the Christian God fit together?',
+  review:'Unit review essay (longer): compare the cosmos of Plato, the Muslim astronomers and the medieval Christian model, and say what each thought the heavens were for.',
+  gq:['What were the planetary spheres, and what did each sphere give to the world below?','Why is it unfair to call the medieval picture simple?'],
+  items:[
+   B('b8','The Discarded Image: An Introduction to Medieval and Renaissance Literature','C. S. Lewis, Cambridge University Press (1964)','A scholar of medieval literature on the model of the universe that Dante and Chaucer took for granted.',wc('Lewis The Discarded Image An Introduction to Medieval and Renaissance Literature Cambridge University Press'),'scholar'),
+   A('a4','Celestial Orbs in the Latin Middle Ages','Edward Grant, Isis 78.2 (1987) 153–173','A historian of science on whether medieval scholars thought the heavens were solid spheres.',doi('10.1086/354388'),'scholar'),
+   V('v13','Dante’s Paradiso: A Visitor’s Guide to Heaven','hochelaga (creator channel)','A creator tour of Dante’s heavens, planet by planet.',YT('rx9yfQH3YT0'),'doc'),
+   V('v14','What Did Medieval People Think Space Was?','MedievalMadness (creator channel)','A short creator explainer. Check it against Lewis.',YT('jPqf5GducVE'),'doc')
+  ]},
+ {unit:2,title:'Copernicus and the moving earth',focus:'What did Copernicus change, what did he leave alone, and why did the idea take so long to win?',
+  gq:['In what ways was Copernicus still a Ptolemaic astronomer?','Did Copernicus borrow from Muslim astronomers, and what does the argument tell you?'],
+  items:[
+   B('b9','The Copernican Revolution: Planetary Astronomy in the Development of Western Thought','Thomas S. Kuhn, Harvard University Press (1957)','A history of the Greek model, its problems and the Copernican turn, by a historian of science.',wc('Kuhn The Copernican Revolution Planetary Astronomy in the Development of Western Thought Harvard University Press'),'scholar'),
+   A('a5','A Critique of the Arguments for Maragha Influence on Copernicus','Viktor Blåsjö, Journal for the History of Astronomy 45.2 (2014) 183–195','A critical article that tests whether Copernicus took his tools from the Muslim astronomers.',doi('10.1177/002182861404500203'),'debate'),
+   V('v15','Copernicus, Galileo, and the Catholic Church','Origins OSU (Ohio State University channel)','A short university video on the church and the new astronomy.',YT('5CEUSqP58N8'),'doc'),
+   V('v16','Copernicus and His World','Alexandros Angelakis (channel)','A long talk on Copernicus’s life and times.',YT('yDg5G7_uZ80'),'doc'),
+   B('b14','The Forbidden Universe: The Occult Origins of Science and the Search for the Mind of God','Lynn Picknett and Clive Prince, Constable (2011; publisher not confirmed here)','Argues that Hermetic magic and Neoplatonism shaped Copernicus, Kepler, Galileo and Newton. A popular book whose stronger claims historians dispute, so read it against Yates and the scholarship.',wc('Picknett Prince The Forbidden Universe The Occult Origins of Science and the Search for the Mind of God'),'popular',{optional:true}),
+   B('x2','On the Revolutions','Nicolaus Copernicus, translated by Edward Rosen, Johns Hopkins University Press (details not confirmed here)','The book itself, for readers who want to read Copernicus in his own words.',wc('Copernicus On the Revolutions Rosen Johns Hopkins University Press'),'primary',OPT),
+   B('x3','The Book Nobody Read: Chasing the Revolutions of Nicolaus Copernicus','Owen Gingerich, Walker (2004; details not confirmed here)','The story of Gingerich’s hunt for copies of the first edition.',wc('Gingerich The Book Nobody Read Walker'),'scholar',OPT)
+  ]},
+ {unit:2,title:'Kepler: God’s geometry',focus:'How did Kepler move from a vision of the planets nested in the five perfect solids to the laws of planetary motion?',
+  gq:['Why did Kepler think the cosmos was built from the five Platonic solids?','What does it tell you that a man looking for sacred geometry discovered something much stranger?'],
+  items:[
+   B('b10','Mysterium Cosmographicum: The Secret of the Universe','Johannes Kepler (translator and publisher not confirmed here; the Abaris edition is widely cited)','Kepler’s first book, in which he proposes a geometric design for the planets’ orbits.',wc('Kepler Mysterium Cosmographicum The Secret of the Universe Duncan Abaris'),'primary'),
+   V('v17','Carl Sagan’s Cosmos, Episode 3: The Harmony of the Worlds','Cosmos (1980 television series, uploaded by Cosmic clarity; third-party upload)','The documentary series’ episode on Kepler, with Sagan as presenter. It is a made-for-television view of Kepler, dated in some places.',YT('8lNHlE6lpuE'),'doc'),
+   V('x4','Kepler’s Harmony of the Worlds (Harmonices Mundi)','MathAdam (creator channel)','A short creator explainer on Kepler’s later book.',YT('C60XHXAzFYY'),'doc',OPT)
+  ]},
+ {unit:2,title:'Galileo and the telescope',focus:'What did Galileo see through the telescope, and why did it break the old division between heaven and earth?',
+  gq:['What does the Moon look like to Galileo, and why does that matter for the old cosmos?','How does Galileo write his report so that a reader will believe it?'],
+  items:[
+   B('b11','Sidereus Nuncius, or The Sidereal Messenger','Galileo Galilei (translator not confirmed here; Albert Van Helden’s University of Chicago Press translation of 1989 is widely used)','Galileo’s 1610 report of the Moon, the stars of the Milky Way and the moons of Jupiter. A short book.',wc('Galileo Sidereus Nuncius Sidereal Messenger Van Helden University of Chicago Press'),'primary'),
+   V('v18','Galileo: The Man Who Saw What Others Couldn’t','The People Profiles (creator channel)','A long creator documentary on Galileo’s life and trial.',YT('y9MxKeNmmhY'),'doc')
+  ]},
+ {unit:2,title:'The closed world and the infinite universe',focus:'What was lost when the finite, ordered cosmos gave way to an endless universe, and who first said so?',
+  review:'Unit review essay (longer): which of Copernicus, Kepler and Galileo did the most to end the sacred cosmos, and which did the most to keep a sense of wonder alive?',
+  gq:['What did the "closed world" give a person that an infinite universe does not?','Why does Koyré say the change was one of the deepest since the Greeks?'],
+  items:[
+   B('b12','From the Closed World to the Infinite Universe','Alexandre Koyré, Johns Hopkins Press (1957)','A historian of ideas on how the finite, ordered cosmos gave way to infinite space.',wc('Koyre From the Closed World to the Infinite Universe Johns Hopkins Press'),'scholar'),
+   V('v19','Unbelievable Mythbusting: Giordano Bruno Was a Martyr, Yes, But Not for Science','Discovery Science (channel)','A short video on the thinker burned in 1600 for teaching an infinite universe, and on why that story is often told wrongly.',YT('_oOwx0yV4jI'),'doc'),
+   V('v20','Giordano Bruno: Burned for Infinite Worlds?','Pastime Stories (creator channel)','A creator account of Bruno’s ideas and trial. Check it against the Discovery Science video.',YT('6oSawV1u_Hk'),'doc')
+  ]},
+ {unit:3,title:'Awe after the old cosmos',focus:'Can a universe of galaxies and deep time be sacred, and what would that sacred mean?',
+  gq:['Does Goodenough think nature can be sacred without a creator, and what are her reasons?','What do the old cosmoi (Babylon, Plato, Dante) still offer someone who looks at the night sky today?'],
+  items:[
+   B('b13','The Sacred Depths of Nature','Ursula Goodenough, Oxford University Press (1998)','A cell biologist on religious feeling in front of the natural world, written for general readers.',wc('Goodenough The Sacred Depths of Nature Oxford University Press'),'scholar'),
+   V('v21','Wonder and Awe: Conversations on Cosmology and Worldview (full session)','Festival of Faiths (channel)','A long panel on the wonder of the cosmos, with speakers from different worldviews.',YT('kNxVIPlIW4E'),'doc')
+  ]},
+ {unit:3,title:'Final project',focus:'Answer the course question, using sources from all three units.',
+  final:true,
+  gq:['What does a people need from a sacred sky, and what is left when the sky is only physics?','Which source in this course changed your mind the most?'],
+  items:[
+   {id:'f1',type:'task',ev:'scholar',title:'Plan: choose your thesis and list the sources you will use',by:'Your own work',note:'One page, with five or more sources from at least four weeks.'},
+   {id:'f2',type:'task',ev:'scholar',title:'Draft the project',by:'Your own work',note:'Write the argument in full, then revise it once.'},
+   {id:'f3',type:'task',ev:'scholar',title:'Final project: 3,000 to 4,000 words answering the course question',by:'Your own work',note:'Cite sources from at least four different weeks.'}
+  ]}
+];
+const UNITS = [
+ {n:'Unit 1: The sky as sacred order',d:'Weeks 1 to 4'},
+ {n:'Unit 2: The Greek cosmos and its heirs',d:'Weeks 5 to 8'},
+ {n:'Unit 3: The heavens remade',d:'Weeks 9 to 12'},
+ {n:'Unit 4: Awe after the old cosmos',d:'Weeks 13 and 14'}
+];
+
+
+/* ---------- state ---------- */
+const KEY = 'sacred-cosmos-course-v1';
+let S = {checks:{},mins:{},quiz:{},essay:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const TYPE_LABEL = {book:'Book',article:'Article',video:'Video',text:'Book chapter',task:'Task'};
+const EV_LABEL = {primary:'Primary text or voice',scholar:'Scholarship',debate:'Critique or test',doc:'Documentary or talk',popular:'Popular book, contested'};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const weekKeys = (w,i) => { const k = w.items.filter(x=>!x.optional).map(x=>'i:'+x.id); k.push('q:'+i,'e:'+i); return k; };
+function isDone(key){
+  if (key.startsWith('i:')) return !!S.checks[key.slice(2)];
+  if (key.startsWith('q:')) { const v=S.quiz[key.slice(2)]; return v!==undefined && v!==''; }
+  if (key.startsWith('e:')) return ['Submitted','Revised'].includes(S.essay[key.slice(2)]);
+}
+const prog = (w,i) => { const k=weekKeys(w,i), d=k.filter(isDone).length; return {d,n:k.length,full:d===k.length}; };
+const SKY = ['#F2C14E','#7FB2F0','#F08FB0','#6FD6B0'];
+const UV = ['var(--c1)','var(--c2)','var(--c3)','var(--c4)'];
+const ROMAN = ['I','II','III','IV'];
+const $ = id => document.getElementById(id);
+const N = WEEKS.length;
+const POS = [[50,225],[115,120],[205,160],[275,70],[355,75],[430,165],[510,105],[590,200],[60,500],[130,395],[225,455],[285,355],[395,385],[540,520]];
+const PAGES = ['cover',0,1,2,3,'notes'];
+let pg = 0, sel = -1;
+
+/* ---------- star field on the desk ---------- */
+function field(){
+  const c=$('field'), ctx=c.getContext('2d'); c.width=innerWidth; c.height=innerHeight;
+  const g=ctx.createRadialGradient(c.width/2,c.height*1.1,0,c.width/2,c.height*1.1,c.height*1.3);
+  g.addColorStop(0,'#1B2650'); g.addColorStop(.55,'#0A1030'); g.addColorStop(1,'#050816'); ctx.fillStyle=g; ctx.fillRect(0,0,c.width,c.height);
+  let seed=11; const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+  for(let i=0;i<160;i++){ctx.globalAlpha=.3+rnd()*.6;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(rnd()*c.width,rnd()*c.height,.4+rnd()*1.2,0,6.3);ctx.fill();}
+}
+addEventListener('resize',field);
+
+/* ---------- top star chart ---------- */
+const POSW = [[40,205],[100,115],[170,155],[230,65],[300,65],[360,155],[430,95],[490,195],[560,195],[620,95],[690,145],[750,65],[820,175],[930,95]];
+const POSN = [[100,66],[100,124],[100,182],[100,240],[100,330],[100,388],[100,446],[100,504],[300,66],[300,124],[300,182],[300,240],[300,330],[300,388]];
+const CNAMES = ['The sky as order','Greeks and heirs','The heavens remade','Awe after the old cosmos'];
+function topChart(id,pos,vw,vh,names){
+  let svg='<defs>'+SKY.map((c,k)=>'<radialGradient id="th'+id+k+'"><stop offset="0" stop-color="'+c+'" stop-opacity=".85"/><stop offset="1" stop-color="'+c+'" stop-opacity="0"/></radialGradient>').join('')+'</defs>';
+  names.forEach(n=>svg+='<text class="cname" x="'+n[1]+'" y="'+n[2]+'">'+esc(n[0])+'</text>');
+  UNITS.forEach((u,ui)=>{
+    const idx=WEEKS.map((w,i)=>w.unit===ui?i:-1).filter(i=>i>=0);
+    const all=idx.every(i=>prog(WEEKS[i],i).full);
+    for(let k=0;k<idx.length-1;k++){const a=pos[idx[k]],b=pos[idx[k+1]];svg+='<line class="line'+(all?' lit':'')+'" style="--lc:'+SKY[ui]+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>';}
+  });
+  WEEKS.forEach((w,i)=>{
+    const [x,y]=pos[i],p=prog(w,i),col=SKY[w.unit],frac=p.d/p.n;
+    svg+='<g class="cstar'+(sel===i?' sel':'')+'" data-w="'+i+'" tabindex="0" role="button" aria-label="Open week '+(i+1)+': '+esc(w.title)+(p.full?', done':'')+'">'+
+      '<circle cx="'+x+'" cy="'+y+'" r="40" fill="transparent"/>'+
+      (p.full?'<circle cx="'+x+'" cy="'+y+'" r="40" fill="url(#th'+id+w.unit+')"/>':'')+
+      '<circle class="core" cx="'+x+'" cy="'+y+'" r="19" fill="'+col+'" fill-opacity="'+(p.full?1:(.12+.6*frac).toFixed(2))+'"/>'+
+      '<text class="num" x="'+x+'" y="'+y+'" fill="'+(p.full||frac>.55?'#0A1030':'#EAF0FB')+'">'+(i+1)+'</text></g>';
+  });
+  document.getElementById(id).innerHTML=svg;
+}
+function drawTop(){
+  topChart('topW',POSW,980,270,[[CNAMES[0],20,30],[CNAMES[1],280,30],[CNAMES[2],540,30],[CNAMES[3],740,30]]);
+  topChart('topN',POSN,400,540,[[CNAMES[0],15,34],[CNAMES[1],15,298],[CNAMES[2],210,34],['After the old cosmos',210,298]]);
+}
+document.querySelector('.top').addEventListener('click',e=>{const s=e.target.closest('.cstar');if(s)openWeek(Number(s.dataset.w));});
+document.querySelector('.top').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const s=e.target.closest&&e.target.closest('.cstar');if(s){e.preventDefault();openWeek(Number(s.dataset.w));}}});
+/* ---------- pieces ---------- */
+function itemHTML(it){
+  const kind = it.type==='task' ? '' : `<span class="tag">${TYPE_LABEL[it.type]}</span>`;
+  const title = it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title);
+  return `<li class="item${S.checks[it.id]?' checked':''}"><input type="checkbox" id="c-${it.id}" data-id="${it.id}"${S.checks[it.id]?' checked':''}>
+    <label for="c-${it.id}"><span class="ti">${title}</span>${it.optional?'<span class="opt">optional</span>':''}${it.extra?'<span class="opt">extra, not on your list</span>':''}
+    <span class="meta">${kind}<span class="tag"><i class="dot ${it.ev}"></i>${EV_LABEL[it.ev]}</span>${esc(it.by||'')}</span>${it.note?`<span class="note">${esc(it.note)}</span>`:''}</label></li>`;
+}
+function weekHTML(i){
+  const w=WEEKS[i];
+  return `<button class="t" data-back="1">Back to the list of weeks</button>
+    <p class="folio" style="margin-top:12px">Week ${i+1}, ${esc(UNITS[w.unit].n)}</p><h2>${esc(w.title)}</h2>
+    <p class="focus">${esc(w.focus)}</p>
+    ${w.heavy?`<p class="ask"><strong>Note.</strong> ${esc(w.heavy)}</p>`:''}
+    <h3>Material</h3><ul class="items">${w.items.map(itemHTML).join('')}</ul>
+    <h3>Guiding questions</h3><ol class="gq">${w.gq.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+    <h3>Quiz and essay</h3>
+    <p class="ask">${w.final?'The final project is your essay.':(w.review?esc(w.review):'Essay: 800 to 1,200 words on one of three prompts (argument, craft, personal myth).')} Ask Claude: <code>quiz week ${i+1}</code> or <code>essay week ${i+1}</code>.</p>
+    <div class="track">
+      <label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-k="quiz" data-w="${i}" value="${esc(S.quiz[i]??'')}"></label>
+      <label>Essay<select data-k="essay" data-w="${i}">${['Not started','Drafting','Submitted','Revised'].map(o=>`<option${(S.essay[i]||'Not started')===o?' selected':''}>${o}</option>`).join('')}</select></label>
+      <label>Minutes logged<input type="number" min="0" step="5" inputmode="numeric" data-k="mins" data-w="${i}" value="${esc(S.mins[i]??'')}"></label>
+    </div>`;
+}
+function unitChart(u){
+  const idx=WEEKS.map((w,i)=>w.unit===u?i:-1).filter(i=>i>=0);
+  const xs=idx.map(i=>POS[i][0]), ys=idx.map(i=>POS[i][1]);
+  const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  const sx=i=>idx.length===1?190:60+(POS[i][0]-x0)/Math.max(1,x1-x0)*(260);
+  const sy=i=>idx.length===1?125:55+(POS[i][1]-y0)/Math.max(1,y1-y0)*(140);
+  const all=idx.every(i=>prog(WEEKS[i],i).full);
+  let svg=`<defs>${[0].map(()=>`<radialGradient id="hg${u}"><stop offset="0" stop-color="${SKY[u]}" stop-opacity=".85"/><stop offset="1" stop-color="${SKY[u]}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
+  let seed=u*13+5; const rnd=()=>{seed=(seed*9301+49297)%233280;return seed/233280;};
+  for(let k=0;k<34;k++) svg+=`<circle cx="${(rnd()*380).toFixed(1)}" cy="${(rnd()*250).toFixed(1)}" r="${(.4+rnd()*1.1).toFixed(1)}" fill="#fff" opacity=".5"/>`;
+  for(let k=0;k<idx.length-1;k++) svg+=`<line class="line${all?' lit':''}" style="--lc:${SKY[u]}" x1="${sx(idx[k])}" y1="${sy(idx[k])}" x2="${sx(idx[k+1])}" y2="${sy(idx[k+1])}"/>`;
+  idx.forEach(i=>{
+    const w=WEEKS[i],p=prog(w,i),frac=p.d/p.n,x=sx(i).toFixed(1),y=sy(i).toFixed(1);
+    svg+=`<g class="cstar${sel===i?' sel':''}" data-w="${i}" tabindex="0" role="button" aria-label="Open week ${i+1}: ${esc(w.title)}${p.full?', done':''}">`+
+      `<circle cx="${x}" cy="${y}" r="34" fill="transparent"/>`+
+      (p.full?`<circle cx="${x}" cy="${y}" r="34" fill="url(#hg${u})"/>`:'')+
+      `<circle class="core" cx="${x}" cy="${y}" r="17" fill="${SKY[u]}" fill-opacity="${p.full?1:(.12+.6*frac).toFixed(2)}"/>`+
+      `<text class="num" x="${x}" y="${y}" fill="${p.full||frac>.55?'#0A1030':'#EAF0FB'}">${i+1}</text>`+
+      `</g>`;
+  });
+  return `<svg class="chart" viewBox="0 0 380 250" role="group" aria-label="${esc(CNAMES[u])}. Choose a star to open that week.">${svg}</svg>`+
+    `<ol class="capt">${idx.map(i=>`<li value="${i+1}"><b style="color:${UV[u]}">${i+1}</b> ${esc(WEEKS[i].title)}</li>`).join('')}</ol>`;
+}
+function totals(){
+  let total=0,done=0,hrs=0,nx=-1;
+  WEEKS.forEach((w,i)=>{const p=prog(w,i);total+=p.n;done+=p.d;if(!p.full&&nx<0)nx=i;hrs+=Number(S.mins[i]||0);});
+  return {total,done,hrs,nx,pct:Math.round(100*done/total)};
+}
+function coverHTML(){
+  const t=totals();
+  return `<section class="page l fade"><p class="folio">Star atlas</p><h2 style="margin-bottom:8px">The question</h2>
+    <p class="question">Why did people see the heavens as a sacred, ordered whole, how did the Greeks, Muslims and Europeans turn that order into astronomy, and what became of the sacred cosmos when Copernicus, Kepler and Galileo changed the sky?</p>
+    <div class="stats"><div><span>Complete</span><strong>${t.pct}%</strong></div><div><span>Tasks done</span><strong>${t.done}</strong></div><div><span>Hours logged</span><strong>${(t.hrs/60).toFixed(1)}</strong></div></div>
+    <p class="next">${t.nx<0?'Every star is lit.':(t.done===0?'Start with week 1: ':'Next: week '+(t.nx+1)+': ')+esc(WEEKS[t.nx>=0?t.nx:0].title)}</p>
+    <div class="bar">${t.nx>=0?`<button class="t" data-goweek="${t.nx}">Go to my next week</button>`:''}</div></section>
+    <section class="page r fade"><p class="folio">How to read this atlas</p>
+    <p>You start with sky-watchers in Ireland, Babylon, Egypt and the Maya world. You then meet Pythagoras and the music of the spheres, Plato's living cosmos, the astronomers of Islam and the medieval Christian universe. Copernicus, Kepler, Galileo and Bruno break the old order open, and the last weeks ask whether a universe of deep space can still be sacred. Fourteen weeks at about ten hours a week. Choose a star at the top, turn the page, or use the tabs: each page of the atlas holds one unit, and each star is a week.</p>
+    <ul class="outcomes">
+      <li>Describe how at least four early cultures built their sense of a sacred order out of what they saw in the sky.</li>
+      <li>Explain the Greek model of the cosmos, and what Pythagoras, Plato, Aristotle and Ptolemy each added to it.</li>
+      <li>Tell how Muslim astronomers, medieval Christians, Copernicus, Kepler, Galileo and Bruno each changed the picture.</li>
+      <li>Judge whether the Copernican turn ended the sacred cosmos, or only changed what the sacred means.</li>
+      <li>Write your own account of what the sky is for.</li>
+    </ul>
+    <p class="note-box">Several of these cosmologies belong to living faiths: the Maya Popol Vuh, the Islamic astronomers' tradition and the Christian cosmos of Dante. The course reads them as the teaching of each tradition and as history, and does not weigh their truth claims. Where a source is a voice from inside a tradition, it is tagged as a primary source.</p>
+    <div class="key" aria-label="Evidence key"><span><i class="dot primary"></i>Primary text or voice from the tradition</span><span><i class="dot scholar"></i>Scholarship</span><span><i class="dot debate"></i>Critique or test</span><span><i class="dot doc"></i>Documentary or talk, check its framing</span><span><i class="dot popular"></i>Popular book with contested claims</span></div></section>`;
+}
+function unitHTML(u){
+  const idx=WEEKS.map((w,i)=>w.unit===u?i:-1).filter(i=>i>=0);
+  let d=0,n=0; idx.forEach(i=>{const p=prog(WEEKS[i],i);d+=p.d;n+=p.n;});
+  const left=`<section class="page l fade" style="--tc:${UV[u]}"><p class="folio">Part ${ROMAN[u]} of the atlas</p><h2>${esc(UNITS[u].n.replace(/^Unit \d: /,''))}</h2><p class="sub" style="margin-bottom:0">${esc(UNITS[u].d)}</p>
+    <div class="meter"><i style="width:${100*d/n}%"></i></div><p class="cnt">${d} of ${n} tasks done in this unit</p>${unitChart(u)}</section>`;
+  let right;
+  if(sel>=0 && WEEKS[sel].unit===u) right=`<section class="page r fade" style="--tc:${UV[u]}">${weekHTML(sel)}</section>`;
+  else right=`<section class="page r fade" style="--tc:${UV[u]}"><p class="folio">Weeks in this part</p><h2>Choose a star</h2><p class="hint" style="font-size:.9rem;color:var(--ink-2)">Pick a star on the chart or a week in the list. Weeks start closed.</p>
+    <div class="wlist">${idx.map(i=>{const p=prog(WEEKS[i],i);return `<button class="wrow${p.full?' full':''}" data-w="${i}" style="--tc:${UV[u]}"><span class="wn">${i+1}</span><span class="wt">${esc(WEEKS[i].title)}</span><span class="wc">${p.full?'done':p.d+' of '+p.n}</span></button>`;}).join('')}</div></section>`;
+  return left+right;
+}
+function notesHTML(){
+  return `<section class="page l fade sources"><p class="folio">Notes</p><h2>What was checked</h2>
+    <p>Every article's authors, journal, year and pages were confirmed in this session against Crossref, and every video's title and channel against YouTube. Books were found in Open Library (author, year and publisher): Krupp, Rochberg, Allen, Tedlock, Kahn, Saliba, Lewis, Kuhn, Koyré, Goodenough, and the Copernicus and Gingerich extras.</p>
+    <ul>
+      <li>Not confirmed here: the translation of Plato's Timaeus, the translator and publisher of Kepler's book, the translator of Galileo's, and the Aristotle, Ptolemy, Copernicus and Gingerich extras. Each is noted on its item.</li>
+      <li>Three items are book chapters, not journal articles (Mesopotamia, Pythagoras, Ragep). Two of them show no author in the Crossref record, so check the book.</li>
+      <li>No video was watched, and no book or article was read. Descriptions come from titles, abstracts and catalogue listings.</li>
+      <li>One author or speaker per source: no one appears twice. Carl Sagan appears only as the presenter of the Cosmos episode in week 10, and none of his books is used.</li>
+    </ul></section>
+    <section class="page r fade sources"><p class="folio">Notes, continued</p>
+    <ul>
+      <li>Videos cover the subject, not the author. Several are creator channels, not broadcasters, and some are third-party uploads of films or television episodes. They are included on purpose and flagged.</li>
+      <li>Pythagoras left no writings. Week 5 uses a scholar's history, and the "music of the spheres" is treated as a later Pythagorean idea.</li>
+      <li>English sources only.</li>
+      <li>Items marked "extra, not on your list" are optional and not counted toward progress.</li>
+    </ul>
+    <div class="bar"><button class="t" id="theme">Light or dark</button><button class="t" id="reset">Reset progress</button></div>
+    <footer>Progress is saved in this browser only. Ask Claude for <code>quiz week N</code>, <code>essay</code> or <code>submit</code> when you are ready.</footer></section>`;
+}
+function render(keepScroll){
+  const k=PAGES[pg];
+  $('spread').innerHTML = k==='cover'?coverHTML(): k==='notes'?notesHTML(): unitHTML(k);
+  $('tabs').innerHTML = PAGES.map((p,i)=>`<button class="tab${i===pg?' on':''}" data-pg="${i}" style="--tc:${typeof p==='number'?SKY[p]:'#F2C14E'}"${i===pg?' aria-current="page"':''}>${p==='cover'?'Cover':p==='notes'?'Notes':CNAMES[p]}</button>`).join('');
+  $('prev').disabled = pg===0; $('nextp').disabled = pg===PAGES.length-1;
+  $('where').textContent = 'Page '+(pg+1)+' of '+PAGES.length;
+  drawTop();
+  if(!keepScroll) window.scrollTo(0,0);
+}
+function turn(to){ pg=Math.max(0,Math.min(PAGES.length-1,to)); sel=-1; render(); }
+function openWeek(i){ pg=1+WEEKS[i].unit; sel=i; render(); const r=document.querySelector('.page.r'); if(r&&innerWidth<900) r.scrollIntoView({block:'start'}); }
+
+/* ---------- events ---------- */
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-pg]');if(b)turn(Number(b.dataset.pg));});
+$('prev').addEventListener('click',()=>turn(pg-1));
+$('nextp').addEventListener('click',()=>turn(pg+1));
+$('spread').addEventListener('click',e=>{
+  const s=e.target.closest('.cstar'); if(s){openWeek(Number(s.dataset.w));return;}
+  const r=e.target.closest('.wrow'); if(r){openWeek(Number(r.dataset.w));return;}
+  if(e.target.closest('[data-back]')){sel=-1;render(true);return;}
+  const g=e.target.closest('[data-goweek]'); if(g){openWeek(Number(g.dataset.goweek));return;}
+  if(e.target.id==='theme'){const r2=document.documentElement;const dark=getComputedStyle(r2).getPropertyValue('--paper').trim()==='#0F1730';r2.setAttribute('data-theme',dark?'light':'dark');return;}
+  if(e.target.id==='reset'){if(confirm('Reset all progress in this browser? This cannot be undone.')){S={checks:{},mins:{},quiz:{},essay:{}};save();sel=-1;render(true);}}
+});
+$('spread').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const s=e.target.closest&&e.target.closest('.cstar');if(s){e.preventDefault();openWeek(Number(s.dataset.w));}}});
+$('spread').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches('input[type=checkbox]')){S.checks[t.dataset.id]=t.checked;t.closest('.item').classList.toggle('checked',t.checked);}
+  else if(t.dataset.k){const w=t.dataset.w,k=t.dataset.k;
+    if(k==='quiz')S.quiz[w]=t.value===''?'':Math.max(0,Math.min(100,Number(t.value)));
+    if(k==='mins')S.mins[w]=t.value; if(k==='essay')S.essay[w]=t.value;}
+  save();
+  // refresh the chart and progress on the left page without closing the week
+  const keep=document.activeElement&&document.activeElement.id; const y=scrollY; const rp=document.querySelector('.page.r'); const st=rp?rp.scrollTop:0;
+  const lp=document.querySelector('.page.l'); if(lp&&typeof PAGES[pg]==='number'){const tmp=document.createElement('div');tmp.innerHTML=unitHTML(PAGES[pg]);const nl=tmp.querySelector('.page.l');nl.classList.remove('fade');lp.replaceWith(nl);}
+  drawTop(); scrollTo(0,y); if(keep){const el=$(keep);if(el)el.focus({preventScroll:true});}
+});
+$('spread').addEventListener('input',e=>{const t=e.target;if(t.dataset.k==='mins'){S.mins[t.dataset.w]=t.value;save();}});
+field(); render(true);
+</script>
+</body>
+</html>
+
+</body></html>

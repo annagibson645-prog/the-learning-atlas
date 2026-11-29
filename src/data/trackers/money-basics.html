@@ -1,0 +1,375 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+
+<title>Money Basics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f2f6f1;
+  --surface:#ffffff;
+  --ink:#10201a;
+  --muted:#5b6c64;
+  --line:#dce5de;
+  --green:#0c8a5e;
+  --green-soft:#e0f3ea;
+  --gold:#e3a626;
+  --accent:var(--green);
+  --accent-soft:var(--green-soft);
+}
+.u0{--accent:#0c8a5e;--accent-soft:#e0f3ea}
+.u1{--accent:#3558c9;--accent-soft:#e4eafb}
+.u2{--accent:#b9710b;--accent-soft:#fbefd6}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:400 18px/1.6 Onest,system-ui,sans-serif;
+  background:radial-gradient(900px 500px at 85% -5%,#dff1e6 0,transparent 60%),radial-gradient(700px 420px at -5% 10%,#e7ecfb 0,transparent 55%),var(--bg);min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:56px 20px 96px}
+h1,h2,h3,.disp{font-family:"Bricolage Grotesque",system-ui,sans-serif}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;margin-bottom:56px}
+h1{font-size:clamp(52px,8.5vw,96px);line-height:.95;font-weight:800;letter-spacing:-.035em;margin:0 0 20px}
+.q{font-size:21px;line-height:1.45;max-width:26ch;margin:0 0 28px;color:var(--muted)}
+.stats{display:flex;gap:36px;flex-wrap:wrap}
+.stat b{display:block;font:800 44px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.stat span{font-size:15px;color:var(--muted)}
+.when{margin:22px 0 0;font-size:16px;color:var(--muted)}
+.chart{background:var(--surface);border-radius:28px;padding:22px 20px 16px;box-shadow:0 1px 0 #fff inset,0 24px 60px -24px rgba(16,32,26,.25),0 2px 6px rgba(16,32,26,.05)}
+.chart h2{font-size:18px;font-weight:700;margin:0 0 2px;padding:0 8px}
+.chart p{margin:0 0 6px;padding:0 8px;font-size:15px;color:var(--muted)}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.legend{display:flex;gap:20px;padding:4px 8px 0;font-size:14px;color:var(--muted);flex-wrap:wrap}
+.legend i{display:inline-block;width:22px;height:0;border-top:3px solid var(--green);vertical-align:middle;margin-right:8px;border-radius:2px}
+.legend i.d{border-top:2px dashed #9aa9a1}
+.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.4s .2s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fadein{opacity:0;animation:fade .8s 1s forwards}
+@keyframes fade{to{opacity:1}}
+
+/* units */
+.unit{display:flex;align-items:baseline;gap:14px;margin:48px 0 16px}
+.unit h2{font-size:26px;font-weight:700;letter-spacing:-.01em;margin:0}
+.unit span{color:var(--muted);font-size:16px}
+.unit::after{content:"";flex:1;border-top:1.5px solid var(--line);transform:translateY(-4px)}
+
+/* week cards */
+.week{background:var(--surface);border-radius:24px;margin-bottom:14px;box-shadow:0 1px 2px rgba(16,32,26,.05),0 14px 34px -22px rgba(16,32,26,.28);transition:box-shadow .2s}
+.week.now{box-shadow:0 0 0 2px var(--accent),0 18px 40px -22px rgba(16,32,26,.35)}
+.wh{display:grid;grid-template-columns:60px 1fr auto 28px;gap:18px;align-items:center;width:100%;background:none;border:0;padding:20px 24px;text-align:left;cursor:pointer;border-radius:24px}
+.ring{position:relative;width:60px;height:60px}
+.ring svg{width:60px;height:60px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.ring .tr{stroke:var(--accent-soft)}
+.ring .pg{stroke:var(--accent);stroke-dasharray:157.08;stroke-dashoffset:157.08;transition:stroke-dashoffset .5s ease}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 22px "Bricolage Grotesque",sans-serif}
+.week.done .ring b{color:#fff}
+.week.done .ring{background:var(--accent);border-radius:50%}
+.week.done .ring>svg{opacity:0}
+.wt{font:700 23px/1.2 "Bricolage Grotesque",sans-serif;letter-spacing:-.01em;display:block}
+.wd{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:15px;color:var(--muted);margin-top:3px}
+.pill{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.pill.solid{background:var(--accent);color:#fff}
+.cnt{font-weight:600;color:var(--muted);white-space:nowrap}
+.chev{width:28px;height:28px;transition:transform .25s ease;color:var(--muted)}
+.week.open .chev{transform:rotate(180deg)}
+.wb{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.week.open .wb{grid-template-rows:1fr}
+.inner{overflow:hidden;min-height:0}
+.pad{padding:2px 24px 26px 102px}
+.focus{margin:0 0 14px;font-size:19px;max-width:52ch;color:var(--ink)}
+.item{display:grid;grid-template-columns:30px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.item input{appearance:none;width:28px;height:28px;margin:1px 0 0;border:2px solid #b4c4ba;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s}
+.item input:hover{border-color:var(--accent)}
+.item input:checked{background:var(--accent);border-color:var(--accent)}
+.item input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.item label{cursor:pointer;display:block}
+.k{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 9px;border-radius:99px;margin-right:8px;vertical-align:1px;background:#eceff0;color:#4b5a54}
+.k.book{background:#e0f3ea;color:#0a6e4a}.k.video{background:#e4eafb;color:#2a46a6}.k.article{background:#fbefd6;color:#8f5707}.k.action{background:#f1e6fa;color:#6a2fa0}
+.item.on label{color:#7d8c84}
+.item a{color:inherit;text-decoration-color:color-mix(in srgb,var(--accent) 60%,transparent);text-underline-offset:4px}
+.item a:hover{color:var(--accent)}
+.row2{display:flex;gap:22px;flex-wrap:wrap;margin:22px 0 4px;padding-top:20px;border-top:1px solid var(--line)}
+.row2 label{display:flex;flex-direction:column;gap:6px;font-size:15px;font-weight:500;color:var(--muted)}
+select,input[type=number],textarea{font:inherit;font-size:17px;color:var(--ink);background:#f7faf8;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+input[type=number]{width:112px}
+textarea{width:100%;min-height:110px;resize:vertical;margin-top:6px}
+.nl{display:block;margin-top:18px;font-size:15px;font-weight:500;color:var(--muted)}
+.qh{margin:22px 0 4px;font:700 17px "Bricolage Grotesque",sans-serif}
+.qs{margin:0;padding-left:20px;color:var(--muted);max-width:58ch}
+.shelf .pad{padding-left:24px}
+.foot{margin-top:48px;color:var(--muted);font-size:15px;max-width:62ch}
+.foot button{background:none;border:1.5px solid var(--line);padding:8px 16px;border-radius:99px;cursor:pointer;margin-top:10px;color:var(--muted)}
+.foot button:hover{border-color:var(--muted)}
+@media(max-width:820px){
+  .hero{grid-template-columns:1fr;gap:28px}
+  .q{max-width:none}
+}
+@media(max-width:620px){
+  body{font-size:17px}
+  .wh{grid-template-columns:52px 1fr 24px;gap:14px;padding:16px}
+  .cnt{grid-column:2;grid-row:2}
+  .chev{grid-column:3;grid-row:1}
+  .ring,.ring svg{width:52px;height:52px}
+  .ring b{font-size:19px}
+  .pad{padding:0 16px 22px}
+  .stats{gap:26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.draw{stroke-dasharray:none;stroke-dashoffset:0}.fadein{opacity:1}}
+</style>
+
+
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <h1>Money<br>Basics</h1>
+      <p class="q">Why does my money leave as fast as it arrives, and what keeps it here?</p>
+      <div class="stats" aria-live="polite">
+        <div class="stat"><b id="done">0</b><span>of <span id="total">51</span> items done</span></div>
+        <div class="stat"><b id="weeks">0</b><span>of 8 weeks cleared</span></div>
+      </div>
+      <p class="when" id="when"></p>
+    </div>
+    <figure class="chart" style="margin:0">
+      <h2>Your growth curve</h2>
+      <p>Items finished, week by week, against the plan.</p>
+      <svg id="chart" viewBox="0 0 540 300" role="img" aria-label="Chart of your progress against the plan"></svg>
+      <div class="legend"><span><i class="d"></i>The plan</span><span><i></i>You</span></div>
+    </figure>
+  </section>
+  <main id="app"></main>
+  <div class="foot">
+    <p>This is education, not personal financial advice. Check current retirement-account rules and limits on IRS.gov before acting. Progress saves in this browser only and does not sync with Notion.</p>
+    <button id="reset" type="button">Clear all progress</button>
+  </div>
+</div>
+<script>
+const T={book:"Book",video:"Video",article:"Article",action:"Action",quiz:"Quiz",essay:"Essay"};
+const K="https://www.khanacademy.org/economics-finance-domain/core-finance";
+const UNITS=[
+{name:"Where it goes",weeks:"Weeks 1 and 2",ids:[1,2]},
+{name:"Habits, systems, and debt",weeks:"Weeks 3 to 5",ids:[3,4,5]},
+{name:"Growing it",weeks:"Weeks 6 to 8",ids:[6,7,8]}];
+const W=[
+{n:1,t:"Where does it go?",f:"Where does your money actually go in a normal month, and why can't you see it?",
+ items:[
+ ["book","Get Good with Money, Tiffany Aliche, first half (about 3 h)"],
+ ["video","Welcome to Financial Literacy (2 min)","https://en.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:welcome-to-financial-literacy/xa6995ea67a8e9fdd:intro-to-financial-literacy/v/welcome-to-financial-literacy"],
+ ["video","Budgeting and the 50:30:20 Rule (3 min). Treat the percentages as guidelines.","https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:budgeting-and-saving/xa6995ea67a8e9fdd:budgeting/v/budgeting-and-the-503020-rule"],
+ ["video","Options for Tracking and Managing Your Spending (4 min)","https://www.khanacademy.org/college-careers-more/financial-literacy/xa6995ea67a8e9fdd:additional-resources/xa6995ea67a8e9fdd:saving-and-budgeting/v/options-for-tracking-and-managing-your-spending"],
+ ["action","Write down your take-home pay, your fixed bills, and every purchase for 7 days (about 1 h)"],
+ ["quiz","Week 1 quiz"],
+ ["essay","Essay, about 300 words: where did last month's money actually go?"]],
+ q:["Which bills are fixed, and which small purchases add up?","When did money last leave without you deciding to spend it?","What would 50:30:20 look like on your real numbers?"]},
+{n:2,t:"A plan that holds",f:"What is the smallest budget and savings cushion that still works when you are tired and distracted?",
+ items:[
+ ["book","Get Good with Money, Tiffany Aliche, second half (about 3 h)"],
+ ["video","Balancing a Budget (3 min). Watch for a budget that only looks balanced because savings cover the gap.","https://www.khanacademy.org/economics-finance-domain/financial-literacy-v1/xb83eef23d3e692f5:budgeting-and-saving/xb83eef23d3e692f5:budgeting/v/balancing-a-budget-fin-lit"],
+ ["article","CFPB: An Essential Guide to Building an Emergency Fund (about 10 min)","https://www.consumerfinance.gov/an-essential-guide-to-building-an-emergency-fund/"],
+ ["action","Build a one-page budget from your week 1 numbers, and pick a starter emergency amount you can reach in 8 weeks (about 1 h)"],
+ ["quiz","Week 2 quiz"],
+ ["essay","Unit 1 synthesis essay, about 600 words: my money map and the one leak I will close first"]],
+ q:["What did Aliche's approach ask of you that a plain budget would not?","What is the difference between a budget that is balanced and one that is sustainable?","What is an emergency, and what is just a bad week?"]},
+{n:3,t:"Why it slips",f:"What do you believe about money, and where did you learn it?",
+ items:[
+ ["book","The Psychology of Money, Morgan Housel (about 4 h)"],
+ ["action","Write your earliest money memories and what they taught you (about 30 min)"],
+ ["quiz","Week 3 quiz"],
+ ["essay","Essay, about 300 words: the money habit I would keep, and the one I would retire"]],
+ q:["Which of Housel's stories describes a pattern of yours?","Where do you spend to feel something rather than to get something?","What would enough mean for you in concrete terms?"]},
+{n:4,t:"Make it automatic",f:"What would it take for saving to happen before you have the chance to spend?",
+ items:[
+ ["book","I Will Teach You to Be Rich, Ramit Sethi, first half (about 3 h)"],
+ ["action","List your accounts, open a separate savings account if you do not have one, and set an automatic transfer for payday. Choose an amount you will not miss. (about 1 h)"],
+ ["quiz","Week 4 quiz"],
+ ["essay","Essay, about 300 words: what I automated, and what I expect to go wrong"]],
+ q:["What does Sethi's system take off your willpower?","Where is his advice a sales pitch for something he sells?","What would make you switch the automation off, and how can you make that harder?"]},
+{n:5,t:"Credit and debt",f:"What do you owe, what does it cost, and what are your options?",
+ items:[
+ ["book","I Will Teach You to Be Rich, Ramit Sethi, second half (about 3 h)"],
+ ["article","CFPB: What Is the Difference Between a Credit Report and a Credit Score? (about 5 min)","https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-credit-report-and-a-credit-score-en-2069/"],
+ ["article","CFPB: How Do I Get and Keep a Good Credit Score? (about 5 min)","https://www.consumerfinance.gov/ask-cfpb/how-do-i-get-and-keep-a-good-credit-score-en-318/"],
+ ["article","CFPB: What Is the Difference Between a Loan Interest Rate and the APR? (about 5 min)","https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/"],
+ ["article","CFPB: What Do I Need to Know About Consolidating My Credit Card Debt? (about 5 min)","https://www.consumerfinance.gov/ask-cfpb/what-do-i-need-to-know-if-im-thinking-about-consolidating-my-credit-card-debt-en-1861/"],
+ ["article","CFPB: What Is the Difference Between Credit Counseling and Debt Settlement? (about 5 min)","https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-credit-counseling-and-debt-settlement-debt-consolidation-or-credit-repair-en-1449/"],
+ ["action","List every debt with balance, interest rate, minimum payment, and due date. Pull your free credit reports from annualcreditreport.com and look for anything you do not recognize. (about 1 h)"],
+ ["quiz","Week 5 quiz"],
+ ["essay","Unit 2 synthesis essay, about 600 words: my system for money, from habit to automation to debt"]],
+ q:["What does your credit report say about you that you did not expect?","Why can consolidation fail if the budget does not change?","Which debt-help option protects you, and which could cost you more?"]},
+{n:6,t:"How money grows",f:"What does time do to money, for you and against you?",
+ items:[
+ ["book","The Simple Path to Wealth, J. L. Collins, first half (about 3 h)"],
+ ["video","Khan Academy: Compound interest introduction (Finance and Capital Markets, Unit 1)",K],
+ ["video","Khan Academy: The rule of 72 for compound interest (Unit 1)",K],
+ ["article","Investor.gov: What Is Compound Interest? (about 5 min)","https://www.investor.gov/additional-resources/information/youth/teachers-classroom-resources/what-compound-interest"],
+ ["article","Investor.gov: Introduction to Investing (about 15 min)","https://www.investor.gov/introduction-investing"],
+ ["action","Write a plain-language explanation of compound interest, with one example using your own numbers (about 30 min)"],
+ ["quiz","Week 6 quiz"],
+ ["essay","Essay, about 300 words: what compound interest means for my debts and my savings"]],
+ q:["Where is compound interest working for you right now, and where against you?","What does Collins ask you to believe about the stock market, and what would change his mind?","How is saving different from investing?"]},
+{n:7,t:"What you own and what it costs",f:"What does it mean to spread money around, and how do small fees add up?",
+ items:[
+ ["book","The Simple Path to Wealth, J. L. Collins, second half (about 3 h)"],
+ ["video","Khan Academy: Exchange traded funds (ETFs) (Unit 7: Investment vehicles, insurance, and retirement)",K],
+ ["article","Investor.gov: Asset Allocation and Diversification (about 10 min)","https://www.investor.gov/introduction-investing/getting-started/asset-allocation"],
+ ["article","Investor.gov: Understanding Fees (about 10 min)","https://www.investor.gov/introduction-investing/getting-started/understanding-fees"],
+ ["action","Write a plain-language explanation of diversification and of fees (about 30 min)"],
+ ["quiz","Week 7 quiz"],
+ ["essay","Unit 3 synthesis essay, about 600 words: how I would explain investing to a friend, and where Collins and the SEC agree or differ"]],
+ q:["Why does the SEC's page on fees matter more than any single investment choice?","Where does Collins's confidence outrun what these sources can prove?","What would you need to know before you put money in?"]},
+{n:8,t:"Retirement accounts and your plan",f:"What are the main accounts for long-term money, and what is my plan for the next 12 months?",
+ items:[
+ ["video","Khan Academy: Traditional IRAs (Unit 7)",K],
+ ["video","Khan Academy: Roth IRAs (Unit 7)",K],
+ ["video","Khan Academy: 401(k)s (Unit 7). Learn the concepts, then confirm current rules and limits on IRS.gov before acting.",K],
+ ["action","Find out whether your employer offers a 401(k) and whether there is a match (about 30 min)"],
+ ["quiz","Week 8 quiz"],
+ ["essay","Final project, 800 to 1,000 words: My 12-Month Money Plan. Cover where my money goes, my budget, what I automate, my emergency fund, my debt order, what I will learn next, and the book I will read next."]],
+ q:["What is the difference between the three account types, in your own words?","What is the one habit from this course you will keep even if you drop all the others?","What do you still not understand?"]}
+];
+const SHELF=[
+"Your Money or Your Life, Vicki Robin and Joe Dominguez. Ties money to how you spend your time.",
+"Finance for the People, Paco de Leon. Practical exercises plus your beliefs about money.",
+"Broke Millennial, Erin Lowry. A friendly beginner entry point.",
+"The Index Card, Helaine Olen and Harold Pollack. Ten simple rules.",
+"The Little Book of Common Sense Investing, John C. Bogle. The case for low-cost index funds, from Vanguard's founder.",
+"The Dumb Things Smart People Do with Their Money, Jill Schlesinger. Costly mistakes across retirement, insurance, real estate and more."];
+
+const KEY="money-basics-register-v1";
+let S={c:{},quiz:{},essay:{},notes:{},open:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const start=new Date(2026,10,9);
+const fmt=d=>d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
+const wk=n=>{const a=new Date(start);a.setDate(a.getDate()+7*(n-1));const b=new Date(a);b.setDate(b.getDate()+6);return fmt(a)+" to "+fmt(b)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const unitOf=n=>UNITS.findIndex(u=>u.ids.includes(n));
+const counts=n=>{const w=W[n-1];return [w.items.filter((_,i)=>S.c[`w${n}i${i}`]).length,w.items.length]};
+const KIND={book:"Book",video:"Video",article:"Article",action:"Do this",quiz:"Quiz",essay:"Essay"};
+const TOTAL=W.reduce((a,w)=>a+w.items.length,0);
+const nowWeek=()=>{const n=Math.floor((new Date()-start)/(7*864e5))+1;return n>=1&&n<=8?n:0};
+const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+
+function itemHTML(id,it,optional){
+  const label=it[2]?`<a href="${it[2]}" target="_blank" rel="noopener">${esc(it[1])}</a>`:esc(it[1]);
+  return `<div class="item${S.c[id]?" on":""}"><input type="checkbox" id="${id}" data-id="${id}"${S.c[id]?" checked":""}><label for="${id}"><span class="k ${it[0]}">${KIND[it[0]]}${optional?", optional":""}</span>${label}</label></div>`;
+}
+
+function render(){
+  let h="";
+  UNITS.forEach((u,ui)=>{
+    h+=`<div class="unit"><h2>${esc(u.name)}</h2><span>${u.weeks}</span></div>`;
+    u.ids.forEach(n=>{
+      const w=W[n-1];
+      h+=`<article class="week u${ui}" id="w${n}" data-n="${n}">
+      <button class="wh" type="button" aria-expanded="false" aria-controls="b${n}">
+        <span class="ring"><svg viewBox="0 0 56 56"><circle class="tr" cx="28" cy="28" r="25"/><circle class="pg" cx="28" cy="28" r="25"/></svg><b>${n}</b></span>
+        <span><span class="wt">${esc(w.t)}</span><span class="wd"><span>${wk(n)}</span><span class="badge"></span></span></span>
+        <span class="cnt"></span>${CHEV}
+      </button>
+      <div class="wb" id="b${n}"><div class="inner"><div class="pad">
+        <p class="focus">${esc(w.f)}</p>
+        ${w.items.map((it,i)=>itemHTML(`w${n}i${i}`,it)).join("")}
+        <div class="row2">
+          <label>Quiz score (%)<input type="number" min="0" max="100" data-quiz="${n}" value="${S.quiz[n]??""}"></label>
+          <label>Essay<select data-essay="${n}">${["Not started","Submitted","Revised"].map(o=>`<option${(S.essay[n]||"Not started")===o?" selected":""}>${o}</option>`).join("")}</select></label>
+        </div>
+        <label class="nl" for="nt${n}">After each resource: what did I learn, how does it apply to me, what is one action I can take?</label>
+        <textarea id="nt${n}" data-note="${n}">${esc(S.notes[n]||"")}</textarea>
+        <h3 class="qh">Questions to think about</h3>
+        <ul class="qs">${w.q.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      </div></div></div></article>`;
+    });
+  });
+  h+=`<div class="unit"><h2>Reading shelf</h2><span>After week 8, optional</span></div>
+  <article class="week shelf u0" id="shelf"><button class="wh" type="button" aria-expanded="false" aria-controls="bs" style="grid-template-columns:1fr 28px"><span><span class="wt">Six books to choose from next</span><span class="wd">Not counted toward finishing</span></span>${CHEV}</button>
+  <div class="wb" id="bs"><div class="inner"><div class="pad">${SHELF.map((s,i)=>itemHTML("s"+i,["book",s],true)).join("")}</div></div></div></article>`;
+  document.getElementById("app").innerHTML=h;
+  let first=true;
+  document.querySelectorAll(".week").forEach(el=>{
+    const n=+el.dataset.n;
+    let open=S.open[el.id];
+    /* every week starts closed */
+    setOpen(el,!!open,false);
+  });
+}
+function firstUndone(){for(const w of W){const [d,t]=counts(w.n);if(d<t)return w.n}return 0}
+function setOpen(el,open,persist=true){
+  el.classList.toggle("open",open);
+  el.querySelector(".wh").setAttribute("aria-expanded",open);
+  const inner=el.querySelector(".inner");
+  if(open)inner.removeAttribute("inert");else inner.setAttribute("inert","");
+  if(persist){S.open[el.id]=open;save()}
+}
+
+/* growth curve */
+const CW=540,CH=300,L=44,R=18,CT=18,B=40;
+const X=n=>L+n*(CW-L-R)/8, Y=v=>CT+(1-v)*(CH-CT-B);
+function path(pts){
+  let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  const cl=v=>Math.min(Math.max(v,Y(1)),Y(0));
+  for(let i=1;i<pts.length;i++){
+    const p0=pts[Math.max(i-2,0)],p1=pts[i-1],p2=pts[i],p3=pts[Math.min(i+1,pts.length-1)];
+    const c1=[p1[0]+(p2[0]-p0[0])/6,cl(p1[1]+(p2[1]-p0[1])/6)],c2=[p2[0]-(p3[0]-p1[0])/6,cl(p2[1]-(p3[1]-p1[1])/6)];
+    d+=` C${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}
+  return d;
+}
+let firstChart=true;
+function chart(){
+  let plan=0,act=0;const P=[[X(0),Y(0)]],A=[[X(0),Y(0)]];
+  W.forEach(w=>{plan+=w.items.length;act+=counts(w.n)[0];P.push([X(w.n),Y(plan/TOTAL)]);A.push([X(w.n),Y(act/TOTAL)])});
+  const pa=path(P),aa=path(A);
+  let g="";
+  [0,.25,.5,.75,1].forEach(v=>{g+=`<line x1="${L}" x2="${CW-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e4ebe6" stroke-width="1"/><text x="${L-10}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="#6b7a73">${v*100}%</text>`});
+  for(let n=1;n<=8;n++)g+=`<text x="${X(n)}" y="${CH-14}" text-anchor="middle" font-size="12" fill="#6b7a73">${n}</text>`;
+  g+=`<text x="${(L+CW-R)/2}" y="${CH}" text-anchor="middle" font-size="11.5" fill="#8a988f">Week</text>`;
+  const nw=nowWeek();
+  if(nw){const x=(X(nw-1)+X(nw))/2;g+=`<rect x="${X(nw-1)}" y="${CT}" width="${X(nw)-X(nw-1)}" height="${CH-CT-B}" fill="#e3a626" opacity=".12" rx="6"/>`}
+  const dots=A.slice(1).map((p,i)=>p[1]<A[i][1]-0.5?`<circle cx="${p[0]}" cy="${p[1]}" r="${i+1===nw?5:3.5}" fill="#fff" stroke="#0c8a5e" stroke-width="2.5"/>`:"").join("");
+  const svg=document.getElementById("chart");
+  svg.innerHTML=`<defs><linearGradient id="fillg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c8a5e" stop-opacity=".28"/><stop offset="1" stop-color="#0c8a5e" stop-opacity="0"/></linearGradient></defs>${g}
+  <path d="${pa}" fill="none" stroke="#9aa9a1" stroke-width="2" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <path d="${aa} L${X(8)},${Y(0)} L${X(0)},${Y(0)} Z" fill="url(#fillg)" class="${firstChart?"fadein":""}"/>
+  <path id="actual" d="${aa}" fill="none" stroke="#0c8a5e" stroke-width="3.5" stroke-linecap="round"/>
+  <g class="${firstChart?"fadein":""}">${dots}</g>`;
+  if(firstChart){const p=document.getElementById("actual");try{const len=Math.ceil(p.getTotalLength())+2;p.style.setProperty("--len",len);p.classList.add("draw")}catch(e){}firstChart=false}
+}
+
+function update(){
+  let done=0,cleared=0;
+  W.forEach(w=>{
+    const [d,t]=counts(w.n);done+=d;if(d===t)cleared++;
+    const el=document.getElementById("w"+w.n);
+    el.classList.toggle("done",d===t);
+    el.classList.toggle("now",nowWeek()===w.n);
+    el.querySelector(".pg").style.strokeDashoffset=157.08*(1-d/t);
+    el.querySelector(".cnt").textContent=d===t?"Cleared":d+" of "+t;
+    el.querySelector(".ring b").innerHTML=d===t?'<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':w.n;
+    el.querySelector(".badge").innerHTML=nowWeek()===w.n?'<span class="pill solid">This week</span>':"";
+  });
+  document.getElementById("done").textContent=done;
+  document.getElementById("total").textContent=TOTAL;
+  document.getElementById("weeks").textContent=cleared;
+  const nw=nowWeek(),today=new Date();
+  document.getElementById("when").textContent=today<start?"Eight weeks, Nov 9 to Jan 3. Starts Monday.":nw?"It is week "+nw+" of 8.":"The course dates have passed. Finish what is left at your own pace.";
+  chart();
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".wh");
+  if(b){const a=b.closest(".week");setOpen(a,!a.classList.contains("open"))}
+});
+document.addEventListener("change",e=>{
+  const t=e.target;
+  if(t.dataset.id){S.c[t.dataset.id]=t.checked;t.closest(".item").classList.toggle("on",t.checked);save();update()}
+  else if(t.dataset.quiz){S.quiz[t.dataset.quiz]=t.value;save()}
+  else if(t.dataset.essay){S.essay[t.dataset.essay]=t.value;save()}
+});
+document.addEventListener("input",e=>{if(e.target.dataset.note){S.notes[e.target.dataset.note]=e.target.value;save()}});
+document.getElementById("reset").onclick=()=>{if(confirm("Clear every checkbox, score and note? This cannot be undone.")){S={c:{},quiz:{},essay:{},notes:{},open:{}};save();render();update()}};
+render();update();
+</script>
+
+</body></html>

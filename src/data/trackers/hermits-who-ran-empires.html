@@ -1,0 +1,310 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hermits Who Ran Empires</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Karla:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #f2f1ee; --panel: #fbfaf8; --ink: #2e3138; --dim: #676b73; --line: #e2e0da;
+  --u1: #d5dde6; --u1f: #aebccc; --u2: #e6ddd0; --u2f: #cdb99f; --u3: #dfdbe5; --u3f: #bdb3c9;
+  --done: #5d7f6a;
+  --disp: 'Cormorant Garamond', Georgia, serif; --serif: 'Source Serif 4', Georgia, serif; --sans: 'Karla', 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 18.5px; line-height: 1.7; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid #4a6da8; outline-offset: 2px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding: 50px 28px 80px; }
+
+/* header */
+header { text-align: center; max-width: 820px; margin: 0 auto; }
+h1 { font-family: var(--disp); font-weight: 600; font-size: clamp(44px, 7.4vw, 88px); line-height: .98; letter-spacing: -0.01em; margin: 0 0 18px; }
+.q { font-style: italic; font-size: 20.5px; line-height: 1.55; margin: 0 auto; max-width: 40em; }
+.tally { font-family: var(--sans); font-size: 15px; color: var(--dim); margin: 18px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 26px; }
+.tally b { color: var(--ink); font-weight: 600; }
+.savenote { margin: 14px auto 0; max-width: 560px; padding: 10px 14px; background: #f3ead2; color: #4a3d1c; border-radius: 8px; font-family: var(--sans); font-size: 15px; }
+
+/* the gallery of niches */
+.gallery { margin-top: 46px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+.wing { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 26px; align-items: end; }
+.wing .wl p { font-family: var(--sans); font-size: 14.5px; color: var(--dim); line-height: 1.5; margin: 0; }
+.wing h2 { font-family: var(--disp); font-weight: 700; font-style: italic; font-size: 27px; line-height: 1.1; margin: 0 0 8px; }
+.niches { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.niche { all: unset; box-sizing: border-box; cursor: pointer; position: relative; overflow: hidden; height: 220px; border-radius: 999px 999px 8px 8px; background: var(--c); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 12px 18px; text-align: center; transition: transform .25s ease; }
+.niche::before { content: ""; position: absolute; left: 7px; right: 7px; top: 7px; bottom: 7px; border-radius: 999px 999px 4px 4px; border: 1px solid rgba(255,255,255,.65); pointer-events: none; }
+.niche .rise { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: var(--f); transition: height .6s ease; }
+.niche .tx { position: relative; }
+.niche .no { display: block; font-family: var(--sans); font-size: 12.5px; color: var(--dim); }
+.niche .nm { display: block; font-family: var(--disp); font-weight: 700; font-size: 24px; line-height: 1.05; margin-top: 3px; overflow-wrap: anywhere; }
+.niche .by { display: block; font-family: var(--disp); font-style: italic; font-size: 16px; line-height: 1.2; margin-top: 4px; color: var(--dim); }
+.niche .st { display: block; font-family: var(--sans); font-size: 11.5px; color: var(--dim); margin-top: 5px; }
+.niche.done .st { color: var(--done); font-weight: 600; }
+.niche:hover { transform: translateY(-3px); }
+.niche.sel { box-shadow: 0 0 0 2px var(--ink); }
+.niche:focus-visible { outline: 2px solid #4a6da8; outline-offset: 3px; }
+
+/* closed state */
+.rest { margin-top: 34px; text-align: center; font-family: var(--sans); font-size: 15.5px; color: var(--dim); }
+
+/* the audience: hermit and throne */
+.aud { margin-top: 34px; background: var(--panel); border-radius: 22px; padding: 34px 38px 36px; box-shadow: 0 1px 0 var(--line); }
+.aud-top { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; align-items: center; font-family: var(--sans); font-size: 15px; color: var(--dim); }
+.aud-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.aud-nav button { font-family: var(--sans); font-size: 15px; font-weight: 500; background: transparent; color: var(--ink); border: 1px solid #d3d1ca; border-radius: 999px; padding: 7px 15px; cursor: pointer; min-height: 40px; }
+.aud-nav button[disabled] { opacity: .35; cursor: default; }
+.aud h2 { font-family: var(--disp); font-weight: 600; font-size: clamp(34px, 5vw, 54px); line-height: 1.04; margin: 14px 0 10px; }
+.aud .focus { font-style: italic; font-size: 20px; line-height: 1.55; margin: 0 0 14px; max-width: 42em; }
+.prog { font-family: var(--sans); font-size: 14.5px; color: var(--dim); margin: 0 0 26px; }
+.prog i { display: block; height: 6px; max-width: 340px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+.prog i s { display: block; height: 100%; background: var(--f); text-decoration: none; }
+.split { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 0; border-top: 1px solid var(--line); }
+.side { padding: 24px 30px 10px 0; }
+.side + .side { padding: 24px 0 10px 30px; border-left: 1px solid var(--line); }
+.side .lab { font-family: var(--sans); font-size: 14px; color: var(--dim); margin: 0; }
+.side .who { font-family: var(--disp); font-weight: 700; font-size: 30px; line-height: 1.1; margin: 2px 0 6px; }
+.side .meta { font-family: var(--sans); font-size: 14.5px; color: var(--dim); margin: 0 0 6px; }
+.power { display: inline-block; font-family: var(--sans); font-size: 13.5px; background: var(--c); border-radius: 999px; padding: 3px 12px; margin: 4px 0 6px; }
+.side h3 { font-family: var(--disp); font-weight: 700; font-size: 24px; margin: 22px 0 6px; }
+.side h3 small { font-family: var(--sans); font-size: 13.5px; color: var(--dim); font-weight: 400; margin-left: 6px; }
+.side p, .side ol { margin: 0 0 10px; }
+.side ol { padding-left: 22px; }
+.practice { background: var(--c); border-radius: 14px; padding: 14px 18px; }
+.it { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.bw { position: relative; display: inline-block; }
+.bw input { position: absolute; opacity: 0; width: 26px; height: 26px; margin: 0; }
+.bx { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid #9a9a96; border-radius: 7px; background: #fff; margin-top: 3px; }
+.bw input:checked + .bx { background: var(--done); border-color: var(--done); }
+.bw input:checked + .bx::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.4px 2.4px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.bw input:focus-visible + .bx { outline: 2px solid #4a6da8; outline-offset: 2px; }
+.it .k { font-family: var(--sans); font-size: 12.5px; color: var(--dim); display: block; }
+.it .t { display: block; font-size: 18px; line-height: 1.32; font-weight: 600; }
+.it.main .t { font-family: var(--disp); font-size: 25px; font-weight: 700; line-height: 1.15; }
+.it .t a { text-decoration-color: #c8c5bc; text-underline-offset: 4px; }
+.it .t a:hover { text-decoration-color: var(--ink); }
+.it .m { display: block; font-family: var(--sans); font-size: 14px; color: var(--dim); margin-top: 3px; line-height: 1.45; }
+.it .nn { display: block; font-size: 16px; font-style: italic; color: var(--dim); margin-top: 4px; line-height: 1.5; }
+.opt { font-family: var(--sans); font-size: 11.5px; color: var(--dim); border: 1px solid #d3d1ca; border-radius: 999px; padding: 1px 8px; margin-left: 8px; vertical-align: 2px; font-weight: 400; }
+.it input:checked ~ .tx .t { color: var(--dim); }
+.sub2 { font-family: var(--sans); font-size: 14px; color: var(--dim); }
+.record { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 20px; }
+.record h3 { font-family: var(--disp); font-weight: 700; font-size: 24px; margin: 0 0 10px; }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
+.fields label { font-family: var(--sans); font-size: 14px; color: var(--dim); display: block; }
+.fields input, .fields select, .fields textarea { display: block; width: 100%; margin-top: 4px; font-family: var(--serif); font-size: 17.5px; color: var(--ink); background: #fff; border: 1px solid #d6d4cd; border-radius: 10px; padding: 8px 11px; }
+.fields .wide { grid-column: 1 / -1; }
+.fields textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+.more { margin-top: 50px; }
+.fold { border-top: 1px solid #dcdad4; }
+.fold:last-child { border-bottom: 1px solid #dcdad4; }
+.fold summary { cursor: pointer; padding: 15px 0; font-family: var(--disp); font-weight: 700; font-size: 23px; }
+.fold > :not(summary) { margin: 0 0 18px; max-width: 44em; }
+.fold li { margin-bottom: 8px; }
+
+@media (max-width: 980px) {
+  .wing { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .niche { height: 200px; }
+}
+@media (max-width: 760px) {
+  body { font-size: 17.5px; }
+  .wrap { padding: 30px 16px 60px; }
+  .niches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .niche { height: 170px; padding: 0 8px 14px; }
+  .niche .nm { font-size: 21px; }
+  .niche .by { font-size: 14.5px; }
+  .niche .st { font-size: 10.5px; }
+  .aud { padding: 22px 16px 24px; border-radius: 16px; }
+  .split { grid-template-columns: minmax(0, 1fr); }
+  .side, .side + .side { padding: 18px 0 6px; border-left: 0; }
+  .side + .side { border-top: 1px solid var(--line); }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .niche, .niche .rise { transition: none; } }
+</style>
+
+<main class="wrap">
+  <header>
+    <h1>Hermits Who Ran Empires</h1>
+    <p class="q" id="question"></p>
+    <div class="tally" id="tally"></div>
+    <p class="savenote" id="savenote" hidden></p>
+  </header>
+  <section class="gallery" id="gallery" aria-label="Twelve figures, one per week"></section>
+  <section id="stage" aria-live="polite"></section>
+  <div class="more" id="more"></div>
+</main>
+
+<script id="data" type="application/json">{"title": "Hermits Who Ran Empires", "question": "How did holy men, hermits and quiet advisors with no office steer emperors and kings, and where did their power come from: detachment, prophecy, healing, secrecy, or simply standing outside the game?", "outcomes": ["Tell the stories of twelve figures who shaped rulers from outside the court, from Bodhidharma and Phagpa to Bernard of Clairvaux, John Dee, Father Joseph and Rasputin.", "Name the sources of their power (holiness, prophecy, healing, learning, secrecy, distance) and say which mattered most in each case.", "Compare the 'priest and patron' bargain across Buddhist, Christian, Islamic and Hindu worlds.", "Separate legend from record, especially for figures like Bodhidharma, Merlin, Samarth Ramdas and Rasputin, whose stories grew after them.", "Argue what a ruler gets from an advisor who wants nothing, and what it costs."], "units": [{"id": 1, "name": "Sages of the East", "blurb": "The solitary tradition, Bodhidharma, a Tibetan lama and the Mongol Khan, a pilgrim monk and the Tang emperor, and a Zen monk beside the shogun's court."}, {"id": 2, "name": "Holy men of Christendom and Islam", "blurb": "Merlin the wild prophet, a saint on a pillar, the abbot who made popes, and Sufi shaykhs behind the Mughal throne."}, {"id": 3, "name": "Advisors of the early modern world", "blurb": "A wandering saint and Shivaji, Elizabeth's conjurer, Richelieu's barefoot friar, and the healer at the Romanov court."}], "weeks": [{"n": 1, "unit": 1, "short": "Bodhidharma", "hermit": "Bodhidharma and the solitaries", "ruler": "Emperor Wu of Liang", "place": "South China, about AD 520", "power": "Detachment", "title": "Why the one who walks away gains authority", "focus": "Why does stepping out of society give hermits a moral authority kings cannot buy, and what happened when Bodhidharma met Emperor Wu?", "practice": "Spend one hour alone with no phone, book or task. Afterwards, write down one thing you now see more clearly about a decision in your life.", "items": [{"id": "w1-b", "kind": "book", "title": "A Pelican in the Wilderness: Hermits, Solitaries and Recluses", "by": "Isabel Colegate", "meta": "Counterpoint, 2002, about 284 pp", "url": "https://www.goodreads.com/en/book/show/437480.A_Pelican_in_the_Wilderness", "hrs": 6.0, "note": "A literary tour of hermits across history and why stepping outside society gives them authority. Confirmed via Open Library (2002).", "optional": false}, {"id": "w1-v1", "kind": "video", "title": "Bodhidharma: The Legend Behind Zen and Kung Fu", "by": "Buddha's Wisdom", "meta": "21:20", "url": "https://www.youtube.com/watch?v=QX7t8PvUELo", "hrs": 0.36, "note": "Includes the famous meeting with Emperor Wu. A popular channel; the meeting is legend as much as record.", "optional": false}, {"id": "w1-v2", "kind": "video", "title": "A Monk: Bodhidharma (documentary)", "by": "Doordarshan National", "meta": "1:02:24", "url": "https://www.youtube.com/watch?v=ThWUwlRXa60", "hrs": 1.04, "note": "India's national broadcaster on Bodhidharma's Indian roots. Long, so optional.", "optional": true}, {"id": "w1-a1", "kind": "article", "title": "The Counter-Conduct of Medieval Hermits", "by": "Christopher Roman", "meta": "ResearchGate (Kent State University)", "url": "https://www.researchgate.net/publication/309405216_The_Counter-Conduct_of_Medieval_Hermits", "hrs": 0.8, "note": "How hermits resisted the powers of their day by withdrawing. Scholarly. The site blocks automated checks.", "optional": true}, {"id": "w1-q", "kind": "quiz", "title": "Quiz for week 1", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 1' to Claude. Record your score in Your record."}, {"id": "w1-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Colegate say draws people into solitude, and what does it give them?", "What did Bodhidharma refuse to give Emperor Wu, and why did that make him more powerful?", "Can someone influence a ruler more by refusing than by serving?"], "essay": {"words": 800, "main": "Argue why withdrawing from the world can give a person authority over those who stay in it, using Colegate and the Bodhidharma story.", "alt": ["Craft: write the meeting between Bodhidharma and Emperor Wu as a short scene.", "Personal myth: when has stepping back given you more influence than pushing forward?"]}, "hrs": 8.2}, {"n": 2, "unit": 1, "short": "Phagpa", "hermit": "Chogyal Phagpa", "ruler": "Kublai Khan", "place": "Tibet and the Mongol court, 1250s to 1280", "power": "Spiritual patronage", "title": "The lama and the Khan", "focus": "How did a young Tibetan monk become spiritual teacher to Kublai Khan, and what was the 'priest and patron' bargain they struck?", "practice": "Write down a relationship in your life where one person gives protection or money and the other gives guidance. Who really holds the power?", "items": [{"id": "w2-b", "kind": "book", "title": "Advice to Kublai Khan: Letters by the Tibetan Monk Chogyal Phagpa to Kublai Khan and His Court", "by": "Chogyal Phagpa, translated by Christopher Wilkinson", "meta": "CreateSpace, 2015, about 246 pp", "url": "https://www.goodreads.com/book/show/25673325-advice-to-kublai-khan", "hrs": 5.5, "note": "Primary-source letters from the lama to the emperor. Self-published translation. Confirmed via Open Library (2015).", "optional": false}, {"id": "w2-v1", "kind": "video", "title": "Tibet Under the Mongol Empire: Tibetan Buddhism and the Yuan Dynasty", "by": "Armchair Academics", "meta": "24:36", "url": "https://www.youtube.com/watch?v=WHOv-xIyNsw", "hrs": 0.41, "note": "How the priest-patron relationship worked. Replaces two videos on your list that were in Spanish or were about Japan. New, not on your list.", "optional": false}, {"id": "w2-a1", "kind": "article", "title": "A Reader's Guide to the Sakya Master Chogyal Phagpa", "by": "Shambhala Publications", "meta": "Shambhala blog, 2018", "url": "https://www.shambhala.com/blogs/buddhism-guides/a-readers-guide-to-the-sakya-master-chogyal-phakpa", "hrs": 0.3, "note": "A short guide to Phagpa's life and writings.", "optional": false}, {"id": "w2-q", "kind": "quiz", "title": "Quiz for week 2", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 2' to Claude. Record your score in Your record."}, {"id": "w2-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did Phagpa teach Kublai, and what did Kublai give in return?", "Who needed whom more in the priest-patron bargain?", "How do Phagpa's letters speak to a conqueror?"], "essay": {"words": 800, "main": "Argue who held the real power in the bond between Phagpa and Kublai Khan, using the letters.", "alt": ["Craft: write a short letter of advice to a modern leader in Phagpa's voice.", "Personal myth: who has been your teacher in exchange for something you gave?"]}, "hrs": 8.0}, {"n": 3, "unit": 1, "short": "Xuanzang", "hermit": "Xuanzang", "ruler": "Emperor Taizong of Tang", "place": "China and India, 629 to 664", "power": "Learning and refusal", "title": "The pilgrim monk the emperor could not hire", "focus": "Why did the Tang emperor try to make the pilgrim monk Xuanzang his minister, and what did Xuanzang's refusal win him?", "practice": "List three things you have said no to that made others respect you more, and one you said yes to that cost you freedom.", "items": [{"id": "w3-b", "kind": "book", "title": "The Silk Road Journey with Xuanzang", "by": "Sally Hovey Wriggins", "meta": "Westview Press, 2004 (first 1996), about 339 pp", "url": "https://www.goodreads.com/search?q=The+Silk+Road+Journey+with+Xuanzang+Wriggins", "hrs": 7.0, "note": "A readable account of the monk's journey to India and his return to the court of Taizong. Replaces Boesche's book on Kautilya, which is already in your Spies and Statecraft courses. Confirmed via Open Library.", "optional": false}, {"id": "w3-v1", "kind": "video", "title": "The Real Journey to the West: Historical Xuanzang's Journey to India (complete series)", "by": "Cool History Bros", "meta": "24:06", "url": "https://www.youtube.com/watch?v=jgiH57pUU58", "hrs": 0.4, "note": "The man behind the Monkey King legend. New, not on your list.", "optional": false}, {"id": "w3-q", "kind": "quiz", "title": "Quiz for week 3", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 3' to Claude. Record your score in Your record."}, {"id": "w3-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did Taizong want from Xuanzang?", "Why did Xuanzang turn down office, and what did he ask for instead?", "How did the monk's learning become a kind of power at court?"], "essay": {"words": 800, "main": "Argue what Xuanzang gained by refusing to serve the emperor, using Wriggins.", "alt": ["Craft: write Xuanzang's polite refusal to Taizong.", "Personal myth: what offer have you turned down to keep your freedom?"]}, "hrs": 9.2}, {"n": 4, "unit": 1, "short": "Takuan", "hermit": "Takuan Soho", "ruler": "Shogun Iemitsu and the sword master Yagyu Munenori", "place": "Edo Japan, 1630s", "power": "The unmoved mind", "title": "The Zen monk and the shogun's court", "focus": "How did a Zen monk who wanted nothing to do with court life become adviser to the shogun and teacher of his sword master?", "practice": "Try Takuan's practice for a day: when your mind sticks on one thing (an insult, a worry), notice it and let it move on. Write down how often it happened.", "items": [{"id": "w4-b", "kind": "book", "title": "The Unfettered Mind: Writings from a Zen Master to a Master Swordsman", "by": "Takuan Soho, translated by William Scott Wilson", "meta": "Kodansha International, 1986, about 102 to 123 pp", "url": "https://www.goodreads.com/search?q=The+Unfettered+Mind+Takuan+Soho", "hrs": 3.0, "note": "Takuan's letters to the shogun's sword master on the mind that does not stop. A short primary text. Replaces Vincent's A History of Solitude, which is about solitude in general rather than hermits who advised rulers. Confirmed via Open Library.", "optional": false}, {"id": "w4-v1", "kind": "video", "title": "Samurai as Patrons: Governance, Martial Arts, and Zen Buddhism in 17th-Century Japan", "by": "North Carolina Museum of Art", "meta": "1:33:40", "url": "https://www.youtube.com/watch?v=ArGW7ZOYipk", "hrs": 1.56, "note": "A museum lecture on how samurai rulers used Zen monks. From your list.", "optional": false}, {"id": "w4-a1", "kind": "article", "title": "Thomas Cleary's Translations of The Art of War, Strategy, and Martial Arts: A Reader's Guide", "by": "Shambhala Publications", "meta": "Shambhala blog", "url": "https://www.shambhala.com/blogs/wisdom-spiritual-paths/thomas-cleary-translations-art-of-war-martial-arts", "hrs": 0.3, "note": "Where Zen meets strategy in translation.", "optional": true}, {"id": "w4-q", "kind": "quiz", "title": "Quiz for week 4", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 4' to Claude. Record your score in Your record."}, {"id": "w4-s", "kind": "essay", "title": "Unit essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Unit essay. Using weeks 1 to 4, compare how Bodhidharma, Phagpa, Xuanzang and Takuan each gained a ruler's ear, and what each refused to give."}, "guiding": ["What does Takuan mean by a mind that does not stop?", "Why would a shogun want advice from a monk who disliked the court?", "What do this unit's four figures have in common?"], "essay": {"words": 800, "main": "Argue why Zen monks became trusted advisors to warrior rulers, using Takuan and the lecture.", "alt": ["Craft: write a letter from Takuan to a modern athlete or soldier.", "Personal myth: when has a calm mind won you something a clever one could not?"]}, "hrs": 6.9}, {"n": 5, "unit": 2, "short": "Merlin", "hermit": "Myrddin, the wild prophet", "ruler": "The kings of the old North and Arthur of legend", "place": "Northern Britain, 6th century", "power": "Prophecy", "title": "Merlin and the wild-man prophet", "focus": "Was there a real Merlin behind the wizard-advisor to kings, and why did the madman-prophet become the model of the royal sage?", "practice": "Write a short prophecy in the old style for something in your own life, then note what makes prophecy persuasive.", "items": [{"id": "w5-b", "kind": "book", "title": "The Quest for Merlin", "by": "Nikolai Tolstoy", "meta": "Hamish Hamilton / Little, Brown, 1985, about 322 pp", "url": "https://www.goodreads.com/en/book/show/257108.The_Quest_for_Merlin", "hrs": 7.0, "note": "Investigates the 6th-century wild prophet behind the legend. Tolstoy's reconstruction is argued, not proved. Confirmed via Open Library (1985).", "optional": false}, {"id": "w5-v1", "kind": "video", "title": "The REAL Story of Merlin the Wizard", "by": "Mister Truett", "meta": "5:30", "url": "https://www.youtube.com/watch?v=zZqSwgUCBDQ", "hrs": 0.09, "note": "A short explainer from a small channel (2026).", "optional": false}, {"id": "w5-a1", "kind": "article", "title": "The Historical Origins of Merlin the Wizard", "by": "Explore the Archive", "meta": "Explore the Archive, 2021", "url": "https://explorethearchive.com/merlin-the-wizard", "hrs": 0.3, "note": "A readable overview of the sources.", "optional": false}, {"id": "w5-q", "kind": "quiz", "title": "Quiz for week 5", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 5' to Claude. Record your score in Your record."}, {"id": "w5-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What evidence does Tolstoy use for a real Merlin?", "Why did madness and the forest make Myrddin a prophet?", "How did the wild prophet become a court wizard in later legend?"], "essay": {"words": 800, "main": "Argue how much of Merlin is history and how much legend, using Tolstoy.", "alt": ["Craft: write Myrddin's lament from the forest.", "Personal myth: who in your life has been an outsider whose warnings came true?"]}, "hrs": 9.2}, {"n": 6, "unit": 2, "short": "Simeon", "hermit": "Simeon Stylites", "ruler": "Emperors Theodosius II and Leo I", "place": "Syria, 423 to 459", "power": "Ascetic charisma", "title": "The saint on the pillar", "focus": "How did a man who lived for decades on top of a column near Aleppo become an oracle consulted by emperors?", "practice": "Pick one small discipline (no complaining, no sugar, standing while you work) and keep it for three days. Note how others react.", "items": [{"id": "w6-b", "kind": "book", "title": "The Life of Saint Simeon Stylites", "by": "translated by Frederick Lent", "meta": "Evolution Publishing, 2008, about 143 to 172 pp", "url": "https://www.goodreads.com/book/show/7252779", "hrs": 3.5, "note": "A contemporary Syriac life of the pillar saint. A primary source. Confirmed via Open Library (2008).", "optional": false}, {"id": "w6-v1", "kind": "video", "title": "A Pillar of Grace (Chronicles of the Desert, Episode 16)", "by": "Trisagion Films", "meta": "14:43", "url": "https://www.youtube.com/watch?v=VF5sNMeKzw0", "hrs": 0.25, "note": "A short film on Simeon. Your list had no video for this week. New, not on your list.", "optional": false}, {"id": "w6-a1", "kind": "article", "title": "Stylites, the Byzantine Era's Most Extreme Hermits", "by": "Greek Reporter", "meta": "GreekReporter.com, 2026", "url": "https://greekreporter.com/2026/09/21/stylites-byzantine-hermits/", "hrs": 0.3, "note": "A short popular piece. The site blocks automated checks.", "optional": false}, {"id": "w6-a2", "kind": "article", "title": "Charisma of Ascetic Saints in the Hagiography of the 12th Century", "by": "Edina Bozoky", "meta": "Religions, 14(8), 2023", "url": "https://www.mdpi.com/2077-1444/14/8/1063", "hrs": 1.0, "note": "How ascetic saints gained public charisma. Open access; confirmed via Crossref.", "optional": false}, {"id": "w6-q", "kind": "quiz", "title": "Quiz for week 6", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 6' to Claude. Record your score in Your record."}, {"id": "w6-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Why did crowds and emperors climb to Simeon's pillar for advice?", "How did extreme hardship turn into authority?", "What did the emperors gain from being seen to consult him?"], "essay": {"words": 800, "main": "Argue how extreme asceticism became political power, using the Life of Simeon and Bozoky.", "alt": ["Craft: write an emperor's letter asking Simeon's advice.", "Personal myth: what hardship has earned you someone's respect?"]}, "hrs": 6.8}, {"n": 7, "unit": 2, "short": "Bernard", "hermit": "Bernard of Clairvaux", "ruler": "Popes and the kings of France", "place": "Burgundy and Europe, 1115 to 1153", "power": "Holiness and eloquence", "title": "The abbot who made popes", "focus": "How did a monk who never wanted to leave his abbey settle a papal schism, scold kings and launch the Second Crusade?", "practice": "Write a short, honest letter of criticism to someone powerful (you need not send it). Notice what gives a letter weight.", "items": [{"id": "w7-b", "kind": "book", "title": "Bernard of Clairvaux", "by": "G. R. Evans", "meta": "Oxford University Press, 2000, about 232 to 258 pp", "url": "https://www.goodreads.com/book/show/3725272-bernard-of-clairvaux", "hrs": 5.5, "note": "A concise portrait of the Cistercian who shaped popes and kings. Confirmed via Open Library.", "optional": false}, {"id": "w7-p1", "kind": "podcast", "title": "Bernard of Clairvaux: The Monk who Loved God and Preached the Crusades (Episode 128)", "by": "Church History 4 Chumps", "meta": "57:16", "url": "https://www.youtube.com/watch?v=sJNnCVJpWX4", "hrs": 0.95, "note": "A friendly podcast episode. New, not on your list.", "optional": false}, {"id": "w7-v1", "kind": "video", "title": "The History of Saint Bernard of Clairvaux", "by": "Sanctus", "meta": "1:13:13", "url": "https://www.youtube.com/watch?v=FZdq3bejm_8", "hrs": 1.22, "note": "A long devotional documentary. Optional.", "optional": true}, {"id": "w7-a1", "kind": "article", "title": "The Indirect Mission of the Church to Politics", "by": "Villanova Law Review", "meta": "Villanova Law Review, 52", "url": "https://digitalcommons.law.villanova.edu/cgi/viewcontent.cgi?article=1135&context=vlr", "hrs": 1.0, "note": "Discusses Bernard's political theology. Scholarly; the site blocks automated checks.", "optional": true}, {"id": "w7-q", "kind": "quiz", "title": "Quiz for week 7", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 7' to Claude. Record your score in Your record."}, {"id": "w7-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How did Bernard decide which pope was the true one, and why did Europe follow him?", "What did he say to kings that no courtier could?", "Was preaching the Second Crusade his greatest power or his greatest failure?"], "essay": {"words": 800, "main": "Argue where Bernard's power over popes and kings came from, using Evans.", "alt": ["Craft: write Bernard's rebuke to a king in his fiery style.", "Personal myth: whose honesty has changed your mind?"]}, "hrs": 8.2}, {"n": 8, "unit": 2, "short": "Sufi shaykhs", "hermit": "Sufi shaykhs, including Salim Chishti", "ruler": "Akbar and the Mughal and Timurid emperors", "place": "Iran, Central Asia and India, 1400s to 1600s", "power": "Sainthood and prophecy", "title": "Sufi saints and the sacred king", "focus": "How did Mughal and Timurid emperors borrow the holiness of Sufi saints, and how did a saint's blessing produce an heir for Akbar?", "practice": "Look up a Sufi shrine still visited today and write down what people go there to ask for.", "items": [{"id": "w8-b", "kind": "book", "title": "The Millennial Sovereign: Sacred Kingship and Sainthood in Islam", "by": "A. Azfar Moin", "meta": "Columbia University Press, 2012, about 343 pp", "url": "https://www.goodreads.com/book/show/14847392-the-millennial-sovereign", "hrs": 8.5, "note": "How emperors merged royal power with sainthood. More academic than the rest; the heaviest required read. Confirmed via Open Library.", "optional": false}, {"id": "w8-a1", "kind": "article", "title": "The Reflection of Sufi Influence on the Mughal Empire (1526-1857): A Spiritual and Cultural Analysis", "by": "Bilimname", "meta": "Bilimname (DergiPark), 2025", "url": "https://dergipark.org.tr/en/pub/bilimname/article/1582161", "hrs": 0.8, "note": "A recent survey article; open access.", "optional": false}, {"id": "w8-a2", "kind": "article", "title": "The Luminous Saint of Fatehpur Sikri: Hazrat Shaykh Salim Chishti and the Blessing of the Mughal Throne", "by": "Adnan Faizi", "meta": "New Age Islam, 2025", "url": "https://www.newageislam.com/islamic-personalities/adnan-faizi-new-age-islam/the-luminous-saint-fatehpur-sikri-hazrat-shaykh-salim-chishti-blessing-mughal-throne/d/137448", "hrs": 0.3, "note": "The saint whose blessing Akbar credited for his son.", "optional": false}, {"id": "w8-q", "kind": "quiz", "title": "Quiz for week 8", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 8' to Claude. Record your score in Your record."}, {"id": "w8-s", "kind": "essay", "title": "Unit essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Unit essay. Using weeks 5 to 8, compare how Merlin, Simeon, Bernard and the Sufi shaykhs each gave rulers something only a holy outsider could give."}, "guiding": ["What did it mean for a king to be called a saint?", "Why did Akbar walk barefoot to Salim Chishti?", "How is the Sufi-king bond like the lama-Khan bond in week 2?"], "essay": {"words": 800, "main": "Argue why Mughal emperors needed Sufi saints, using Moin and one article.", "alt": ["Craft: write Akbar's visit to Salim Chishti as a short scene.", "Personal myth: whose blessing have you wanted before a big step?"]}, "hrs": 11.9}, {"n": 9, "unit": 3, "short": "Samarth Ramdas", "hermit": "Samarth Ramdas", "ruler": "Chhatrapati Shivaji", "place": "Maharashtra, 1640s to 1680", "power": "Inspiration", "title": "The wandering saint and the warrior king", "focus": "What did the wandering poet-saint Samarth Ramdas give Shivaji's movement for self-rule, and how much of their famous bond is history and how much later legend?", "practice": "Read a few verses of Ramdas's Manache Shlok in English and pick one to live by for the week.", "items": [{"id": "w9-b", "kind": "book", "title": "Shivaji", "by": "H. V. Seshadri", "meta": "Bharata-Bharati, 1974 (a short book)", "url": "https://www.goodreads.com/en/book/show/19407576-shivaji", "hrs": 2.5, "note": "A short narrative of Shivaji including Ramdas's influence. Publisher and year from Open Library; page count not listed. A short and admiring account, so read the article critically.", "optional": false}, {"id": "w9-v1", "kind": "video", "title": "Samarth Ramdas, the guru of Emperor Shivaji", "by": "Grin", "meta": "2:03", "url": "https://www.youtube.com/watch?v=6z4iUiZNtUo", "hrs": 0.04, "note": "A very short explainer.", "optional": false}, {"id": "w9-a1", "kind": "article", "title": "The Spiritual Journey of Warrior Saint From Maharashtra: Samarth Ramdas", "by": "Indica Today", "meta": "Indica Today, 2023", "url": "https://www.indica.today/long-reads/the-spiritual-journey-of-warrior-saint-from-maharashtra-samarth-ramdas/", "hrs": 0.6, "note": "A long read on Ramdas's life and teaching.", "optional": false}, {"id": "w9-q", "kind": "quiz", "title": "Quiz for week 9", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 9' to Claude. Record your score in Your record."}, {"id": "w9-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did Ramdas teach about action and devotion together?", "What evidence is there that Ramdas actually guided Shivaji?", "Why would later writers want Shivaji to have a saint as his guru?"], "essay": {"words": 800, "main": "Argue how much Samarth Ramdas shaped Shivaji's rise, separating record from legend.", "alt": ["Craft: write the legend of Shivaji offering his kingdom at Ramdas's feet as a short scene.", "Personal myth: whose words gave you courage to start something?"]}, "hrs": 4.9}, {"n": 10, "unit": 3, "short": "John Dee", "hermit": "John Dee", "ruler": "Elizabeth I", "place": "Tudor England, 1558 to 1603", "power": "Learning, astrology and intelligence", "title": "The queen's conjurer", "focus": "How did a scholar who spoke with 'angels' choose Elizabeth's coronation date, advise on empire and serve as a kind of spy?", "practice": "Write down one decision where you looked for a sign or a good time to act. What did waiting for the right moment do for you?", "items": [{"id": "w10-b", "kind": "book", "title": "The Queen's Conjurer: The Science and Magic of Dr. John Dee, Adviser to Queen Elizabeth I", "by": "Benjamin Woolley", "meta": "Henry Holt, 2001, about 320 to 368 pp", "url": "https://www.goodreads.com/book/show/729729.The_Queen_s_Conjurer", "hrs": 7.5, "note": "A fast-paced biography. Confirmed via Open Library (2001).", "optional": false}, {"id": "w10-v1", "kind": "video", "title": "John Dee: Queen Elizabeth's Magician", "by": "fernsehturm (upload of a 2002 documentary)", "meta": "48:46", "url": "https://www.youtube.com/watch?v=wXyvtKZUL64", "hrs": 0.81, "note": "A television documentary uploaded by a viewer, not the broadcaster.", "optional": false}, {"id": "w10-a1", "kind": "article", "title": "The Young John Dee", "by": "Katie Birkwood", "meta": "History Today, 66(6), 2016", "url": "https://www.historytoday.com/archive/young-john-dee", "hrs": 0.4, "note": "Dee's early career. The site blocks automated checks.", "optional": false}, {"id": "w10-a2", "kind": "article", "title": "John Dee: Consultant to Queen Elizabeth I", "by": "National Security Agency", "meta": "NSA declassified cryptologic papers", "url": "https://www.nsa.gov/portals/75/documents/news-features/declassified-documents/tech-journals/john-dee.pdf", "hrs": 0.6, "note": "The NSA's own look at Dee as a cryptographer and intelligence man. The site blocks automated checks.", "optional": false}, {"id": "w10-q", "kind": "quiz", "title": "Quiz for week 10", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 10' to Claude. Record your score in Your record."}, {"id": "w10-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How did Dee's learning give him a place at court?", "Where did science end and magic begin for Dee and the queen?", "Why did Dee fall from favour after Elizabeth's death?"], "essay": {"words": 800, "main": "Argue whether Dee was a counsellor, a magician or a spy, using Woolley and the NSA paper.", "alt": ["Craft: write Dee's diary entry on the night he chose the coronation date.", "Personal myth: what strange belief have you kept beside a practical life?"]}, "hrs": 11.1}, {"n": 11, "unit": 3, "short": "Father Joseph", "hermit": "Father Joseph, the Grey Eminence", "ruler": "Cardinal Richelieu and Louis XIII", "place": "France, 1611 to 1638", "power": "Secret diplomacy", "title": "Richelieu's barefoot friar", "focus": "How did a Capuchin friar with no office run Richelieu's secret diplomacy, and why is he the original 'grey eminence'?", "practice": "Think of a decision at your work or in your family. Who really shapes it from behind the scenes?", "items": [{"id": "w11-b", "kind": "book", "title": "Cardinal Richelieu and the Making of France", "by": "Anthony Levi", "meta": "Carroll and Graf, 2000, about 256 to 292 pp", "url": "https://www.goodreads.com/en/book/show/1859743.Cardinal_Richelieu", "hrs": 6.5, "note": "Richelieu's rise and his reliance on Father Joseph. Huxley's Grey Eminence is left out, as you asked, since it is in your Spies course. Confirmed via Open Library (2000).", "optional": false}, {"id": "w11-v1", "kind": "video", "title": "This Painting Hides the Most Dangerous Man in the Room", "by": "Cimmera", "meta": "8:02", "url": "https://www.youtube.com/watch?v=NSzN2k1CvWE", "hrs": 0.13, "note": "On Father Joseph and the painting of the 'grey eminence'. A small new channel (2026). Your list had no video this week.", "optional": true}, {"id": "w11-a1", "kind": "article", "title": "Joseph, Father", "by": "Encyclopedia.com", "meta": "Encyclopedia.com", "url": "https://www.encyclopedia.com/reference/encyclopedias-almanacs-transcripts-and-maps/joseph-father", "hrs": 0.3, "note": "A short biography. It notes his influence may be overstated.", "optional": false}, {"id": "w11-q", "kind": "quiz", "title": "Quiz for week 11", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 11' to Claude. Record your score in Your record."}, {"id": "w11-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What jobs did Father Joseph do for Richelieu that no minister could?", "How did religion and politics mix in his work?", "Was he the power behind the cardinal, or the cardinal's tool?"], "essay": {"words": 800, "main": "Argue how much power Father Joseph really had, using Levi and the encyclopedia entry.", "alt": ["Craft: write a secret instruction from Richelieu to Father Joseph.", "Personal myth: when have you been the quiet one who made something happen?"]}, "hrs": 8.6}, {"n": 12, "unit": 3, "short": "Rasputin", "hermit": "Grigori Rasputin", "ruler": "Tsar Nicholas II and Alexandra", "place": "St Petersburg, 1905 to 1916", "power": "Healing", "title": "The healer at the Romanov court", "final": true, "focus": "How did a wandering Siberian holy man gain such power over the last tsar and tsarina, and how much of his legend is true?", "practice": "Go back over the course and rank the twelve figures by how much real power they had. Write one line for each ranking.", "items": [{"id": "w12-b", "kind": "book", "title": "Rasputin: The Untold Story", "by": "Joseph T. Fuhrmann", "meta": "John Wiley and Sons, 2012, about 284 pp", "url": "https://openlibrary.org/search?q=Rasputin+The+Untold+Story+Fuhrmann", "hrs": 6.5, "note": "A readable biography by a long-time Rasputin historian. Made the main book because Smith's (below) is about 850 pages. Confirmed via Open Library (2012).", "optional": false}, {"id": "w12-b2", "kind": "book", "title": "Rasputin: Faith, Power, and the Twilight of the Romanovs", "by": "Douglas Smith", "meta": "Farrar, Straus and Giroux, 2016, about 817 pp", "url": "https://www.goodreads.com/en/book/show/28116769-rasputin", "hrs": 17.0, "note": "The fullest modern biography, from your list. Too long for one week, so optional.", "optional": true}, {"id": "w12-v1", "kind": "video", "title": "Grigori Rasputin (Extra History Complete)", "by": "Extra History", "meta": "41:56", "url": "https://www.youtube.com/watch?v=2t3Wr4CR0X4", "hrs": 0.7, "note": "A clear animated history. New, not on your list.", "optional": false}, {"id": "w12-p1", "kind": "podcast", "title": "Rasputin", "by": "The Rest Is History, Tom Holland and Dominic Sandbrook", "meta": "about 1 hour (from your list)", "url": "https://podcasts.apple.com/us/podcast/rasputin/id1537788786?i=1000544041644", "hrs": 1.0, "note": "A lively podcast episode. The page was confirmed; the runtime was not shown to my check.", "optional": false}, {"id": "w12-v2", "kind": "video", "title": "The Romanovs Rise and Fall (full history documentary)", "by": "History Hit", "meta": "2:35:05", "url": "https://www.youtube.com/watch?v=hcS056KiJa0", "hrs": 2.58, "note": "The whole dynasty. Long, so optional.", "optional": true}, {"id": "w12-a1", "kind": "article", "title": "Romanov Family and Rasputin", "by": "Amanda Madru", "meta": "TheRomanovFamily.com, 2015", "url": "https://www.theromanovfamily.com/romanov-family-and-rasputin/", "hrs": 0.4, "note": "A popular overview.", "optional": false}, {"id": "w12-q", "kind": "quiz", "title": "Quiz for week 12", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 12' to Claude. Record your score in Your record."}, {"id": "w12-e", "kind": "essay", "title": "Final project (about 2,500 words)", "by": "", "meta": "", "url": "", "hrs": 4.0, "note": "Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did Rasputin offer the tsarina that no doctor could?", "How did rumour make him more powerful and more hated than he was?", "Which figure in this course does Rasputin most resemble, and why?"], "essay": {"words": 2500, "main": "Final project. Answer the course question in 2,000 to 2,500 words: where did these figures' power come from, and what does a ruler get from an advisor who stands outside the court? Use at least one figure from each unit.", "alt": ["Craft: write a dinner conversation between Rasputin, Father Joseph and Phagpa about the rulers they served.", "Personal myth: who has been the hermit in your life, and what power did they have over you?"]}, "hrs": 12.9}], "unconfirmed": ["Changes to your list. Kautilya's week was replaced because Boesche's book is already in your Spies and Statecraft courses; the new week 3 is Xuanzang and Emperor Taizong (Wriggins). Vincent's A History of Solitude became Takuan's The Unfettered Mind (week 4), since Vincent is about solitude in general, not hermits who advised rulers. Smith's Rasputin (about 850 pages) is optional, with Fuhrmann's shorter biography as the main book.", "Dropped from your list: the Spanish video 'Samurais y Budismo Zen', the Hindi Ramdas documentary (English only), the 65-second 'Rise of Chanakya' clip, the Guru Viking meditation episode (not about advisors), the Arthashastra video, In Our Time on the Arthashastra and the Saptarshi article (Kautilya's week is gone), and the Academia Sinica PDF on Bodhidharma, which would not open.", "Added: Armchair Academics on Tibet under the Mongols, Cool History Bros on Xuanzang, Trisagion Films on Simeon, a Church History 4 Chumps podcast on Bernard, Cimmera on Father Joseph, and Extra History on Rasputin.", "All videos were checked on YouTube for title, channel, runtime and language. Several are from small or devotional channels (Buddha's Wisdom, Mister Truett, Sanctus, Grin, Cimmera), so they introduce a figure and do not settle the history. The John Dee documentary is a viewer's upload, not the broadcaster's.", "Books confirmed in Open Library: Colegate, Phagpa (self-published translation), Wriggins, Takuan, Tolstoy, Lent, Evans, Moin, Seshadri (1974; page count not listed), Woolley, Levi, Fuhrmann, Smith. Page counts are estimates.", "Week 9 (Ramdas and Shivaji) rests on a short, admiring book; historians dispute how close Ramdas and Shivaji really were, which is why the week asks you to separate record from legend.", "Several article sites block automated checks (ResearchGate, Greek Reporter, MDPI, Villanova, History Today, the NSA). The Bozoky article was confirmed via Crossref. The Rest Is History's Rasputin page was confirmed but its runtime was not shown.", "Nothing has been read or watched."], "avgHours": "9"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'hermits-empires-v1';
+  var S = blank();
+  var cur = null;
+  var COL = { 1: ['var(--u1)', 'var(--u1f)'], 2: ['var(--u2)', 'var(--u2f)'], 3: ['var(--u3)', 'var(--u3f)'] };
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    return b;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  function wk(n) { return D.weeks.filter(function (w) { return w.n === n; })[0]; }
+  function unit(id) { return D.units.filter(function (x) { return x.id === id; })[0]; }
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function totals() {
+    var d = 0, n = 0, wkd = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wkd++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    return { d: d, n: n, wk: wkd, mins: mins, avg: qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null };
+  }
+
+  /* ---------- gallery ---------- */
+  function renderGallery() {
+    $('gallery').innerHTML = D.units.map(function (u) {
+      return '<div class="wing"><div class="wl"><h2>' + esc(u.name) + '</h2><p>' + esc(u.blurb) + '</p></div><div class="niches">' + D.weeks.filter(function (w) { return w.unit === u.id; }).map(function (w) {
+        return '<button type="button" class="niche" id="ni' + w.n + '" data-w="' + w.n + '" style="--c:' + COL[u.id][0] + ';--f:' + COL[u.id][1] + '" aria-label="Week ' + w.n + ': ' + esc(w.hermit) + ', beside ' + esc(w.ruler) + '">' +
+          '<span class="rise"></span><span class="tx"><span class="no">Week ' + w.n + '</span><span class="nm">' + esc(w.short) + '</span><span class="by">beside ' + esc(w.ruler.split(' and ')[0].replace(/^The /, 'the ').replace(/^Popes/, 'the popes')) + '</span><span class="st"></span></span></button>';
+      }).join('') + '</div></div>';
+    }).join('');
+    updateGallery();
+  }
+  function updateGallery() {
+    D.weeks.forEach(function (w) {
+      var p = wp(w), el = $('ni' + w.n); if (!el) return;
+      el.querySelector('.rise').style.height = Math.round(p.p * 100) + '%';
+      el.classList.toggle('done', p.p >= 1); el.classList.toggle('sel', cur === w.n);
+      el.setAttribute('aria-pressed', cur === w.n ? 'true' : 'false');
+      el.querySelector('.st').textContent = p.p >= 1 ? 'Complete' : (p.d ? p.d + ' of ' + p.n : '');
+    });
+    var t = totals();
+    $('tally').innerHTML = '<span><b>' + t.d + ' of ' + t.n + '</b> items done</span><span><b>' + t.wk + ' of 12</b> weeks complete</span><span><b>' + (Math.round(t.mins / 6) / 10) + '</b> hours logged</span><span>Average quiz <b>' + (t.avg === null ? 'none yet' : t.avg + '%') + '</b></span><span>About <b>' + D.avgHours + '</b> hours a week</span>';
+  }
+
+  /* ---------- the audience ---------- */
+  var KIND = { book: 'Book', video: 'Video', podcast: 'Podcast', article: 'Reading', quiz: 'Quiz', essay: 'Essay' };
+  function tm(i) { return i.hrs ? (i.hrs < 1 ? Math.max(1, Math.round(i.hrs * 60)) + ' min' : i.hrs + ' h') : ''; }
+  function itHTML(i, main) {
+    var meta = [i.by, i.meta === i.by ? '' : i.meta, tm(i)].filter(Boolean).join('. ');
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="it' + (main ? ' main' : '') + '"><span class="bw"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="bx"></span></span>' +
+      '<span class="tx"><span class="k">' + KIND[i.kind] + '</span><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      (meta ? '<span class="m">' + esc(meta) + '</span>' : '') + (i.note ? '<span class="nn">' + esc(i.note) + '</span>' : '') + '</span></label>';
+  }
+  function progHTML(w) { var p = wp(w); return p.d + ' of ' + p.n + ' required items done. About ' + w.hrs + ' hours of required work.<i><s style="width:' + Math.round(p.p * 100) + '%"></s></i>'; }
+  function audHTML(w) {
+    var u = unit(w.unit);
+    var books = w.items.filter(function (i) { return i.kind === 'book'; });
+    var media = w.items.filter(function (i) { return i.kind === 'video' || i.kind === 'podcast'; });
+    var reads = w.items.filter(function (i) { return i.kind === 'article'; });
+    var tasks = w.items.filter(function (i) { return i.kind === 'quiz' || i.kind === 'essay'; });
+    var essay = w.synth
+      ? '<h3>Unit essay<small>about ' + w.synth.words + ' words, in place of the weekly essay</small></h3><p>' + esc(w.synth.prompt) + '</p><p class="sub2">Or answer one of these at the same length:</p><p>' + esc(w.essay.main) + '</p>' + w.essay.alt.map(function (a) { return '<p>' + esc(a) + '</p>'; }).join('')
+      : '<h3>' + (w.final ? 'Final project' : 'Essay') + '<small>about ' + w.essay.words + ' words</small></h3><p>' + esc(w.essay.main) + '</p>' + w.essay.alt.map(function (a) { return '<p>' + esc(a) + '</p>'; }).join('');
+    var h = '<article class="aud" style="--c:' + COL[w.unit][0] + ';--f:' + COL[w.unit][1] + '">' +
+      '<div class="aud-top"><span>Week ' + w.n + ' of 12, ' + esc(u.name) + '</span><span class="aud-nav"><button type="button" data-go="' + (w.n - 1) + '"' + (w.n === 1 ? ' disabled' : '') + '>Previous week</button><button type="button" data-go="' + (w.n + 1) + '"' + (w.n === 12 ? ' disabled' : '') + '>Next week</button><button type="button" data-close="1">Close</button></span></div>' +
+      '<h2>' + esc(w.title) + '</h2><p class="focus">' + esc(w.focus) + '</p><p class="prog" id="prog">' + progHTML(w) + '</p>' +
+      '<div class="split"><section class="side"><p class="lab">The hermit</p><p class="who">' + esc(w.hermit) + '</p><p class="meta">' + esc(w.place) + '</p><span class="power">Power from: ' + esc(w.power.toLowerCase()) + '</span>' +
+      '<h3>Read' + (books.length > 1 ? '<small>one main book, the other optional</small>' : '') + '</h3>' + books.map(function (b, k) { return itHTML(b, k === 0); }).join('') +
+      '<h3>Practice</h3><div class="practice">' + esc(w.practice) + '</div>' +
+      '<h3>Questions to carry</h3><ol>' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></section>' +
+      '<section class="side"><p class="lab">The throne</p><p class="who">' + esc(w.ruler) + '</p>' +
+      (media.length ? '<h3>Watch and listen</h3>' + media.map(function (i) { return itHTML(i); }).join('') : '') +
+      (reads.length ? '<h3>Shorter readings</h3>' + reads.map(function (i) { return itHTML(i); }).join('') : '') +
+      essay + tasks.map(function (i) { return itHTML(i); }).join('') + '</section></div>' +
+      '<div class="record"><h3>Your record</h3><div class="fields">' +
+      '<label for="qs' + w.n + '">Quiz score, percent<input id="qs' + w.n + '" data-f="q" data-w="' + w.n + '" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es' + w.n + '">Essay status<select id="es' + w.n + '" data-f="e" data-w="' + w.n + '">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ms' + w.n + '">Minutes spent<input id="ms' + w.n + '" data-f="m" data-w="' + w.n + '" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label class="wide" for="ns' + w.n + '">Notes<textarea id="ns' + w.n + '" data-f="t" data-w="' + w.n + '">' + esc(S.t[w.n] || '') + '</textarea></label></div></div></article>';
+    return h;
+  }
+  function renderStage() {
+    $('stage').innerHTML = cur ? audHTML(wk(cur)) : '<p class="rest">Choose a figure above to open their week. Nothing is open until you do.</p>';
+    updateGallery();
+  }
+  function openWeek(n) { cur = n; renderStage(); try { window.scrollTo({ top: $('stage').getBoundingClientRect().top + window.scrollY - 16, behavior: 'smooth' }); } catch (e) {} }
+  function closeWeek() { var n = cur; cur = null; renderStage(); var el = n && $('ni' + n); if (el) el.focus(); }
+  function renderMore() {
+    var m = '';
+    m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>The three units</summary><ul>' + D.units.map(function (u) { return '<li><b>' + esc(u.name) + '</b>: ' + esc(u.blurb) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>How to run the course</summary><p>One main book a week. Choose a figure in the gallery and their week opens below: the hermit on one side, the throne they stood beside on the other. Tick each item as you finish it; colour slowly rises in that figure\'s niche. Optional items do not count toward completing a week. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Weeks 4 and 8 end a unit with a unit essay in place of the weekly essay; week 12 is the final project.</p></details>';
+    m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    $('more').innerHTML = m;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.closest('[data-close]')) { closeWeek(); return; }
+    var go = t.closest('[data-go]'); if (go && !go.disabled) { openWeek(Number(go.getAttribute('data-go'))); return; }
+    var n = t.closest('.niche'); if (n) openWeek(Number(n.getAttribute('data-w')));
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && cur) closeWeek(); });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id'), n = Number(id.split('-')[0].slice(1));
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      var pr = $('prog'); if (pr) pr.innerHTML = progHTML(wk(n));
+      updateGallery(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e') { S.e[t.getAttribute('data-w')] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t.getAttribute && t.getAttribute('data-f'), n = t.getAttribute && t.getAttribute('data-w');
+    if (!f || f === 'e') return;
+    if (f === 'q') { if (t.value === '') delete S.q[n]; else S.q[n] = Math.max(0, Math.min(100, Number(t.value))); }
+    else if (f === 'm') { if (t.value === '') delete S.m[n]; else S.m[n] = Math.max(0, Number(t.value)); }
+    else if (f === 't') { if (t.value === '') delete S.t[n]; else S.t[n] = t.value; }
+    updateGallery(); queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    $('question').textContent = D.question;
+    renderGallery(); renderStage(); renderMore();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        updateGallery();
+        if (!(document.activeElement && $('stage').contains(document.activeElement) && document.activeElement.matches('input,textarea,select'))) renderStage();
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+
+</body></html>

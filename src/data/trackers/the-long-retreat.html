@@ -1,0 +1,345 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Long Retreat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Cardo:ital,wght@0,400;0,700;1,400&family=IM+Fell+English+SC&display=swap">
+<style>
+/* Layout: the night office. A monk's day runs across the top as twelve weeks from Vigils in the dark to Compline,
+   and a candle, not the sun, moves along it as you finish items. Below, the week opens like a page of a monastic
+   book: rubrics in red, an illuminated initial, ruled lines. Dark is a candlelit stone cell; light is limestone
+   and iron-gall ink. Dark-first tokens. */
+:root {
+  --page: #0D0C0B; --paper: #151311; --cell: #1C1916; --ink: #E8E0D0; --dim: #A39888; --line: rgba(232,224,208,.14);
+  --night: #0F0E12; --sky-a: #0B0B14; --sky-b: #1A1626; --sky-c: #3A2A22; --sky-d: #5A3E24;
+  --wax: #E6B65C; --flame: #FFD58A; --glow: rgba(230,182,92,.28); --rubric: #C9432E; --lapis: #6E8BC9; --green: #8DB38A;
+  --display: 'Uncial Antiqua', 'Cardo', Georgia, serif; --serif: 'Cardo', Georgia, 'Times New Roman', serif;
+  --label: 'IM Fell English SC', 'Cardo', Georgia, serif; --sans: 'Cardo', Georgia, serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) {
+  --page: #E4E2DC; --paper: #EEECE7; --cell: #F7F6F2; --ink: #23201C; --dim: #5F574D; --line: rgba(35,32,28,.16);
+  --night: #D6D3CB; --sky-a: #BFC3CE; --sky-b: #D3D0D6; --sky-c: #E2D6C2; --sky-d: #E9DCC0;
+  --wax: #8C5E12; --flame: #B87A16; --glow: rgba(184,122,22,.22); --rubric: #A3311F; --lapis: #2E4E8F; --green: #3F6B47;
+  color-scheme: light; } }
+:root[data-theme="light"] {
+  --page: #E4E2DC; --paper: #EEECE7; --cell: #F7F6F2; --ink: #23201C; --dim: #5F574D; --line: rgba(35,32,28,.16);
+  --night: #D6D3CB; --sky-a: #BFC3CE; --sky-b: #D3D0D6; --sky-c: #E2D6C2; --sky-d: #E9DCC0;
+  --wax: #8C5E12; --flame: #B87A16; --glow: rgba(184,122,22,.22); --rubric: #A3311F; --lapis: #2E4E8F; --green: #3F6B47;
+  color-scheme: light; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--page); }
+body { margin: 0; color: var(--ink); font-family: var(--serif); font-size: 19px; line-height: 1.7;
+  background-color: var(--page);
+  background-image: radial-gradient(900px 520px at 50% -6%, var(--glow), transparent 70%); }
+a { color: inherit; }
+.wrap { max-width: 1000px; margin: 0 auto; padding: 0 0 90px; }
+:focus-visible { outline: 2px solid var(--wax); outline-offset: 2px; }
+
+/* hero */
+.hero { position: relative; color: var(--ink); padding: 52px 28px 0; text-align: center; }
+.hero::before { content: "✠"; display: block; font-size: 22px; color: var(--rubric); margin-bottom: 10px; }
+.hero h1 { font-family: var(--display); font-weight: 400; font-size: clamp(46px, 9vw, 92px); line-height: 1; margin: 0 0 18px; letter-spacing: .01em; color: var(--ink); text-shadow: 0 0 40px var(--glow); }
+.q { font-style: italic; font-size: 22px; line-height: 1.5; max-width: 30em; margin: 0 auto 12px; color: var(--ink); }
+.facts { font-family: var(--label); font-size: 16px; color: var(--dim); margin: 0 0 34px; letter-spacing: .04em; }
+
+/* the day strip: Vigils to Compline */
+.strip { position: relative; margin: 0 -28px; border-block: 1px solid var(--line); }
+.sky { position: relative; height: 118px; background: linear-gradient(90deg, var(--sky-a) 0%, var(--sky-b) 20%, var(--sky-c) 38%, var(--sky-d) 50%, var(--sky-c) 62%, var(--sky-b) 80%, var(--sky-a) 100%); }
+.sky::after { content: "VIGILS · LAUDS · TERCE · SEXT · NONE · VESPERS · COMPLINE"; position: absolute; left: 0; right: 0; top: 8px; text-align: center; font-family: var(--label); font-size: 11px; letter-spacing: .3em; color: var(--dim); opacity: .7; pointer-events: none; }
+.hours { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.hr { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 6px 13px; border-left: 1px solid var(--line); font-family: var(--serif); text-align: left; }
+.hr:first-child { border-left: 0; }
+.hr b { font-family: var(--display); font-size: 21px; font-weight: 400; color: var(--ink); }
+.hr small { font-family: var(--label); font-size: 12.5px; line-height: 1.25; color: var(--dim); margin-top: 2px; }
+.hr .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--line); }
+.hr .fill i { display: block; height: 100%; background: var(--wax); box-shadow: 0 0 8px var(--glow); }
+.hr.done { background: linear-gradient(180deg, transparent, var(--glow)); }
+.hr.done b { color: var(--wax); }
+.hr.sel { box-shadow: inset 0 0 0 1px var(--wax), inset 0 -40px 40px -30px var(--glow); }
+.hr:hover b { color: var(--flame); }
+.hr:focus-visible { outline: 2px solid var(--wax); outline-offset: -3px; }
+.sun { position: absolute; top: 26px; width: 10px; height: 26px; margin-left: -5px; pointer-events: none; transition: left .6s ease;
+  background: linear-gradient(180deg, transparent 0 30%, #FFF2C8 30%, var(--flame) 55%, var(--wax) 80%, transparent 100%);
+  border-radius: 50% 50% 45% 45% / 70% 70% 30% 30%; filter: drop-shadow(0 0 10px var(--flame)) drop-shadow(0 0 22px var(--glow)); animation: flicker 3.2s ease-in-out infinite; }
+.sun::after { content: ""; position: absolute; left: 3px; top: 26px; width: 4px; height: 16px; background: var(--ink); opacity: .55; border-radius: 1px; }
+@keyframes flicker { 0%,100% { transform: scaleY(1) rotate(0deg); } 30% { transform: scaleY(1.08) rotate(-2deg); } 60% { transform: scaleY(.94) rotate(1.5deg); } }
+.units { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--paper); }
+.units div { padding: 14px 16px 18px; font-size: 16px; color: var(--dim); border-left: 1px solid var(--line); line-height: 1.45; font-style: italic; }
+.units div:first-child { border-left: 0; }
+.units b { display: block; color: var(--rubric); font-family: var(--label); font-style: normal; font-size: 18px; font-weight: 400; letter-spacing: .03em; margin-bottom: 2px; }
+.log { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--paper); border-bottom: 1px solid var(--line); text-align: center; }
+.log div { padding: 14px 20px 16px; border-left: 1px solid var(--line); }
+.log div:first-child { border-left: 0; }
+.log small { display: block; font-family: var(--label); font-size: 14px; color: var(--dim); letter-spacing: .04em; }
+.log b { font-family: var(--display); font-weight: 400; font-size: 24px; color: var(--wax); font-variant-numeric: tabular-nums; }
+.savenote { margin: 14px 28px 0; padding: 10px 14px; background: var(--cell); color: var(--rubric); border: 1px solid var(--rubric); font-size: 16px; }
+
+/* the week, as a page of a monastic book */
+.panel { margin: 30px 28px 10px; padding: 34px clamp(20px, 4vw, 48px) 30px; background: var(--cell);
+  border: 1px solid var(--line); box-shadow: 0 30px 60px -40px #000;
+  background-image: repeating-linear-gradient(180deg, transparent 0 33px, var(--line) 33px 34px); background-position: 0 4px; }
+.empty { color: var(--dim); font-size: 18px; padding: 24px 0 40px; font-style: italic; }
+.phead { display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-family: var(--label); font-size: 15px; letter-spacing: .05em; color: var(--rubric); margin: 0 0 6px; }
+.panel h2 { font-family: var(--display); font-weight: 400; font-size: clamp(30px, 5vw, 44px); line-height: 1.12; margin: 0 0 12px; color: var(--ink); }
+.focus { font-style: italic; font-size: 21px; margin: 0 0 18px; max-width: 34em; }
+.focus::first-letter { float: left; font-family: var(--display); font-style: normal; font-size: 3.4em; line-height: .82; padding: 6px 10px 0 0; color: var(--rubric); text-shadow: 1px 1px 0 var(--wax); }
+.pbar { height: 3px; background: var(--line); overflow: hidden; max-width: 460px; clear: both; }
+.pbar i { display: block; height: 100%; background: var(--wax); box-shadow: 0 0 8px var(--glow); }
+.plabel { font-family: var(--label); font-size: 15px; color: var(--dim); margin: 8px 0 4px; letter-spacing: .03em; }
+.sec h3 { font-family: var(--label); font-size: 19px; font-weight: 400; letter-spacing: .06em; color: var(--rubric); margin: 32px 0 8px; }
+.sec h3::before { content: "¶ "; color: var(--rubric); }
+.sec h3 em { font-style: italic; font-family: var(--serif); color: var(--dim); margin-left: 8px; font-size: 15px; letter-spacing: 0; }
+.item { display: grid; grid-template-columns: 32px minmax(0, 1fr) 80px; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); cursor: pointer; align-items: start; }
+.item:last-of-type { border-bottom: 1px solid var(--line); }
+.item input { position: absolute; opacity: 0; width: 28px; height: 28px; margin: 0; }
+.bw { position: relative; }
+.bx { width: 24px; height: 24px; border: 1.5px solid var(--dim); border-radius: 50%; margin-top: 3px; background: transparent; display: grid; place-items: center; transition: background .2s, border-color .2s, box-shadow .2s; }
+.item input:checked + .bx { background: radial-gradient(circle at 50% 40%, var(--flame), var(--wax) 70%); border-color: var(--wax); box-shadow: 0 0 12px var(--glow); }
+.item input:checked + .bx::after { content: "✠"; font-size: 13px; line-height: 1; color: var(--page); }
+.item input:focus-visible + .bx { outline: 2px solid var(--wax); outline-offset: 3px; }
+.tx { min-width: 0; }
+.item .t { font-weight: 700; display: block; line-height: 1.3; font-size: 20px; overflow-wrap: anywhere; }
+.item .t a { text-decoration-color: var(--line); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.item .t a:hover { color: var(--wax); text-decoration-color: var(--wax); }
+.item .m { display: block; font-family: var(--label); font-size: 14.5px; color: var(--dim); line-height: 1.4; margin-top: 3px; letter-spacing: .02em; overflow-wrap: anywhere; }
+.item .nn { display: block; font-size: 17px; font-style: italic; color: var(--dim); line-height: 1.45; margin-top: 4px; }
+.opt { font-family: var(--label); font-size: 12.5px; border: 1px solid var(--dim); padding: 0 6px; margin-left: 8px; color: var(--dim); font-weight: 400; letter-spacing: .05em; }
+.item .k { font-family: var(--label); font-size: 14px; text-align: right; color: var(--dim); line-height: 1.35; padding-top: 4px; }
+.item input:checked ~ .tx .t { text-decoration: line-through; text-decoration-color: var(--rubric); text-decoration-thickness: 1.5px; color: var(--dim); }
+.note { margin: 0 0 8px; max-width: 38em; }
+ol.note { padding-left: 24px; }
+ol.note li::marker { color: var(--rubric); font-family: var(--label); }
+.sub2 { font-family: var(--label); font-size: 15px; color: var(--dim); }
+.nav { display: flex; justify-content: space-between; gap: 12px; margin: 34px 0 0; }
+.nav button { font: inherit; font-family: var(--label); font-size: 17px; letter-spacing: .05em; background: transparent; color: var(--ink); border: 1px solid var(--wax); padding: 11px 18px; cursor: pointer; min-height: 44px; }
+.nav button:hover:not([disabled]) { background: var(--wax); color: var(--page); }
+.nav button[disabled] { opacity: .3; cursor: default; }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
+.fields label { font-family: var(--label); font-size: 15px; color: var(--dim); display: block; letter-spacing: .03em; }
+.fields input, .fields select, .fields textarea { display: block; width: 100%; margin-top: 4px; font: inherit; font-family: var(--serif); font-size: 18px; color: var(--ink); background: var(--page); border: 1px solid var(--line); padding: 8px 10px; letter-spacing: 0; }
+.fields input:focus, .fields select:focus, .fields textarea:focus { outline: none; border-color: var(--wax); box-shadow: 0 0 0 3px var(--glow); }
+.fields .wide { grid-column: 1 / -1; }
+.fields textarea { min-height: 100px; resize: vertical; line-height: 1.5; }
+.more { padding: 26px 28px 0; }
+.fold { border-top: 1px solid var(--line); }
+.fold:last-child { border-bottom: 1px solid var(--line); }
+.fold summary { cursor: pointer; padding: 16px 0; font-family: var(--display); font-weight: 400; font-size: 22px; }
+.fold summary::marker { color: var(--rubric); }
+.fold > :not(summary) { margin: 0 0 18px; max-width: 40em; color: var(--dim); }
+.fold li { margin-bottom: 8px; }
+.wrap::after { content: "Ora et labora"; display: block; text-align: center; margin-top: 46px; font-family: var(--display); font-size: 22px; color: var(--rubric); opacity: .8; }
+
+@media (max-width: 760px) {
+  body { font-size: 18px; }
+  .hero { padding: 34px 16px 0; }
+  .strip { margin: 0 -16px; }
+  .sky { height: 90px; }
+  .sky::after { display: none; }
+  .sun { top: 12px; }
+  .hr { padding: 0 2px 10px; align-items: center; }
+  .hr b { font-size: 17px; }
+  .hr small { display: none; }
+  .units { grid-template-columns: 1fr; }
+  .units div { border-left: 0; border-top: 1px solid var(--line); padding: 8px 16px; }
+  .units div:first-child { border-top: 0; }
+  .log { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .log div:nth-child(3) { border-left: 0; } .log div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .panel { margin: 22px 12px 6px; padding: 24px 16px 20px; }
+  .more { padding: 16px 16px 0; }
+  .item { grid-template-columns: 32px minmax(0, 1fr); }
+  .item .k { grid-column: 2; text-align: left; padding-top: 0; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .savenote { margin: 12px 16px 0; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } .sun { animation: none; } }
+</style>
+
+<main class="wrap">
+  <section class="hero" aria-label="Title">
+    <h1>The Long Retreat</h1>
+    <p class="q" id="question"></p>
+    <p class="facts" id="facts"></p>
+    <div class="strip">
+      <div class="sky"><div class="hours" id="hours" role="group" aria-label="The twelve weeks"></div><div class="sun" id="sun" aria-hidden="true"></div></div>
+      <div class="units" id="units"></div>
+    </div>
+  </section>
+  <div class="log" id="log"></div>
+  <p class="savenote" id="savenote" hidden></p>
+  <section class="panel" id="panel" aria-live="polite"></section>
+  <div class="more" id="more"></div>
+</main>
+
+<script id="data" type="application/json">{"title":"The Long Retreat","question":"Why have people walked out of ordinary life, into deserts, cloisters, forests and mountains, and what did each tradition build to hold them?","outcomes":["Read the desert literature as sources, from the Sayings to Evagrius, and say what the first monks were trying to do.","Explain how monasteries were ruled, comparing the Rule of Benedict and the medieval orders with a Chinese Buddhist code.","Describe the Thai forest tradition, Ajahn Chah, and how a state tried to tame wandering monks.","Compare Christian, Buddhist, Daoist and Japanese mountain asceticism: what each gives up, what each asks of the body, and why.","Say what drew people out of the world, what they hoped to find, and what a modern reader can still take from it."],"respect":"","units":[{"id":1,"name":"The Christian desert","blurb":"The desert sayings, the literature behind them, Evagrius on demons, and the long story since."},{"id":2,"name":"Cloister and sangha","blurb":"Medieval Western orders, a Chinese monastery code, and the forest monks of Thailand."},{"id":3,"name":"Hermits and holy mountains","blurb":"Daoist ascetics, China’s mountain hermits, Japan’s Shugendō, and monasteries around the world."}],"weeks":[{"unit":1,"short":"Desert sayings","title":"Into the desert","focus":"Who were the desert fathers and mothers, and what did their short sayings teach?","practice":"Sit for 15 minutes with no phone and no book. Write down the one thing your mind did most, the way the desert fathers watched their thoughts.","items":[{"id":"w1-b","kind":"book","title":"The Desert Fathers: Sayings of the Early Christian Monks","by":"translated by Benedicta Ward","meta":"Penguin Classics, 2003, about 240 pp","url":"https://www.penguin.co.uk/books/35314/the-desert-fathers-by-edited-and-trans-by--benedicta-ward/9780140447316","hrs":4.5,"note":"Short sayings and stories you can read a few pages at a time. Confirmed via Open Library (2003)."},{"id":"w1-a1","kind":"article","title":"Who Were the Desert Fathers (and Mothers)?","by":"Eben De Jager","meta":"TheCollector, 2025","url":"https://www.thecollector.com/who-were-desert-fathers-mothers/","hrs":0.3,"note":"A friendly introduction. The author writes from a Christian perspective.","optional":false},{"id":"w1-q","kind":"quiz","title":"Quiz for week 1","hrs":0.3,"note":"Say ‘quiz week 1’ to Claude."},{"id":"w1-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["What did a desert father say when a young monk asked him how to live?","What were these men and women running from, and what did they hope to find?","Which saying would you actually try to live by for a week?"],"essay":{"words":800,"main":"Argue what the desert fathers believed leaving the world could give a person, using three sayings from Ward.","alt":["Craft: write five sayings of your own in the desert fathers' plain voice.","Personal myth: when did you last go somewhere quiet to hear yourself think?"]},"n":1,"hrs":6.6},{"unit":1,"short":"Desert literature","title":"The literature of the desert","heavy":true,"focus":"What did early monks write, and how do we read the Life of Antony, the Sayings and the monastic histories as sources?","practice":"Read one saying each morning and carry one line of it through the day. Write the line down at night.","items":[{"id":"n-har","kind":"book","title":"Desert Christians: An Introduction to the Literature of Early Monasticism","by":"William Harmless","meta":"Oxford University Press, 2004, xxiv + 488 pp","url":"https://search.worldcat.org/search?q=Harmless%20Desert%20Christians%20Introduction%20to%20the%20Literature%20of%20Early%20Monasticism%20Oxford%202004","hrs":20,"note":"The standard guide to the early monastic texts and how to read them. Long; one of the heaviest weeks. Read the whole book this week.","optional":false},{"id":"m2-a1","kind":"article","title":"The Life of Antony","by":"Athanasius of Alexandria","meta":"Nicene and Post-Nicene Fathers translation, New Advent","url":"https://www.newadvent.org/fathers/2811.htm","hrs":2,"note":"The primary text Harmless spends the most time on. Free online; read it alongside his chapter.","optional":false},{"id":"m2-p1","kind":"video","title":"Way of the Fathers, episode 22: Anthony of the Desert, the Solitary Celebrity (podcast)","by":"Mike Aquilina, CatholicCulture.org","meta":"August 2020, audio","url":"https://www.catholicculture.org/commentary/anthony-desert-solitary-celebrity/","hrs":0.4,"note":"A short popular episode on Antony and why disciples followed him. Audio, not video. Written from a Catholic point of view.","optional":false},{"id":"m2-p2","kind":"video","title":"Life of Anthony by Athanasius, read aloud (podcast)","by":"LibriVox-based reading","meta":"Audio, in parts","url":"https://podnews.net/podcast/igt8x","hrs":2.5,"note":"A public-domain audiobook of the Life of Antony. Listen instead of reading the text if you prefer.","optional":true},{"id":"w2-q","kind":"quiz","title":"Quiz for week 2","hrs":0.3,"note":"Say ‘quiz week 2’ to Claude."},{"id":"w2-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["How does Harmless sort the early sources, and which does he trust most?","What did Athanasius want the Life of Antony to do?","Where do the Sayings you read in week 1 come from, and how were they collected?"],"essay":{"words":800,"main":"Argue what kind of source the desert literature is: history, teaching, or legend.","alt":["Craft: summarise one text Harmless covers in 200 words for a newcomer.","Personal myth: which saying from week 1 still bothers you, and why?"]},"n":2,"hrs":24.2},{"unit":1,"short":"Talking back","title":"Talking back to demons","focus":"How did Evagrius teach monks to fight the eight bad thoughts with lines of scripture?","practice":"For one week, when a recurring unhelpful thought comes, answer it with one sentence you chose in advance. Note which thoughts return.","items":[{"id":"n-eva","kind":"book","title":"Talking Back: A Monastic Handbook for Combating Demons","by":"Evagrius of Pontus, translated by David Brakke","meta":"Cistercian Studies 229, Liturgical Press, 2009, x + 190 pp","url":"https://litpress.org/Products/CS229P/Talking-Back","hrs":8,"note":"A primary text: Evagrius’s list of tempting thoughts and the biblical verses to answer each. Read the 40-page introduction first. Read the whole book this week.","optional":false},{"id":"m3-a1","kind":"article","title":"The Sin of Sloth or the Illness of the Demons? The Demon of Acedia in Early Christian Monasticism","by":"Andrew Crislip","meta":"Harvard Theological Review","url":"https://www.cambridge.org/core/journals/harvard-theological-review/article/sin-of-sloth-or-the-illness-of-the-demons-the-demon-of-acedia-in-early-christian-monasticism/12A802C25408AC574A610748B3D49C95","hrs":1,"note":"A scholar on acedia, the \"noonday demon\" Evagrius called the most troublesome of the eight thoughts.","optional":false},{"id":"m3-a2","kind":"article","title":"Before Sloth Meant Laziness, It Was the Spiritual Sin of Acedia","by":"Atlas Obscura","meta":"Article","url":"https://www.atlasobscura.com/articles/desert-fathers-sins-acedia-sloth","hrs":0.25,"note":"A popular piece on how the desert monks’ acedia became the deadly sin of sloth.","optional":false},{"id":"m3-a3","kind":"article","title":"The Noonday Demon in Our Distracted Age","by":"Christianity Today","meta":"Article","url":"https://christianitytoday.com/?p=175483","hrs":0.25,"note":"Evagrius on acedia, read against modern distraction. Includes a passage from On the Eight Thoughts.","optional":false},{"id":"m3-p1","kind":"video","title":"The Table Podcast: Fighting the Noonday Demon, with Kathleen Norris and Jerry Sittser","by":"Biola University Center for Christianity, Culture and the Arts","meta":"Audio","url":"https://cct.biola.edu/fighting-noonday-demon-kathleen-norris-acedia-boredom-desert-spirituality/","hrs":0.8,"note":"On acedia, boredom and desert spirituality. Audio, not video.","optional":false},{"id":"m3-a4","kind":"article","title":"Evagrius Ponticus","by":"Wikipedia","meta":"Reference","url":"https://en.wikipedia.org/wiki/Evagrius_Ponticus","hrs":0.2,"note":"Background on his life and the list of eight thoughts. Reference only.","optional":true},{"id":"w3-q","kind":"quiz","title":"Quiz for week 3","hrs":0.3,"note":"Say ‘quiz week 3’ to Claude."},{"id":"w3-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["What are Evagrius’s eight thoughts, and how do they become the later seven deadly sins?","Why answer a thought with a verse instead of arguing with it?","What does the book assume about the mind and the body?"],"essay":{"words":800,"main":"Argue whether Evagrius’s method is closer to prayer, to psychology, or to both.","alt":["Craft: write five short \"answers\" in his style for modern temptations.","Personal myth: what thought do you most often need to talk back to?"]},"n":3,"hrs":12.1},{"unit":1,"short":"The long story","title":"The story of monasticism","focus":"How did monastic life grow from the desert into many forms, and what can it offer people outside a monastery?","practice":"Keep two fixed \"hours\" a day for a week, morning and evening, of ten minutes each. Note what it costs you to keep them.","items":[{"id":"n-pet","kind":"book","title":"The Story of Monasticism: Retrieving an Ancient Tradition for Contemporary Spirituality","by":"Greg Peters","meta":"Baker Academic, 2015, 278 pp","url":"https://bakeracademic.com/p/The-Story-of-Monasticism-Greg-Peters/40836","hrs":11,"note":"A survey from the desert to modern new monastics, written by a Protestant scholar for people living outside monasteries. Read the whole book this week.","optional":false},{"id":"m4-p1","kind":"video","title":"Christian Humanist Profiles 60: The Story of Monasticism","by":"David Grubbs interviews Greg Peters (podcast)","meta":"November 2015, audio","url":"https://www.christianhumanist.org/2015/11/christian-humanist-profiles-60-greg-peters/","hrs":0.5,"note":"The author on this week’s book. Audio, not video.","optional":false},{"id":"m4-p2","kind":"video","title":"The Two Cities, episode 242: The History of Monasticism with Rev. Dr. Greg Peters","by":"The Two Cities (podcast)","meta":"September 2024, about 49 min, audio","url":"https://thetwocities.com/culture/the-history-of-monasticism-with-rev-dr-greg-peters-podcast","hrs":0.8,"note":"Peters on the whole story, nine years after the book. Audio, not video.","optional":false},{"id":"m4-p3","kind":"video","title":"Modern Life, Monastic Wisdom: an Interview with Dr. Greg Peters","by":"Eucharist podcast","meta":"Audio","url":"https://eucharist.simplecast.com/episodes/modern-life-monastic-wisdom-an-interview-with-dr-greg-peters","hrs":0.7,"note":"Peters on monastic practice for people outside monasteries. Audio, not video.","optional":true},{"id":"w4-q","kind":"quiz","title":"Quiz for week 4","hrs":0.3,"note":"Say ‘quiz week 4’ to Claude."},{"id":"w4-s","kind":"essay","title":"Unit essay (about 1,000 words)","hrs":2}],"guiding":["Which forms of monastic life does Peters think matter most, and why?","What does he mean by \"retrieving\" the tradition?","Where does his story agree and disagree with Harmless?"],"synth":{"words":1000,"prompt":"Desert unit essay. Using Ward, Harmless, Evagrius and Peters, write about what the desert monks were trying to do and what a modern reader can still take from them."},"essay":{"words":800,"main":"Argue whether monastic practice can work outside a monastery, using Peters.","alt":["Craft: write a one-page rule for a household in Peters’s spirit.","Personal myth: what in your life already works like a monastic rule?"]},"n":4,"hrs":14.6},{"unit":2,"short":"Medieval cloister","title":"The medieval cloister","focus":"What forms did religious life take in medieval Western Europe, from Benedictines to friars and beguines?","practice":"Write yourself a one-page daily horarium: fixed times for waking, work, reading, prayer or quiet, meals and sleep. Keep it for three days.","items":[{"id":"n-law","kind":"book","title":"Medieval Monasticism: Forms of Religious Life in Western Europe in the Middle Ages","by":"C. H. Lawrence","meta":"Routledge, 4th ed. 2015, about 300 pp (a 5th edition with Janet Burton also exists)","url":"https://www.routledge.com/Medieval-Monasticism-Forms-of-Religious-Life-in-Western-Europe-in-the-Middle-Ages/Lawrence-Burton/p/book/9780367767914","hrs":12,"note":"The classic textbook on medieval orders: Benedict’s Rule, Cluny, the Cistercians, the friars. Read the whole book this week.","optional":false},{"id":"w2-v1","kind":"video","title":"A Day in the Life: Benedictine Monks of Mount Angel Abbey","by":"MountAngelAbbey","meta":"7:56","url":"https://www.youtube.com/watch?v=zwZOPPJC4q0","hrs":0.13,"note":"A modern Benedictine day, from the abbey itself. Confirmed on YouTube (2025).","optional":false},{"id":"w3-v1","kind":"video","title":"Trappist (full movie), with Thomas Moore and Kathleen Norris","by":"Vision Video","meta":"55:41","url":"https://www.youtube.com/watch?v=xCOPwIufhaQ","hrs":0.93,"note":"A documentary on 1,700 years of Western monasticism filmed at Mepkin Abbey, a Trappist monastery in South Carolina.","optional":false},{"id":"w3-a1","kind":"article","title":"The Monastic Movement: Origins and Purposes","by":"John S. Knox","meta":"World History Encyclopedia, 2015","url":"https://www.worldhistory.org/article/930/the-monastic-movement-origins--purposes/","hrs":0.3,"note":"A broad Christian overview. The site blocks automated checks; an archived copy exists.","optional":false},{"id":"w3-a2","kind":"article","title":"The medieval Beguines defied social norms to follow Jesus","by":"Ellyn Sanna","meta":"U.S. Catholic, 2025","url":"https://uscatholic.org/articles/202501/the-medieval-beguines-defied-social-norms-to-follow-jesus/","hrs":0.3,"note":"Women who lived religious lives in community without formal vows.","optional":false},{"id":"w3-a3","kind":"article","title":"The Franciscan order: global history from the margins","by":"Julia McClure","meta":"Renaissance Studies, 2019","url":"https://eprints.gla.ac.uk/155049/","hrs":0.9,"note":"Franciscan poverty, travel and global encounters. Scholarly; the Glasgow page gives an accepted manuscript.","optional":true},{"id":"w5-q","kind":"quiz","title":"Quiz for week 5","hrs":0.3,"note":"Say ‘quiz week 5’ to Claude."},{"id":"w5-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["What did Benedict’s Rule set out, and how did Cluny and Cîteaux change it?","Why did the friars leave the cloister for the town?","Where were women in Lawrence’s story, and what do the beguines add?"],"essay":{"words":800,"main":"Argue which medieval reform changed monastic life the most.","alt":["Craft: draw up one day’s timetable in a Cistercian house.","Personal myth: which order would you have joined, and why?"]},"n":5,"hrs":15.5},{"unit":2,"short":"Rules in China","title":"Monastic codes in China","focus":"How did Chinese Buddhists write their own rule for monastery life, and how does it compare with Benedict’s?","practice":"Eat one meal a day this week in silence and with full attention, as a monastery refectory would.","items":[{"id":"n-yif","kind":"book","title":"The Origins of Buddhist Monastic Codes in China: An Annotated Translation and Study of the Chanyuan Qinggui","by":"Yifa","meta":"University of Hawai’i Press, 2002, xxx + 352 pp","url":"https://search.worldcat.org/search?q=Yifa%20Origins%20of%20Buddhist%20Monastic%20Codes%20in%20China%20Chanyuan%20qinggui","hrs":15,"note":"A study and full translation of the 1103 Chan monastery code. Scholarly and dense. Read the whole book this week.","optional":false},{"id":"m6-a1","kind":"article","title":"Chanyuan Qinggui","by":"Wikipedia","meta":"Reference","url":"https://en.wikipedia.org/wiki/Chanyuan_Qinggui","hrs":0.2,"note":"The 1103 code in brief: who compiled it and what it covers, from ceremonies to the toilet. Reference only.","optional":false},{"id":"m6-a2","kind":"article","title":"Chan Monastic Rules (Foulk)","by":"T. Griffith Foulk (book chapter, PDF)","meta":"Chapter on the Chan rules of purity","url":"https://terebess.hu/zen/mesterek/Foulk-Rules.pdf","hrs":1.5,"note":"A leading scholar on how the qinggui became an indigenous Chinese rule close in status to the Indian vinaya. Hosted on a third-party Zen archive.","optional":false},{"id":"m6-a3","kind":"article","title":"Review of Yifa, The Origins of Buddhist Monastic Codes in China","by":"Albert Welter, China Review International 11(1)","meta":"Review (PDF)","url":"https://muse.jhu.edu/journals/china_review_international/v011/11.1welter02.pdf","hrs":0.5,"note":"A Chan scholar’s review of this week’s book.","optional":false},{"id":"w6-q","kind":"quiz","title":"Quiz for week 6","hrs":0.3,"note":"Say ‘quiz week 6’ to Claude."},{"id":"w6-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["Why did Chinese monasteries need a code beyond the Indian vinaya?","What does the Chanyuan qinggui regulate that surprises you?","Where is it close to the Rule of Benedict, and where is it far?"],"essay":{"words":800,"main":"Compare the Chanyuan qinggui with the Rule of Benedict on one point: work, food, leadership or silence.","alt":["Craft: rewrite one rule from the code in plain modern English.","Personal myth: what rule do you follow without ever having written it down?"]},"n":6,"hrs":19},{"unit":2,"short":"Forest monks","title":"Forest monks and the nation-state","focus":"How did wandering forest monks in northeast Thailand become saints, and what did the state want from them?","practice":"Spend one hour outdoors this week without your phone, walking slowly. Note what you notice in the last ten minutes.","items":[{"id":"n-tay","kind":"book","title":"Forest Monks and the Nation-State: An Anthropological and Historical Study in Northeastern Thailand","by":"J. L. Taylor","meta":"Institute of Southeast Asian Studies, 1993, xi + 377 pp","url":"https://search.worldcat.org/search?q=Taylor%20Forest%20Monks%20and%20the%20Nation-State%20Northeastern%20Thailand%201993","hrs":15,"note":"An anthropologist and historian on the Thai forest tradition and its taming by the Bangkok state. Read the whole book this week.","optional":false},{"id":"m7-a1","kind":"article","title":"Thai Forest Tradition","by":"Abhayagiri Buddhist Monastery","meta":"About page","url":"https://www.abhayagiri.org/about/thai-forest-tradition","hrs":0.2,"note":"The tradition described by a forest monastery in its lineage. An insider’s view; set it beside Taylor’s.","optional":false},{"id":"m7-a2","kind":"article","title":"Thai Forest Tradition","by":"Wikipedia","meta":"Reference","url":"https://en.wikipedia.org/wiki/Thai_Forest_Tradition","hrs":0.3,"note":"Background from Ajahn Mun around 1900 to today. Reference only.","optional":false},{"id":"m7-p1","kind":"video","title":"Thai Forest Tradition: questions and answers with Ajahn Pasanno","by":"Abhayagiri (recorded sessions, audio)","meta":"Audio series","url":"https://www.abhayagiri.org/questions/events/UD2014-2.html","hrs":1,"note":"An abbot in the lineage answers questions about Ajahn Mun, Ajahn Chah and the tradition’s history. Audio, not video.","optional":false},{"id":"w7-q","kind":"quiz","title":"Quiz for week 7","hrs":0.3,"note":"Say ‘quiz week 7’ to Claude."},{"id":"w7-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["Who were the forest monks, and why did they live in the forest?","How did the Thai state bring them under central control?","What happened to the forest when the forest monks became famous?"],"essay":{"words":800,"main":"Argue what the nation-state gained and what the forest tradition lost.","alt":["Craft: write a 200-word profile of one monk Taylor discusses.","Personal myth: what in your life was wild before it was organised?"]},"n":7,"hrs":18.3},{"unit":2,"short":"Ajahn Chah","title":"Stillness flowing","heavy":true,"focus":"Who was Ajahn Chah, and what did his life and teaching make of the forest tradition?","practice":"Sit for fifteen minutes a day and follow the breath, as Ajahn Chah taught beginners. Note one day it went badly and why.","items":[{"id":"n-jay","kind":"book","title":"Stillness Flowing: The Life and Teachings of Ajahn Chah","by":"Ajahn Jayasaro","meta":"Panyaprateep Foundation, 2017; free from the Thai forest monasteries","url":"https://search.worldcat.org/search?q=Jayasaro%20Stillness%20Flowing%20Life%20and%20Teachings%20of%20Ajahn%20Chah","hrs":20,"note":"The authorised biography by one of Ajahn Chah’s Western disciples. Very long; the page count was not confirmed (citations run past page 428), so the hours are an estimate. Distributed free. Read the whole book this week.","optional":false},{"id":"m8-v1","kind":"video","title":"The Mindful Way (BBC Open University, 1977)","by":"BBC, Man’s Religious Quest series","meta":"Short documentary","url":"https://dharma-documentaries.net/the-mindful-way","hrs":0.5,"note":"Daily life at Wat Pah Pong, Ajahn Chah’s own monastery, filmed while he was alive.","optional":false},{"id":"m8-v2","kind":"video","title":"The Buddha Comes to Sussex (BBC, 1979)","by":"BBC documentary","meta":"Documentary","url":"https://dharmacompanions.blogspot.com/2017/04/the-buddha-comes-to-sussex.html","hrs":0.5,"note":"Ajahn Chah’s Western monks found a forest monastery in England. Linked from a blog post that embeds the YouTube upload.","optional":false},{"id":"m8-p1","kind":"video","title":"The Forest Path Podcast","by":"Narrated translations of forest masters","meta":"Audio series","url":"https://www.iheart.com/podcast/338-the-forest-path-podcast-103383790/","hrs":0.5,"note":"Readings of Ajahn Chah’s talks, such as “Questions and Answers”. Listen to one or two. Audio, not video.","optional":false},{"id":"m8-a1","kind":"article","title":"Thai Forest Traditions: selected teachers","by":"Access to Insight","meta":"Free library","url":"https://www.accesstoinsight.org/lib/thai/index.html","hrs":0.3,"note":"Free talks by Ajahn Chah and the other forest teachers, in rough chronological order.","optional":true},{"id":"w8-q","kind":"quiz","title":"Quiz for week 8","hrs":0.3,"note":"Say ‘quiz week 8’ to Claude."},{"id":"w8-s","kind":"essay","title":"Unit essay (about 1,000 words)","hrs":2}],"guiding":["What shaped Ajahn Chah before he became a teacher?","How does his life fit the pattern Taylor describes?","What did he ask of Western monks that he did not ask of Thai ones?"],"synth":{"words":1000,"prompt":"Cloister and sangha essay. Using Lawrence, Yifa, Taylor and Jayasaro, compare how Christian and Buddhist monasteries were ruled, and what each did when monks went off into the wild."},"essay":{"words":800,"main":"Argue what made Ajahn Chah a teacher and not only a monk.","alt":["Craft: summarise one of his teachings in 150 words.","Personal myth: who has taught you mostly by example?"]},"n":8,"hrs":23.8},{"unit":3,"short":"Daoist ascetics","title":"Asceticism in early Taoism","focus":"What did early Daoists give up, from grains to sleep and sex, and what did they hope to become?","practice":"Take a slow walk outside for 30 minutes without a destination. Write down what you noticed in the way a Daoist hermit might.","items":[{"id":"n-esk","kind":"book","title":"Asceticism in Early Taoist Religion","by":"Stephen Eskildsen","meta":"SUNY Press, 1998, vii + 229 pp","url":"https://sunypress.edu/Books/A/Asceticism-in-Early-Taoist-Religion","hrs":9,"note":"A scholarly study of fasting, celibacy and endurance in Daoist texts up to the Tang. Read the whole book this week.","optional":false},{"id":"w9-v1","kind":"video","title":"Taoism: A Decolonized Introduction","by":"Benebell Wen","meta":"28:55","url":"https://www.youtube.com/watch?v=ad54Mpm5UX0","hrs":0.48,"note":"A lecture-style introduction (2024).","optional":false},{"id":"w9-a1","kind":"article","title":"The Celestial Masters and the Origins of Daoist Monasticism","by":"Qi Sun","meta":"Religions, 15(1), 2024","url":"https://www.mdpi.com/2077-1444/15/1/83","hrs":0.9,"note":"How Daoist monastic institutions emerged. The most academic and technical item in the course. Open access; confirmed via Crossref.","optional":true},{"id":"w9-q","kind":"quiz","title":"Quiz for week 9","hrs":0.3,"note":"Say ‘quiz week 9’ to Claude."},{"id":"w9-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["What did \"avoiding grains\" mean, and why did it matter?","How did Daoist ascetics think the body could become immortal?","Where does Daoist asceticism differ from the Christian desert?"],"essay":{"words":800,"main":"Compare Daoist and desert Christian fasting: what each gave up, and why.","alt":["Craft: write a 200-word glossary of five Daoist ascetic terms.","Personal myth: what have you given up, and what did you hope it would make of you?"]},"n":9,"hrs":11.3},{"unit":3,"short":"Chinese hermits","title":"The road to heaven","focus":"Do hermits still live in China’s mountains, and what do they say when someone finds them?","practice":"Spend one afternoon alone, with no phone and no book, and write down what you did with the time.","items":[{"id":"n-por","kind":"book","title":"Road to Heaven: Encounters with Chinese Hermits","by":"Bill Porter (Red Pine)","meta":"Mercury House, 1993; Counterpoint, 2009, about 240 pp","url":"https://bookshop.org/books/road-to-heaven-encounters-with-chinese-hermits/9781582435237","hrs":8,"note":"A translator’s travel book: he went looking for Buddhist and Daoist hermits in the Zhongnan mountains in the late 1980s. A popular book, not scholarship. Read the whole book this week.","optional":false},{"id":"m10-a1","kind":"article","title":"The Chinese Hermit Tradition: An Interview with Red Pine","by":"Tricycle","meta":"Interview","url":"https://tricycle.org/magazine/the-chinese-hermit-tradition-an-interview-with-red-pine/","hrs":0.3,"note":"Porter on the hermits he found and why the tradition matters.","optional":false},{"id":"m10-a2","kind":"article","title":"Lone Moon Lights Cold Spring","by":"Emergence Magazine","meta":"Long interview","url":"https://emergencemagazine.org/story/lone-moon-lights-cold-spring/","hrs":0.6,"note":"Porter looks back on his encounters with Chinese hermits.","optional":false},{"id":"m10-p1","kind":"video","title":"Pacific Rim College Radio, episode 74: Bill Porter on the dance of translation, finding hermits in China and impacting millions","by":"Pacific Rim College Radio (podcast)","meta":"Audio","url":"https://id.player.fm/series/pacific-rim-college-radio/ep-74-bill-porter-on-the-dance-of-translation-finding-hermits-in-china-and-impacting-millions","hrs":1,"note":"Audio, not video.","optional":false},{"id":"m10-v1","kind":"video","title":"How translator Red Pine (aka Bill Porter) “Dances With the Dead”","by":"Lion’s Roar (video interview with John Kain)","meta":"Video","url":"https://www.lionsroar.com/video/video-how-translator-red-pine-aka-bill-porter-dances-with-the-dead/","hrs":0.3,"note":"On the hermits and the Zen retreats his book inspired in China.","optional":false},{"id":"w10-q","kind":"quiz","title":"Quiz for week 10","hrs":0.3,"note":"Say ‘quiz week 10’ to Claude."},{"id":"w10-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["Who did Porter find, and how did they live?","What does he say the hermit tradition gave Chinese culture?","How does his picture compare with Eskildsen’s texts?"],"essay":{"words":800,"main":"Argue what a hermit is for, using the people Porter met.","alt":["Craft: write a 200-word portrait of one hermit from the book.","Personal myth: where would you go if you left for a year?"]},"n":10,"hrs":12},{"unit":3,"short":"Shugendō","title":"The mountain ascetics of Japan","focus":"What do Shugendō practitioners do in the sacred mountains, and why did people turn to it after the 2011 disaster?","practice":"Take one cold-water practice this week (a cold shower to finish, or cold water on the face at dawn) and note how it changes the day.","items":[{"id":"n-dah","kind":"book","title":"The Secret World of Shugendō: Sacred Mountains and the Search for Meaning in Post-Disaster Japan","by":"Shayne A. P. Dahl","meta":"University of North Carolina Press, 2025","url":"https://www.barnesandnoble.com/w/the-secret-world-of-shugendo-shayne-a-p-dahl/1147183504","hrs":10,"note":"An ethnography from inside the Dewa Sanzan mountain retreats of northeastern Japan. Page count not confirmed, so the hours are an estimate. Read the whole book this week.","optional":false},{"id":"n-lob","kind":"book","title":"Ascetic Practices in Japanese Religion","by":"Tullio Federico Lobetti","meta":"Routledge, 2014, xv + 172 pp","url":"https://www.routledge.com/Ascetic-Practices-in-Japanese-Religion/Lobetti/p/book/9781138652064","hrs":7,"note":"A study of fasting, waterfall austerities and other Japanese ascetic practice. Optional.","optional":true},{"id":"m11-a1","kind":"article","title":"What is a Yamabushi? The Ancient Mountain Dwellers of Japan","by":"Tim Bunting","meta":"Article","url":"https://timbunting.com/yamabushi","hrs":0.3,"note":"A certified Dewa Sanzan yamabushi, who appears in Dahl’s book, explains the practice. An insider and a friend of the author.","optional":false},{"id":"m11-a2","kind":"article","title":"Yamabushi pilgrimage in Japan","by":"National Geographic Travel","meta":"Article","url":"https://www.nationalgeographic.com/travel/article/nature-pilgrimage-japan-yamabushi-priests","hrs":0.3,"note":"A travel feature on walking with the yamabushi priests.","optional":false},{"id":"m11-v1","kind":"video","title":"The Spirit of Yamagata: Japan’s Three Sacred Mountains of Dewa","by":"YouTube","meta":"Runtime not checked","url":"https://www.youtube.com/watch?v=9t4bnDLsXyw","hrs":0.3,"note":"The Dewa Sanzan mountains where Dahl did his fieldwork.","optional":false},{"id":"m11-v2","kind":"video","title":"Yamabushi: Japan’s toughest monks? (Documentary)","by":"YouTube (creator channel)","meta":"Runtime not checked","url":"https://www.youtube.com/watch?v=dJ93T4j249M","hrs":0.3,"note":"A popular overview of yamabushi rituals and training.","optional":false},{"id":"m11-v3","kind":"video","title":"The Secret Life of Yamabushi","by":"YouTube (creator channel)","meta":"Runtime not checked","url":"https://www.youtube.com/watch?v=7dIZLGrU_G4","hrs":0.3,"note":"An atmospheric film from the sacred mountains.","optional":true},{"id":"w11-q","kind":"quiz","title":"Quiz for week 11","hrs":0.3,"note":"Say ‘quiz week 11’ to Claude."},{"id":"w11-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["What happens on a Shugendō retreat, step by step?","Why do the mountains count as a womb in which people are reborn?","What did the 2011 earthquake and tsunami change for the people Dahl met?"],"essay":{"words":800,"main":"Argue what Shugendō offers people that ordinary life did not, after 2011.","alt":["Craft: describe one ritual Dahl joined in 200 words.","Personal myth: what crisis sent you looking for a practice?"]},"n":11,"hrs":13},{"unit":3,"short":"Around the world","title":"Alone in community","final":true,"focus":"What did one traveller find in monasteries of many faiths, and what is your answer to the course question?","practice":"Write a one-page rule of your own for the next 30 days, using what you have learned from the course.","items":[{"id":"n-cla","kind":"book","title":"Alone in Community: Journeys into Monastic Life Around the World","by":"William Claassen","meta":"Forest of Peace (2000)","url":"https://www.amazon.com/Alone-Community-Journeys-Monastic-Around/dp/0939516527","hrs":9,"note":"A journalist’s ten years of visits to Catholic, Orthodox, Coptic, Buddhist, Hindu, Jain and Sufi monasteries, inspired by Thomas Merton. Page count and publisher not confirmed. Read the whole book this week.","optional":false},{"id":"w12-v1","kind":"video","title":"Hidden: A Life All for God","by":"The CatholicTV Network","meta":"58:28","url":"https://www.youtube.com/watch?v=Ntt98rTky-g","hrs":0.97,"note":"A documentary on the Trappistine sisters at Mount Saint Mary's Abbey in Wrentham, Massachusetts.","optional":false},{"id":"w12-q","kind":"quiz","title":"Quiz for week 12","hrs":0.3,"note":"Say ‘quiz week 12’ to Claude."},{"id":"w12-e","kind":"essay","title":"Final project (about 2,500 words)","hrs":4}],"guiding":["Which communities in Claassen’s book feel closest to the ones you read about, and which surprised you?","What does every tradition in this course give up, and what does each keep?","What is the strongest claim in your final answer, and what would overturn it?"],"essay":{"words":2500,"main":"Final project. Answer the course question in 2,000 to 2,500 words, using books from all three units.","alt":["Craft: write a one-page version for a general reader.","Personal myth: what has this course changed about how you want to live?"]},"n":12,"hrs":14.3}],"unconfirmed":["Rebuilt on 2026-11-25 around your list. Benedicta Ward’s Desert Fathers stays from the earlier course; every other earlier book was removed, with the videos and articles for topics that left (Celtic, Athos, Coptic, Jain, sadhus, Sufis, Essenes). Media that still fits (the desert, the medieval orders, Daoism) moved to the new weeks.","Not found under the titles you gave: “Buddhist Monks: Lovers of Wisdom, Discipline, and Spiritual Mastery” and “A World of Monks: Monasticism Across Traditions”. As you chose, Road to Heaven and The Secret World of Shugendō became weekly books in their place; Lobetti’s Ascetic Practices in Japanese Religion is optional.","Confirmed with publisher, library or review records: Harmless (OUP 2004), Evagrius trans. Brakke (Liturgical Press 2009), Peters (Baker Academic 2015), Lawrence (Routledge, 4th ed. 2015), Yifa (Hawai’i 2002), Taylor (ISEAS 1993), Eskildsen (SUNY 1998), Porter (1993; Counterpoint 2009), Dahl (UNC Press 2025), Lobetti (Routledge 2014), Claassen (2000).","Not confirmed: page counts for Jayasaro (Stillness Flowing), Dahl and Claassen, and Claassen’s publisher. Book hours are estimates at about 2.4 minutes a page.","Videos, podcasts and articles added on 2026-11-25 were found by search; most runtimes were not checked. Podcasts sit under Videos and say “audio” in their details. Several are from inside a tradition (Abhayagiri, Tim Bunting, CatholicCulture), so read them as insiders’ views.","Nothing has been read or watched."],"avgHours":"15.4"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'longretreat-v2';
+  var S = blank();
+  var cur = null;
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    return b;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  function wk(n) { return D.weeks.filter(function (w) { return w.n === n; })[0]; }
+  function unit(id) { return D.units.filter(function (x) { return x.id === id; })[0]; }
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function totals() {
+    var d = 0, n = 0, wkd = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wkd++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    return { d: d, n: n, wk: wkd, mins: mins, avg: qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null, p: n ? d / n : 0 };
+  }
+
+  /* ---------- top ---------- */
+  function renderTop() {
+    $('question').textContent = D.question;
+    var nb = 0, nv = 0, na = 0;
+    D.weeks.forEach(function (w) { w.items.forEach(function (i) { if (i.kind === 'book') nb++; if (i.kind === 'video') nv++; if (i.kind === 'article') na++; }); });
+    $('facts').textContent = D.weeks.length + ' weeks, ' + nb + ' books, ' + nv + ' videos, ' + na + ' articles, about ' + D.avgHours + ' hours a week.';
+    $('units').innerHTML = D.units.map(function (u) { return '<div><b>' + esc(u.name) + '</b>' + esc(u.blurb) + '</div>'; }).join('');
+    $('hours').innerHTML = D.weeks.map(function (w) {
+      return '<button type="button" class="hr" data-w="' + w.n + '" aria-label="Week ' + w.n + ', ' + esc(w.title) + '"><b>' + w.n + '</b><small>' + esc(w.short) + '</small><span class="fill"><i></i></span></button>';
+    }).join('');
+    updateTop();
+  }
+  function updateTop() {
+    var t = totals();
+    D.weeks.forEach(function (w) {
+      var b = document.querySelector('.hr[data-w="' + w.n + '"]'), p = wp(w);
+      b.classList.toggle('done', p.p >= 1); b.classList.toggle('sel', cur === w.n);
+      b.setAttribute('aria-pressed', cur === w.n ? 'true' : 'false');
+      b.querySelector('.fill i').style.width = Math.round(p.p * 100) + '%';
+    });
+    $('sun').style.left = (2 + t.p * 96) + '%';
+    $('log').innerHTML =
+      '<div><small>Weeks finished</small><b>' + t.wk + ' of ' + D.weeks.length + '</b></div>' +
+      '<div><small>Items done</small><b>' + t.d + ' of ' + t.n + '</b></div>' +
+      '<div><small>Hours logged</small><b>' + (Math.round(t.mins / 6) / 10) + '</b></div>' +
+      '<div><small>Average quiz</small><b>' + (t.avg === null ? 'none yet' : t.avg + '%') + '</b></div>';
+  }
+
+  /* ---------- the panel ---------- */
+  var KIND = { book: 'book', video: 'video', article: 'article', quiz: 'quiz', essay: 'essay' };
+  function itemHTML(i) {
+    var meta = [i.by, i.meta].filter(Boolean).join('. ');
+    var tm = i.hrs ? (i.hrs < 1 ? Math.max(1, Math.round(i.hrs * 60)) + ' min' : i.hrs + ' h') : '';
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="item"><span class="bw"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="bx"></span></span>' +
+      '<span class="tx"><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      (meta ? '<span class="m">' + esc(meta) + '</span>' : '') + (i.note ? '<span class="nn">' + esc(i.note) + '</span>' : '') + '</span>' +
+      '<span class="k">' + esc(KIND[i.kind]) + (tm ? '<br>' + esc(tm) : '') + '</span></label>';
+  }
+  function progText(w) { var p = wp(w); return p.d + ' of ' + p.n + ' items done, about ' + w.hrs + ' hours'; }
+  function panelHTML(w) {
+    var u = unit(w.unit);
+    var h = '<p class="phead"><span>Week ' + w.n + ' of ' + D.weeks.length + '</span><span>' + esc(u.name) + '</span></p>' +
+      '<h2>' + esc(w.title) + '</h2><p class="focus">' + esc(w.focus) + '</p>' +
+      '<div class="pbar"><i id="pbar" style="width:' + Math.round(wp(w).p * 100) + '%"></i></div><p class="plabel" id="plabel">' + progText(w) + '</p>' +
+      '<div class="sec"><h3>This week<em>tick each item when done</em></h3>' + w.items.map(itemHTML).join('') + '</div>';
+    if (w.practice) h += '<div class="sec"><h3>Practice</h3><p class="note">' + esc(w.practice) + '</p></div>';
+    h += '<div class="sec"><h3>Ask yourself</h3><ol class="note">' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></div>';
+    if (w.synth) {
+      h += '<div class="sec"><h3>Unit essay<em>about ' + w.synth.words + ' words, replaces the weekly essay</em></h3><p class="note">' + esc(w.synth.prompt) + '</p>' +
+        '<p class="note sub2">Or answer one of these at the same length:</p><p class="note">' + esc(w.essay.main) + '</p>' + w.essay.alt.map(function (a) { return '<p class="note">' + esc(a) + '</p>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="sec"><h3>' + (w.final ? 'Final project' : 'Essay') + '<em>about ' + w.essay.words + ' words</em></h3><p class="note">' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p class="note">' + esc(a) + '</p>'; }).join('') + '</div>';
+    }
+    h += '<div class="sec"><h3>Your record</h3><div class="fields">' +
+      '<label for="qs' + w.n + '">Quiz score, percent<input id="qs' + w.n + '" data-f="q" data-w="' + w.n + '" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es' + w.n + '">Essay status<select id="es' + w.n + '" data-f="e" data-w="' + w.n + '">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ms' + w.n + '">Minutes spent<input id="ms' + w.n + '" data-f="m" data-w="' + w.n + '" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label class="wide" for="ns' + w.n + '">Notes<textarea id="ns' + w.n + '" data-f="t" data-w="' + w.n + '">' + esc(S.t[w.n] || '') + '</textarea></label></div></div>';
+    h += '<div class="nav"><button type="button" data-go="' + (w.n - 1) + '"' + (w.n === 1 ? ' disabled' : '') + '>Previous week</button><button type="button" data-go="' + (w.n + 1) + '"' + (w.n === D.weeks.length ? ' disabled' : '') + '>Next week</button></div>';
+    return h;
+  }
+  function renderPanel() {
+    $('panel').innerHTML = cur ? panelHTML(wk(cur)) : '<p class="empty">Nothing is open yet. Choose a week on the strip above to see its books, videos, articles and essay.</p>';
+  }
+  function select(n) { cur = (cur === n) ? null : n; renderPanel(); updateTop(); if (cur) { var p = $('panel'); try { window.scrollTo({ top: p.getBoundingClientRect().top + window.scrollY - 70, behavior: 'smooth' }); } catch (e) {} } }
+  function renderMore() {
+    var m = '';
+    m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>How to run the course</summary><p>One whole book a week, in three units of four weeks. Choose a week on the strip, tick each item as you finish it, do the week\'s practice, and log your quiz score, essay status and minutes. The candle on the strip moves across as you finish items, and a week glows gold when every required item is ticked. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Optional items do not count toward finishing a week. Weeks 4 and 8 end a unit with a unit essay in place of the weekly essay; week 12 is the final project.</p></details>';
+    m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    $('more').innerHTML = m;
+  }
+  function fullRender() { renderTop(); renderPanel(); }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var go = e.target.closest ? e.target.closest('[data-go]') : null;
+    if (go && !go.disabled) { cur = Number(go.getAttribute('data-go')); renderPanel(); updateTop(); window.scrollTo({ top: $('panel').getBoundingClientRect().top + window.scrollY - 70 }); return; }
+    var hr = e.target.closest ? e.target.closest('.hr') : null;
+    if (hr) select(Number(hr.getAttribute('data-w')));
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id'), n = (D.weeks.filter(function (w) { return w.items.some(function (i) { return i.id === id; }); })[0] || {}).n;
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      var w = wk(n), bar = $('pbar'); if (bar) bar.style.width = Math.round(wp(w).p * 100) + '%';
+      var lab = $('plabel'); if (lab) lab.textContent = progText(w);
+      updateTop(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e') { S.e[t.getAttribute('data-w')] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t.getAttribute && t.getAttribute('data-f'), n = t.getAttribute && t.getAttribute('data-w');
+    if (!f || f === 'e') return;
+    if (f === 'q') { if (t.value === '') delete S.q[n]; else S.q[n] = Math.max(0, Math.min(100, Number(t.value))); updateTop(); }
+    else if (f === 'm') { if (t.value === '') delete S.m[n]; else S.m[n] = Math.max(0, Number(t.value)); updateTop(); }
+    else if (f === 't') { if (t.value === '') delete S.t[n]; else S.t[n] = t.value; }
+    queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    fullRender(); renderMore();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        if (!(document.activeElement && $('panel').contains(document.activeElement))) { renderPanel(); }
+        updateTop();
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+
+</body></html>

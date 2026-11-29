@@ -1,0 +1,418 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>Mind and Power Ledger</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: title across the top. Left column holds the mandala (8 wedges, one per week, filling as items are ticked), the course question and the notes. Right column holds the week tabs grouped by unit and the open week. Single column on phones.
+   Idea: Jung drew mandalas to track his own integration; the progress chart is one. Lapis ink with gold only on the open week. */
+:root {
+  --ground: #edf0f4;
+  --panel: #ffffff;
+  --ink: #121c36;
+  --muted: #566079;
+  --line: #cfd5e0;
+  --lapis: #2a4a92;
+  --lapis-soft: #d5ddf0;
+  --gold: #9a6f12;
+  --gold-soft: #f1e4bd;
+  --on-lapis: #ffffff;
+  --font-display: "Gloock", Georgia, "Times New Roman", serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #0d1429; --panel: #141d3a; --ink: #e8ebf4; --muted: #9aa5c4; --line: #27325a;
+    --lapis: #7d9be0; --lapis-soft: #223566; --gold: #e2b955; --gold-soft: #3a3114; --on-lapis: #0d1429;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #0d1429; --panel: #141d3a; --ink: #e8ebf4; --muted: #9aa5c4; --line: #27325a;
+  --lapis: #7d9be0; --lapis-soft: #223566; --gold: #e2b955; --gold-soft: #3a3114; --on-lapis: #0d1429;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--ground); color: var(--ink);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.55;
+  padding-block: 28px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.page { max-width: 1160px; margin: 0 auto; }
+a { color: var(--lapis); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.masthead h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(44px, 9vw, 92px); line-height: .98; letter-spacing: -.01em; margin: 0; text-wrap: balance; }
+.masthead p { margin: 10px 0 0; color: var(--muted); font-size: 17px; }
+
+.layout { display: grid; grid-template-columns: 360px minmax(0, 1fr); gap: 48px; margin-top: 32px; align-items: start; }
+.side { position: sticky; top: 16px; display: grid; gap: 20px; min-width: 0; }
+
+.mandala { display: block; width: 100%; max-width: 360px; height: auto; margin: 0 auto; }
+.mandala .track { fill: var(--panel); stroke: var(--line); stroke-width: 1; }
+.mandala .fill { fill: var(--lapis); }
+.mandala .wedge { cursor: pointer; }
+.mandala .wedge.sel .track { stroke: var(--gold); stroke-width: 2.5; }
+.mandala .wedge:hover .track { stroke: var(--lapis); }
+.mandala .wedge.sel:hover .track { stroke: var(--gold); }
+.mandala .wn { font-family: var(--font-body); font-weight: 600; font-size: 13px; fill: var(--muted); text-anchor: middle; dominant-baseline: central; }
+.mandala .wedge.sel .wn { fill: var(--gold); }
+.mandala .pct { font-family: var(--font-display); font-size: 46px; fill: var(--ink); text-anchor: middle; }
+.mandala .cap { font-family: var(--font-body); font-size: 12.5px; fill: var(--muted); text-anchor: middle; }
+.hours { text-align: center; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; margin: -6px 0 0; }
+.hours b { color: var(--ink); font-weight: 600; }
+
+.question { margin: 0; }
+.question h2 { font-size: 15px; font-weight: 600; margin: 0 0 4px; color: var(--muted); }
+.question p { font-family: var(--font-display); font-size: 21px; line-height: 1.3; margin: 0; text-wrap: balance; }
+
+details.notes-box { border-top: 1px solid var(--line); padding-top: 12px; }
+details.notes-box summary { cursor: pointer; font-weight: 600; }
+details.notes-box ul { margin: 12px 0 0; padding-left: 20px; display: grid; gap: 10px; font-size: 15px; color: var(--muted); }
+details.notes-box li b { color: var(--ink); font-weight: 600; }
+
+.units { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.unit { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.unit .uname { font-size: 14px; font-weight: 600; color: var(--muted); }
+.tab { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; align-items: baseline; text-align: left; background: var(--panel); color: var(--ink); border: 1px solid var(--line); padding: 9px 12px; font: inherit; cursor: pointer; border-radius: 4px; }
+.tab:hover { border-color: var(--lapis); }
+.tab[aria-selected="true"] { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); background: var(--gold-soft); }
+.tab .tn { font-family: var(--font-display); font-size: 22px; line-height: 1; grid-row: span 2; align-self: center; }
+.tab .tt { font-size: 14px; line-height: 1.25; font-weight: 600; min-width: 0; }
+.tab .tc { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tab.done .tc { color: var(--lapis); font-weight: 600; }
+
+.dossier { min-width: 0; margin-top: 28px; }
+.dossier h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 5vw, 50px); line-height: 1.02; margin: 0 0 12px; text-wrap: balance; }
+.focus { font-size: 19px; line-height: 1.5; max-width: 60ch; margin: 0; text-wrap: pretty; }
+.summary { margin: 12px 0 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+.summary b { color: var(--ink); font-weight: 600; }
+
+.group { margin-top: 30px; }
+.group h4 { font-size: 15px; font-weight: 700; margin: 0 0 4px; }
+.item { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 14px; padding: 13px 0; border-top: 1px solid var(--line); align-items: start; }
+.item input[type=checkbox] { appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border: 2px solid var(--muted); border-radius: 3px; background: var(--panel); cursor: pointer; display: grid; place-content: center; }
+.item input[type=checkbox]:checked { background: var(--lapis); border-color: var(--lapis); }
+.item input[type=checkbox]:checked::after { content: ""; width: 6px; height: 11px; border: solid var(--on-lapis); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); animation: tick .14s ease-out; }
+@keyframes tick { from { transform: rotate(45deg) translate(-1px, -1px) scale(.4); } to { transform: rotate(45deg) translate(-1px, -1px) scale(1); } }
+.item .ti { font-weight: 600; min-width: 0; overflow-wrap: anywhere; display: flex; gap: 9px; align-items: baseline; }
+.item .ti svg { flex: 0 0 18px; width: 18px; height: 18px; fill: none; stroke: var(--lapis); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; align-self: center; }
+.item .ti .tx { min-width: 0; }
+.item.checked .ti .tx, .item.checked .ti .tx a { color: var(--muted); }
+.item.checked .ti .tx { text-decoration: line-through; text-decoration-thickness: 1px; }
+.item .de { color: var(--muted); font-size: 15px; margin: 3px 0 0 27px; max-width: 66ch; }
+.item .mn { color: var(--muted); font-size: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; padding-top: 2px; }
+
+.prompts { display: grid; gap: 14px; margin-top: 10px; max-width: 66ch; }
+.prompts p { margin: 0; }
+.prompts b { font-weight: 700; }
+.prompts .hint { color: var(--muted); font-size: 15px; }
+
+.log { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--line); }
+.log label { display: grid; gap: 4px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.log input[type=number] { width: 120px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; font: 600 16px var(--font-body); font-variant-numeric: tabular-nums; }
+textarea.wknotes { width: 100%; max-width: 66ch; min-height: 110px; margin-top: 6px; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; font: inherit; resize: vertical; }
+.reset { margin-top: 40px; }
+.reset button { background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 7px 12px; font: inherit; font-size: 14px; cursor: pointer; }
+.reset button.armed { color: #c0392b; border-color: #c0392b; }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .side { position: static; }
+  .mandala { max-width: 300px; }
+  .units { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .item { grid-template-columns: 24px minmax(0, 1fr); }
+  .item .mn { grid-column: 2; padding-top: 0; margin-left: 27px; }
+  .item .de { margin-left: 27px; }
+}
+@media (prefers-reduced-motion: reduce) { .item input[type=checkbox]:checked::after { animation: none; } }
+</style>
+
+<div class="page">
+  <header class="masthead">
+    <h1>Mind and Power</h1>
+    <p>Twelve weeks, about seven hours a week. Tick each item as you finish it.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="side">
+      <div id="mandala-wrap"></div>
+      <p class="hours" id="hours"></p>
+      <div class="question">
+        <h2>The course question</h2>
+        <p>How does your own mind run your life, and how do you read, influence and defend against other people's minds without losing yourself?</p>
+      </div>
+      <details class="notes-box">
+        <summary>Before you start</summary>
+        <ul>
+          <li><b>The hours.</b> All seven books are read whole: Murphy and Jung in Weeks 1 to 3, The Laws of Human Nature in Weeks 4 to 6, the 48 Laws and The Secret Handshake in Weeks 7 to 9, the 33 Strategies in Weeks 10 to 12. Meditations is one book a week. Week 3 is lighter on purpose, so use it to catch up if you fall behind.</li>
+          <li><b>Chapter names.</b> Chapters 1, 2, 17 and 18 of The Laws of Human Nature were confirmed. The other chapter names come from memory, so match them against your copy. Law and strategy numbers are the book's own order.</li>
+          <li><b>Murphy</b> teaches what he believes. Run his techniques as experiments. His claims about health and money are not medical or financial evidence.</li>
+          <li><b>Greene, Cialdini and the interview shows</b> each have a point of view. The notes on each item say what to watch for.</li>
+          <li><b>Healing</b> is not in this course. It can be added once the goal is clear.</li>
+          <li><b>Videos and articles.</b> Interviews run long, so watch at 1.25 to 1.5x. Lengths marked "not confirmed" were not checked. HBR articles may need a library login.</li>
+          <li><b>Quizzes</b> are made on request. Ask Claude "quiz week 3", then type your score in the box.</li>
+        </ul>
+      </details>
+    </aside>
+
+    <main>
+      <div class="units" id="units" role="tablist" aria-label="Weeks"></div>
+      <div class="dossier" id="dossier"></div>
+    </main>
+  </div>
+</div>
+
+<script>
+(function () {
+  var STORE = "mind-power-ledger-v1";
+  var W = [
+    { n: 1, title: "Who runs the show", focus: "What part of your mind steers your behavior without asking you, and what can you actually do about it?",
+      items: [
+        { id: "w1-murphy", k: "book", t: "Joseph Murphy, The Power of Your Subconscious Mind (1963): first half", d: "Written by a New Thought minister who believes what he teaches. List every technique he gives. Audiobook runs about 7 hours; any complete edition works.", m: 165 },
+        { id: "w1-jung", k: "book", t: "Anthony Stevens, Jung: A Very Short Introduction (Oxford, 2001): first third", d: "Stevens is a Jungian analyst, so he is sympathetic. 192 pages in all; about 64 this week.", m: 60 },
+        { id: "w1-med", k: "primary", t: "Marcus Aurelius, Meditations (Gregory Hays translation): Book 1", d: "Read 10 minutes each morning. One book a week for twelve weeks. Audiobook by Roger Davis runs 4h 35m for the whole book.", m: 20 },
+        { id: "w1-bbc", k: "video", t: "Face to Face: Carl Jung (BBC, 1959)", d: "Jung at 83 in his own house, answering John Freeman. 38 minutes.", u: "https://www.openculture.com/2024/07/face-to-face-with-carl-jung-man-cannot-stand-a-meaningless-life-1959.html", m: 38 },
+        { id: "w1-aoi", k: "video", t: "Academy of Ideas: Introduction to Carl Jung, Individuation, the Persona, the Shadow and the Self", d: "13-minute explainer. Index page; also searchable by title on YouTube.", u: "https://rosetta.to/u/academyofideas/introduction-to-carl-jung-individuation-the-persona-the-shadow-and-the-self", m: 13 },
+        { id: "w1-ds", k: "article", t: "Daily Stoic: Meditations isn't just for philosophers", d: "Short case for reading Marcus as a daily tool.", u: "https://dailystoic.com/meditations-isnt-just-for-philosophers/", m: 10 },
+        { id: "w1-mar", k: "article", t: "The Marginalian: Carl Jung on human personality, the 1959 BBC interview", d: "Read after you watch the interview and compare what stood out.", u: "https://www.themarginalian.org/index.php/2013/07/26/carl-jung-bbc-face-to-face/", m: 10 },
+        { id: "w1-pr", k: "practice", t: "Night protocol: 5 nights, 8 minutes each", d: "Before sleep, write one specific thing you want, then picture it as already done. In the morning, write what you noticed. This is Murphy's method run as a test.", m: 40 }
+      ],
+      report: { m: 30, len: "250 to 300 words", main: "Name three habits or reactions that run on their own in you. For each, say what you think is underneath it.", alt: [["Argument", "Is Murphy describing a real feature of the mind or just a comforting story? Use what you tried this week."], ["Applied", "Pick one line from Meditations Book 1 and say how it would change one real situation this week."]] } },
+
+    { n: 2, title: "The mask and the shadow", focus: "What are you showing people, what are you hiding from yourself, and how does that cost you?",
+      items: [
+        { id: "w2-murphy", k: "book", t: "Murphy, The Power of Your Subconscious Mind: second half", d: "Finish the book. Mark where he moves from technique to promises you cannot test.", m: 165 },
+        { id: "w2-jung", k: "book", t: "Stevens, Jung: A Very Short Introduction: second third", d: "Persona, shadow and the unconscious. Watch how Stevens separates Jung's ideas from his critics.", m: 60 },
+        { id: "w2-med", k: "primary", t: "Meditations: Book 2", d: "Mornings, 10 minutes. Underline one line a day.", m: 15 },
+        { id: "w2-shadow", k: "video", t: "Academy of Ideas: Face Your Dark Side, Carl Jung and the Shadow", d: "12m 43s. Index page; also searchable by title on YouTube.", u: "https://rosetta.to/u/academyofideas/face-your-dark-side-carl-jung-and-the-shadow", m: 13 },
+        { id: "w2-psyche", k: "article", t: "Psyche: Three ways to get in touch with your Shadow self", d: "Practical article by a Jungian analyst. Use it for the practice below.", u: "https://psyche.co/ideas/three-ways-to-get-in-touch-with-your-shadow-self", m: 10 },
+        { id: "w2-pr", k: "practice", t: "Projection log: 5 days, 8 minutes", d: "Each day write down the person who irritated you most and the exact trait that did it. Ask where that trait shows up in you.", m: 40 }
+      ],
+      report: { m: 30, len: "250 to 300 words", main: "Describe a moment this week when you acted from a mask. What was it protecting?", alt: [["Argument", "Is the shadow a useful idea or a story that can explain anything? Use your projection log."], ["Craft", "Pick the example in Stevens or the video that made an abstract idea concrete, and say why it worked."]] } },
+
+    { n: 3, title: "From insight to practice", focus: "What do you do with what you have found, and what does a daily practice look like that you will keep?",
+      items: [
+        { id: "w3-jung", k: "book", t: "Stevens, Jung: A Very Short Introduction: final third", d: "Finish the book. Note what Jung says about the Self and about meaning.", m: 60 },
+        { id: "w3-med", k: "primary", t: "Meditations: Book 3", d: "Mornings.", m: 20 },
+        { id: "w3-rob", k: "video", t: "How Stoic Was Marcus Aurelius? (panel with Angie Hobbs and Massimo Pigliucci, chaired by Anya Leonard)", d: "Posted on Donald Robertson's Substack, Feb 2024. Length not confirmed; plan an hour.", u: "https://donaldrobertson.substack.com/p/video-how-stoic-was-marcus-aurelius", m: 60 },
+        { id: "w3-hol", k: "video", t: "Ryan Holiday reads the best passages from Meditations", d: "Index page; length not confirmed. Compare his picks to the lines you underlined.", u: "https://www.pulse.bot/human-potential/video/the-best-passages-from-marcus-aurelius-meditations-read-by-ryan-holiday-3b29c9a0-fb9d-49c6-92b3-6eced8595d66/", m: 30 },
+        { id: "w3-habits", k: "article", t: "Daily Stoic: Marcus Aurelius' daily habits", d: "Official Daily Stoic page. Take one habit to copy.", u: "https://dailystoic.com/marcus-aurelius-daily-habits/", m: 10 },
+        { id: "w3-day", k: "article", t: "Ryan Holiday: This is what a good day looks like, according to Marcus Aurelius", d: "Compare it with the habit you chose.", u: "https://ryanholiday.net/this-is-what-a-good-day-looks-like-according-to-marcus-aurelius/", m: 10 },
+        { id: "w3-pr", k: "practice", t: "Build your daily practice: 5 days, 8 minutes", d: "Pick one morning line from Meditations and one evening question. Do both for five days and write what you notice.", m: 40 },
+        { id: "w3-syn", k: "report", t: "Unit 1 synthesis (500 words) and review of Weeks 1 to 3 notes", d: "Of everything you tried in this unit, what changed how you act and what was just talk?", m: 45 }
+      ],
+      report: null },
+
+    { n: 4, title: "Why people do what they do", focus: "What drives people that they would deny, starting with you?",
+      items: [
+        { id: "w4-lhn", k: "book", t: "Robert Greene, The Laws of Human Nature (2018): chapters 1 to 6", d: "Irrationality, Narcissism, Role-Playing, Compulsive Behavior, Covetousness, Shortsightedness. About 40 minutes each. Chapter 1 and 2 titles are confirmed; the rest are from memory, so check your contents page. The book has 18 chapters and about 624 pages.", m: 240 },
+        { id: "w4-med", k: "primary", t: "Meditations: Book 4", d: "Mornings.", m: 15 },
+        { id: "w4-shetty", k: "video", t: "Robert Greene on Jay Shetty's On Purpose: The Laws of Mastery, Power and Human Nature (Nov 2021)", d: "Greene's own account of the book. Length not confirmed; watch at 1.25x. A promotional interview, so treat it as the author's pitch.", u: "https://www.youtube.com/watch?v=BIQ5NSVfw0o", m: 45 },
+        { id: "w4-kirkus", k: "article", t: "Kirkus review: The Laws of Human Nature", d: "A trade critic's take. Look for what the reviewer doubts.", u: "https://www.kirkusreviews.com/book-reviews/robert-greene/the-laws-of-human-nature/", m: 8 },
+        { id: "w4-pr", k: "practice", t: "Irrational-move log: 5 days, 8 minutes", d: "Each day catch one moment where you acted on emotion and gave it a reason afterward. Write the reason you gave and the feeling you think it was.", m: 40 }
+      ],
+      report: { m: 30, len: "250 to 300 words", main: "Pick one person you deal with regularly. Using two chapters, say what drives them that they would not admit and how you would act differently.", alt: [["Argument", "Greene says people are mostly irrational. Defend or push back using one example from your own week."], ["Craft", "Greene teaches through short historical stories. Which story worked best and why?"]] } },
+
+    { n: 5, title: "Seeing through masks", focus: "How do you tell what a person needs from what they say, without becoming cynical?",
+      items: [
+        { id: "w5-lhn", k: "book", t: "Greene, The Laws of Human Nature: chapters 7 to 12", d: "Defensiveness, Self-Sabotage, Repression, Envy, Grandiosity, Gender Rigidity (from memory; check your contents page). About 40 minutes each.", m: 240 },
+        { id: "w5-med", k: "primary", t: "Meditations: Book 5", d: "Mornings. Book 5 opens with getting out of bed.", m: 15 },
+        { id: "w5-bil", k: "video", t: "Robert Greene with Tom Bilyeu: Master Your Dark Side to Take Control of Your Life", d: "About 1h 39m; watch at 1.5x. Index page; also searchable by title on YouTube.", u: "https://rosetta.to/u/tombilyeu/master-your-dark-side-to-take-control-of-your-life-today-robert-greene", m: 66 },
+        { id: "w5-pr", k: "practice", t: "Mask spotting: 3 real conversations", d: "In three real conversations, note the role the other person is playing and the need underneath it. Write what you said back. Be wrong on purpose and see if they correct you.", m: 40 }
+      ],
+      report: { m: 30, len: "250 to 300 words", main: "Describe a conversation where you spotted the role someone was playing. What need was under it and what did you do with that?", alt: [["Argument", "Is reading people a skill or a way to feel superior?"], ["Applied", "Pick a coworker or relative and write how you would talk to them differently, using Defensiveness or Envy."]] } },
+
+    { n: 6, title: "The crowd and the self", focus: "Where do you do what everyone else does, and what does that cost you?",
+      items: [
+        { id: "w6-lhn", k: "book", t: "Greene, The Laws of Human Nature: chapters 13 to 18", d: "Aimlessness, Conformity, Fickleness, Aggression, Generational Myopia, Death Denial (the last two confirmed; the rest from memory). About 40 minutes each.", m: 240 },
+        { id: "w6-med", k: "primary", t: "Meditations: Book 6", d: "Mornings.", m: 15 },
+        { id: "w6-mun", k: "article", t: "Charlie Munger, The Psychology of Human Misjudgment (1995 speech, Whitney Tilson transcript)", d: "The long read of the course. Munger is an investor, not a psychologist. First half is enough if short on time.", u: "https://www.joshuakennon.com/the-psychology-of-human-misjudgment-by-charlie-munger/", m: 60 },
+        { id: "w6-pr", k: "practice", t: "Crowd test: 5 days, 8 minutes", d: "Each day note one thing you did only because others did it. Ask what would happen if you did not.", m: 40 },
+        { id: "w6-syn", k: "report", t: "Unit 2 synthesis (500 words) and review of Weeks 4 to 6 notes", d: "Where did reading people help, and where did it make you judge too fast?", m: 45 }
+      ],
+      report: null },
+
+    { n: 7, title: "Power, with eyes open", focus: "What do the old rules of power actually buy you, and what do they cost?",
+      items: [
+        { id: "w7-48", k: "book", t: "Greene, The 48 Laws of Power (1998): Laws 1 to 16", d: "About 12 minutes each. Edition lengths run from about 430 to 496 pages. Law 1 is Never Outshine the Master.", m: 192 },
+        { id: "w7-sh", k: "book", t: "Kathleen Kelley Reardon, The Secret Handshake (2000): first third", d: "Reardon is a USC management professor; the book draws on executive interviews. 272 pages in the paperback; about 90 this week.", m: 85 },
+        { id: "w7-med", k: "primary", t: "Meditations: Book 7", d: "Mornings.", m: 15 },
+        { id: "w7-val", k: "video", t: "Robert Greene with Patrick Bet-David (Valuetainment): The 48 Laws of Power", d: "About 1h 5m; watch at 1.25x. The host has his own brand, so note what he pushes Greene toward. Index page; also searchable by title on YouTube.", u: "https://rosetta.to/u/valuetainment/robert-greene-interview-with-patrick-bet-david-the-48-laws-of-power", m: 50 },
+        { id: "w7-kir", k: "article", t: "Kirkus review: The 48 Laws of Power (1998)", d: "A critic's view from the year of release.", u: "https://www.kirkusreviews.com/book-reviews/a/robert-joost-elffers-greene/the-48-laws-of-power-2/", m: 8 },
+        { id: "w7-pr", k: "practice", t: "Say-less experiment (Law 4): 3 days, 10 minutes", d: "For three days say less than you want to in meetings and messages. Write what happened to your standing in the room.", m: 40 }
+      ],
+      report: { m: 30, len: "250 to 300 words", main: "Pick two laws that conflict or two you would use. Say when each works, when it backfires and what you would do.", alt: [["Argument", "Is Greene teaching power or manipulation? Use Reardon's first third to answer."], ["Applied", "Describe a real situation this month where one law would help you, and the honest version of it."]] } },
+
+    { n: 8, title: "Influence you can see coming", focus: "How does influence work in practice, and how do you recognize it when it is used on you?",
+      items: [
+        { id: "w8-48", k: "book", t: "Greene, The 48 Laws of Power: Laws 17 to 32", d: "About 12 minutes each.", m: 192 },
+        { id: "w8-sh", k: "book", t: "Reardon, The Secret Handshake: second third", d: "Another 90 pages. Mark each unwritten rule she names and whether you have seen it.", m: 85 },
+        { id: "w8-med", k: "primary", t: "Meditations: Book 8", d: "Mornings.", m: 15 },
+        { id: "w8-vid", k: "video", t: "Influence at Work: The Science of Persuasion (Cialdini, animated)", d: "About 12 minutes. Six principles from experimental psychology. Search the title on YouTube; one source gives the id cFdCzN7RYbw. Coverage: ASU News, news.asu.edu.", u: "https://www.youtube.com/watch?v=cFdCzN7RYbw", m: 12 },
+        { id: "w8-hbr", k: "article", t: "Robert Cialdini, Harnessing the Science of Persuasion (Harvard Business Review, Oct 2001)", d: "The same principles written for managers. Full text may need an HBR account or a library login.", u: "https://hbr.org/2001/10/harnessing-the-science-of-persuasion", m: 40 },
+        { id: "w8-pr", k: "practice", t: "One honest experiment: 3 days, 10 minutes", d: "Use one Cialdini principle, such as reciprocity or consistency, in one real request. Say to yourself what you are doing. Note whether it felt honest.", m: 40 }
+      ],
+      report: { m: 30, len: "250 to 300 words", main: "Describe one time you used a persuasion principle on purpose. What happened and how did it feel?", alt: [["Argument", "Does knowing the six principles make you harder to influence?"], ["Craft", "Which of Laws 17 to 32 is a Cialdini principle in other words?"]] } },
+
+    { n: 9, title: "The unwritten rules", focus: "What rules does everyone follow that nobody wrote down, and where is your line?",
+      items: [
+        { id: "w9-48", k: "book", t: "Greene, The 48 Laws of Power: Laws 33 to 48", d: "About 12 minutes each. Finish the book. Law 48 is Assume Formlessness.", m: 192 },
+        { id: "w9-sh", k: "book", t: "Reardon, The Secret Handshake: final third", d: "Finish the book. Pick the three rules most useful to you and write them down.", m: 85 },
+        { id: "w9-med", k: "primary", t: "Meditations: Book 9", d: "Mornings.", m: 15 },
+        { id: "w9-hbr", k: "article", t: "Kathleen Kelley Reardon, Courage as a Skill (Harvard Business Review, Jan 2007)", d: "Her six-step courage calculation. 9 pages. May need an HBR account or library login.", u: "https://hbr.org/2007/01/courage-as-a-skill", m: 40 },
+        { id: "w9-pr", k: "practice", t: "Name and test one unwritten rule: 5 days, 8 minutes", d: "Name one unwritten rule in your work or social circle. Watch it for five days and note who benefits from it.", m: 40 },
+        { id: "w9-syn", k: "report", t: "Unit 3 synthesis (500 words) and review of Weeks 7 to 9 notes", d: "Where is the line between influence and manipulation for you, and what will you refuse to do?", m: 45 }
+      ],
+      report: null },
+
+    { n: 10, title: "Strategy under pressure", focus: "How do you keep a clear head, pick your battles and act with courage that is calculated?",
+      items: [
+        { id: "w10-33", k: "book", t: "Greene, The 33 Strategies of War (2006): Strategies 1 to 11", d: "About 25 minutes each. Strategy 1 is Declare War on Your Enemies. About 496 pages in full. Check the numbering against your contents page.", m: 275 },
+        { id: "w10-med", k: "primary", t: "Meditations: Book 10", d: "Mornings.", m: 15 },
+        { id: "w10-chat", k: "video", t: "Robert Greene with Dr Rangan Chatterjee: Don't Learn It Too Late, Find and Achieve Your Unique Purpose", d: "About 1h 29m; watch at 1.5x. Index page; also searchable by title on YouTube.", u: "https://rosetta.to/u/drchatterjeerangan/don-t-learn-it-too-late-find-achieve-your-unique-purpose-in-90-minutes-robert-gr", m: 60 },
+        { id: "w10-pr", k: "practice", t: "Courage calculation on one real decision", d: "Pick a situation you have been avoiding. Run Reardon's steps on paper: goal, risk, benefit, power balance, backup plan. Act on the first step.", m: 40 }
+      ],
+      report: { m: 30, len: "250 to 300 words", main: "Describe the situation, what you decided and which idea helped most.", alt: [["Argument", "Greene treats life as war. Where does that frame help you and where does it hurt?"], ["Craft", "Compare how Greene and Reardon each persuade you: stories versus interviews and steps."]] } },
+
+    { n: 11, title: "Choosing your fights", focus: "What is worth fighting for, and how do you win without becoming what you fight?",
+      items: [
+        { id: "w11-33", k: "book", t: "Greene, The 33 Strategies of War: Strategies 12 to 22", d: "About 25 minutes each. Check the numbering against your contents page.", m: 275 },
+        { id: "w11-med", k: "primary", t: "Meditations: Book 11", d: "Mornings.", m: 15 },
+        { id: "w11-pr", k: "practice", t: "Choose one fight to skip and one to commit to: 5 days", d: "Pick one conflict you will drop this week and one you will commit to. Write your reason for each each day in two lines.", m: 40 }
+      ],
+      report: { m: 30, len: "250 to 300 words", main: "Describe the fight you skipped and the one you committed to. Say why.", alt: [["Argument", "Greene's strategies aim at winning. Is winning the right goal?"], ["Applied", "Draft a three-step plan for one real conflict using strategies 12 to 22."]] } },
+
+    { n: 12, title: "Your playbook", focus: "What will you keep, drop and test after these twelve weeks?",
+      items: [
+        { id: "w12-33", k: "book", t: "Greene, The 33 Strategies of War: Strategies 23 to 33", d: "About 25 minutes each. Finish the book. Check the numbering against your contents page.", m: 275 },
+        { id: "w12-med", k: "primary", t: "Meditations: Book 12", d: "Mornings. Finish the book.", m: 15 },
+        { id: "w12-proj", k: "report", t: "Final project: your personal playbook (800 to 1,000 words)", d: "Answer the course question with your own rules. Sections: how my mind runs me; how I read people; what I will use and refuse in power; my daily practice for the next 30 days.", m: 120 }
+      ],
+      report: null }
+  ];
+  var UNITS = ["The inner game", "Reading people", "Power and influence", "Strategy and staying power"];
+  W.forEach(function (w) { w.items.push({ id: "w" + w.n + "-quiz", k: "quiz", t: "Quiz: week " + w.n, d: "Ask Claude for a quiz on week " + w.n + " and type your score below.", m: 10 }); });
+
+  var KINDS = [["book", "Books"], ["primary", "Primary text"], ["video", "Videos"], ["article", "Articles"], ["practice", "Practice"], ["report", "Writing"], ["quiz", "Quiz"]];
+  var ICON = {
+    book: '<path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11"/>',
+    primary: '<path d="M5 20h14M7 20V10m5 10V10m5 10V10M4 10l8-6 8 6z"/>',
+    video: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+    article: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',
+    practice: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-6 1-9z"/>',
+    report: '<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+    quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>'
+  };
+
+  var S = { done: {}, logged: {}, score: {}, notes: {}, cur: 0 };
+  try { var raw = localStorage.getItem(STORE); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+  S.cur = 0; /* every week starts closed */
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} }
+
+  W.forEach(function (w) {
+    if (w.report) w.items.splice(w.items.length - 1, 0, { id: "w" + w.n + "-report", k: "report", t: "Field report (" + w.report.len + ")", d: "Prompts are listed below.", m: w.report.m });
+    var seen = {}; w.items = w.items.filter(function (i) { if (seen[i.id]) return false; seen[i.id] = 1; return true; });
+  });
+
+  var unitsEl = document.getElementById("units"), dossEl = document.getElementById("dossier"), mandEl = document.getElementById("mandala-wrap");
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function fmt(m) { var h = Math.floor(m / 60), r = m % 60; return h ? h + " h" + (r ? " " + r + " min" : "") : r + " min"; }
+  function counts(w) { var d = 0; w.items.forEach(function (i) { if (S.done[i.id]) d++; }); return [d, w.items.length]; }
+
+  /* mandala */
+  var CX = 190, CY = 190, R0 = 78, R1 = 158;
+  function pt(r, a) { var t = a * Math.PI / 180; return (CX + r * Math.cos(t)).toFixed(2) + " " + (CY + r * Math.sin(t)).toFixed(2); }
+  function sector(r0, r1, a0, a1) {
+    var big = (a1 - a0) > 180 ? 1 : 0;
+    return "M" + pt(r1, a0) + " A" + r1 + " " + r1 + " 0 " + big + " 1 " + pt(r1, a1) + " L" + pt(r0, a1) + " A" + r0 + " " + r0 + " 0 " + big + " 0 " + pt(r0, a0) + " Z";
+  }
+  function mandala() {
+    var tot = 0, dn = 0, h = '<svg class="mandala" viewBox="0 0 380 380" role="img" aria-label="Course progress by week">';
+    W.forEach(function (w, i) {
+      var c = counts(w), p = c[0] / c[1];
+      tot += c[1]; dn += c[0];
+      var a0 = -90 + i * 30 + (i % 3 === 0 ? 4 : 1.5), a1 = -90 + (i + 1) * 30 - (i % 3 === 2 ? 4 : 1.5), mid = (a0 + a1) / 2;
+      h += '<g class="wedge' + (S.cur === w.n ? " sel" : "") + '" data-w="' + w.n + '"><path class="track" d="' + sector(R0, R1, a0, a1) + '"/>';
+      if (p > 0) h += '<path class="fill" d="' + sector(R0, R0 + (R1 - R0) * p, a0, a1) + '"/>';
+      var lp = pt(R1 + 15, mid).split(" ");
+      h += '<text class="wn" x="' + lp[0] + '" y="' + lp[1] + '">' + w.n + "</text></g>";
+    });
+    h += '<text class="pct" x="' + CX + '" y="' + (CY + 6) + '">' + Math.round(tot ? 100 * dn / tot : 0) + '%</text><text class="cap" x="' + CX + '" y="' + (CY + 26) + '">' + dn + " of " + tot + " items</text></svg>";
+    mandEl.innerHTML = h;
+  }
+
+  function hours() {
+    var min = 0, plan = 0;
+    W.forEach(function (w) { w.items.forEach(function (i) { plan += i.m; if (S.done[i.id]) min += i.m; }); });
+    document.getElementById("hours").innerHTML = "<b>" + (min / 60).toFixed(1) + "</b> of " + (plan / 60).toFixed(1) + " planned hours done";
+  }
+
+  function tabs() {
+    var h = "";
+    for (var u = 0; u < 4; u++) {
+      h += '<div class="unit"><div class="uname">' + UNITS[u] + "</div>";
+      [W[u * 3], W[u * 3 + 1], W[u * 3 + 2]].forEach(function (w) {
+        var c = counts(w);
+        h += '<button class="tab' + (c[0] === c[1] ? " done" : "") + '" role="tab" aria-selected="' + (S.cur === w.n) + '" data-w="' + w.n + '"><span class="tn">' + w.n + '</span><span class="tt">' + esc(w.title) + '</span><span class="tc">' + c[0] + " of " + c[1] + "</span></button>";
+      });
+      h += "</div>";
+    }
+    unitsEl.innerHTML = h;
+  }
+
+  function week() {
+    if (!S.cur) { dossEl.innerHTML = '<p class="focus">Choose a week above to open it.</p>'; return; }
+    var w = W[S.cur - 1], c = counts(w), plan = w.items.reduce(function (a, i) { return a + i.m; }, 0);
+    var h = "<h3>Week " + w.n + ": " + esc(w.title) + '</h3><p class="focus">' + esc(w.focus) + '</p><p class="summary"><b>' + c[0] + " of " + c[1] + "</b> done, about <b>" + fmt(plan) + "</b> planned</p>";
+    KINDS.forEach(function (kd) {
+      var list = w.items.filter(function (i) { return i.k === kd[0]; });
+      if (!list.length) return;
+      h += '<section class="group"><h4>' + kd[1] + "</h4>";
+      list.forEach(function (i) {
+        var txt = i.u ? '<a href="' + esc(i.u) + '" target="_blank" rel="noopener">' + esc(i.t) + "</a>" : '<label for="c-' + i.id + '">' + esc(i.t) + "</label>";
+        h += '<div class="item' + (S.done[i.id] ? " checked" : "") + '"><input type="checkbox" id="c-' + i.id + '" data-id="' + i.id + '" aria-label="Mark done: ' + esc(i.t) + '"' + (S.done[i.id] ? " checked" : "") + '><div><div class="ti"><svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[i.k] + '</svg><span class="tx">' + txt + '</span></div><p class="de">' + esc(i.d) + '</p></div><div class="mn">' + fmt(i.m) + "</div></div>";
+      });
+      h += "</section>";
+    });
+    if (w.report) {
+      h += '<section class="group"><h4>Field report prompts</h4><div class="prompts"><p><b>Main prompt.</b> ' + esc(w.report.main) + "</p>";
+      w.report.alt.forEach(function (a) { h += "<p><b>" + esc(a[0]) + " alternate.</b> " + esc(a[1]) + "</p>"; });
+      h += '<p class="hint">Paste your report to Claude with "submit" for feedback on thesis, evidence, analysis and clarity.</p></div></section>';
+    }
+    h += '<div class="log"><label for="lg">Minutes logged this week<input type="number" min="0" step="5" id="lg" value="' + esc(S.logged[w.n] || "") + '"></label><label for="sc">Quiz score (percent)<input type="number" min="0" max="100" id="sc" value="' + esc(S.score[w.n] || "") + '"></label></div>';
+    h += '<section class="group"><h4>Notes for the week</h4><textarea class="wknotes" id="nt" aria-label="Notes for week ' + w.n + '" placeholder="What stood out, what you want to test, what you disagree with.">' + esc(S.notes[w.n] || "") + "</textarea></section>";
+    h += '<div class="reset"><button id="rs" type="button">Reset all progress</button></div>';
+    dossEl.innerHTML = h;
+  }
+
+  function render() { mandala(); hours(); tabs(); week(); }
+  function pick(n) { S.cur = n; save(); render(); }
+
+  unitsEl.addEventListener("click", function (e) { var b = e.target.closest(".tab"); if (b) pick(+b.dataset.w); });
+  mandEl.addEventListener("click", function (e) { var g = e.target.closest(".wedge"); if (g) pick(+g.dataset.w); });
+  dossEl.addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.matches("input[type=checkbox]")) { S.done[t.dataset.id] = t.checked; save(); var y = window.scrollY; render(); window.scrollTo(0, y); }
+  });
+  dossEl.addEventListener("input", function (e) {
+    var t = e.target, n = S.cur;
+    if (t.id === "lg") S.logged[n] = t.value; else if (t.id === "sc") S.score[n] = t.value; else if (t.id === "nt") S.notes[n] = t.value; else return;
+    save();
+  });
+  dossEl.addEventListener("click", function (e) {
+    var b = e.target.closest("#rs"); if (!b) return;
+    if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Select again to erase every checkbox, score and note"; return; }
+    S = { done: {}, logged: {}, score: {}, notes: {}, cur: 0 }; save(); render();
+  });
+  render();
+})();
+</script>
+
+</body></html>

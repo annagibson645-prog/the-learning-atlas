@@ -1,0 +1,368 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Way Down</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Design plan.
+   Colour: a descent in light. Dusk violet at the top (#3A2A63) sinks through indigo to a deep blue-black (#0A0C1E);
+   torch gold (#F0C463) is the only warm note and marks everything you have passed. Bone text (#EFE8D8).
+   Type: IM Fell English for headings (old-press, atmospheric); Hanken Grotesk for reading.
+   Layout: seven gates (Inanna passes seven) stand across the top and light up one by one as you progress; below, five
+   strata, one per unit, grow darker as they go down. A week opens as a sheet that rises from below. At 100% the last
+   line reads that you have come back up. */
+:root {
+  --top: #3A2A63;
+  --mid: #1A1A45;
+  --deep: #0A0C1E;
+  --ink: #EFE8D8;
+  --muted: #A9A6C0;
+  --line: #3B3D68;
+  --gold: #F0C463;
+  --gold-soft: #F0C46333;
+  --rose: #E58C8C;
+  --on: #1A1405;
+  --panel: #14163A;
+  --serif: 'IM Fell English', Georgia, 'Times New Roman', serif;
+  --sans: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: #0A0C1E linear-gradient(to bottom, var(--top) 0, var(--mid) 900px, var(--deep) 2200px);
+  color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.6;
+  padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px));
+  padding-block: 0 80px; min-height: 100vh;
+}
+.wrap { max-width: 1000px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--gold); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+.top { padding: clamp(40px, 8vw, 96px) 0 8px; }
+.top h1 { font-size: clamp(64px, 13vw, 156px); line-height: .9; letter-spacing: -0.01em; font-style: italic; }
+.top .question { font-size: clamp(19px, 2.2vw, 23px); line-height: 1.5; max-width: 44ch; margin-top: 24px; }
+.top .facts { font-size: 15px; color: var(--muted); margin-top: 12px; }
+
+.gates { margin: 34px 0 6px; }
+.gates svg { width: 100%; height: auto; display: block; max-width: 720px; }
+.g-open { fill: var(--gold); }
+.g-shut { fill: none; stroke: var(--line); stroke-width: 3; }
+.g-inner { fill: var(--top); }
+.gcap { font-size: 16px; color: var(--ink); margin-top: 8px; max-width: 58ch; }
+.gcap b { color: var(--gold); font-weight: 700; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; padding: 22px 0 8px; margin-top: 18px; border-top: 1px solid var(--line); }
+.stat b { font-family: var(--serif); font-weight: 400; font-size: 42px; line-height: 1; display: block; font-variant-numeric: tabular-nums; color: var(--gold); }
+.stat span { font-size: 15px; color: var(--muted); }
+.savenote { font-size: 15px; color: var(--rose); margin-top: 8px; }
+
+.strata { margin-top: 28px; }
+.stratum { padding: 34px 0 10px; border-top: 1px solid var(--line); }
+.stratum h2 { font-size: clamp(30px, 4.6vw, 46px); line-height: 1.05; }
+.stratum .depth { font-size: 15px; color: var(--muted); margin: 4px 0 8px; }
+.wk { display: grid; grid-template-columns: 76px minmax(0, 1fr) auto; gap: 0 14px; align-items: start; width: 100%; text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 20px 0 18px; cursor: pointer; }
+.wk:hover { background: #ffffff0a; }
+.wk .n { font-family: var(--serif); font-style: italic; font-size: 54px; line-height: .9; color: var(--line); }
+.wk.done .n { color: var(--gold); }
+.wk .ttl { display: block; font-family: var(--serif); font-size: 27px; line-height: 1.15; }
+.wk .foc { display: block; font-size: 16px; color: var(--muted); line-height: 1.45; margin-top: 4px; max-width: 54ch; }
+.wk .prog { font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; padding-top: 8px; }
+.wk.done .prog { color: var(--gold); font-weight: 700; }
+.wk .bar { grid-column: 2 / 4; height: 3px; background: var(--line); margin-top: 12px; }
+.wk .bar i { display: block; height: 100%; background: var(--gold); width: 0; }
+.back-up { margin: 44px 0 0; font-family: var(--serif); font-style: italic; font-size: 26px; color: var(--gold); }
+
+/* The sheet */
+.sheet { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; background: rgba(4, 5, 16, .8); color: var(--ink); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.sheet-in { width: min(820px, 100%); background: linear-gradient(to bottom, #1A1B4C, #0E1030); border: 1px solid var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; max-height: 92dvh; overflow-y: auto; padding: 26px clamp(18px, 4vw, 40px) 44px; animation: rise .28s ease-out; }
+@keyframes rise { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+.sheet-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.close { background: none; border: 1px solid var(--line); border-radius: 4px; padding: 8px 16px; cursor: pointer; font-size: 15px; }
+.close:hover { border-color: var(--gold); }
+.sheet h2 { font-size: clamp(36px, 5.5vw, 56px); line-height: 1; }
+.sheet .where { font-size: 15px; color: var(--muted); margin-top: 8px; }
+.sheet .focus { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.6vw, 27px); line-height: 1.3; margin-top: 12px; max-width: 36ch; }
+.sheet .pbar { height: 4px; background: var(--line); margin-top: 18px; max-width: 420px; }
+.sheet .pbar i { display: block; height: 100%; background: var(--gold); width: 0; transition: width .25s ease; }
+.sheet .plab { font-size: 14.5px; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+.grp { margin-top: 28px; }
+.grp h3 { font-size: 28px; margin-bottom: 4px; }
+.item { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.boxwrap { position: relative; width: 24px; height: 24px; margin-top: 3px; }
+.item input { position: absolute; inset: 0; opacity: 0; width: 24px; height: 24px; margin: 0; cursor: pointer; }
+.item .check { display: block; width: 24px; height: 24px; border: 2px solid var(--muted); border-radius: 3px; position: relative; }
+.item input:checked + .check { background: var(--gold); border-color: var(--gold); }
+.item input:checked + .check::after { content: ""; position: absolute; left: 6px; top: 1px; width: 7px; height: 13px; border: solid var(--on); border-width: 0 3px 3px 0; transform: rotate(40deg); }
+.item input:focus-visible + .check { outline: 3px solid var(--gold); outline-offset: 3px; }
+.item .t { display: block; font-size: 19px; line-height: 1.35; font-weight: 500; }
+.item .m { display: block; font-size: 15px; color: var(--muted); line-height: 1.4; margin-top: 3px; }
+.item .nn { display: block; font-size: 16px; margin-top: 6px; }
+.item input:checked ~ .itemtext .t { opacity: .6; }
+.opt { font-size: 13px; font-weight: 400; border: 1px solid var(--muted); border-radius: 3px; padding: 0 6px; margin-left: 8px; color: var(--muted); white-space: nowrap; }
+.card { background: #ffffff0d; border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; margin-top: 26px; }
+.card h3 { font-size: 26px; margin-bottom: 6px; }
+.card ol { padding-left: 1.2em; margin: 6px 0 0; }
+.card li { margin-bottom: 8px; }
+.card .sub { font-size: 15px; color: var(--muted); }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
+.fields label { display: grid; gap: 5px; font-size: 15px; color: var(--muted); }
+.fields .wide { grid-column: 1 / -1; }
+.fields input, .fields select, .fields textarea { font: inherit; font-size: 17px; background: var(--deep); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 9px 11px; width: 100%; }
+.fields textarea { min-height: 120px; resize: vertical; }
+.fields input:focus, .fields select:focus, .fields textarea:focus { border-color: var(--gold); outline: none; }
+
+.more { margin-top: 40px; }
+details.fold { border-top: 1px solid var(--line); padding: 14px 0 6px; }
+details.fold summary { cursor: pointer; font-family: var(--serif); font-size: 26px; padding-bottom: 8px; }
+details.fold > :not(summary) { max-width: 68ch; }
+details.fold ul { padding-left: 1.2em; margin: 6px 0 12px; }
+details.fold li { margin-bottom: 8px; }
+
+@media (prefers-reduced-motion: reduce) { .sheet-in { animation: none; } .sheet .pbar i { transition: none; } }
+@media (max-width: 720px) {
+  body { font-size: 17.5px; background: #0A0C1E linear-gradient(to bottom, var(--top) 0, var(--mid) 700px, var(--deep) 1700px); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk { grid-template-columns: 48px minmax(0, 1fr); }
+  .wk .n { font-size: 40px; }
+  .wk .prog { grid-column: 2; padding-top: 6px; }
+  .wk .bar { grid-column: 2; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .sheet-in { max-height: 96dvh; }
+}
+</style>
+
+<main class="wrap">
+  <header class="top">
+    <h1>The Way Down</h1>
+    <p class="question" id="question"></p>
+    <p class="facts" id="facts"></p>
+  </header>
+
+  <div class="gates" id="gates"></div>
+  <p class="gcap" id="gcap"></p>
+  <div class="stats" id="stats"></div>
+  <p class="savenote" id="savenote" hidden></p>
+
+  <section class="strata" id="strata" aria-label="The five levels"></section>
+  <p class="back-up" id="backup" hidden>You have come back up.</p>
+  <div class="more" id="more"></div>
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Week details" hidden><div class="sheet-in" id="sheetin"></div></div>
+
+<script id="data" type="application/json">{"title": "The Way Down", "question": "Why do so many cultures tell of a god, a hero or a dead soul going down into the underworld, and what do those journeys say about death, knowledge and the way back?", "outcomes": ["Trace the descent narrative from Sumer and Egypt through Greece and Rome to the Christian harrowing of hell and Dante.", "Compare underworld journeys in the Maya, Nahua, Maori, Norse and Japanese traditions, and say what each tradition's evidence supports.", "Say what katabasis means as a scholarly category, and where its comparative use helps or misleads.", "Read Inanna's descent, the Orphic gold tablets, the Book of the Dead and the Inferno as sources, with their dates, makers and purposes.", "Evaluate the Jungian and modern literary uses of descent, and write an account of the underworld journey you could publish."], "respect": "", "units": [{"id": 1, "name": "Sumer and Egypt", "blurb": "The oldest descents: Inanna, and the dead in the Duat."}, {"id": 2, "name": "Greece and Rome", "blurb": "Gold tablets, Homer, Aeneas, and the map of the afterlife."}, {"id": 3, "name": "Maya, Pacific, North and East", "blurb": "Xibalba, Hel and the roads to the dead elsewhere."}, {"id": 4, "name": "Christ and Dante", "blurb": "The harrowing of hell and the descent through the Inferno."}, {"id": 5, "name": "Modern descents", "blurb": "Hell in recent writing, and the Jungian reading of Inanna."}], "weeks": [{"n": 1, "unit": 1, "title": "Inanna goes down", "heavy": true, "focus": "What does the Sumerian poem of Inanna's descent say about death, power and return?", "items": [{"id": "w1-b", "kind": "book", "title": "The Image of the Netherworld in the Sumerian Sources", "by": "Dina Katz", "meta": "CDL Press, 2003, 488 pp", "url": "https://www.eisenbrauns.org/books/titles/978-1-883053-77-2.html", "hrs": 14.0, "note": "A specialist study of where the netherworld is, how one gets there, who lives there and who rules it. Dense, so week 1 is heavy."}, {"id": "w1-v1", "kind": "video", "title": "Inanna's Descent, Part One", "by": "Bad Shepherd", "meta": "9:52", "url": "https://www.youtube.com/watch?v=ur_IyWMsHug", "hrs": 0.17, "note": "A modern illustrated retelling from a YouTube channel, based on an English translation of the Sumerian poem. It helps you follow the story and is not evidence.", "optional": false}, {"id": "w1-v2", "kind": "video", "title": "Inanna's Descent, Part Two", "by": "Bad Shepherd", "meta": "7:19", "url": "https://www.youtube.com/watch?v=rjNcFnaXDlQ", "hrs": 0.12, "note": "A modern illustrated retelling from a YouTube channel, based on an English translation of the Sumerian poem. It helps you follow the story and is not evidence.", "optional": false}, {"id": "w1-v3", "kind": "video", "title": "Inanna's Descent, Part Three", "by": "Bad Shepherd", "meta": "6:51", "url": "https://www.youtube.com/watch?v=ximCvVpNcDg", "hrs": 0.12, "note": "A modern illustrated retelling from a YouTube channel, based on an English translation of the Sumerian poem. It helps you follow the story and is not evidence.", "optional": false}, {"id": "w1-v4", "kind": "video", "title": "Ancient Goddesses of Sex and War", "by": "Gresham College (Ronald Hutton)", "meta": "1:00:07", "url": "https://www.youtube.com/watch?v=ZeqTn6bxnyU", "hrs": 1.0, "note": "A university lecture that covers Inanna and others. Use its Inanna section as an introduction.", "optional": false}, {"id": "w1-a", "kind": "article", "title": "\"Inanna's Descent to the Netherworld\": A Centennial Survey of Scholarship, Artifacts, and Translations", "by": "Boban Dedović", "meta": "University of Maryland repository, 15 February 2020", "url": "https://drum.lib.umd.edu/items/29e5ea2b-c2d9-4479-894f-584246956531", "hrs": 1.0, "note": "A research survey. It is a repository paper, not a peer-reviewed journal article.", "optional": false}, {"id": "w1-q", "kind": "quiz", "title": "Quiz for week 1", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 1' to Claude. Record your score in the Your record box."}, {"id": "w1-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Inanna have to give up at each gate, and what does each loss mean?", "How do the book and the survey describe the Sumerian netherworld differently from the retelling?", "Why does the poem need a substitute for Inanna, and what does that say about the cost of return?"], "essay": {"words": 800, "main": "Argue what Inanna's descent shows about how Sumerians understood power over death.", "alt": ["Craft: retell the descent in 250 words with every detail attached to a source.", "Personal myth: what have you had to give up at a threshold to get somewhere?"]}, "hrs": 18.2}, {"n": 2, "unit": 1, "title": "The Duat", "heavy": true, "focus": "How did Egyptians picture the journey of the dead through the Duat, and what did the texts give the living?", "items": [{"id": "w2-b", "kind": "book", "title": "A Journey through the Beyond: The Development of the Concept of Duat and Related Cosmological Notions in Egyptian Funerary Texts", "by": "Silvia Zago", "meta": "Lockwood Press, 1 April 2022", "url": "https://www.lockwoodpressonline.com/index.php/ebooks/catalog/book/56", "hrs": 10.0, "note": "Recent specialist scholarship on the Duat in the Book of the Dead and the Underworld Books. Page count not checked."}, {"id": "w2-v1", "kind": "video", "title": "The Egyptian Book of the Dead: A Guidebook for the Underworld, Tejal Gala", "by": "TED-Ed", "meta": "4:32", "url": "https://www.youtube.com/watch?v=1yv_MXNYbAo", "hrs": 0.08, "note": "A short introduction. Orientation only.", "optional": false}, {"id": "w2-v2", "kind": "video", "title": "Everyday Magic: The Spellbinding Life of the Book of the Dead", "by": "Getty Museum", "meta": "1:09:21", "url": "https://www.youtube.com/watch?v=3Jbyt7KOW5U", "hrs": 1.15, "note": "A museum talk (2026) on how the text was used.", "optional": false}, {"id": "w2-v3", "kind": "video", "title": "The Egyptian Book of the Dead, for the Living", "by": "Getty Museum", "meta": "2:49:38", "url": "https://www.youtube.com/watch?v=0FoYR16C7yk", "hrs": 2.8, "note": "A long museum discussion (2023). Optional, because of its length.", "optional": true}, {"id": "w2-q", "kind": "quiz", "title": "Quiz for week 2", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 2' to Claude. Record your score in the Your record box."}, {"id": "w2-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Where is the Duat, and who or what lives there?", "What is the dead person's task in the Book of the Dead, and what are the living meant to do with the text?", "How does the Egyptian journey differ from Inanna's: who chooses to go, and can they come back?"], "synth": {"words": 1000, "prompt": "Unit 1 essay. Using weeks 1 and 2, compare the Sumerian and Egyptian underworld journeys by who goes, what they carry, and whether return is possible."}, "essay": {"words": 800, "main": "Argue whether Inanna and an Egyptian soul are making the same journey.", "alt": ["Craft: explain the Duat in 200 words to someone who has only seen it in films.", "Personal myth: what text or ritual helped you through a loss?"]}, "hrs": 13.5}, {"n": 3, "unit": 2, "title": "Gold tablets and the Greek road", "focus": "What did the Orphic gold tablets tell the dead to do, and how do scholars read them?", "items": [{"id": "w3-b", "kind": "book", "title": "Myths of the Underworld Journey: Plato, Aristophanes, and the \"Orphic\" Gold Tablets", "by": "Radcliffe G. Edmonds III", "meta": "Cambridge University Press, 2004", "url": "https://www.cambridge.org/core/books/myths-of-the-underworld-journey/A79AF448D3E6680626D0B2539C5F7C57", "hrs": 9.0, "note": "A close study of Greek descent narratives and the gold tablets. Older but still focused. Page count not checked."}, {"id": "w3-v1", "kind": "video", "title": "Greek Funerary Religion: The Case-Study of the Orphic Gold Tablets", "by": "The Canadian Institute in Greece", "meta": "1:14:36", "url": "https://www.youtube.com/watch?v=IWVbAi2ojkk", "hrs": 1.25, "note": "An archaeology talk (2022) on the tablets and afterlife belief.", "optional": false}, {"id": "w3-v2", "kind": "video", "title": "The Myth of Hades and Persephone, Iseult Gillespie", "by": "TED-Ed", "meta": "5:33", "url": "https://www.youtube.com/watch?v=zLAYGZeVTPQ", "hrs": 0.1, "note": "A short retelling of a goddess who goes down and returns.", "optional": false}, {"id": "w3-a1", "kind": "article", "title": "What Is a Katábasis? The Descent to the Netherworld in Greece and the Ancient Near East", "by": "Alberto Bernabé", "meta": "Les Études Classiques, 2015", "url": "https://lesetudesclassiques.be/index.php/lec/article/view/378", "hrs": 1.0, "note": "A scholarly definition and comparison. Its definition is a tool, not a universal rule.", "optional": false}, {"id": "w3-a2", "kind": "article", "title": "To Descend into Oblivion: The Landscape of the Underworld, Identity, and Escape from Reincarnation in the Orphic Tablets", "by": "Maarten Schmaal", "meta": "The Journal of Greco-Roman Studies, 2023", "url": "https://pure.rug.nl/ws/portalfiles/portal/881530738/KCI_FI003045059.pdf", "hrs": 1.0, "note": "A peer-reviewed reading of fragmentary evidence. It is an argument, not a consensus.", "optional": false}, {"id": "w3-a3", "kind": "article", "title": "Journeys to the Underworld: A Comparative Analysis of Etruscan Tomb Paintings and the \"Orphic\" Gold Tablets of Southern Italy in the Fourth Century BC", "by": "Stian Torjussen", "meta": "Acta ad archaeologiam et artium historiam pertinentia, 2023", "url": "https://doi.org/10.5617/acta.10487", "hrs": 1.0, "note": "A comparison of images and funerary texts. Read its caution about claims of Orphic influence.", "optional": false}, {"id": "w3-q", "kind": "quiz", "title": "Quiz for week 3", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 3' to Claude. Record your score in the Your record box."}, {"id": "w3-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does a gold tablet tell the dead to say, and to whom?", "What does Bernabé's definition of katabasis include and leave out?", "How do Schmaal and Torjussen disagree about what the tablets show?"], "essay": {"words": 800, "main": "Argue what the gold tablets tell us about the Greek way down, and what they cannot.", "alt": ["Craft: describe a gold tablet in 150 words with only what its text says.", "Personal myth: what instructions would you leave for someone making a hard journey?"]}, "hrs": 15.2}, {"n": 4, "unit": 2, "title": "Homer to Lucian", "focus": "How do Greek writers use the underworld, from Odysseus to Lucian's jokes?", "items": [{"id": "w4-b", "kind": "book", "title": "Life / Afterlife: Revolution and Reflection in the Ancient Greek Underworld from Homer to Lucian", "by": "Suzanne Lye", "meta": "Oxford University Press, 2024", "url": "https://academic.oup.com/book/57982", "hrs": 9.0, "note": "Recent literary scholarship on how underworld scenes work. Confirmed via Crossref (the OUP page blocks checks). Page count not checked."}, {"id": "w4-v1", "kind": "video", "title": "What Odysseus Sees in the Underworld Will Unsettle You", "by": "Oblitterati Courses", "meta": "13:23", "url": "https://www.youtube.com/watch?v=uHIM1c9IP8c", "hrs": 0.22, "note": "An independent channel's account of Odyssey Book 11. Check it against Lye.", "optional": false}, {"id": "w4-a", "kind": "article", "title": "On the Threshold of Hades: Necromancy and Nékyia in Some Passages of Greek Tragedy", "by": "Sara M.ª Macías Otero", "meta": "Les Études Classiques, 2015", "url": "https://lesetudesclassiques.be/index.php/lec/article/view/389", "hrs": 1.0, "note": "A textual comparison of tragic descent, the Odyssey and ritual necromancy. Cautious about reconstructing ritual.", "optional": false}, {"id": "w4-q", "kind": "quiz", "title": "Quiz for week 4", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 4' to Claude. Record your score in the Your record box."}, {"id": "w4-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What can a poet do with the underworld that a ritual text cannot?", "How does Lye's idea of reflection and revolution change how you read Odyssey 11?", "What is a nékyia, and how does it differ from a katabasis?"], "essay": {"words": 800, "main": "Argue how Greek writers use the underworld to comment on life.", "alt": ["Craft: write a short underworld scene for a comic or tragic poet and mark your sources.", "Personal myth: whom would you want to speak to if you could go down?"]}, "hrs": 12.0}, {"n": 5, "unit": 2, "title": "Mapping the afterlife", "focus": "How do Greek, Roman and later writers draw the geography of the afterlife, and who influenced whom?", "items": [{"id": "w5-b", "kind": "book", "title": "Mapping the Afterlife: From Homer to Dante", "by": "Emma Gee", "meta": "Oxford University Press, 2020", "url": "https://academic.oup.com/book/32102", "hrs": 8.0, "note": "A comparative study of afterlife landscapes. Its argument is about structure and landscape, not a universal symbolism. Confirmed via Open Library (the OUP page blocks checks). Page count not checked."}, {"id": "w5-v1", "kind": "video", "title": "Virgil, The Aeneid, Dido and Aeneas, The Descent into the Underworld", "by": "Dr Scott Masson", "meta": "1:18:04", "url": "https://www.youtube.com/watch?v=2RdVGgngMxM", "hrs": 1.3, "note": "A lecture on Aeneid Book 6 from an individual university teacher's channel.", "optional": false}, {"id": "w5-a", "kind": "article", "title": "Descents to the Underworld from Gilgamesh to Christian Late Antiquity", "by": "Jan N. Bremmer", "meta": "Studia Religiologica, 2017", "url": "https://doi.org/10.4467/20844077sr.17.018.8459", "hrs": 1.0, "note": "A broad historical comparison. Its lines of influence are scholarly arguments, not proof.", "optional": false}, {"id": "w5-q", "kind": "quiz", "title": "Quiz for week 5", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 5' to Claude. Record your score in the Your record box."}, {"id": "w5-s", "kind": "essay", "title": "Unit synthesis essay (about 1500 words)", "by": "", "meta": "", "url": "", "hrs": 2.5, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What changes in the map of the afterlife between Homer and Virgil?", "Which of Bremmer's claimed influences does Gee's book support or doubt?", "How does Aeneas's descent differ from Odysseus's?"], "synth": {"words": 1500, "prompt": "Unit 2 essay. Using weeks 3 to 5, write about how Greek and Roman writers and ritual specialists made the afterlife into a place, and what changed between them."}, "essay": {"words": 800, "main": "Argue whether the Greek and Roman afterlife is better read as one map or several.", "alt": ["Craft: draw the geography of Aeneid 6 in words, in 200 words.", "Personal myth: what does your own map of the afterlife look like, and who drew it?"]}, "hrs": 13.1}, {"n": 6, "unit": 3, "title": "Xibalba, the place of fear", "focus": "How did the ancient Maya picture the underworld, and what does cave archaeology add to the texts?", "items": [{"id": "w6-b", "kind": "book", "title": "Xibalba, the Place of Fear: Caves and the Ancient Maya Underworld", "by": "Holley Moyes and Jaime J. Awe", "meta": "KIP Monographs, 2016", "url": "https://digitalcommons.usf.edu/kip_monographs/433/", "hrs": 8.0, "note": "A scholarly book with an open-access English full text. Page count not checked."}, {"id": "w6-v1", "kind": "video", "title": "Solving Mysteries of the Ancient Maya, Dr. Michael Coe", "by": "Linus Pauling Memorial Lecture Series", "meta": "1:43:26", "url": "https://www.youtube.com/watch?v=dFPbc4XyJ0s", "hrs": 1.7, "note": "A 2018 lecture by the Yale scholar. Your list gave this video id as 'The Popol Vuh' at 49 minutes; the video is a longer general Maya lecture, so check what it says about Xibalba. Optional.", "optional": true}, {"id": "w6-a", "kind": "article", "title": "Beyond Mictlan: The Otherworlds of the Pre-contact Nahua", "by": "Julia Madajczak, Katarzyna Mikulska and Roberto Martínez", "meta": "Ancient Mesoamerica, April 2026", "url": "https://www.cambridge.org/core/journals/ancient-mesoamerica/article/beyond-mictlan-the-otherworlds-of-the-precontact-nahua/D876B805B25DC6FE52F6B550DC1CE056", "hrs": 1.0, "note": "A recent challenge to the idea of one uniform Mictlan. Open access.", "optional": false}, {"id": "w6-q", "kind": "quiz", "title": "Quiz for week 6", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 6' to Claude. Record your score in the Your record box."}, {"id": "w6-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How do caves work as entrances to Xibalba in the book?", "What does the Nahua article say that a single 'Mictlan' hides?", "What kinds of evidence (cave, image, text) does each author trust, and why?"], "essay": {"words": 800, "main": "Argue what caves and texts together show about the Maya underworld.", "alt": ["Craft: describe a cave ritual site in 200 words, separating what is found from what is inferred.", "Personal myth: what place felt like an entrance to somewhere else for you?"]}, "hrs": 10.8}, {"n": 7, "unit": 3, "title": "Memories of Xibalba", "focus": "What does a modern Maya account of a journey to Xibalba add to the archaeology?", "items": [{"id": "w7-b", "kind": "book", "title": "Kidnapped to the Underworld: Memories of Xibalba", "by": "Víctor Montejo, translated by Sean S. Sell", "meta": "University of Arizona Press, 2024", "url": "https://www.ubcpress.ca/kidnapped-to-the-underworld", "hrs": 5.0, "note": "A contemporary Maya narrative based on a grandfather's reported journey. It is a situated account, not archaeological proof of ancient belief. Open Library lists University of Arizona Press; the link is UBC Press's page, which may be the Canadian distributor. Page count not checked."}, {"id": "w7-a1", "kind": "article", "title": "What Does Hine-nui-te-pō Look Like? A Case Study of Oral Tradition, Myth and Literature in Aotearoa New Zealand", "by": "Simon Perris", "meta": "Journal of the Polynesian Society, December 2018", "url": "https://doi.org/10.15286/jps.127.4.365-388", "hrs": 1.0, "note": "Scholarship on how a Māori death-goddess story is told and written. Your original link was a dead page; this DOI works.", "optional": false}, {"id": "w7-a2", "kind": "article", "title": "The Land of Yomi: On the Mythical World of the Kojiki", "by": "T. Konoshi", "meta": "Japanese Journal of Religious Studies, 1984", "url": "https://doi.org/10.18874/jjrs.11.1.1984.57-76", "hrs": 1.0, "note": "A study of Izanagi's descent to Yomi. Added to cover Japan; the author's given name is not confirmed.", "optional": false}, {"id": "w7-q", "kind": "quiz", "title": "Quiz for week 7", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 7' to Claude. Record your score in the Your record box."}, {"id": "w7-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How does the narrator treat the line between memory, dream and journey?", "What does Perris say about retelling a story across oral and written forms?", "What does Yomi share with other underworld places in the course, and what does it not?"], "essay": {"words": 800, "main": "Argue what a living tradition's own account can add to scholarly accounts of the underworld.", "alt": ["Craft: write about one of Hine-nui-te-pō, Izanagi or Xibalba in 200 words from a single source.", "Personal myth: whose account of a journey have you been told that you could not verify?"]}, "hrs": 8.8}, {"n": 8, "unit": 3, "title": "The road to Hel", "focus": "How did the Norse picture the road of the dead, and how reliable are our sources?", "items": [{"id": "w8-b", "kind": "book", "title": "The Road to Hel: A Study of the Conception of the Dead in Old Norse Literature", "by": "Hilda Roderick Ellis Davidson", "meta": "Cambridge University Press, 1943; reprint Greenwood Press, 1968", "url": "https://openlibrary.org/books/OL17758260M/The_road_to_Hel", "hrs": 5.0, "note": "Dated scholarship from 1943. Read it as a landmark to test against newer work. The Open Library page blocks automated checks; the book is confirmed by a search record."}, {"id": "w8-a", "kind": "article", "title": "Afterlife in Old Norse Culture: An Analysis of Mythological Sources", "by": "A. Frolov", "meta": "Universum: Social science, January 2025", "url": "https://doi.org/10.32743/unisoc.2025.116.1.19130", "hrs": 1.0, "note": "A recent short overview in a lower-tier journal. Use it for comparison with Davidson and check its claims.", "optional": false}, {"id": "w8-q", "kind": "quiz", "title": "Quiz for week 8", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 8' to Claude. Record your score in the Your record box."}, {"id": "w8-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What do the Norse sources say about Hel, Valhalla and the road to the dead, and when were they written?", "What does Davidson assume about the older pagan beliefs behind later Christian-era texts?", "What would a sceptic ask of the 2025 overview?"], "synth": {"words": 1000, "prompt": "Unit 3 essay. Using weeks 6 to 8, compare how the Maya, Norse, Māori and Japanese traditions picture the road to the dead, and note how good each body of evidence is."}, "essay": {"words": 800, "main": "Argue how much can be said about pre-Christian Norse beliefs from texts written later.", "alt": ["Craft: describe the road to Hel in 200 words and mark each claim by source date.", "Personal myth: which of your beliefs about death came from sources written long after the events?"]}, "hrs": 8.3}, {"n": 9, "unit": 4, "title": "The harrowing of hell", "focus": "How did medieval Christians tell and picture Christ's descent to the dead?", "items": [{"id": "w9-b", "kind": "book", "title": "The Harrowing of Hell in Medieval England", "by": "Karl Tamburr", "meta": "D. S. Brewer, 2007, 211 pp", "url": "https://scholarworks.iu.edu/journals/index.php/tmr/article/view/16611", "hrs": 6.0, "note": "A study of the descent in English art, drama and literature. The link is The Medieval Review's review of the book."}, {"id": "w9-v1", "kind": "video", "title": "The Harrowing of Hell", "by": "Smarthistory", "meta": "runtime not shown on the page", "url": "https://smarthistory.org/the-harrowing-of-hell/", "hrs": 0.15, "note": "Art historians discuss a medieval alabaster relief. The page blocks automated checks, so the runtime was not confirmed.", "optional": false}, {"id": "w9-a1", "kind": "article", "title": "Hellish Indigestion: Consumption as Knowledge in Medieval Descensus Christi Accounts", "by": "Harley Joyce Campbell", "meta": "Religion and the Medieval/Renaissance World, 2021", "url": "https://scholarsarchive.byu.edu/rmmra/vol42/iss1/7/", "hrs": 1.0, "note": "A literary analysis of the hellmouth and the descent. Your list gave 2020; the page says 2021.", "optional": false}, {"id": "w9-a2", "kind": "article", "title": "The Soul of Jesus in the Land of the Dead: Origen on the Harrowing of Hell", "by": "Charles Augustine Rivera", "meta": "Harvard Theological Review, October 2025", "url": "https://doi.org/10.1017/s0017816025101028", "hrs": 1.0, "note": "A recent account of Origen's reading. It presents Rivera's interpretation, not one Christian doctrine.", "optional": false}, {"id": "w9-a3", "kind": "article", "title": "To Hell and Back: Latin Tradition and Literary Use of the Descensus ad inferos", "by": "J. Campbell", "meta": "Viator, 1982", "url": "https://doi.org/10.1484/j.viator.2.301465", "hrs": 1.0, "note": "An older study of the Latin descent tradition. Added to give the Latin background; the author's given name is not confirmed.", "optional": false}, {"id": "w9-q", "kind": "quiz", "title": "Quiz for week 9", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 9' to Claude. Record your score in the Your record box."}, {"id": "w9-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What do the early texts say Christ did in hell, and why does it matter?", "How do the visual and dramatic traditions in the book make the descent concrete?", "What do Rivera and Campbell each say about the descent's roots?"], "essay": {"words": 800, "main": "Argue how the harrowing of hell changed the older idea of the underworld journey.", "alt": ["Craft: describe a harrowing image in 150 words from a single description.", "Personal myth: when have you been brought out of somewhere by someone who came in?"]}, "hrs": 10.9}, {"n": 10, "unit": 4, "title": "Dante's Inferno", "heavy": true, "focus": "How does Dante turn the descent into a structured journey through sin, and how have readers mapped it?", "items": [{"id": "w10-b", "kind": "book", "title": "Inferno", "by": "Dante Alighieri, translated by Robert and Jean Hollander", "meta": "Doubleday, 2000", "url": "https://catalog.folger.edu/record/115631?ln=en", "hrs": 15.0, "note": "A complete translation with scholarly introduction and notes. Read the poem and the notes. The link is a library catalogue record. Plan this as the heaviest reading of the course."}, {"id": "w10-v1", "kind": "video", "title": "Dante's Inferno: A Visitor's Guide to Hell", "by": "hochelaga", "meta": "20:07", "url": "https://www.youtube.com/watch?v=h_N04XVwlqg", "hrs": 0.34, "note": "A popular overview (2025) of the circles. A visual map alongside Dante, not an interpretation.", "optional": false}, {"id": "w10-v2", "kind": "video", "title": "Galileo's Journey to the Underworld: The Case for Interdisciplinary Thinking, Sarah Hart", "by": "Gresham College", "meta": "55:28", "url": "https://www.youtube.com/watch?v=a-nyzEYD91M", "hrs": 0.93, "note": "A lecture (2025) on Galileo's geometry of Dante's Hell. Strong on how the Inferno was mapped.", "optional": false}, {"id": "w10-a", "kind": "article", "title": "\"Il Tristo Buco\": Sacred Parody and the Backdoor of Hell in Inferno 34", "by": "R. Goldstein", "meta": "Dante Studies, 2019", "url": "https://doi.org/10.1353/das.2019.0002", "hrs": 1.0, "note": "A close reading of the last canto of the Inferno. Added; the author's given name is not confirmed.", "optional": false}, {"id": "w10-q", "kind": "quiz", "title": "Quiz for week 10", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 10' to Claude. Record your score in the Your record box."}, {"id": "w10-s", "kind": "essay", "title": "Unit synthesis essay (about 1500 words)", "by": "", "meta": "", "url": "", "hrs": 2.5, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How does Dante organise Hell, and why those categories?", "How do the lecture and the visitor's guide treat the geography of Hell?", "What does the end of the Inferno say about the way back up?"], "synth": {"words": 1500, "prompt": "Unit 4 essay. Using weeks 9 and 10, write about how Christian tradition turned the underworld into a moral map and a place from which Christ and Dante could return."}, "essay": {"words": 800, "main": "Argue whether Dante's Hell is a place, a moral system or a poem about reading.", "alt": ["Craft: choose one circle and describe it in 200 words using only Dante's text.", "Personal myth: where in your life is there a circle you would put someone in?"]}, "hrs": 20.1}, {"n": 11, "unit": 5, "title": "Hell after 1945", "focus": "How do modern writers and filmmakers use descent after the Holocaust, illness and colonialism?", "items": [{"id": "w11-b", "kind": "book", "title": "Hell in Contemporary Literature: Western Descent Narratives since 1945", "by": "Rachel Falconer", "meta": "Edinburgh University Press, 2004", "url": "https://edinburghuniversitypress.com/book-hell-in-contemporary-literature.html", "hrs": 7.0, "note": "A study of descent in Holocaust writing, illness memoirs, postcolonial fiction and film. The EUP page blocks automated checks; confirmed via Open Library. Page count not checked."}, {"id": "w11-a", "kind": "article", "title": "Poetry as Reality: The Orpheus Myth and Its Modern Counterparts", "by": "G. Bruns", "meta": "ELH, June 1970", "url": "https://doi.org/10.2307/2872401", "hrs": 1.0, "note": "An older article on Orpheus and modern literature. Added; the author's given name is not confirmed.", "optional": false}, {"id": "w11-q", "kind": "quiz", "title": "Quiz for week 11", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 11' to Claude. Record your score in the Your record box."}, {"id": "w11-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does descent mean when the hell is historical and not mythic?", "Which older descents (Orpheus, Dante) do modern writers echo, and which do they reject?", "What is gained and lost when a mythic pattern is applied to real suffering?"], "essay": {"words": 800, "main": "Argue whether the descent pattern fits modern writing about suffering.", "alt": ["Craft: write a 200-word modern descent scene that uses one older source as a model.", "Personal myth: what experience of yours has been described as 'hell', and does that word fit?"]}, "hrs": 9.8}, {"n": 12, "unit": 5, "title": "Descent to the goddess", "final": true, "focus": "What does a Jungian reading make of Inanna's descent, and what can it not prove?", "items": [{"id": "w12-b", "kind": "book", "title": "Descent to the Goddess: A Way of Initiation for Women", "by": "Sylvia Brinton Perera", "meta": "Inner City Books, 1981", "url": "https://search.worldcat.org/title/descent-to-the-goddess-a-way-of-initiation-for-women/oclc/1029048426", "hrs": 3.5, "note": "A short Jungian reading of Inanna's descent as an initiation. Dated and interpretive; a study of Jungian reception, not evidence for Sumerian belief. The WorldCat page blocks checks; confirmed via Open Library."}, {"id": "w12-q", "kind": "quiz", "title": "Quiz for week 12", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 12' to Claude. Record your score in the Your record box."}, {"id": "w12-e", "kind": "essay", "title": "Final project (about 2,500 words)", "by": "", "meta": "", "url": "", "hrs": 4.0, "note": "Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Perera take from the Sumerian poem, and what does she add?", "Which of the earlier weeks' evidence does the Jungian reading ignore?", "What is the strongest claim in your own answer, and what would overturn it?"], "essay": {"words": 2500, "main": "Final project. Answer the course question in 2,000 to 2,500 words, drawing on sources from at least four of the five units.", "alt": ["Craft: write a one-page version for a general reader.", "Personal myth: what has this course changed about how you see a descent, a death or a return?"]}, "hrs": 7.8}], "unconfirmed": ["Page counts were read for Katz (488) and Tamburr (211). The other book times are estimates. Weeks 1, 2 and 10 are about 16 to 20 hours because of Katz, Zago and the Hollander Inferno.", "Zago: the Lockwood page gives 1 April 2022. Lye (OUP 2024) was confirmed through Crossref; Gee (OUP 2020), Falconer (EUP 2004) and Perera (1981) were confirmed through Open Library because the publisher or WorldCat pages block automated checks.", "Montejo: Open Library lists University of Arizona Press (2024) with Sean S. Sell as translator. The link you gave is UBC Press's page, which may be a Canadian distributor.", "Davidson: first published 1943; the Greenwood Press reprint is 1968. The Open Library page blocks automated checks.", "Hollander's Inferno (Doubleday, 2000): the Folger catalogue link gave no readable record. The translation is well known, but its edition details were not confirmed.", "Bad Shepherd (Inanna), Oblitterati Courses (Odyssey), Dr Scott Masson (Aeneid) and hochelaga (Dante) are independent channels. They exist and the runtimes were read, but none was watched. The Smarthistory runtime was not confirmed.", "The Coe lecture is a long general Maya talk, not 'The Popol Vuh' at 49 minutes as your list said. It is optional.", "Dedović is a repository paper, not peer reviewed. Frolov is a recent paper in a lower-tier journal. Konoshi (1984), Campbell (Viator 1982), Goldstein (2019) and Bruns (1970) have given names I could not confirm.", "Some articles may need library access (Viator, Dante Studies, ELH). Schmaal, Bremmer, Madajczak, Rivera, Perris, Konoshi, Campbell (Hellish Indigestion) and Dedović are open or have open copies.", "Corrections to your list: Getty talk is 1:09:21, not 1:09:00; Bad Shepherd runtimes are 9:52, 7:19 and 6:51; the Perris link was a dead page (404), so the DOI is used; Torjussen's link was a test server, so the DOI is used; Campbell's Hellish Indigestion is 2021, not 2020; Madajczak and others are April 2026.", "Removed from your list: the Oxford mystery-play performance (Middle High German, not English), the National Hellenic Research Foundation podcast (not confirmed as English), the Japan Tourism Agency page (a text database entry, not a video), the duplicate TED-Ed entry, and the Jung katabasis article (I could not find it in any database). Your article list stopped at 11, so four were added.", "Nothing has been read or watched. Every link, title, author, year and runtime was checked against the live page, a DOI record, PubMed, Open Library or YouTube metadata."], "avgHours": "12"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'wayDown-v1';
+  var S = blank();
+  var sel = null;
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    return b;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  function wk(n) { return D.weeks.filter(function (w) { return w.n === n; })[0]; }
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function totals() {
+    var d = 0, n = 0, wkd = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wkd++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    return { d: d, n: n, wk: wkd, mins: mins, avg: qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null, p: n ? d / n : 0 };
+  }
+
+  /* ---------- the seven gates ---------- */
+  var GATE_NAMES = ['the crown', 'the lapis beads', 'the breastplate', 'the gold ring', 'the measuring rod', 'the necklace', 'the royal robe'];
+  function gatesSVG(passed) {
+    var s = '<svg viewBox="0 0 700 120" role="img" aria-label="Seven gates. ' + passed + ' passed.">';
+    for (var i = 0; i < 7; i++) {
+      var x = 10 + i * 98, open = i < passed;
+      var d = 'M' + x + ' 112 V44 C' + x + ' 8 ' + (x + 76) + ' 8 ' + (x + 76) + ' 44 V112 Z';
+      s += '<path class="' + (open ? 'g-open' : 'g-shut') + '" d="' + d + '"/>';
+    }
+    return s + '</svg>';
+  }
+
+  function renderTop() {
+    $('question').textContent = D.question;
+    var nb = 0, nv = 0, na = 0;
+    D.weeks.forEach(function (w) { w.items.forEach(function (i) { if (i.kind === 'book') nb++; if (i.kind === 'video') nv++; if (i.kind === 'article') na++; }); });
+    $('facts').textContent = D.weeks.length + ' weeks, ' + nb + ' books, ' + nv + ' videos, ' + na + ' articles. About ' + D.avgHours + ' hours a week on average.';
+    updateTop();
+  }
+  function updateTop() {
+    var t = totals(), passed = Math.min(7, Math.floor(t.p * 7 + 1e-9));
+    $('gates').innerHTML = gatesSVG(passed);
+    $('gcap').innerHTML = passed === 0 ? 'Seven gates stand between you and the bottom, as they did for Inanna. <b>None passed yet.</b>' :
+      passed < 7 ? '<b>' + passed + ' of 7 gates passed.</b> At each gate Inanna gave up one thing: ' + GATE_NAMES[passed - 1] + ' was the ' + (passed === 1 ? 'first' : 'latest') + '. Yours is the reading.' :
+      '<b>All seven gates passed.</b> You are at the bottom. Finish the last items to come back up.';
+    $('backup').hidden = t.p < 1;
+    $('stats').innerHTML =
+      '<div class="stat"><b>' + t.d + ' of ' + t.n + '</b><span>items done</span></div>' +
+      '<div class="stat"><b>' + t.wk + ' of ' + D.weeks.length + '</b><span>weeks finished</span></div>' +
+      '<div class="stat"><b>' + (Math.round(t.mins / 6) / 10) + '</b><span>hours logged</span></div>' +
+      '<div class="stat"><b>' + (t.avg === null ? '–' : t.avg + '%') + '</b><span>average quiz score</span></div>';
+  }
+
+  /* ---------- the levels ---------- */
+  function renderStrata() {
+    var h = '';
+    D.units.forEach(function (u) {
+      var ws = D.weeks.filter(function (w) { return w.unit === u.id; });
+      h += '<div class="stratum"><h2>' + esc(u.name) + '</h2><p class="depth">Level ' + u.id + ' of ' + D.units.length + '. ' + esc(u.blurb) + '</p>';
+      ws.forEach(function (w) {
+        var p = wp(w);
+        h += '<button class="wk' + (p.p >= 1 ? ' done' : '') + '" data-week="' + w.n + '" id="wk' + w.n + '" aria-label="Week ' + w.n + ', ' + esc(w.title) + '">' +
+          '<span class="n">' + w.n + '</span><span><span class="ttl">' + esc(w.title) + '</span><span class="foc">' + esc(w.focus) + '</span></span>' +
+          '<span class="prog">' + (p.p >= 1 ? 'done' : p.d + ' of ' + p.n) + '</span><span class="bar"><i style="width:' + Math.round(p.p * 100) + '%"></i></span></button>';
+      });
+      h += '</div>';
+    });
+    $('strata').innerHTML = h;
+  }
+  function updateRow(n) {
+    var w = wk(n), p = wp(w), el = $('wk' + n);
+    el.classList.toggle('done', p.p >= 1);
+    el.querySelector('.prog').textContent = p.p >= 1 ? 'done' : p.d + ' of ' + p.n;
+    el.querySelector('.bar i').style.width = Math.round(p.p * 100) + '%';
+  }
+
+  function itemHTML(i) {
+    var meta = [i.by, i.meta].filter(Boolean).join(' · ');
+    var hrs = i.hrs ? (meta ? ' · ' : '') + 'about ' + (i.hrs < 1 ? Math.max(1, Math.round(i.hrs * 60)) + ' min' : i.hrs + ' h') : '';
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="item"><span class="boxwrap"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="check"></span></span>' +
+      '<span class="itemtext"><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      ((meta || hrs) ? '<span class="m">' + esc(meta) + esc(hrs) + '</span>' : '') +
+      (i.note ? '<span class="nn">' + esc(i.note) + '</span>' : '') + '</span></label>';
+  }
+  function group(title, items) { return items.length ? '<div class="grp"><h3>' + title + '</h3>' + items.map(itemHTML).join('') + '</div>' : ''; }
+  function sheetHTML(w) {
+    var u = D.units.filter(function (x) { return x.id === w.unit; })[0], p = wp(w);
+    var books = w.items.filter(function (i) { return i.kind === 'book'; });
+    var vids = w.items.filter(function (i) { return i.kind === 'video'; });
+    var arts = w.items.filter(function (i) { return i.kind === 'article'; });
+    var work = w.items.filter(function (i) { return i.kind === 'quiz' || i.kind === 'essay'; });
+    var h = '<div class="sheet-bar"><span class="where">Level ' + u.id + ': ' + esc(u.name) + '</span><button class="close" id="closeSheet">Climb back up</button></div>' +
+      '<h2>Week ' + w.n + ': ' + esc(w.title) + '</h2><p class="where">About ' + w.hrs + ' hours' + (w.heavy ? ' · a heavy week' : '') + '</p>' +
+      '<p class="focus">' + esc(w.focus) + '</p><div class="pbar"><i id="wbar" style="width:' + Math.round(p.p * 100) + '%"></i></div><p class="plab" id="wlabel">' + p.d + ' of ' + p.n + ' items done</p>';
+    h += group('The book', books) + group('Videos', vids) + group('Articles', arts) + group('Quiz and writing', work);
+    h += '<div class="card"><h3>Questions to hold</h3><ol>' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></div>';
+    if (w.synth) {
+      h += '<div class="card"><h3>Unit synthesis essay</h3><p><b>About ' + w.synth.words + ' words. This replaces the weekly essay.</b> ' + esc(w.synth.prompt) + '</p>' +
+        '<p class="sub" style="margin-top:10px">Or answer one of these at the same length:</p><p style="margin-top:6px">' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p style="margin-top:8px">' + esc(a) + '</p>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="card"><h3>' + (w.final ? 'Final project' : 'Essay prompts') + '</h3><p><b>' + (w.final ? 'About ' : 'Main, about ') + w.essay.words + ' words.</b> ' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p style="margin-top:8px">' + esc(a) + '</p>'; }).join('') + '</div>';
+    }
+    h += '<div class="card"><h3>Your record</h3><div class="fields">' +
+      '<label for="qs">Quiz score, percent<input id="qs" data-f="q" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es">Essay status<select id="es" data-f="e">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ms">Minutes spent<input id="ms" data-f="m" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label class="wide" for="ns">Notes<textarea id="ns" data-f="t">' + esc(S.t[w.n] || '') + '</textarea></label></div></div>';
+    return h;
+  }
+  function openSheet(n) {
+    sel = n; $('sheetin').innerHTML = sheetHTML(wk(n));
+    $('sheet').hidden = false; document.body.style.overflow = 'hidden';
+    $('sheetin').scrollTop = 0;
+    var c = $('closeSheet'); if (c) c.focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    var n = sel; sel = null;
+    $('sheet').hidden = true; document.body.style.overflow = '';
+    if (n) { var b = $('wk' + n); if (b) b.focus({ preventScroll: true }); }
+  }
+  $('sheet').addEventListener('click', function (e) { if (e.target === $('sheet')) closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('sheet').hidden) closeSheet(); });
+
+  function renderMore() {
+    var m = '';
+    m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>How to run the course</summary><p>One whole book a week. Tap a week to open it, tick each item as you finish it, and log your quiz score, essay status and minutes. The seven gates light up as your overall progress passes each seventh. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Optional items do not count toward finishing a week. Weeks 2, 5, 8 and 10 end a unit and carry a synthesis essay in place of the weekly essay; week 12 is the final project.</p></details>';
+    m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    $('more').innerHTML = m;
+  }
+  function fullRender() { renderTop(); renderStrata(); }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('.wk') : null;
+    if (b) { openSheet(Number(b.getAttribute('data-week'))); return; }
+    if (e.target.id === 'closeSheet') closeSheet();
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id');
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      var w = wk(sel), p = wp(w);
+      $('wbar').style.width = Math.round(p.p * 100) + '%'; $('wlabel').textContent = p.d + ' of ' + p.n + ' items done';
+      updateRow(sel); updateTop(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e' && sel) { S.e[sel] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t.getAttribute && t.getAttribute('data-f');
+    if (!f || f === 'e' || sel === null) return;
+    if (f === 'q') { if (t.value === '') delete S.q[sel]; else S.q[sel] = Math.max(0, Math.min(100, Number(t.value))); updateTop(); }
+    else if (f === 'm') { if (t.value === '') delete S.m[sel]; else S.m[sel] = Math.max(0, Number(t.value)); updateTop(); }
+    else if (f === 't') { if (t.value === '') delete S.t[sel]; else S.t[sel] = t.value; }
+    queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    fullRender(); renderMore();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        updateTop(); D.weeks.forEach(function (w) { updateRow(w.n); });
+        if (sel && !($('sheet').contains(document.activeElement))) $('sheetin').innerHTML = sheetHTML(wk(sel));
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+
+</body></html>

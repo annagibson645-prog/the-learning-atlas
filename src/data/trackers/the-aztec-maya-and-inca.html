@@ -1,0 +1,323 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Aztec, Maya and Inca</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600&display=swap">
+<style>
+/* Layout: three stones. The home page is three tall panels side by side, Aztec, Maya and Inca, each in its own colour,
+   with four weeks listed in each. A week opens as its own page in that colour, with a rail to jump between weeks.
+   Pages change instantly. No animation. No circles or dots. */
+:root{
+  --bg:#0A1A11;--panel:#0A1A11;--ink:#E8F0DE;--mist:#B0C4A8;--faint:#7E967A;
+  --az:#F2794D;--my:#7FD99A;--in:#EBC15E;
+  --accent:#EBC15E;--accent-hi:#EBC15E;
+  --line:rgba(232,240,222,.15);--line2:rgba(232,240,222,.36);--scrim:rgba(2,8,5,.74);--field:rgba(190,255,200,.06);
+  --display:"Gloock",Georgia,serif;--sans:"Figtree","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#E6EEDB;--panel:#E6EEDB;--ink:#112218;--mist:#45604F;--faint:#6E8776;
+  --az:#B03A1F;--my:#1F6B43;--in:#8A5F0A;--accent:#1F6B43;--accent-hi:#1F6B43;
+  --line:rgba(17,34,24,.16);--line2:rgba(17,34,24,.4);--scrim:rgba(17,34,24,.42);--field:rgba(17,34,24,.05);color-scheme:light;}}
+:root[data-theme="light"]{
+  --bg:#E6EEDB;--panel:#E6EEDB;--ink:#112218;--mist:#45604F;--faint:#6E8776;
+  --az:#B03A1F;--my:#1F6B43;--in:#8A5F0A;--accent:#1F6B43;--accent-hi:#1F6B43;
+  --line:rgba(17,34,24,.16);--line2:rgba(17,34,24,.4);--scrim:rgba(17,34,24,.42);--field:rgba(17,34,24,.05);color-scheme:light;}
+/* ---- shared by every course app: week panel, items, forms. Theme comes from tokens set by each app. ---- */
+*{box-sizing:border-box}
+html,body{margin:0}
+a{color:var(--accent-hi);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent-hi);outline-offset:3px}
+button{font:inherit;color:inherit}
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40}
+.scrim[hidden]{display:none}
+.sheet{position:fixed;top:0;bottom:0;right:0;width:min(640px,100%);z-index:50;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-left:1px solid var(--line2)}
+.sheet[hidden]{display:none}
+.sh-in{padding:calc(env(safe-area-inset-top,0px) + 20px) max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 56px) 26px}
+.sh-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--faint);font-size:14px}
+.close{background:transparent;border:1px solid var(--line2);border-radius:999px;padding:8px 20px;cursor:pointer;font-size:14px;color:var(--ink)}
+.close:hover{border-color:var(--accent-hi)}
+.sheet .kick{margin:24px 0 0;color:var(--accent-hi);font-size:15px}
+.sheet h2{margin:2px 0 12px;font-family:var(--display);font-weight:600;font-size:clamp(32px,7vw,44px);line-height:1.05;color:var(--ink);text-wrap:balance}
+.sheet .fq{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:20px;line-height:1.4}
+.sheet .meta{margin:0;color:var(--mist);font-size:14px}
+.sheet h3{margin:34px 0 8px;font-family:var(--display);font-style:italic;font-weight:500;font-size:22px;color:var(--accent-hi);display:flex;align-items:center;gap:14px}
+.sheet h3::after{content:"";flex:1;height:1px;background:var(--line2)}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:6px 5px 0 5px;border:1.5px solid var(--line2);border-radius:1px;transform:rotate(45deg);background:transparent;display:block;cursor:pointer}
+input[type=checkbox]:hover{border-color:var(--accent-hi)}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.item .nm{font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+.item .nm a{color:var(--ink);text-decoration:none}
+.item .nm a:hover{color:var(--accent-hi);text-decoration:underline}
+.item.done .nm a{color:var(--faint);text-decoration:line-through}
+.item>div{min-width:0}
+.item .sub{color:var(--faint);font-size:13.5px;margin-top:2px}
+.kind{display:inline-block;font-size:12.5px;font-weight:500;color:var(--accent-hi);margin-right:8px}
+.opt{font-size:12.5px;color:var(--mist);margin-left:8px}
+.gq{margin:0;padding-left:20px;display:grid;gap:10px;font-family:var(--display);font-size:19px;line-height:1.4}
+.cb{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;align-items:center}
+.fld{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px;color:var(--mist);font-size:14.5px}
+.fld input[type=number]{width:88px;background:transparent;border:1px solid var(--line2);border-radius:8px;color:var(--ink);padding:7px 10px;font:inherit}
+textarea{width:100%;min-height:96px;background:var(--field);border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:12px 14px;font:inherit;resize:vertical}
+.prompt{margin:10px 0 0;font-family:var(--display);font-size:19px;line-height:1.45}
+.alt{margin:8px 0 0;color:var(--mist);font-size:15px}
+.hint{color:var(--faint);font-size:13.5px;margin:8px 0 0}
+.themebtn{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:6px 16px;font-size:14px;cursor:pointer;color:var(--ink)}
+.themebtn:hover{border-color:var(--accent-hi)}
+details.how{margin-top:64px;border-top:1px solid var(--line);padding-top:20px}
+details.how summary{cursor:pointer;color:var(--mist);font-size:15px}
+details.how div{margin-top:14px;color:var(--mist);font-size:15.5px;max-width:70ch}
+details.how h4{margin:20px 0 4px;color:var(--accent-hi);font-family:var(--display);font-style:italic;font-weight:500;font-size:21px}
+details.how ul{margin:6px 0 0;padding-left:20px}
+details.how li{margin:5px 0}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.page{max-width:1120px;margin-inline:auto;padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+[hidden]{display:none!important}
+.mast h1{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(54px,12.5vw,132px);line-height:.92;letter-spacing:-.02em}
+.mast h1 span{display:inline-block;margin-right:.18em}
+.mast .a{color:var(--az)}.mast .m{color:var(--my)}.mast .i{color:var(--in)}
+.mast .q{margin:24px 0 0;max-width:50ch;font-size:19px;color:var(--mist)}
+.mast .stat{margin:18px 0 0;color:var(--faint);font-size:14.5px}
+.mast .stat b{color:var(--ink);font-weight:600}
+.stones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:52px}
+.stone{border-top:8px solid var(--c);padding-top:14px}
+.stone h2{margin:0;font-family:var(--display);font-weight:400;font-size:44px;line-height:1;color:var(--c)}
+.stone .sub{margin:6px 0 14px;color:var(--mist);font-size:14.5px}
+.wk{display:block;width:100%;text-align:left;background:transparent;border:0;border-top:1px solid var(--line);padding:16px 0 18px;cursor:pointer;color:inherit;font:inherit}
+.wk:hover .tt{color:var(--c)}
+.wk .no{display:block;font-size:13.5px;color:var(--faint);font-weight:500}
+.wk .tt{display:block;font-family:var(--display);font-size:23px;line-height:1.15}
+.wk .mt{display:block;margin-top:4px;font-size:14px;color:var(--mist)}
+.wk .bar{display:block;height:3px;background:var(--line);margin-top:10px}
+.wk .bar i{display:block;height:100%;width:0;background:var(--c)}
+.rail{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 40px}
+.rail .all{background:transparent;border:0;color:var(--mist);font:inherit;font-size:15px;cursor:pointer;padding:6px 14px 6px 0;margin-right:4px}
+.rail .all:hover{color:var(--ink)}
+.rail .d{width:22px;height:22px;background:transparent;border:2px solid var(--cc);padding:0;cursor:pointer;opacity:.55}
+.rail .d.f{background:var(--cc);opacity:1}
+.rail .d[aria-current="true"]{opacity:1;outline:2px solid var(--ink);outline-offset:2px}
+#week{--accent:var(--c);--accent-hi:var(--c)}
+.wkh .rn{margin:0;font-family:var(--display);font-size:clamp(66px,15vw,120px);line-height:.9;color:var(--c)}
+.wkh .un{margin:4px 0 0;color:var(--mist);font-size:15px}
+.dig{max-width:62ch}
+.dig .kick{display:none}
+.dig h2{margin:8px 0 16px;font-family:var(--display);font-weight:400;font-size:clamp(36px,6.4vw,58px);line-height:1.02;text-wrap:balance}
+.dig .fq{margin:0 0 14px;font-size:clamp(20px,3vw,24px);line-height:1.35;font-weight:500}
+.dig .meta{margin:0;color:var(--mist);font-size:14.5px}
+.dig h3{margin:46px 0 10px;font-family:var(--display);font-weight:400;font-size:28px;line-height:1.1;color:var(--c)}
+.dig .gq,.dig .prompt{font-size:19px;line-height:1.5;font-family:var(--sans)}
+.dig .kind{color:var(--c);font-weight:600;font-size:13px}
+.dig .item .nm{font-size:17.5px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:52px;padding-top:20px;border-top:1px solid var(--line)}
+.pn button{background:transparent;border:0;color:var(--ink);font-family:var(--display);font-size:22px;cursor:pointer;padding:6px 0;text-align:left}
+.pn button:hover{color:var(--c)}
+.pn button:last-child{margin-left:auto;text-align:right}
+details.how{margin-top:72px;border-top:1px solid var(--line)}
+details.how summary{color:var(--mist);padding-top:6px}
+@media (max-width:860px){
+  .stones{grid-template-columns:minmax(0,1fr);gap:40px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<button class="themebtn" id="themebtn" type="button">Light</button>
+<main class="page">
+  <section id="home">
+    <header class="mast">
+      <h1><span class="a">Aztec</span><span class="m">Maya</span><span class="i">Inca</span></h1>
+      <p class="q" id="cq"></p>
+      <p class="stat" id="stat"></p>
+    </header>
+    <div class="stones" id="stones"></div>
+    <details class="how">
+      <summary>What you will be able to do, how it was built, and what is not confirmed</summary>
+      <div>
+        <h4>By the end you will be able to</h4>
+        <ul id="outcomes"></ul>
+        <h4>How it was built</h4>
+        <p><span id="nb"></span> required books and <span id="nv"></span> videos, about <span id="hrs"></span> of reading and watching in all, one book a week. Anna’s twelve books set the plan, in her order. Four weeks each for the Aztecs, the Maya and the Inca, with the sacred calendars threaded through: the Sun Stone in Week 4, the Long Count in Week 8 and the Inca ritual year in Week 11.</p>
+        <p>If you only want a three-book path, read Townsend’s <em>Fifth Sun</em> (Week 2), the <em>Popol Vuh</em> (Week 7) and Molina (Week 11), with the videos around them.</p>
+        <h4>Not confirmed</h4>
+        <ul>
+          <li>All twelve books were checked against publisher and library records. Page counts vary by edition: Carrasco 138 to 152, Townsend’s <em>Fifth Sun</em> 320 to 336, Berdan and Smith 272 to 288, Restall and Solari 152 to 160, Stuart 352 to 368, McEwan 269 to 288, Steele 319 to 336. Reading hours are estimates, and weeks run about 8 to 10 hours.</li>
+          <li>History Dose has three Inca videos (Week 9) and nothing on the Aztecs or Maya, so those weeks lean on Kings and Generals, Fall of Civilizations, Extra History, National Geographic and others.</li>
+          <li>Several explainer channels (Geographics, Weird History, ReliveHistory, World Secrets Stories, Mythology Illuminated, Yorp, Captivating History) are popular rather than scholarly. Check them against the books. A Spanish-language Inca video was dropped, and the Nova documentary on the Maya script is no longer available.</li>
+          <li>English was judged from YouTube language tags and captions, not by listening. A few videos have no language tag.</li>
+          <li>The Aztec, Maya and Inca sources were written or shaped by Spanish priests and officials. Molina’s account and the Popol Vuh were written after the conquest.</li>
+        </ul>
+        <p>Ticks, quiz scores, minutes and notes are saved in this browser only.</p>
+      </div>
+    </details>
+  </section>
+  <section id="week" hidden></section>
+</main>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" hidden></aside>
+<script>
+(function(){
+"use strict";
+var COURSE={"key": "americas-v1", "title": "The Aztec, Maya and Inca", "question": "How did the Aztec, Maya and Inca understand the sky, the gods and the calendar, how did they build and rule their worlds, and how well can we hear them through sources written by their conquerors?", "outcomes": ["Describe how the Mexica built Tenochtitlan and the Aztec empire, and how it fell.", "Explain Aztec, Maya and Inca religion in their own terms: the creation stories, the gods, sacrifice and ritual.", "Read the Aztec, Maya and Inca calendars (the Sun Stone, the Long Count and the Inca ritual year) and say what each was for.", "Tell apart what comes from native sources (codices, the Popol Vuh, Nahuatl annals, khipu) and what comes from Spanish writers.", "Judge a claim about a “lost” or “mysterious” civilization by its evidence."]};
+var UNITS=[{"name": "The Aztecs", "weeks": [1, 2, 3, 4]}, {"name": "The Maya", "weeks": [5, 6, 7, 8]}, {"name": "The Inca", "weeks": [9, 10, 11, 12]}];
+var W=[{"n": 1, "title": "The Mexica and their capital", "q": "Who were the Aztecs, how did a refugee people build an empire, and what was Tenochtitlan?", "date": "c. 1325 to 1521", "items": [["carrasco", 180, "Davíd Carrasco", "The Aztecs: A Very Short Introduction", "short introduction", 0, "b", "Oxford University Press, 2011 · 152 pages"], ["f8JVdpWCKeM", 104, "Fall of Civilizations", "9. The Aztecs - A Clash of Worlds (Part 1 of 2)", "podcast", 0, "v", ""], ["bK4ypIfEkjg", 45, "HISTORY", "Engineering an Empire: The Aztecs (S1, E3)", "documentary", 0, "v", ""], ["xyaz6Qm0RHA", 15, "Kings and Generals", "Aztecs: from Refugees to Hegemons", "explainer", 0, "v", ""], ["suRAVIndO4Y", 14, "Kings and Generals", "Aztecs: Arrival of Cortes and the Conquistadors", "explainer", 0, "v", ""], ["0SVEBnAeUWY", 23, "Geographics", "Tenochtitlan: The Lost Aztec Capital", "documentary", 0, "v", ""], ["8a8SkSYtHXo", 23, "Invicta", "Misunderstood Moments in History - Rise of the Aztec Empire", "explainer", 0, "v", ""], ["tagWcDQQsZ8", 17, "Professor Estrada, History of the Americas", "The Aztecs from Aztlan to Tenochtitlan: The Codex Boturini & the Mexica Pilgrimage Read page-by-page", "lecture", 0, "v", ""], ["c9UyDaGHRCw", 109, "Cundill Prize", "The 2021 Cundill Lecture: Camilla Townsend", "lecture", 0, "v", ""]], "gq": ["What did the Mexica say about where they came from, and what does the archaeology say?", "How did Tenochtitlan work as a city and as the head of an empire?", "Which part of Carrasco’s picture surprised you most?"], "essay": "In about 600 words explain how the Mexica rose from a migrating people to rulers of an empire.", "alts": ["Argument: Was the Aztec empire a state or a tribute network?", "Personal myth: What were you taught about the Aztecs, and from where?"], "final": false}, {"n": 2, "title": "The Aztecs in their own words", "q": "What happens to the story of the Aztecs when you read what they wrote in Nahuatl?", "date": "1519 to the 1600s", "items": [["townsend1", 480, "Camilla Townsend", "Fifth Sun: A New History of the Aztecs", "narrative history", 0, "b", "Oxford University Press, 2019 · 320 pages"], ["0P_UE9DfOIs", 65, "Library of Congress", "The Aztecs in Their Own Words", "lecture", 0, "v", ""], ["21rPpdKlLZA", 16, "TEDx Talks", "The Aztecs: We Should Change Our Minds About the World’s Villains", "lecture", 0, "v", ""], ["391JhiSsByI", 15, "Kings and Generals", "Fall of Tenochtitlan (1521) - Spanish-Aztec War DOCUMENTARY", "explainer", 0, "v", ""]], "gq": ["Which Nahuatl sources does Townsend use, and who wrote them?", "How does her account of the conquest differ from the Spanish one?", "What happened to Aztec nobles and commoners after 1521?"], "essay": "In about 600 words show how one Nahuatl source changes a familiar part of the Aztec story.", "alts": ["Argument: Whose history is a history written from the conquered side?", "Craft: How does Townsend carry a long story through individual lives?"], "final": false}, {"n": 3, "title": "Everyday life in the Aztec world", "q": "What was it like to live in the Aztec empire as a farmer, a trader, a priest or a woman?", "date": "c. 1428 to 1521", "items": [["berdan", 420, "Frances F. Berdan and Michael E. Smith", "Everyday Life in the Aztec World", "illustrated social history", 0, "b", "Cambridge University Press, 2020 · 288 pages"], ["aZw9xyfMJ80", 12, "Weird History", "What Everyday Life Was Like for the Aztecs", "explainer", 0, "v", ""], ["tMwtMp3K9XM", 21, "ReliveHistory", "One Day in the Aztec Empire: Life in the World's Forgotten Superpower", "explainer", 0, "v", ""], ["EC5wcw6lkzc", 23, "World Secrets Stories", "Why You’d Collapse in an Aztecs Marketplace", "explainer", 0, "v", ""], ["iJXb41zx6d0", 61, "SAR School for Advanced Research", "Cave, City, and Eagles Nest: Rediscovered Mexican Codex", "lecture", 0, "v", ""]], "gq": ["Which reconstructed lives in the book are based on documents, and which on archaeology?", "How did a marketplace, a household and a temple fit together?", "Where does the evidence for daily life run thin?"], "essay": "In about 600 words describe one day in an Aztec life, marking what is documented and what is imagined.", "alts": ["Argument: Was the empire good or bad for ordinary people?", "Craft: How do the authors use invented characters honestly?"], "final": false}, {"n": 4, "title": "Gods of the Fifth Sun", "q": "What did the Aztecs believe about the world, its ages, its gods and the calendar that held them?", "date": "the Fifth Sun", "items": [["townsend2", 270, "Camilla Townsend", "The Aztec Myths: A Guide to the Ancient Stories and Legends", "illustrated mythology", 0, "b", "Thames and Hudson, 2024 · 208 pages"], ["vdO-QB7weUs", 21, "ReligionForBreakfast", "Aztec Religion Explained", "lecture", 0, "v", ""], ["hOjOn6RjiKQ", 10, "Extra History", "The Fifth Sun - Aztec Myths - Extra Mythology", "explainer", 0, "v", ""], ["FIxT-1dN33A", 17, "Captivating History", "Aztec Mythology Creation Story Explained in Animation", "explainer", 0, "v", ""], ["FaWdKrV5Fpc", 28, "Yorp", "Every God in Aztec Mythology Explained in 27 Minutes", "explainer", 0, "v", ""], ["d4p_VoalXrI", 20, "Professor Estrada, History of the Americas", "The Aztec Calendar Stone: New Answers on the Mexica Sun Stone", "lecture", 0, "v", ""], ["cDdKZrvg1pE", 148, "Fall of Civilizations", "9. The Aztecs - A Clash of Worlds (Part 2 of 2)", "podcast", 0, "v", ""], ["451jzIesWoU", 10, "Overly Sarcastic Productions", "Miscellaneous Myths: Quetzalcoatl", "explainer", 0, "v", ""], ["1FOJTXfg_9A", 11, "The Literary Buffet", "An Aztec Poetry Thursday with the philosopher king Nezahualcoyotl", "explainer", 0, "v", ""]], "gq": ["What are the five suns, and what does the Fifth Sun need to keep going?", "How does Townsend handle the fact that colonial writers shaped the surviving myths?", "What does the Sun Stone show, and what is still argued about it?"], "essay": "In about 600 words explain how Aztec religion tied sacrifice to the survival of the world.", "alts": ["Argument: Is sacrifice best understood as religion, politics or both?", "Craft: How does a myth guide keep sources and stories apart?"], "final": false}, {"n": 5, "title": "The Maya world", "q": "Who were the Maya, what did their cities and kings do, and did their civilization really “collapse”?", "date": "c. 1000 BCE to the 1500s", "items": [["restall", 180, "Matthew Restall and Amara Solari", "The Maya: A Very Short Introduction", "short introduction", 0, "b", "Oxford University Press, 2020 · 160 pages"], ["sK9yv5wAoY0", 15, "Kings and Generals", "Rise of the Maya", "explainer", 0, "v", ""], ["heeOSwoBOjk", 16, "Kings and Generals", "Maya Star War: Tikal - Calakmul War", "explainer", 0, "v", ""], ["SxwxTgFVUDE", 13, "Kings and Generals", "Why did the Maya civilization collapse?", "explainer", 0, "v", ""], ["0lIuz5lelYQ", 44, "National Geographic", "The Origins of Maya Civilization (Full Episode)", "documentary", 0, "v", ""], ["z9YwfTerAdA", 69, "Fall of Civilizations", "3. The Mayans - Ruins Among the Trees", "podcast", 0, "v", ""], ["s-o_m6wsTXg", 22, "Archaeologist Ed Barnhart", "Pakal: The Most Famous Maya Ruler Ever", "lecture", 0, "v", ""], ["F0zo7zwdIFM", 176, "National Geographic", "New Discoveries Rewrite Maya History", "documentary", 0, "v", ""]], "gq": ["Why do Restall and Solari avoid calling the Maya a vanished people?", "What did Maya kings claim to be, and how did they show it?", "What does “collapse” mean for the southern lowland cities, and what happened next?"], "essay": "In about 600 words say what the Maya collapse was and was not.", "alts": ["Argument: Were the Classic Maya a civilization or many city-states?", "Personal myth: What had you heard about the Maya before this week?"], "final": false}, {"n": 6, "title": "Maya gods, heroes and ancestors", "q": "What stories did the Maya tell about creation, death and rule, and how do we know them?", "date": "c. 250 to 900", "items": [["matsumoto", 300, "Mallory E. Matsumoto", "The Maya Myths: A Guide to the Gods, Heroes and Ancestors", "illustrated mythology", 0, "b", "Thames and Hudson, 2025 · 224 pages"], ["qqsTx0JutsA", 25, "ESOTERICA", "Maya Bloodletting Mysticism - The Religious Practice of Mayan Blood Sacrifice and the Vision Serpent", "lecture", 0, "v", ""], ["ckgZwwWUw8I", 46, "Ancient Americas", "The Mesoamerican Ballgame: More Than Just a Game", "lecture", 0, "v", ""], ["IfIXE7Ieteo", 48, "Odyssey - Ancient History Documentaries", "Why Did The Ancient Maya Commit Blood Sacrifice?", "documentary", 0, "v", ""], ["tFbOzWdwHz4", 30, "Mythology Illuminated", "Mayan Mythology Explained: The Hero Twins, Xibalba & the Gods Who Failed Twice", "explainer", 0, "v", ""], ["vOEQNo5m4rg", 60, "Phil Harris", "The Popol Vuh : Mayan Creation Myth Animated Full Version", "film", 0, "v", ""], ["7MFKy7DJsCY", 44, "National Geographic", "Lost World of the Maya (Full Episode)", "documentary", 0, "v", ""]], "gq": ["Which Maya myths come from texts, which from images and which from living oral tradition?", "What are the Hero Twins up against, and what does the ballgame stand for?", "How did bloodletting connect kings to the gods?"], "essay": "In about 600 words explain what Maya myth did for a ruler or a community.", "alts": ["Argument: Is Maya religion one tradition or many?", "Craft: How does Matsumoto show regional differences without losing the thread?"], "final": false}, {"n": 7, "title": "The Popol Vuh", "q": "What does the K’iche’ book of creation say, and what does it mean that it was written down after the conquest?", "date": "written c. 1550s", "items": [["popol", 420, "Allen J. Christenson (trans.)", "Popol Vuh: The Sacred Book of the Maya", "sacred text in translation (notes are optional)", 0, "b", "University of Oklahoma Press, 2007 · 328 pages"], ["ktIL-uc2Kuw", 33, "Ancient Americas", "The Popol Vuh: The Maya Story of Creation", "lecture", 0, "v", ""], ["bqjSm7Dldyw", 10, "The Podcaster", "The Popol Vuh Explained", "explainer", 0, "v", ""], ["YvLs3gDLCOI", 22, "Ancient Americas", "The Decipherment of Maya Script", "lecture", 0, "v", ""], ["E1qEjmy0fNs", 17, "Azt", "The ENTIRE Story Of The Maya Hero Twins Explained", "explainer", 0, "v", ""]], "gq": ["How do the gods try to make humans, and why do the first attempts fail?", "What do the Hero Twins stand for, and how do they beat the lords of Xibalba?", "Who wrote the book down, when, and for whom?"], "essay": "In about 600 words say what the Popol Vuh teaches about what it means to be human.", "alts": ["Argument: Is the Popol Vuh scripture, history or a political charter?", "Craft: What does a translator do with a poem built on parallel lines?"], "final": false}, {"n": 8, "title": "The Maya calendar", "q": "How did the Maya count time, and what does the 2012 story get wrong?", "date": "c. 250 BCE to 900 CE", "items": [["stuart", 450, "David Stuart", "The Order of Days: The Maya World and the Truth About 2012", "popular explanatory history", 0, "b", "Harmony Books, 2011 · 352 pages"], ["KasW1DPGnYU", 69, "Sean Carroll", "Mindscape 246", "podcast", 0, "v", ""], ["1JfAt4QY9KM", 81, "Archaeology with Flint Dibble", "A New History of the Maya with Dr David Stuart", "interview", 0, "v", ""], ["t9E_eXE33JE", 19, "Ancient Americas", "The Mesoamerican Calendar", "explainer", 1, "v", ""], ["rpxnpZtu0kI", 17, "Michael Button", "We Finally Know What The Maya Calendar Was For", "explainer", 1, "v", ""], ["dqzScCfV274", 120, "UC Berkeley Graduate Division", "Deciphering the Maya Script", "lecture", 1, "v", ""]], "gq": ["How do the 260-day count, the solar year and the Long Count fit together?", "What did the Maya actually record about 2012?", "How did epigraphers learn to read the dates?"], "essay": "In about 600 words explain how the Long Count works and why 2012 was not an apocalypse.", "alts": ["Argument: Did the Maya see time as a cycle, a line or both?", "Craft: How does Stuart explain a hard system to a general reader?"], "final": false}, {"n": 9, "title": "The Inca empire", "q": "How did a small highland kingdom become the largest empire in the Americas, and how did it fall?", "date": "c. 1200 to 1572", "items": [["mcewan", 390, "Gordon F. McEwan", "The Incas: New Perspectives", "illustrated introductory textbook", 0, "b", "ABC-CLIO, 2006 · 288 pages"], ["dJItS44gRQM", 27, "History Dose", "The Entire Rise of the Inca Empire", "documentary", 0, "v", ""], ["QgsDVitm2dQ", 32, "History Dose", "The Entire Fall of the Inca Empire", "documentary", 0, "v", ""], ["jVFUdjr2h5k", 61, "History Dose", "The Entire History of the Inca Empire", "documentary", 0, "v", ""], ["gfDdeNmZJY4", 11, "Kings and Generals", "Rise of the Incan Empire", "explainer", 0, "v", ""], ["3aYeUOVgbck", 12, "Kings and Generals", "Peak of the Incan Empire", "explainer", 0, "v", ""], ["KPqQCq4CvsA", 52, "Extra History", "Inca Empire", "explainer", 0, "v", ""]], "gq": ["How did the Inca rule a land with no markets, money or writing?", "What did the mit’a labor system give the state, and what did it cost people?", "Why did a few hundred Spaniards win?"], "essay": "In about 600 words explain how the Inca held an empire together.", "alts": ["Argument: Was Inca rule an empire or an extended household?", "Craft: How does a textbook make an unfamiliar state legible?"], "final": false}, {"n": 10, "title": "Inca gods and knotted records", "q": "What did the Inca believe about the sacred, the dead and the sky, and how did they keep records without writing?", "date": "c. 1400 to 1572", "items": [["steele", 360, "Paul Richard Steele and Catherine J. Allen", "Handbook of Inca Mythology", "reference handbook (read selectively)", 0, "b", "ABC-CLIO, 2004 · 319 pages"], ["Q7duyWajrFc", 25, "Mythology Illuminated", "Inca Mythology Explained: Viracocha, Inti and the Gods of the Andes", "explainer", 0, "v", ""], ["irukL7whBtM", 12, "SciShow", "The Inca Used This To Write Without Words", "explainer", 0, "v", ""], ["HrfKOQKyffE", 9, "The British Museum", "Inca Khipu: The record and writing system made entirely of knots", "lecture", 0, "v", ""], ["xaTjF5HAct8", 45, "Ancient Americas", "The Khipu (knot what you think...)", "lecture", 0, "v", ""], ["BRB9dJmZhVk", 108, "Fall of Civilizations", "12. The Inca - Cities in the Cloud (Part 1 of 2)", "podcast", 0, "v", ""]], "gq": ["Who are Viracocha, Inti and the huacas, and what is a huaca?", "What do the mummies of dead kings show about ancestors?", "What can a khipu record, and what can’t it?"], "essay": "In about 600 words explain how the Inca thought of the dead as part of the living world.", "alts": ["Argument: Is a khipu writing?", "Craft: How do you read a handbook without reading all of it?"], "final": false}, {"n": 11, "title": "Rites of the Inca year", "q": "What did the Inca do month by month, and what does a Spanish priest’s record show about it?", "date": "the Inca year, c. 1575", "items": [["molina", 270, "Cristóbal de Molina", "Account of the Fables and Rites of the Incas", "primary source in translation", 0, "b", "University of Texas Press, 2011 · 186 pages"], ["2GkNOT2Q2hk", 95, "Fall of Civilizations", "12. The Inca - Cities in the Cloud (Part 2 of 2)", "podcast", 0, "v", ""], ["xPm8E-zWwsQ", 13, "Kings and Generals", "Spanish Conquest of the Incan Empire", "explainer", 0, "v", ""], ["813PlMo0-54", 14, "Kings and Generals", "Great Inca Rebellion", "explainer", 0, "v", ""], ["VB_WUMtdjpU", 44, "National Geographic", "Inca Island in the Sky (Full Episode)", "documentary", 0, "v", ""], ["0OF4vDuNv_Q", 24, "The Oldest Telling", "Inca vs Aztec: Two Empires, Two Ways to Run the World", "explainer", 0, "v", ""], ["VJ-2zqbY33E", 42, "DW Documentary", "Machu Picchu - The secrets of the Inca builders", "documentary", 0, "v", ""]], "gq": ["What did Molina ask his informants, and why?", "Which rites follow the sun and the seasons?", "How much of this is Inca belief and how much is a Spanish priest’s filter?"], "essay": "In about 600 words choose one month of the Inca year and say what Molina shows and what he might hide.", "alts": ["Argument: Can a conqueror’s priest be a reliable witness?", "Craft: How do the translators help a modern reader through a colonial source?"], "final": false}, {"n": 12, "title": "The heartland and the whole", "q": "What do Inca sites and landscapes show, and what do you now believe about the Aztec, Maya and Inca? Answer in your own words.", "date": "Today", "items": [["thomson", 420, "Hugh Thomson", "The White Rock: An Exploration of the Inca Heartland", "travel and history", 0, "b", "Weidenfeld and Nicolson, 2001 · 316 pages"], ["bZdELQOmap4", 45, "HISTORY", "Mysteries of Machu Pichu Revealed", "documentary", 0, "v", ""], ["8QDqH4-fcXg", 14, "Roads That Built the World", "The Inca Road: Qhapaq Ñan, the Highway of the Andes", "documentary", 0, "v", ""]], "gq": ["Which sites does Thomson visit, and which are still being found?", "How do the landscapes show what the Inca believed?", "Which of your beliefs about these three peoples changed most?"], "essay": "Final project, about 2,500 words: answer the course question using at least one source from every unit. Mark each claim as documented, argued or legend.", "alts": ["Format option: a ten-minute talk script with the same evidence marking.", "Format option: a one-page chart of the three calendars and what each was for."], "final": true}];
+
+/* ---- shared engine. The app script defines renderPage(). Nothing here animates or depends on an animation finishing. ---- */
+var TAGS={documentary:"documentary",lecture:"lecture",explainer:"explainer",interview:"interview",film:"film",primary:"primary source"};
+W.forEach(function(w){
+  w.req=w.items.filter(function(i){return !i[5];});
+  w.min=w.req.reduce(function(a,i){return a+i[1];},0);
+  w.total=w.req.length+2;
+});
+var TOTAL=W.reduce(function(a,w){return a+w.total;},0);
+var TOTALMIN=W.reduce(function(a,w){return a+w.min;},0);
+var NBOOK=0,NVID=0;W.forEach(function(w){w.req.forEach(function(i){if(i[6]==="b")NBOOK++;else NVID++;});});
+var ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+var S={c:{},q:{},qs:{},e:{},m:{},n:{}};
+try{var raw=localStorage.getItem(COURSE.key);if(raw){var p0=JSON.parse(raw);if(p0&&typeof p0==="object"){for(var k0 in S){if(p0[k0]&&typeof p0[k0]==="object")S[k0]=p0[k0];}}}}catch(e){}
+function save(){try{localStorage.setItem(COURSE.key,JSON.stringify(S));}catch(e){}}
+function itemKey(w,i){return w.n+":"+i[0];}
+function weekDone(w){var d=0;w.req.forEach(function(i){if(S.c[itemKey(w,i)])d++;});if(S.q[w.n])d++;if(S.e[w.n])d++;return d;}
+function allDone(){return W.reduce(function(a,w){return a+weekDone(w);},0);}
+function minDone(){var m=0;W.forEach(function(w){w.req.forEach(function(i){if(S.c[itemKey(w,i)])m+=i[1];});});return m;}
+function fmt(min){var h=Math.floor(min/60),m=Math.round(min%60);return h?(h+"h "+(m<10?"0":"")+m+"m"):(m+"m");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function unitOf(n){for(var i=0;i<UNITS.length;i++){if(UNITS[i].weeks.indexOf(n)>-1)return UNITS[i].name;}return "";}
+function stats(){
+  var qs=[],k;for(k in S.qs){var v=parseFloat(S.qs[k]);if(!isNaN(v)&&S.q[k])qs.push(v);}
+  var logged=0;for(k in S.m){var mm=parseFloat(S.m[k]);if(!isNaN(mm))logged+=mm;}
+  return {done:allDone(),pct:Math.round(allDone()/TOTAL*100),weeks:W.filter(function(w){return weekDone(w)===w.total;}).length,
+    avg:qs.length?Math.round(qs.reduce(function(a,b){return a+b;},0)/qs.length)+"%":"none yet",logged:Math.round(logged),mdone:minDone()};
+}
+
+/* theme */
+var root=document.documentElement,themeBtn=document.getElementById("themebtn");
+function isLight(){var t=root.getAttribute("data-theme");if(t==="light")return true;if(t==="dark")return false;try{return window.matchMedia("(prefers-color-scheme: light)").matches;}catch(e){return false;}}
+function syncBtn(){if(themeBtn)themeBtn.textContent=isLight()?"Dark":"Light";}
+try{var th=localStorage.getItem(COURSE.key+"-theme");if(th==="light"||th==="dark")root.setAttribute("data-theme",th);}catch(e){}
+syncBtn();
+if(themeBtn)themeBtn.addEventListener("click",function(){var nx=isLight()?"dark":"light";root.setAttribute("data-theme",nx);try{localStorage.setItem(COURSE.key+"-theme",nx);}catch(e){}syncBtn();if(window.onTheme)onTheme();});
+try{window.matchMedia("(prefers-color-scheme: light)").addEventListener("change",syncBtn);}catch(e){}
+
+/* panel: shows and hides instantly */
+var sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim"),openN=0,lastEl=null;
+function itemHTML(w,i){
+  var on=!!S.c[itemKey(w,i)],isB=i[6]==="b";
+  var href=isB?"https://openlibrary.org/search?q="+encodeURIComponent(i[3]+" "+i[2]):"https://www.youtube.com/watch?v="+i[0];
+  var sub=isB?esc(i[2])+" · "+esc(i[7])+" · about "+fmt(i[1])+" of reading":esc(i[2])+" · "+i[1]+" min · "+esc(TAGS[i[4]]||i[4]);
+  return '<li class="item'+(on?' done':'')+'"><input type="checkbox" data-item="'+esc(itemKey(w,i))+'" aria-label="Done: '+esc(i[3])+'"'+(on?' checked':'')+'>'+
+   '<div><div class="nm"><span class="kind">'+(isB?'Read':'Watch')+'</span><a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(i[3])+'</a>'+(i[5]?'<span class="opt">optional</span>':'')+'</div><div class="sub">'+sub+'</div></div></li>';
+}
+function weekParts(w){
+  var n=w.n,req=w.req,opt=w.items.filter(function(i){return i[5];});
+  return {
+   top:'<p class="kick">Week '+ROMAN[n-1]+(w.date?' · '+esc(w.date):'')+'</p><h2 id="sheet-title">'+esc(w.title)+'</h2><p class="fq">'+esc(w.q)+'</p>'+
+    '<p class="meta">'+req.length+' items, about '+fmt(w.min)+' · quiz 15 min · '+(w.final?'final project about 4 hours':'essay about 45 min')+'</p>',
+   read:'<h3>Read and watch</h3><ul class="items">'+req.map(function(i){return itemHTML(w,i);}).join("")+'</ul>'+(opt.length?'<h3>Optional</h3><ul class="items">'+opt.map(function(i){return itemHTML(w,i);}).join("")+'</ul>':''),
+   think:'<h3>Think while you read</h3><ol class="gq">'+w.gq.map(function(q){return '<li>'+esc(q)+'</li>';}).join("")+'</ol>',
+   quiz:'<h3>Quiz</h3><label class="cb"><input type="checkbox" id="quiz-done"'+(S.q[n]?' checked':'')+'><span>Quiz taken</span></label>'+
+    '<div class="fld"><label for="quiz-score">Score (percent)</label><input type="number" id="quiz-score" min="0" max="100" inputmode="numeric" value="'+esc(S.qs[n]==null?"":S.qs[n])+'"></div>'+
+    '<p class="hint">Tell Claude "quiz week '+n+'" and it will write eight questions from this week.</p>',
+   essay:'<h3>'+(w.final?'Final project':'Essay')+'</h3><label class="cb"><input type="checkbox" id="essay-done"'+(S.e[n]?' checked':'')+'><span>'+(w.final?'Final project submitted for feedback':'Essay submitted for feedback')+'</span></label>'+
+    '<p class="prompt">'+esc(w.essay)+'</p>'+w.alts.map(function(a){return '<p class="alt">'+esc(a)+'</p>';}).join("")+'<p class="hint">Paste your draft to Claude and say "submit week '+n+'".</p>',
+   notes:'<h3>Time and notes</h3><div class="fld" style="margin-top:0"><label for="mins">Minutes logged this week</label><input type="number" id="mins" min="0" inputmode="numeric" value="'+esc(S.m[n]==null?"":S.m[n])+'"></div>'+
+    '<p class="hint" style="margin:16px 0 8px">One thing I will write, make or do:</p><textarea id="note" aria-label="Notes for week '+n+'">'+esc(S.n[n]||"")+'</textarea>'
+  };
+}
+function weekHTML(w){
+  var p=weekParts(w);
+  return '<div class="sh-in"><div class="sh-top"><span>'+esc(unitOf(w.n))+'</span><button class="close" id="close" type="button">Close</button></div>'+p.top+p.read+p.think+p.quiz+p.essay+p.notes+'</div>';
+}
+function openWeek(n,from){
+  var w=W[n-1];openN=n;lastEl=from||null;
+  sheet.innerHTML=weekHTML(w);sheet.hidden=false;scrim.hidden=false;sheet.scrollTop=0;
+  try{document.getElementById("close").focus({preventScroll:true});}catch(e){}
+}
+function closeSheet(){
+  if(!openN)return;var n=openN;openN=0;sheet.hidden=true;scrim.hidden=true;
+  var t=document.querySelector('[data-w="'+n+'"]');if(t){try{t.focus({preventScroll:true});}catch(e){}}
+}
+scrim.addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&openN)closeSheet();});
+sheet.addEventListener("click",function(e){if(e.target.id==="close")closeSheet();});
+function bindWeek(el){
+el.addEventListener("change",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.dataset&&t.dataset.item){if(t.checked)S.c[t.dataset.item]=1;else delete S.c[t.dataset.item];var li=t.closest(".item");if(li)li.classList.toggle("done",t.checked);}
+  else if(t.id==="quiz-done"){if(t.checked)S.q[n]=1;else delete S.q[n];}
+  else if(t.id==="essay-done"){if(t.checked)S.e[n]=1;else delete S.e[n];}
+  else return;
+  save();refresh();
+});
+el.addEventListener("input",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.id==="quiz-score"){var v=t.value===""?null:Math.max(0,Math.min(100,parseFloat(t.value)));if(v==null||isNaN(v))delete S.qs[n];else S.qs[n]=v;}
+  else if(t.id==="mins"){if(t.value==="")delete S.m[n];else S.m[n]=Math.max(0,parseFloat(t.value)||0);}
+  else if(t.id==="note"){if(t.value==="")delete S.n[n];else S.n[n]=t.value;}
+  else return;
+  save();if(window.renderStats)renderStats();
+});
+}
+bindWeek(sheet);
+function refresh(){renderPage();}
+
+var cur=0,home=document.getElementById("home"),wk=document.getElementById("week"),stones=document.getElementById("stones");
+var CV=["var(--az)","var(--my)","var(--in)"],CN=["Aztec","Maya","Inca"];
+function cult(n){return n<=4?0:n<=8?1:2;}
+document.getElementById("cq").textContent=COURSE.question;
+document.getElementById("outcomes").innerHTML=COURSE.outcomes.map(function(o){return "<li>"+esc(o)+"</li>";}).join("");
+document.getElementById("nb").textContent=NBOOK;document.getElementById("nv").textContent=NVID;document.getElementById("hrs").textContent=fmt(TOTALMIN);
+bindWeek(wk);
+stones.innerHTML=UNITS.map(function(u,k){
+  return '<section class="stone" style="--c:'+CV[k]+'"><h2>'+CN[k]+'</h2><p class="sub">Four weeks</p>'+u.weeks.map(function(n){
+    var w=W[n-1];return '<button class="wk" type="button" data-w="'+n+'" id="r'+n+'"><span class="no">Week '+ROMAN[n-1]+'</span><span class="tt">'+esc(w.title)+'</span><span class="mt"></span><span class="bar"><i></i></span></button>';
+  }).join("")+'</section>';
+}).join("");
+function railHTML(n){
+  var h='<div class="rail" style="--cc:'+CV[cult(n)]+'"><button class="all" type="button" data-w="0">‹ All weeks</button>';
+  W.forEach(function(w){var f=weekDone(w)===w.total;h+='<button class="d'+(f?' f':'')+'" style="--cc:'+CV[cult(w.n)]+'" type="button" data-w="'+w.n+'" aria-current="'+(n===w.n)+'" aria-label="Week '+w.n+': '+esc(w.title)+'"></button>';});
+  return h+'</div>';
+}
+function weekPage(n){
+  var w=W[n-1],p=weekParts(w);
+  return railHTML(n)+'<div class="wkh"><p class="rn" aria-hidden="true">'+ROMAN[n-1]+'</p><p class="un">'+CN[cult(n)]+' · '+esc(w.date)+'</p></div><div class="dig">'+p.top+p.read+p.think+p.quiz+p.essay+p.notes+
+   '<div class="pn">'+(n>1?'<button type="button" data-w="'+(n-1)+'">‹ '+esc(W[n-2].title)+'</button>':'<span></span>')+(n<12?'<button type="button" data-w="'+(n+1)+'">'+esc(W[n].title)+' ›</button>':'')+'</div></div>';
+}
+function renderStats(){
+  var s=stats();
+  document.getElementById("stat").innerHTML='<b>'+s.pct+'%</b> done · <b>'+s.weeks+' of 12</b> weeks · <b>'+fmt(s.mdone)+'</b> of '+fmt(TOTALMIN)+' read and watched · quiz average <b>'+esc(s.avg)+'</b>';
+  W.forEach(function(w){
+    var d=weekDone(w),f=Math.round(d/w.total*100),r=document.getElementById("r"+w.n);
+    r.querySelector(".bar i").style.width=f+"%";
+    r.querySelector(".mt").textContent=d+" of "+w.total+" · "+fmt(w.min);
+    r.setAttribute("aria-label","Week "+w.n+": "+w.title+", "+d+" of "+w.total+" done");
+  });
+  if(cur>0){var rail=wk.querySelector(".rail");if(rail){W.forEach(function(x){var b=rail.querySelector('[data-w="'+x.n+'"]');if(b)b.classList.toggle("f",weekDone(x)===x.total);});}}
+}
+window.renderStats=renderStats;window.renderPage=renderStats;
+function go(n){
+  cur=n;openN=n;
+  if(n===0){wk.hidden=true;wk.innerHTML="";home.hidden=false;renderStats();window.scrollTo(0,0);}
+  else{home.hidden=true;wk.hidden=false;wk.style.setProperty("--c",CV[cult(n)]);wk.innerHTML=weekPage(n);window.scrollTo(0,0);}
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-w]");if(!b)return;
+  if(b.closest("#stones")||b.closest("#week")){var n=parseInt(b.dataset.w,10);go(n);if(n===0){var r=document.getElementById("r"+(window.__last||1));if(r)r.scrollIntoView({block:"center"});}else{window.__last=n;}}
+});
+openN=0;renderStats();
+})();
+</script>
+</body>
+</html>
+
+</body></html>

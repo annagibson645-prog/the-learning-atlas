@@ -1,0 +1,518 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Lost Knowledge Library</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wall:#14292A;
+  --wall-deep:#0E1D1E;
+  --walnut:#3A271C;
+  --walnut-top:#5A3E2B;
+  --brass:#D2A84A;
+  --brass-dim:#9C7B32;
+  --claret:#7A2433;
+  --navy:#27415A;
+  --tan:#8E6330;
+  --plum:#4E2A4F;
+  --card:#E7EBE2;
+  --card-line:#B9CBD3;
+  --rule-red:#B23A48;
+  --ink:#1B2220;
+  --ink-soft:#4A5753;
+  --on-wall:#E8E4D6;
+  --on-wall-soft:#A9B7B0;
+  --display:"IM Fell English", "Iowan Old Style", Georgia, serif;
+  --body:"Source Serif 4", "Iowan Old Style", Georgia, serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:
+    radial-gradient(1200px 500px at 50% -120px, rgba(210,168,74,.16), transparent 70%),
+    var(--wall);
+  color:var(--on-wall);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.6;
+  min-height:100vh;
+}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px;border-radius:3px}
+
+/* ---------- plaque ---------- */
+.plaque{
+  max-width:820px;margin:0 auto;padding:40px 20px 12px;
+  display:grid;grid-template-columns:1fr;gap:18px;
+}
+.plaque h1{
+  font-family:var(--display);font-weight:400;
+  font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.05;margin:0;
+  color:var(--brass);letter-spacing:.01em;
+}
+.plaque .question{
+  font-family:var(--display);font-style:italic;font-size:clamp(1.15rem,2.4vw,1.5rem);
+  line-height:1.4;margin:0;max-width:34em;color:var(--on-wall);
+}
+.tally{
+  display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;
+  font-size:.98rem;color:var(--on-wall-soft);
+}
+.tally strong{color:var(--on-wall);font-weight:600}
+.meter{flex:1 1 220px;max-width:340px;height:10px;border-radius:6px;background:var(--wall-deep);overflow:hidden;border:1px solid rgba(210,168,74,.35)}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--brass-dim),var(--brass));width:0;transition:width .4s ease}
+
+/* ---------- layout ---------- */
+.room{max-width:820px;margin:0 auto;padding:10px 20px 80px}
+
+/* ---------- week rings ---------- */
+.drawer{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 22px;margin:0 0 26px}
+@media (max-width:640px){.drawer{grid-template-columns:repeat(2,1fr)}}
+.group{display:flex;flex-direction:column;gap:8px}
+.group-name{font-size:.9rem;line-height:1.3;color:var(--on-wall-soft);margin:0;min-height:2.6em}
+.rings{display:flex;gap:8px}
+.tab{
+  --p:0%;position:relative;width:44px;height:44px;border:0;border-radius:50%;padding:0;cursor:pointer;
+  background:conic-gradient(var(--brass) var(--p), rgba(232,228,214,.18) 0);
+  font-family:var(--display);font-size:1.15rem;color:var(--on-wall);
+  display:grid;place-items:center;transition:transform .2s ease;
+}
+.tab::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--wall)}
+.tab span{position:relative}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-current="true"]::before{background:var(--card)}
+.tab[aria-current="true"]{color:var(--ink);box-shadow:0 0 0 3px rgba(210,168,74,.55)}
+.tab.done{background:var(--brass)}
+.tab.done::before{background:var(--brass)}
+.tab.done{color:var(--wall)}
+.tab.done[aria-current="true"]::before{background:var(--card)}
+.tab.done[aria-current="true"]{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.tab,.meter i{transition:none}}
+
+/* ---------- catalog card ---------- */
+.card{
+  position:relative;background:var(--card);color:var(--ink);
+  border-radius:4px;padding:0 0 74px;
+  box-shadow:0 1px 0 #fff inset,0 26px 40px -18px rgba(0,0,0,.75),0 2px 0 rgba(0,0,0,.25);
+  border-top:3px solid var(--rule-red);
+}
+.card::after{
+  content:"";position:absolute;left:50%;bottom:22px;width:22px;height:22px;margin-left:-11px;border-radius:50%;
+  background:var(--wall);box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.6);
+}
+.card-head{padding:26px 28px 14px;border-bottom:1px solid var(--card-line)}
+.call{font-family:var(--display);color:var(--rule-red);font-size:1.05rem;margin:0 0 4px}
+.card h2{
+  font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,3.8vw,2.5rem);line-height:1.1;margin:0 0 10px;
+}
+.focus{font-family:var(--display);font-style:italic;font-size:1.28rem;line-height:1.4;margin:0;color:#233431}
+.card-body{padding:6px 28px 0}
+.card h3{
+  font-family:var(--display);font-weight:400;font-size:1.35rem;margin:26px 0 8px;color:#233431;
+  padding-bottom:4px;border-bottom:1px solid var(--card-line);
+}
+.items{list-style:none;margin:0;padding:0}
+.item{
+  display:grid;grid-template-columns:28px 1fr auto;gap:2px 14px;padding:14px 0;
+  border-bottom:1px solid rgba(185,203,211,.55);
+}
+.item:last-child{border-bottom:0}
+.item input{position:absolute;opacity:0;width:28px;height:28px;margin:0}
+.box{
+  grid-row:1 / span 3;width:26px;height:26px;margin-top:2px;border:2px solid #4A5753;border-radius:3px;background:#F4F7F1;
+  display:grid;place-items:center;pointer-events:none;
+}
+.box svg{width:18px;height:18px;opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.item input:checked ~ .box{background:var(--wall);border-color:var(--wall)}
+.item input:checked ~ .box svg{opacity:1;transform:scale(1)}
+.item input:focus-visible ~ .box{outline:3px solid var(--brass);outline-offset:3px}
+.item-title{font-size:1.06rem;font-weight:600;line-height:1.35}
+.item-title a{text-decoration-color:var(--rule-red);text-underline-offset:3px;text-decoration-thickness:2px}
+.item input:checked ~ .item-title{color:#5C6B66;text-decoration:line-through;text-decoration-color:rgba(35,52,49,.45)}
+.item input:checked ~ .item-title a{text-decoration:none}
+.min{font-size:.95rem;color:var(--ink-soft);white-space:nowrap;text-align:right}
+.kind{font-style:italic;color:var(--rule-red);margin-right:6px;font-weight:400}
+.by,.look{grid-column:2 / span 2;font-size:.95rem;color:var(--ink-soft);margin:0;line-height:1.5}
+.look{color:var(--ink)}
+.opt{color:var(--ink-soft);font-weight:400}
+.think{margin:0;padding-left:1.15em}
+.think li{margin:6px 0}
+.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:10px 0 0}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.95rem}
+.field input[type=number]{
+  width:110px;padding:8px 10px;border:1px solid #6E807A;border-radius:3px;background:#F4F7F1;font:inherit;color:var(--ink);
+}
+.notes{
+  display:block;width:100%;min-height:210px;margin-top:8px;padding:6px 12px 8px;border:1px solid #6E807A;border-radius:3px;
+  font:inherit;line-height:32px;color:var(--ink);resize:vertical;
+  background:
+    repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--card-line) 31px,var(--card-line) 32px),#F4F7F1;
+  background-position:0 7px;
+}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.pager button{
+  padding:11px 18px;border:2px solid var(--wall);background:transparent;border-radius:3px;cursor:pointer;color:var(--wall);
+  font-weight:600;
+}
+.pager button:hover{background:var(--wall);color:var(--on-wall)}
+.pager button[disabled]{opacity:.35;cursor:default;background:transparent;color:var(--wall)}
+.plain{font-size:.98rem;color:var(--ink-soft);margin:6px 0 0}
+.howto{margin:34px 0 0;max-width:62ch;color:var(--on-wall-soft);font-size:.98rem}
+.howto summary{cursor:pointer;color:var(--on-wall);font-family:var(--display);font-size:1.15rem}
+.howto p{margin:10px 0}
+.foot{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--on-wall-soft);font-size:.9rem}
+@media (max-width:520px){
+  .card-head,.card-body{padding-left:18px;padding-right:18px}
+  .item{grid-template-columns:28px 1fr}
+  .min{grid-column:2;text-align:left}
+  .by,.look{grid-column:2}
+}
+</style>
+</head>
+<body>
+
+<header class="plaque">
+  <h1>The Lost Knowledge Library</h1>
+  <p class="question">Why does ancient knowledge disappear, and what has to happen for any of it to be found again?</p>
+  <div class="tally" aria-live="polite">
+    <span><strong id="tDone">0</strong> of <strong id="tAll">0</strong> items checked</span>
+    <span><strong id="tHours">0</strong> of 24 hours logged</span>
+    <div class="meter" role="progressbar" aria-label="Course progress" aria-valuemin="0" aria-valuemax="100" id="tMeter"><i></i></div>
+  </div>
+</header>
+
+<main class="room">
+  <nav class="drawer" id="drawer" aria-label="The 12 weeks"></nav>
+  <div>
+    <article class="card" id="card" aria-live="polite"></article>
+    <details class="howto">
+      <summary>How the course works</summary>
+      <p>Each week has about two hours of watching, reading, a short quiz and a written response. Tick every item as you finish it, log your minutes, and keep notes on the card. Ask Claude for the week's quiz, and send your written response to Claude for feedback.</p>
+      <p>By the end you will be able to: tell apart three ways knowledge is lost (destroyed on purpose, left to decay, forgotten); explain how at least three pieces of lost knowledge were found again and by whom; judge whether a source is a scholar, an insider or a storyteller; and argue a position in writing using what you read.</p>
+      <p>Some weeks run past two hours. Items marked optional never count toward finishing a week.</p>
+    </details>
+  </div>
+</main>
+<p class="foot">Your ticks, minutes and notes are saved in this browser only.</p>
+
+<script>
+/* ============ COURSE DATA ============ */
+const UNITS = [
+  {n:1, name:"How knowledge is lost", weeks:[1,2,3], color:"var(--claret)"},
+  {n:2, name:"How it is carried", weeks:[4,5,6], color:"var(--navy)"},
+  {n:3, name:"Golden ages and machines", weeks:[7,8,9], color:"var(--tan)"},
+  {n:4, name:"Scripts nobody can read", weeks:[10,11,12], color:"var(--plum)"}
+];
+
+const WEEKS = [
+ {n:1, title:"Burned on purpose", focus:"When a library is lost, who decided it should be?",
+  items:[
+   {id:"w1v1", type:"Video", title:"Richard Ovenden: Burning the Books", url:"https://www.youtube.com/watch?v=o3VIC8w02qQ", min:60,
+    by:"Bodleian Libraries. Ovenden runs the Bodleian and wrote the book, so this is the author making his own case.",
+    look:"Sort each example he gives into deliberate attack or slow neglect."},
+   {id:"w1a1", type:"Article", title:"The Real Lesson of the Burning of the Library of Alexandria", url:"https://time.com/5912689/library-of-alexandria-burning/", min:8,
+    by:"TIME, adapted from Ovenden's book.", look:"Notice how he argues against the single-fire story."},
+   {id:"w1a2", type:"Article", title:"Burning the books", url:"https://www.kulturaustausch.de/en/issues/issue-i-2022/burning-the-books/", min:12,
+    by:"Kulturaustausch magazine, 2022. A review of Ovenden's book, so a second voice.", look:"Where does the reviewer agree and where does the reviewer hold back?"}
+  ],
+  tasks:[
+   {id:"w1q", kind:"quiz", label:"Take the week 1 quiz", min:10},
+   {id:"w1e", kind:"write", label:"Write your response (about 200 words)", min:10, detail:"Pick one loss from the video. Say who gained from it."}
+  ],
+  think:["Which of Ovenden's examples were a decision, and which were neglect?","Why do attacks on libraries keep coming back?"],
+  book:{title:"Burning the Books", by:"Richard Ovenden, 2020"}},
+
+ {n:2, title:"No single fire", focus:"Did the Library of Alexandria burn, and does the answer matter?",
+  items:[
+   {id:"w2a1", type:"Article", title:"Roger Bagnall, Alexandria: Library of Dreams", url:"https://archive.nyu.edu/bitstream/2451/28263/2/D172-Alexandria%20Library%20of%20Dreams.pdf", min:45,
+    by:"Proceedings of the American Philosophical Society, 2002 (about 15 pages). A scholar's essay, kept at your request. Take it slowly.", look:"Why might Library of Dreams be the right title?"},
+   {id:"w2a2", type:"Article", title:"The rise and fall of the Great Library of Alexandria", url:"https://www.livescience.com/rise-and-fall-of-the-great-alexandria-library", min:22,
+    by:"Live Science. A popular summary.", look:"Which events does it name, and which does Bagnall treat more carefully?"},
+   {id:"w2a3", type:"Article", title:"A Prayer for Archimedes", url:"https://www.sciencenews.org/article/prayer-archimedes", min:13,
+    by:"Science News. The story of a monk scraping Archimedes off a book to write prayers.", look:"Is recycling a book a kind of loss?"},
+   {id:"w2a4", type:"Article", title:"Gresham College: Part Four, The Archimedes Codex (transcript)", url:"https://www.gresham.ac.uk/node/12287", min:23,
+    by:"Gresham College public lecture transcript. The page does not name the speaker, so check before you quote it.", look:"What did modern imaging let people read that nobody had read in centuries?"}
+  ],
+  tasks:[
+   {id:"w2q", kind:"quiz", label:"Take the week 2 quiz", min:10},
+   {id:"w2e", kind:"write", label:"Write your response (about 200 words)", min:10, detail:"Does it matter whether Alexandria burned in one night or faded over centuries?"}
+  ],
+  think:["Bagnall treats the library as an idea as well as a building. What does that change?","Which is worse for knowledge: a fire, or nobody paying to copy the scrolls?"],
+  book:{title:"The Vanished Library", by:"Luciano Canfora (1987, English 1989), from your list of next reads"}},
+
+ {n:3, title:"The lost recipe", focus:"Can a skill vanish while the buildings stay standing?", review:true,
+  items:[
+   {id:"w3v1", type:"Video", title:"How The Romans Built The Impossible: The Pantheon Dome & More", url:"https://www.youtube.com/watch?v=Iw1NkTNo5w8", min:50,
+    by:"Progress – Science Documentaries, a popular channel rather than scholars. Check its claims against the two articles.", look:"What does it say about Roman concrete, and what does the research say it left out?"},
+   {id:"w3a1", type:"Article", title:"Roman concrete (Wikipedia)", url:"https://en.wikipedia.org/wiki/Roman_concrete", min:18,
+    by:"A reference article. Follow its footnotes to the sources.", look:"Which claims have citations, and which do not?"},
+   {id:"w3a2", type:"Article", title:"We Finally Know Why Ancient Roman Concrete Stood The Test of Time", url:"https://www.sciencealert.com/we-finally-know-why-ancient-roman-concrete-stood-the-test-of-time", min:5,
+    by:"ScienceAlert, on the 2023 MIT-led study of lime lumps in the concrete.", look:"What did earlier scientists assume the lumps were?"}
+  ],
+  tasks:[
+   {id:"w3q", kind:"quiz", label:"Take the unit 1 review quiz", min:10},
+   {id:"w3e", kind:"write", label:"Write the unit 1 essay (about 500 words)", min:40, detail:"Books lost on purpose, books lost to neglect, recipes lost by forgetting. Which does the evidence show most often? Use at least three of this unit's sources."}
+  ],
+  think:["The Pantheon never fell down. So what exactly was lost?","How would anyone know a recipe was gone, and not just never written down?"],
+  book:{title:"Concrete Planet", by:"Robert Courland, 2011"}},
+
+ {n:4, title:"The one copy", focus:"How much of our world depends on a single surviving manuscript?",
+  items:[
+   {id:"w4v1", type:"Video", title:"Stephen Greenblatt: Lucretius and the Toleration of Intolerable Ideas", url:"https://www.youtube.com/watch?v=mXqHOF1B808", min:85,
+    by:"Getty Museum. Greenblatt wrote The Swerve, so again the author telling his own story.", look:"What makes this story satisfying, and what makes it easy to overstate?"},
+   {id:"w4a1", type:"Article", title:"David Quint: review of The Swerve", url:"https://newrepublic.com/article/books/magazine/95487/stephen-greenblatt-the-swerve", min:23,
+    by:"The New Republic. A critical review, here to balance the video.", look:"Which of the reviewer's objections would Greenblatt have to answer?"}
+  ],
+  tasks:[
+   {id:"w4q", kind:"quiz", label:"Take the week 4 quiz", min:10},
+   {id:"w4e", kind:"write", label:"Write your response (about 200 words)", min:10, detail:"Is one lucky copy a good story, or a warning?"}
+  ],
+  think:["Why does a book hunter get the credit, and not the monks who kept the copy?","If the critic is right, what is still true about the story?"],
+  book:{title:"The Swerve", by:"Stephen Greenblatt, 2011"}},
+
+ {n:5, title:"Baghdad", focus:"What did the translators actually do, and was there a House of Wisdom?",
+  items:[
+   {id:"w5v1", type:"Video", title:"Science and Islam, episode 1: The Language of Science", url:"https://www.youtube.com/watch?v=stJOl0PYHUE", min:58,
+    by:"BBC documentary presented by the physicist Jim Al-Khalili. Hampshire College's video notes say historians doubt its claim about Indian numerals in Baghdad.", look:"What does the film show, and what does it just tell you?"},
+   {id:"w5a1", type:"Article", title:"Desert Carrots: Baghdad's House of Wisdom", url:"https://criterion-quarterly.com/baghdads-house-of-wisdom/", min:35,
+    by:"Criterion Quarterly, a general-interest essay. Treat it as a lead and check its claims. Historians argue about how central the House of Wisdom was.", look:"Which claims here would you want a second source for?"}
+  ],
+  tasks:[
+   {id:"w5q", kind:"quiz", label:"Take the week 5 quiz", min:10},
+   {id:"w5e", kind:"write", label:"Write your response (about 200 words)", min:10, detail:"If the House of Wisdom was smaller than the legend, is the story of translation still true?"}
+  ],
+  think:["What did the translators add beyond copying?","Why do we like the story of one grand institution?"],
+  book:{title:"The House of Wisdom", by:"Jim Al-Khalili, 2010"}},
+
+ {n:6, title:"The relay", focus:"Who carried the knowledge, and what did each carrier change?", review:true,
+  items:[
+   {id:"w6v1", type:"Video", title:"The Map of Knowledge: Interview with Violet Moller", url:"https://www.youtube.com/watch?v=B3QR7Yk6NXw", min:61,
+    by:"Book Talk Today podcast. The author describes how Euclid, Galen and Ptolemy survived through seven cities.", look:"Follow one author from city to city. What got lost at each handoff?"}
+  ],
+  tasks:[
+   {id:"w6q", kind:"quiz", label:"Take the unit 2 review quiz", min:10},
+   {id:"w6e", kind:"write", label:"Write the unit 2 essay (about 500 words)", min:50, detail:"One dropped manuscript and the knowledge is gone. Using the Swerve, Baghdad and Moller's relay, what keeps a chain of copying alive?"}
+  ],
+  think:["Who paid for the copying in each city?","Which link in the chain was the most fragile?"],
+  book:{title:"The Map of Knowledge", by:"Violet Moller, 2019"}},
+
+ {n:7, title:"The forgotten golden age", focus:"Why have so few of us heard of the smartest place on Earth?",
+  items:[
+   {id:"w7v1", type:"Video", title:"Lost Enlightenment: Central Asia's Golden Age", url:"https://www.youtube.com/watch?v=qSDqjUoH67M", min:66,
+    by:"Library of Congress. S. Frederick Starr presenting his own book.", look:"Which places and people does he name, and which ones had you already heard of?"},
+   {id:"w7a1", type:"Article", title:"Al-Biruni: biography (MacTutor)", url:"https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/", min:26,
+    by:"MacTutor History of Mathematics, University of St Andrews. Sources disagree on his exact birth and death dates.", look:"What did Al-Biruni measure or work out, and how?"}
+  ],
+  tasks:[
+   {id:"w7q", kind:"quiz", label:"Take the week 7 quiz", min:10},
+   {id:"w7e", kind:"write", label:"Write your response (about 200 words)", min:10, detail:"Why do some golden ages get remembered and others do not?"}
+  ],
+  think:["What would make a place like this easy to forget?","What did Al-Biruni know that you still use?"],
+  book:{title:"Lost Enlightenment", by:"S. Frederick Starr, 2013. The longest book on your list, so a weekend."}},
+
+ {n:8, title:"The bronze computer", focus:"What would it take to build a machine that nobody else built for a thousand years?",
+  items:[
+   {id:"w8v1", type:"Video", title:"Tony Freeth: The Antikythera Mechanism, A Shocking Discovery from Ancient Greece", url:"https://www.youtube.com/watch?v=xWVA6TeUKYU", min:108,
+    by:"Stanford. Freeth worked on the research himself, so he is an insider and a clear explainer.", look:"Which parts of the mechanism are known for certain, and which are his best reconstruction?"}
+  ],
+  tasks:[
+   {id:"w8q", kind:"quiz", label:"Take the week 8 quiz", min:10},
+   {id:"w8e", kind:"write", label:"Write a short note (about 100 words)", min:10, detail:"What surprised you most about how it was worked out?"}
+  ],
+  think:["How can we know what a corroded lump was for?","If no one built another for a thousand years, was the idea lost, or the need?"],
+  book:{title:"Decoding the Heavens", by:"Jo Marchant, 2008"}},
+
+ {n:9, title:"Machines and ideas", focus:"What does one lost machine tell us about how ideas are forgotten?", review:true,
+  items:[
+   {id:"w9v1", type:"Video", title:"Jo Marchant: Decoding the Heavens, the Antikythera Mechanism", url:"https://www.youtube.com/watch?v=Iv-zWbxm2lY", min:64,
+    by:"Darwin College Lecture Series, Cambridge. A science writer's account.", look:"Compare her telling with Freeth's. Where do they differ?"},
+   {id:"w9a1", type:"Article", title:"How the Secrets of an Ancient Greek 'Computer' Were Revealed", url:"https://www.history.com/articles/antikythera-mechanism-ancient-computer-secrets", min:10,
+    by:"HISTORY. A short popular account.", look:"What does it claim that the two talks stay careful about?"},
+   {id:"w9a2", type:"Article", title:"Antikythera mechanism (Wikipedia), discovery and mechanism sections only", url:"https://en.wikipedia.org/wiki/Antikythera_mechanism", min:15,
+    by:"A reference article, long. Read the first sections and follow the footnotes.", look:"Which statements are firm and which say probably?"}
+  ],
+  tasks:[
+   {id:"w9q", kind:"quiz", label:"Take the unit 3 review quiz", min:10},
+   {id:"w9e", kind:"write", label:"Write the unit 3 essay (about 500 words)", min:40, detail:"Central Asia's golden age and the bronze computer were both forgotten. Did they vanish in the same way? Use at least three of this unit's sources."}
+  ],
+  think:["How do you separate what we know from what we picture?","Which of the three tellers do you trust most, and why?"],
+  book:null},
+
+ {n:10, title:"The kitchen-table code", focus:"Who gets remembered for cracking a code?",
+  items:[
+   {id:"w10v1", type:"Video", title:"Margalit Fox: The Riddle of the Labyrinth", url:"https://www.youtube.com/watch?v=H21HFiG3f80", min:56,
+    by:"Talks at Google. Fox wrote the book, so it is the author's version of the story.", look:"Whose work does she say history overlooked?"},
+   {id:"w10a1", type:"Article", title:"Cracking the Code of Linear B", url:"https://antigonejournal.com/2024/01/decipherment-linear-b/", min:42,
+    by:"Antigone, a classics journal written for general readers.", look:"How does this telling split the credit differently from Fox?"}
+  ],
+  tasks:[
+   {id:"w10q", kind:"quiz", label:"Take the week 10 quiz", min:10},
+   {id:"w10e", kind:"write", label:"Write your response (about 200 words)", min:10, detail:"Alice Kober died two years before Linear B was cracked. How does the story change if she gets the credit?"}
+  ],
+  think:["What can pattern-hunting do without knowing the language?","Why do we remember the finisher more than the groundwork?"],
+  book:{title:"The Riddle of the Labyrinth", by:"Margalit Fox, 2013"}},
+
+ {n:11, title:"Scripts still unread", focus:"What is the difference between a script that was cracked and one that was not?", review:true,
+  items:[
+   {id:"w11v1", type:"Video", title:"J. Mark Kenoyer: The Indus Script DeMystified", url:"https://www.youtube.com/watch?v=SuOVXGBZ7gE", min:65,
+    by:"Harappa.com, a lecture at the Asiatic Society of Mumbai, 2020. Kenoyer is an archaeologist who has worked on the Indus sites.", look:"What would a decipherment need that we do not have?"}
+  ],
+  tasks:[
+   {id:"w11q", kind:"quiz", label:"Take the unit 4 review quiz", min:10},
+   {id:"w11e", kind:"write", label:"Write the unit 4 essay (about 500 words)", min:45, detail:"Compare Linear B with the Indus script. What had to be true for one to be cracked and not the other?"}
+  ],
+  think:["How much text do you need before a code can be read?","Is an unread script still knowledge?"],
+  book:null},
+
+ {n:12, title:"The final project", focus:"Why does ancient knowledge disappear, and what has to happen for any of it to be found again?", review:true,
+  items:[],
+  tasks:[
+   {id:"w12a", kind:"write", label:"Choose your position in one sentence", min:10, detail:"This is your thesis. It must answer the course question."},
+   {id:"w12b", kind:"write", label:"List five sources from at least three units", min:15, detail:"Include one source you disagree with."},
+   {id:"w12c", kind:"write", label:"Write the first draft (about 1,000 words)", min:60},
+   {id:"w12d", kind:"write", label:"Revise and send to Claude for feedback", min:35, detail:"Ask Claude to mark the weakest claim and the strongest sentence."}
+  ],
+  think:["Which kind of loss does your evidence support most?","What would change your mind?"],
+  book:null}
+];
+
+/* ============ STATE ============ */
+const KEY = "lost-knowledge-library-v1";
+let state = {checks:{}, minutes:{}, notes:{}, scores:{}, week:null};
+try { const s = localStorage.getItem(KEY); if (s) state = Object.assign(state, JSON.parse(s)); } catch(e){}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+function required(w){
+  const a = w.items.filter(i=>!i.optional).map(i=>i.id);
+  const b = w.tasks.filter(t=>!t.optional).map(t=>t.id);
+  return a.concat(b);
+}
+function weekProgress(w){
+  const ids = required(w);
+  const done = ids.filter(id=>state.checks[id]).length;
+  return {done, total:ids.length, pct: ids.length? Math.round(done/ids.length*100):0};
+}
+function firstOpenWeek(){
+  for (const w of WEEKS){ const p = weekProgress(w); if (p.done < p.total) return w.n; }
+  return 12;
+}
+if (!state.week) state.week = firstOpenWeek();
+
+/* ============ RENDER ============ */
+const CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="#D2A84A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function renderShelves(){
+  document.getElementById("drawer").innerHTML = UNITS.map(u=>{
+    const rings = u.weeks.map(n=>{
+      const w = WEEKS[n-1], p = weekProgress(w);
+      return `<button class="tab${p.pct===100?" done":""}" data-week="${n}" aria-current="${state.week===n}"
+        aria-label="Week ${n}: ${esc(w.title)}. ${p.done} of ${p.total} items checked." title="${esc(w.title)}" style="--p:${p.pct}%"><span>${n}</span></button>`;
+    }).join("");
+    return `<div class="group"><p class="group-name">Unit ${u.n}: ${esc(u.name)}</p><div class="rings">${rings}</div></div>`;
+  }).join("");
+}
+
+function renderCard(){
+  const n = state.week, w = WEEKS[n-1];
+  const u = UNITS.find(x=>x.weeks.includes(n));
+  const p = weekProgress(w);
+  const mins = state.minutes[n] || "";
+  const itemsHtml = w.items.map(i=>`
+    <li class="item"><input type="checkbox" id="${i.id}" data-id="${i.id}" ${state.checks[i.id]?"checked":""}>
+      <span class="box">${CHECK}</span>
+      <label class="item-title" for="${i.id}"><span class="kind">${i.type}</span><a href="${i.url}" target="_blank" rel="noopener">${esc(i.title)}</a></label>
+      <span class="min">${i.min} min</span>
+      <p class="by">${esc(i.by)}</p>
+      <p class="look">${esc(i.look)}</p></li>`).join("");
+  const tasksHtml = w.tasks.map(t=>`
+    <li class="item"><input type="checkbox" id="${t.id}" data-id="${t.id}" ${state.checks[t.id]?"checked":""}>
+      <span class="box">${CHECK}</span>
+      <label class="item-title" for="${t.id}">${esc(t.label)}</label>
+      <span class="min">${t.min} min</span>
+      ${t.kind==="quiz"
+        ? `<p class="by">Ask Claude for this quiz (5 to 8 multiple-choice questions). Write your score below.</p>
+           <p class="look"><label>Score (percent) <input type="number" min="0" max="100" inputmode="numeric" data-score="${n}" value="${state.scores[n]??""}" style="width:90px;padding:6px 8px;border:1px solid #6E807A;border-radius:3px;background:#F4F7F1;font:inherit"></label></p>`
+        : (t.detail?`<p class="look">${esc(t.detail)}</p>`:"")}
+    </li>`).join("");
+  const book = w.book ? `<li class="item"><input type="checkbox" id="b${n}" data-id="b${n}" ${state.checks["b"+n]?"checked":""}>
+      <span class="box">${CHECK}</span>
+      <label class="item-title" for="b${n}"><span class="kind">Book</span>${esc(w.book.title)} <span class="opt">(optional)</span></label>
+      <span class="min">at your pace</span>
+      <p class="by">${esc(w.book.by)}. From your reading list.</p></li>` : "";
+
+  document.getElementById("card").innerHTML = `
+    <header class="card-head">
+      <p class="call">Week ${n} of 12, ${esc(u.name)}${w.review?", review week":""}</p>
+      <h2>${esc(w.title)}</h2>
+      <p class="focus">${esc(w.focus)}</p>
+    </header>
+    <div class="card-body">
+      ${w.items.length?`<h3>Watch and read</h3><ul class="items">${itemsHtml}</ul>`:""}
+      <h3>${n===12?"Build the project":"Quiz and writing"}</h3><ul class="items">${tasksHtml}</ul>
+      <h3>Think about</h3><ul class="think">${w.think.map(q=>`<li>${esc(q)}</li>`).join("")}</ul>
+      ${book?`<h3>On your shelf</h3><ul class="items">${book}</ul>`:""}
+      <h3>Log and notes</h3>
+      <div class="row">
+        <label class="field">Minutes spent this week
+          <input type="number" min="0" inputmode="numeric" id="mins" value="${mins}"></label>
+        <span class="plain">${p.done} of ${p.total} required items checked</span>
+      </div>
+      <label for="notes" class="plain">Your notes for this week</label>
+      <textarea class="notes" id="notes" placeholder="What is strange here? Who wrote it down, and what did they want?">${esc(state.notes[n]||"")}</textarea>
+      <div class="pager">
+        <button id="prev" ${n===1?"disabled":""}>Previous week</button>
+        <button id="next" ${n===12?"disabled":""}>Next week</button>
+      </div>
+    </div>`;
+}
+
+function renderTally(){
+  let done=0,total=0;
+  WEEKS.forEach(w=>{ const p=weekProgress(w); done+=p.done; total+=p.total; });
+  const mins = Object.values(state.minutes).reduce((a,b)=>a+(+b||0),0);
+  document.getElementById("tDone").textContent = done;
+  document.getElementById("tAll").textContent = total;
+  document.getElementById("tHours").textContent = (mins/60).toFixed(1).replace(/\.0$/,"");
+  const pct = total? Math.round(done/total*100):0;
+  const m = document.getElementById("tMeter");
+  m.setAttribute("aria-valuenow", pct);
+  m.firstElementChild.style.width = pct+"%";
+}
+
+function renderAll(){ renderShelves(); renderCard(); renderTally(); }
+
+function go(n){ state.week = n; save(); renderAll(); }
+
+document.addEventListener("click", e=>{
+  const s = e.target.closest(".tab");
+  if (s){ go(+s.dataset.week); document.getElementById("card").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"}); return; }
+  if (e.target.id==="prev") go(state.week-1);
+  if (e.target.id==="next") go(state.week+1);
+});
+document.addEventListener("change", e=>{
+  const id = e.target.dataset && e.target.dataset.id;
+  if (id){ state.checks[id] = e.target.checked; save(); renderShelves(); renderTally(); const c=document.getElementById("card"); /* keep focus */ updateCount(); }
+  if (e.target.dataset && e.target.dataset.score){ state.scores[e.target.dataset.score] = e.target.value; save(); }
+});
+document.addEventListener("input", e=>{
+  if (e.target.id==="mins"){ state.minutes[state.week] = e.target.value; save(); renderTally(); }
+  if (e.target.id==="notes"){ state.notes[state.week] = e.target.value; save(); }
+});
+function updateCount(){
+  const w = WEEKS[state.week-1], p = weekProgress(w);
+  const el = document.querySelector(".card .plain"); if (el) el.textContent = `${p.done} of ${p.total} required items checked`;
+}
+renderAll();
+</script>
+</body>
+</html>
+
+</body></html>

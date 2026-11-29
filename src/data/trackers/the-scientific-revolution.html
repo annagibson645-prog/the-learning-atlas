@@ -1,0 +1,357 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Scientific Revolution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root {
+  --bg: #eef1f0; --paper: #fbfaf7; --ink: #2d3340; --dim: #646a74; --line: #dfe2df;
+  --sea: #cbdcde; --sea2: #b6cdd0; --stone: #d8d3c6; --teal: #5f8a8b; --done: #5f8a6f;
+  --serif: 'EB Garamond', Georgia, serif; --sans: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--serif); font-size: 20px; line-height: 1.6; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid #4a6da8; outline-offset: 2px; }
+.wrap { max-width: 1140px; margin: 0 auto; padding: 46px 28px 80px; }
+
+/* title */
+.top { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+h1 { font-weight: 500; font-size: clamp(44px, 7vw, 86px); line-height: .98; letter-spacing: -0.01em; margin: 0; }
+.q { font-style: italic; font-size: 21px; line-height: 1.5; margin: 0; }
+.tally { font-family: var(--sans); font-size: 14.5px; color: var(--dim); margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.tally b { color: var(--ink); font-weight: 600; }
+.savenote { margin: 14px 0 0; padding: 10px 14px; background: #f3ead2; color: #4a3d1c; border-radius: 8px; font-family: var(--sans); font-size: 15px; }
+
+/* the voyage */
+.voyage { margin-top: 34px; background: var(--paper); border-radius: 20px; padding: 18px 18px 10px; }
+svg.sea { display: block; width: 100%; height: auto; }
+.sea .sky { fill: url(#sky); }
+.sea .pillar { fill: var(--stone); stroke: #b9b2a2; stroke-width: 1.2; }
+.sea .cap { fill: #cec7b7; stroke: #b9b2a2; stroke-width: 1.2; }
+.sea .wave1 { fill: var(--sea); }
+.sea .wave2 { fill: var(--sea2); opacity: .55; }
+.sea .route { fill: none; stroke: #8fb0b2; stroke-width: 1.4; stroke-dasharray: 2 7; stroke-linecap: round; }
+.sea .ship .hull { fill: #8e7a63; }
+.sea .ship .sail { fill: #f6f1e6; stroke: #a99a83; stroke-width: 1; }
+.sea .ship .mast { stroke: #6f5f4c; stroke-width: 2; }
+.sea .stn { cursor: pointer; }
+.sea .stn .pole { stroke: #6d7a80; stroke-width: 1.6; }
+.sea .stn .flag { fill: #fbfaf7; stroke: #6d7a80; stroke-width: 1.2; }
+.sea .stn.part .flag { fill: #d7e5e1; }
+.sea .stn.done .flag { fill: var(--done); stroke: var(--done); }
+.sea .stn.sel .flag { stroke: var(--ink); stroke-width: 2.4; }
+.sea .stn .num { font-family: var(--sans); font-size: 12px; font-weight: 600; fill: var(--ink); text-anchor: middle; }
+.sea .stn .lab { font-family: var(--serif); font-style: italic; font-size: 13.5px; fill: var(--dim); text-anchor: middle; }
+.sea .stn .hit { fill: transparent; }
+.sea .stn:hover .hit { fill: rgba(45,51,64,.05); }
+.sea .stn:focus { outline: none; }
+.sea .stn:focus-visible .hit { fill: rgba(74,109,168,.12); }
+.sea .motto { font-family: var(--serif); font-style: italic; font-size: 14px; fill: var(--dim); }
+.caption { font-family: var(--sans); font-size: 13.5px; color: var(--dim); margin: 6px 4px 4px; }
+
+/* contents page */
+.contents { margin-top: 30px; background: var(--paper); border-radius: 20px; padding: 30px 40px 26px; }
+.contents h2 { font-weight: 500; font-size: 34px; margin: 0 0 2px; text-align: center; }
+.contents .lead { font-family: var(--sans); font-size: 14.5px; color: var(--dim); text-align: center; margin: 0 0 18px; }
+.part-h { font-style: italic; font-size: 21px; text-align: center; margin: 22px 0 6px; color: var(--teal); }
+.chap { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; width: 100%; padding: 9px 6px; border-bottom: 1px solid var(--line); }
+.chap:hover { background: #f4f6f4; }
+.chap:focus-visible { outline: 2px solid #4a6da8; outline-offset: 0; }
+.chap .cn { font-family: var(--sans); font-size: 13.5px; color: var(--dim); }
+.chap .ct { font-size: 22px; line-height: 1.25; }
+.chap .ct small { display: block; font-size: 16px; font-style: italic; color: var(--dim); }
+.chap .cs { font-family: var(--sans); font-size: 13.5px; color: var(--dim); white-space: nowrap; }
+.chap.done .cs { color: var(--done); font-weight: 600; }
+
+/* the spread */
+.spread { margin-top: 30px; background: var(--paper); border-radius: 20px; box-shadow: 0 1px 0 var(--line); }
+.sp-top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: center; padding: 18px 28px 0; font-family: var(--sans); font-size: 14.5px; color: var(--dim); }
+.sp-nav { display: flex; gap: 8px; flex-wrap: wrap; }
+.sp-nav button { font-family: var(--sans); font-size: 14.5px; font-weight: 500; background: transparent; color: var(--ink); border: 1px solid #d3d6d2; border-radius: 999px; padding: 7px 15px; cursor: pointer; min-height: 40px; }
+.sp-nav button[disabled] { opacity: .35; cursor: default; }
+.pages { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: linear-gradient(90deg, transparent calc(50% - 14px), rgba(45,51,64,.05) 50%, transparent calc(50% + 14px)); }
+.page { padding: 22px 38px 30px; }
+.page.l { border-right: 1px solid var(--line); }
+.page .chapno { font-family: var(--sans); font-size: 13.5px; color: var(--teal); margin: 0; }
+.page h2 { font-weight: 500; font-size: clamp(32px, 4.2vw, 46px); line-height: 1.05; margin: 6px 0 4px; }
+.page .fig { font-style: italic; font-size: 18px; color: var(--dim); margin: 0 0 12px; }
+.page .focus { font-size: 21px; line-height: 1.5; margin: 0 0 12px; }
+.prog { font-family: var(--sans); font-size: 14px; color: var(--dim); margin: 0 0 8px; }
+.prog i { display: block; height: 5px; max-width: 300px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+.prog i s { display: block; height: 100%; background: var(--done); text-decoration: none; }
+.page h3 { font-weight: 600; font-size: 22px; margin: 24px 0 4px; }
+.page h3 small { font-family: var(--sans); font-size: 13px; color: var(--dim); font-weight: 400; margin-left: 8px; }
+.page p, .page ol { margin: 0 0 10px; }
+.page ol { padding-left: 22px; }
+.practice { background: #eef3f1; border-radius: 12px; padding: 12px 16px; }
+.it { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.bw { position: relative; display: inline-block; }
+.bw input { position: absolute; opacity: 0; width: 26px; height: 26px; margin: 0; }
+.bx { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid #979c97; border-radius: 7px; background: #fff; margin-top: 3px; }
+.bw input:checked + .bx { background: var(--done); border-color: var(--done); }
+.bw input:checked + .bx::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.4px 2.4px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.bw input:focus-visible + .bx { outline: 2px solid #4a6da8; outline-offset: 2px; }
+.it .k { font-family: var(--sans); font-size: 12.5px; color: var(--dim); display: block; }
+.it .t { display: block; font-size: 19.5px; line-height: 1.3; font-weight: 500; }
+.it.main .t { font-size: 24px; }
+.it .t a { text-decoration-color: #c5cac6; text-underline-offset: 4px; }
+.it .t a:hover { text-decoration-color: var(--teal); }
+.it .m { display: block; font-family: var(--sans); font-size: 13.5px; color: var(--dim); margin-top: 3px; line-height: 1.45; }
+.it .nn { display: block; font-size: 17px; font-style: italic; color: var(--dim); margin-top: 3px; line-height: 1.45; }
+.opt { font-family: var(--sans); font-size: 11.5px; color: var(--dim); border: 1px solid #d3d6d2; border-radius: 999px; padding: 1px 8px; margin-left: 8px; vertical-align: 2px; font-weight: 400; font-style: normal; }
+.it input:checked ~ .tx .t { color: var(--dim); }
+.sub2 { font-family: var(--sans); font-size: 14px; color: var(--dim); }
+.record { border-top: 1px solid var(--line); padding: 20px 38px 30px; }
+.record h3 { font-weight: 600; font-size: 22px; margin: 0 0 10px; }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
+.fields label { font-family: var(--sans); font-size: 14px; color: var(--dim); display: block; }
+.fields input, .fields select, .fields textarea { display: block; width: 100%; margin-top: 4px; font-family: var(--serif); font-size: 18px; color: var(--ink); background: #fff; border: 1px solid #d3d6d2; border-radius: 10px; padding: 8px 11px; }
+.fields .wide { grid-column: 1 / -1; }
+.fields textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+.more { margin-top: 46px; }
+.fold { border-top: 1px solid #d8dbd8; }
+.fold:last-child { border-bottom: 1px solid #d8dbd8; }
+.fold summary { cursor: pointer; padding: 15px 0; font-weight: 600; font-size: 22px; }
+.fold > :not(summary) { margin: 0 0 18px; max-width: 44em; }
+.fold li { margin-bottom: 8px; }
+
+@media (max-width: 860px) {
+  body { font-size: 19px; }
+  .wrap { padding: 28px 16px 60px; }
+  .top { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .voyage { padding: 10px 8px 6px; border-radius: 14px; }
+  .sea .stn .lab { display: none; }
+  .contents { padding: 22px 14px 18px; border-radius: 14px; }
+  .chap { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .pages { grid-template-columns: minmax(0, 1fr); background: none; }
+  .page { padding: 18px 16px 20px; }
+  .page.l { border-right: 0; border-bottom: 1px solid var(--line); }
+  .record { padding: 18px 16px 24px; }
+  .sp-top { padding: 14px 16px 0; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<main class="wrap">
+  <div class="top">
+    <h1>The Scientific Revolution</h1>
+    <div><p class="q" id="question"></p><div class="tally" id="tally"></div><p class="savenote" id="savenote" hidden></p></div>
+  </div>
+  <section class="voyage" aria-label="The voyage: twelve stations beyond the Pillars of Hercules">
+    <svg class="sea" id="sea" viewBox="0 0 1100 300" role="group" aria-label="The twelve weeks as stations on a voyage"></svg>
+    <p class="caption">After the frontispiece of Francis Bacon's Instauratio Magna (1620): a ship sails out past the Pillars of Hercules, the old limit of the known world. The ship moves further out as you finish items; click a pennant to open its week.</p>
+  </section>
+  <section id="stage" aria-live="polite"></section>
+  <div class="more" id="more"></div>
+</main>
+
+<script id="data" type="application/json">{"title": "The Scientific Revolution", "question": "How did Europe's way of knowing change between 1500 and 1700, from a still Earth at the centre of the heavens to Newton's laws, and was it really a revolution at all?", "outcomes": ["Tell the story from Copernicus through Tycho, Kepler and Galileo to Newton, and explain what each changed.", "Explain the new methods: observation with instruments, dissection, experiment, mathematics and public demonstration.", "Show how astrology, alchemy, witchcraft and religion lived alongside the new science, in the same people.", "Describe how societies, collectors and printing turned private curiosity into shared science.", "Weigh the historians' debate over whether there was a single 'Scientific Revolution', and what it did to religion."], "units": [{"id": 1, "name": "The moving Earth", "blurb": "Copernicus, Tycho, Kepler and a witch trial: the heavens come loose."}, {"id": 2, "name": "Seeing and testing", "blurb": "Galileo's telescope and trial, Bacon's method, the opened body, the cabinet of curiosities and the Royal Society."}, {"id": 3, "name": "Newton and after", "blurb": "Newton's laws and his alchemy, how science learned to explain the world, and whether it was a revolution."}], "weeks": [{"n": 1, "unit": 1, "short": "The arc", "year": "1543 to 1687", "figure": "Newton's synthesis", "title": "The arc of the revolution", "focus": "What changed between Copernicus's book in 1543 and Newton's in 1687, and why does Newton's law of gravity sit at the top of the story?", "practice": "Draw a simple timeline from 1500 to 1700 and mark five events you already know. Add to it each week.", "items": [{"id": "w1-b", "kind": "book", "title": "Newton's Gift: How Sir Isaac Newton Unlocked the System of the World", "by": "David Berlinski", "meta": "Free Press, 2000, about 234 pp", "url": "https://www.goodreads.com/en/book/show/267406.Newton_s_Gift", "hrs": 5.0, "note": "A short, sharp opening portrait of Newton's achievement. Confirmed via Open Library (2000).", "optional": false}, {"id": "w1-v1", "kind": "video", "title": "The Scientific Revolution: Crash Course History of Science #12", "by": "CrashCourse", "meta": "12:46", "url": "https://www.youtube.com/watch?v=vzo8vnxSARg", "hrs": 0.21, "note": "A clear overview of the whole period.", "optional": false}, {"id": "w1-v2", "kind": "video", "title": "The Scientific Revolution | Full History Documentary", "by": "Imperator", "meta": "47:27", "url": "https://www.youtube.com/watch?v=iqlq56lCIxs", "hrs": 0.79, "note": "A longer documentary from a small, new channel (2026). Optional.", "optional": true}, {"id": "w1-a1", "kind": "article", "title": "Scientific Revolution", "by": "Encyclopaedia Britannica", "meta": "Britannica", "url": "https://www.britannica.com/science/Scientific-Revolution", "hrs": 0.4, "note": "A short reference overview. The site blocks automated checks.", "optional": false}, {"id": "w1-q", "kind": "quiz", "title": "Quiz for week 1", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 1' to Claude. Record your score in Your record."}, {"id": "w1-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Berlinski think Newton gave the world?", "What did people believe about the heavens in 1500 that they did not in 1700?", "Which change seems most surprising to you?"], "essay": {"words": 800, "main": "Argue what was most new about the way Newton explained the world, using Berlinski.", "alt": ["Craft: describe the universe as an educated person in 1500 would have seen it.", "Personal myth: what fact about the world did you once believe that turned out wrong?"]}, "hrs": 7.4}, {"n": 2, "unit": 1, "short": "Copernicus", "year": "1510 to 1543", "figure": "Nicolaus Copernicus", "title": "Copernicus and the moving Earth", "focus": "How did a cautious Polish canon come to publish a book that put the Sun at the centre, and why did it take a young admirer to make him do it?", "practice": "Go outside at sunset and watch the Sun go down. Write what you would conclude about the Earth if you had nothing but your eyes.", "items": [{"id": "w2-b", "kind": "book", "title": "A More Perfect Heaven: How Copernicus Revolutionized the Cosmos", "by": "Dava Sobel", "meta": "Walker and Company, 2011, about 273 pp", "url": "https://www.goodreads.com/en/book/show/11256934-a-more-perfect-heaven", "hrs": 6.0, "note": "The story of Copernicus and Rheticus, with a short play at its centre. Confirmed via Open Library (2011). Sobel's other books are in your History of Science course; this one is not.", "optional": false}, {"id": "w2-v1", "kind": "video", "title": "Revolutionizing the Cosmos: Nicolaus Copernicus", "by": "Dr. Michael Granado", "meta": "43:56", "url": "https://www.youtube.com/watch?v=RCF2S9aA3m0", "hrs": 0.73, "note": "A lecture on Copernicus's life and system.", "optional": false}, {"id": "w2-a1", "kind": "article", "title": "Re-Evaluating the Development of the Islamic Sciences: The Case Against the Classical Narrative and the Myth of Decline", "by": "author not confirmed", "meta": "ResearchGate", "url": "https://www.researchgate.net/publication/384385135_Re-Evaluating_the_Development_of_the_Islamic_Sciences_The_Case_Against_the_Classical_Narrative_and_the_Myth_of_Decline", "hrs": 0.8, "note": "On the Islamic astronomy that came before Copernicus. The site blocks automated checks, so the author was not confirmed.", "optional": true}, {"id": "w2-q", "kind": "quiz", "title": "Quiz for week 2", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 2' to Claude. Record your score in Your record."}, {"id": "w2-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Why did Copernicus wait so long to publish?", "What did his system get right, and what did it still get wrong?", "What did Rheticus risk by visiting him?"], "essay": {"words": 800, "main": "Argue why Copernicus's book mattered more for what it started than for what it proved, using Sobel.", "alt": ["Craft: write the first conversation between Rheticus and Copernicus.", "Personal myth: what idea have you sat on for years before sharing it?"]}, "hrs": 8.5}, {"n": 3, "unit": 1, "short": "Tycho and Kepler", "year": "1576 to 1609", "figure": "Tycho Brahe and Johannes Kepler", "title": "Tycho, Kepler and the ellipse", "focus": "How did a rich Danish nobleman's naked-eye measurements and a poor, mystical mathematician's stubbornness produce the first true laws of the planets?", "practice": "Draw an ellipse with two pins, a loop of string and a pencil. Note how moving the pins apart changes its shape.", "items": [{"id": "w3-b", "kind": "book", "title": "Tycho and Kepler: The Unlikely Partnership That Forever Changed Our Understanding of the Heavens", "by": "Kitty Ferguson", "meta": "Walker and Company, 2002, about 372 pp (UK title: The Nobleman and His Housedog)", "url": "https://www.goodreads.com/book/show/868111.Tycho_and_Kepler", "hrs": 8.0, "note": "A double biography. Confirmed via Open Library under its UK title (2002).", "optional": false}, {"id": "w3-v1", "kind": "video", "title": "Episode 21: Kepler's Three Laws (The Mechanical Universe)", "by": "Caltech", "meta": "28:47", "url": "https://www.youtube.com/watch?v=uJvOGp1wzTI", "hrs": 0.48, "note": "A classic Caltech series episode with clear animations.", "optional": false}, {"id": "w3-a1", "kind": "article", "title": "Johannes Kepler", "by": "Stanford Encyclopedia of Philosophy", "meta": "Stanford Encyclopedia of Philosophy, 2011", "url": "https://plato.stanford.edu/entries/kepler/", "hrs": 1.0, "note": "Kepler's thought, including his mysticism. Scholarly but clear.", "optional": false}, {"id": "w3-q", "kind": "quiz", "title": "Quiz for week 3", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 3' to Claude. Record your score in Your record."}, {"id": "w3-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did Tycho measure that nobody had before?", "How did Kepler's faith in a harmonious God push him toward ellipses?", "Why was their partnership so unhappy, and so productive?"], "essay": {"words": 800, "main": "Argue whether Tycho's data or Kepler's imagination mattered more for the laws of the planets, using Ferguson.", "alt": ["Craft: write a letter from Kepler to Tycho asking for the Mars data.", "Personal myth: who has held the information you needed, and how did you get it?"]}, "hrs": 11.3}, {"n": 4, "unit": 1, "short": "The witch trial", "year": "1615 to 1621", "figure": "Katharina Kepler", "title": "The astronomer and the witch", "focus": "Why did the same world that discovered the laws of the planets put Kepler's mother on trial for witchcraft, and how did he defend her?", "practice": "Write down one belief people in your town hold that a visitor from 2300 might find as strange as witchcraft.", "items": [{"id": "w4-b", "kind": "book", "title": "The Astronomer and the Witch: Johannes Kepler's Fight for His Mother", "by": "Ulinka Rublack", "meta": "Oxford University Press, 2015, about 391 pp", "url": "https://www.goodreads.com/book/show/27250726-the-astronomer-and-the-witch", "hrs": 8.0, "note": "A gripping history of the trial. Confirmed via the Goodreads record.", "optional": false}, {"id": "w4-p1", "kind": "podcast", "title": "The Astronomer and the Witch", "by": "Dust to Dust Podcast", "meta": "17:58", "url": "https://www.youtube.com/watch?v=riP94KvzNDU", "hrs": 0.3, "note": "A short podcast episode on the trial. New, not on your list.", "optional": false}, {"id": "w4-a1", "kind": "article", "title": "A Landmark Witch Trial", "by": "History Today", "meta": "History Today", "url": "https://www.historytoday.com/archive/landmark-witch-trial", "hrs": 0.4, "note": "On Katharina Kepler's trial. The site blocks automated checks.", "optional": false}, {"id": "w4-q", "kind": "quiz", "title": "Quiz for week 4", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 4' to Claude. Record your score in Your record."}, {"id": "w4-s", "kind": "essay", "title": "Unit essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Unit essay. Using weeks 1 to 4, write about how the heavens came loose, and why the same people could hold new astronomy and old beliefs at once."}, "guiding": ["What were the charges against Katharina Kepler?", "How did Kepler argue her case?", "What does the trial say about how new science and old fears lived side by side?"], "essay": {"words": 800, "main": "Argue what the trial of Kepler's mother shows about the Scientific Revolution, using Rublack.", "alt": ["Craft: write Katharina's own statement to the court.", "Personal myth: when have you defended a family member against a crowd?"]}, "hrs": 11.0}, {"n": 5, "unit": 2, "short": "Galileo", "year": "1609 to 1633", "figure": "Galileo Galilei", "title": "Galileo, the telescope and the trial", "focus": "What did Galileo see through his telescope, and what really happened when his evidence met the Church?", "practice": "Look at the Moon through binoculars if you can (or a photo), and sketch what Galileo would have seen in 1609.", "items": [{"id": "w5-b", "kind": "book", "title": "Galileo and the Science Deniers", "by": "Mario Livio", "meta": "Simon and Schuster, 2020, about 304 pp", "url": "https://www.goodreads.com/book/show/52768066-galileo-and-the-science-deniers", "hrs": 6.5, "note": "A readable biography focused on the telescope and the trial. Made the main book because Heilbron's (below) is over 500 pages. Confirmed via Open Library (2020).", "optional": false}, {"id": "w5-b2", "kind": "book", "title": "Galileo", "by": "J. L. Heilbron", "meta": "Oxford University Press, 2010, about 508 to 538 pp", "url": "https://www.goodreads.com/book/show/8159500-galileo", "hrs": 11.0, "note": "The authoritative portrait from your list. Optional because of length.", "optional": true}, {"id": "w5-v1", "kind": "video", "title": "The Trial of Galileo", "by": "Edward 'Rocky' Kolb, University of Chicago (Uncommon Core)", "meta": "51:31", "url": "https://www.youtube.com/watch?v=6LB4YyjKsP8", "hrs": 0.86, "note": "A cosmologist's lecture on the trial.", "optional": false}, {"id": "w5-p1", "kind": "podcast", "title": "HoP 460: Trial and Error, Galileo and the Inquisition", "by": "History of Philosophy Without Any Gaps, Peter Adamson", "meta": "about 18 min (from your list)", "url": "https://open.spotify.com/episode/5Ut5a4rh0gcOSTN9dmlJ05", "hrs": 0.3, "note": "A short, clear episode. The Spotify page was confirmed; the runtime is from your list.", "optional": false}, {"id": "w5-a1", "kind": "article", "title": "Galileo Galilei, 1564-1642", "by": "Colin Ronan", "meta": "History Today, 14(3), 1964", "url": "https://www.historytoday.com/archive/galileo-galilei-1564-1642", "hrs": 0.4, "note": "An older overview. The site blocks automated checks.", "optional": false}, {"id": "w5-q", "kind": "quiz", "title": "Quiz for week 5", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 5' to Claude. Record your score in Your record."}, {"id": "w5-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did Galileo see that Aristotle's heavens could not explain?", "Was the trial about science, about scripture, or about Galileo himself?", "What does Livio think the trial teaches about denying evidence?"], "essay": {"words": 800, "main": "Argue what the trial of Galileo was really about, using Livio and the Kolb lecture.", "alt": ["Craft: write Galileo's private diary entry the night after his sentence.", "Personal myth: when have you been punished for being right too early?"]}, "hrs": 9.9}, {"n": 6, "unit": 2, "short": "Bacon and the body", "year": "1543 to 1628", "figure": "Francis Bacon, Vesalius and Harvey", "title": "Bacon's method and the opened body", "focus": "Why did Bacon argue that knowledge must be built by experiment, and how did Vesalius and Harvey prove ancient authorities wrong about the human body?", "practice": "Run a tiny experiment of your own (how long ice takes to melt in three places) and write it up as Bacon would: what you tried, what you saw, what you can and cannot conclude.", "items": [{"id": "w6-b", "kind": "book", "title": "The New Atlantis", "by": "Francis Bacon", "meta": "1627; many editions, a short text", "url": "https://www.goodreads.com/book/show/33669072-the-new-atlantis", "hrs": 2.0, "note": "Bacon's own short picture of a society run on experiment, with Salomon's House as the first research institute. Used as the main book because Jardine and Stewart's biography is about 637 pages.", "optional": false}, {"id": "w6-b2", "kind": "book", "title": "Hostage to Fortune: The Troubled Life of Francis Bacon", "by": "Lisa Jardine and Alan Stewart", "meta": "Hill and Wang, 1998, about 637 pp", "url": "https://www.goodreads.com/book/show/1311437.Hostage_to_Fortune", "hrs": 14.0, "note": "The full biography from your list. Optional because of length.", "optional": true}, {"id": "w6-v1", "kind": "video", "title": "The Anatomist Who Dared to Dissect: Andreas Vesalius and the Birth of Modern Medicine", "by": "MedScroll", "meta": "24:09", "url": "https://www.youtube.com/watch?v=xo8Y7ccKiN4", "hrs": 0.4, "note": "A short documentary on Vesalius.", "optional": false}, {"id": "w6-v2", "kind": "video", "title": "Misunderstood Geniuses: William Harvey", "by": "World Science Festival", "meta": "5:06", "url": "https://www.youtube.com/watch?v=7NOU4McjtXs", "hrs": 0.09, "note": "Harvey and the circulation of the blood.", "optional": false}, {"id": "w6-v3", "kind": "video", "title": "The Mysteries of the Heart", "by": "BBC Earth Science", "meta": "3:59", "url": "https://www.youtube.com/watch?v=_DC0UBqf81c", "hrs": 0.07, "note": "A very short clip on the heart.", "optional": true}, {"id": "w6-p1", "kind": "podcast", "title": "The World of Andreas Vesalius (Vesalius, Part 1)", "by": "The Complete History of Science Podcast", "meta": "21:29", "url": "https://www.youtube.com/watch?v=vkMEtIhwlrI", "hrs": 0.36, "note": "New, not on your list.", "optional": true}, {"id": "w6-a1", "kind": "article", "title": "Vesalius and the Body Metaphor", "by": "The Public Domain Review", "meta": "The Public Domain Review, 2013", "url": "https://publicdomainreview.org/essay/vesalius-and-the-body-metaphor/", "hrs": 0.4, "note": "A beautifully illustrated essay on Vesalius's images.", "optional": false}, {"id": "w6-a2", "kind": "article", "title": "Andreas Vesalius: Celebrating 500 years of dissecting nature", "by": "Fabio Zampieri, Mohamed ElMaghawry and Alberto Zanatta", "meta": "Global Cardiology Science and Practice, 2015", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4762440/", "hrs": 0.6, "note": "Open access; confirmed via PubMed Central.", "optional": false}, {"id": "w6-a3", "kind": "article", "title": "The Annotated Vesalius", "by": "Jacalyn Duffin and Jonathan D. Wolfe", "meta": "CMAJ, 2014", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4119151/", "hrs": 0.3, "note": "Open access. Your list named Philip Oldfield as author; PubMed Central lists Duffin and Wolfe.", "optional": true}, {"id": "w6-q", "kind": "quiz", "title": "Quiz for week 6", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 6' to Claude. Record your score in Your record."}, {"id": "w6-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Salomon's House say about how Bacon wanted science organised?", "What did Vesalius find when he looked for himself instead of trusting Galen?", "How did Harvey prove the blood goes round?"], "essay": {"words": 800, "main": "Argue whether Bacon's method or the anatomists' practice did more to change how knowledge was made, using The New Atlantis and the Vesalius readings.", "alt": ["Craft: write a tour of Salomon's House for a visitor in 1627.", "Personal myth: what did you learn by doing it yourself that no book had told you?"]}, "hrs": 5.3}, {"n": 7, "unit": 2, "short": "Curiosity", "year": "1600 to 1700", "figure": "Collectors and natural philosophers", "title": "Curiosity and the age of wonder", "focus": "How did cabinets of curiosities, collectors and philosophers like Descartes turn wonder into systematic inquiry?", "practice": "Collect five small curious objects from your home or a walk, label each with what you know and do not know about it, and arrange them as a tiny cabinet.", "items": [{"id": "w7-b", "kind": "book", "title": "Curiosity: How Science Became Interested in Everything", "by": "Philip Ball", "meta": "University of Chicago Press / Bodley Head, 2012, about 465 pp", "url": "https://www.goodreads.com/book/show/16143839", "hrs": 10.0, "note": "Collectors, wonder and the early Royal Society. The longest required read. Confirmed via Open Library (2012).", "optional": false}, {"id": "w7-v1", "kind": "video", "title": "Free Will in a Clockwork Universe: Descartes to Kant", "by": "Ergo", "meta": "52:07", "url": "https://www.youtube.com/watch?v=z_8Pq4eL5dQ", "hrs": 0.87, "note": "A lecture-style video on the mechanical world-picture. A brand-new channel (November 2026). Optional.", "optional": true}, {"id": "w7-a1", "kind": "article", "title": "Rene Descartes", "by": "Stanford Encyclopedia of Philosophy", "meta": "Stanford Encyclopedia of Philosophy", "url": "https://plato.stanford.edu/entries/descartes/", "hrs": 1.0, "note": "Descartes's mechanical philosophy.", "optional": false}, {"id": "w7-a2", "kind": "article", "title": "The Uncertain Heavens: Christiaan Huygens' Ideas of Extraterrestrial Life", "by": "The Public Domain Review", "meta": "The Public Domain Review", "url": "https://publicdomainreview.org/essay/the-uncertain-heavens/", "hrs": 0.4, "note": "Huygens imagining life on other planets: curiosity at full stretch.", "optional": false}, {"id": "w7-q", "kind": "quiz", "title": "Quiz for week 7", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 7' to Claude. Record your score in Your record."}, {"id": "w7-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Why was curiosity once seen as a vice?", "What did a cabinet of curiosities teach that a book could not?", "How did Descartes turn the world into a machine?"], "essay": {"words": 800, "main": "Argue how curiosity changed from a sin into a virtue, using Ball.", "alt": ["Craft: describe a 17th-century cabinet of curiosities object by object.", "Personal myth: what are you most curious about, and has it ever got you in trouble?"]}, "hrs": 13.2}, {"n": 8, "unit": 2, "short": "Royal Society", "year": "1660 to 1700", "figure": "Boyle, Hooke, Wren and Halley", "title": "The Royal Society and the clockwork universe", "focus": "How did Boyle, Hooke, Wren and their friends make experiment public, and why were they sure they were reading God's mathematical laws?", "practice": "Explain one experiment from the book to a friend or family member as if you were demonstrating it to the Royal Society, then note their questions.", "items": [{"id": "w8-b", "kind": "book", "title": "The Clockwork Universe: Isaac Newton, the Royal Society, and the Birth of the Modern World", "by": "Edward Dolnick", "meta": "Harper, 2011, about 378 to 398 pp", "url": "https://www.goodreads.com/book/show/9449985-the-clockwork-universe", "hrs": 8.0, "note": "A lively account of the early Royal Society. Confirmed via Open Library (2011).", "optional": false}, {"id": "w8-v1", "kind": "video", "title": "Robert Hooke: The Leonardo of England", "by": "Biographics", "meta": "20:35", "url": "https://www.youtube.com/watch?v=chtxPnS1_GQ", "hrs": 0.34, "note": "Hooke's microscope, springs and quarrels. New, not on your list.", "optional": false}, {"id": "w8-v2", "kind": "video", "title": "The Trouble with Leviathan and the Air Pump", "by": "Jeremy Neufeld (Oxford lecture with Michael Hunter)", "meta": "55:46", "url": "https://www.youtube.com/watch?v=ruWeHXxBuwM", "hrs": 0.93, "note": "A lecture on Boyle's air pump and the famous historians' argument about it.", "optional": false}, {"id": "w8-p1", "kind": "podcast", "title": "Calculus", "by": "In Our Time, BBC Radio 4", "meta": "about 42 min (from your list)", "url": "https://podcasts.apple.com/gb/podcast/calculus/id73330895?i=1000623288380", "hrs": 0.7, "note": "Newton, Leibniz and the quarrel over who invented calculus. The page was confirmed; the runtime is from your list.", "optional": false}, {"id": "w8-q", "kind": "quiz", "title": "Quiz for week 8", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 8' to Claude. Record your score in Your record."}, {"id": "w8-s", "kind": "essay", "title": "Unit essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Unit essay. Using weeks 5 to 8, write about how seeing for yourself (telescope, dissection, experiment) became the new test of truth, and who it put in charge of knowledge."}, "guiding": ["Why did the Royal Society insist on witnesses for experiments?", "How did these men see their science as worship?", "What did the quarrels (Hooke and Newton, Newton and Leibniz) show about scientific credit?"], "essay": {"words": 800, "main": "Argue why public experiment became the new way to settle a question, using Dolnick and the air pump lecture.", "alt": ["Craft: write the minutes of a Royal Society meeting in 1665.", "Personal myth: what do you believe only because you saw it yourself?"]}, "hrs": 12.3}, {"n": 9, "unit": 3, "short": "Newton", "year": "1661 to 1727", "figure": "Isaac Newton", "title": "Newton, the Principia and the alchemy", "focus": "How did the man who joined the heavens and the Earth under one law also spend decades on alchemy and secret theology?", "practice": "Write down three beliefs you hold that a scientist might call unscientific, and why you keep them anyway.", "items": [{"id": "w9-b", "kind": "book", "title": "The Life of Isaac Newton", "by": "Richard S. Westfall", "meta": "Cambridge University Press, 1993, about 328 to 375 pp", "url": "https://www.goodreads.com/book/show/477028.The_Life_of_Isaac_Newton", "hrs": 7.5, "note": "Westfall's own shortened version of his great biography, covering the Principia, the optics, the alchemy and the theology. Used as the main book because Never at Rest (below) is about 908 pages. Confirmed via Open Library (1993).", "optional": false}, {"id": "w9-b2", "kind": "book", "title": "Never at Rest: A Biography of Isaac Newton", "by": "Richard S. Westfall", "meta": "Cambridge University Press, 1980, about 908 pp", "url": "https://www.goodreads.com/book/show/363913.Never_at_Rest", "hrs": 20.0, "note": "The full biography from your list. Optional because of length.", "optional": true}, {"id": "w9-v1", "kind": "video", "title": "Isaac Newton: History's Greatest Scientist (documentary)", "by": "The People Profiles", "meta": "1:19:07", "url": "https://www.youtube.com/watch?v=qSqF6G_yFZc", "hrs": 1.32, "note": "A full documentary.", "optional": false}, {"id": "w9-v2", "kind": "video", "title": "The Secret Beliefs of Isaac Newton", "by": "History Camp", "meta": "38:11", "url": "https://www.youtube.com/watch?v=DK6G4w_MOOY", "hrs": 0.64, "note": "Newton's alchemy and theology. Replaces the In Our Time episode on the physics of time, which was off-topic. New, not on your list.", "optional": false}, {"id": "w9-a1", "kind": "article", "title": "Alchemy: New Light on a Dark Art", "by": "History Today", "meta": "History Today, 1997", "url": "https://www.historytoday.com/archive/alchemy-new-light-dark-art", "hrs": 0.4, "note": "On Newton and Boyle as alchemists. The site blocks automated checks.", "optional": false}, {"id": "w9-a2", "kind": "article", "title": "Theatrum Chemicum Britannicum (1652)", "by": "The Public Domain Review", "meta": "The Public Domain Review", "url": "https://publicdomainreview.org/collection/theatrum-chemicum/", "hrs": 0.2, "note": "The alchemical collection Newton read.", "optional": false}, {"id": "w9-a3", "kind": "article", "title": "Review of The Foundations of Newton's Alchemy, or 'The Hunting of the Greene Lyon'", "by": "Medical History", "meta": "Medical History, 1977", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1081981/", "hrs": 0.3, "note": "A review of Betty Jo Teeter Dobbs's book on Newton's alchemy (your list called it an article). Open access.", "optional": true}, {"id": "w9-q", "kind": "quiz", "title": "Quiz for week 9", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 9' to Claude. Record your score in Your record."}, {"id": "w9-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did the Principia actually prove?", "Why did Newton keep his alchemy and theology secret?", "Was Newton the first scientist or the last magician?"], "essay": {"words": 800, "main": "Argue whether Newton's alchemy belongs inside the story of the Scientific Revolution or outside it, using Westfall.", "alt": ["Craft: write a page from Newton's secret alchemical notebook.", "Personal myth: what do you study in private that you rarely talk about?"]}, "hrs": 11.9}, {"n": 10, "unit": 3, "short": "Explaining the world", "year": "600 BC to 1700", "figure": "The long view", "title": "How science learned to explain the world", "focus": "What made the new science different from Greek, medieval and Islamic natural philosophy, according to a physicist who looked back over all of it?", "practice": "Pick one everyday thing (a rainbow, a falling leaf) and write how Aristotle, a medieval scholar and Newton would each have explained it.", "items": [{"id": "w10-b", "kind": "book", "title": "To Explain the World: The Discovery of Modern Science", "by": "Steven Weinberg", "meta": "Harper, 2015, about 416 pp", "url": "https://www.goodreads.com/en/book/show/22328555-to-explain-the-world", "hrs": 8.5, "note": "A Nobel physicist's opinionated account. Historians have criticised it for judging the past by today's science; read it with that in mind. Confirmed via Open Library (2015).", "optional": false}, {"id": "w10-a1", "kind": "article", "title": "What Is the History of Science? Part I", "by": "History Today", "meta": "History Today", "url": "https://www.historytoday.com/archive/what-history-science-part-i", "hrs": 0.4, "note": "Historians on how to study past science. The site blocks automated checks.", "optional": true}, {"id": "w10-q", "kind": "quiz", "title": "Quiz for week 10", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 10' to Claude. Record your score in Your record."}, {"id": "w10-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Weinberg say the Greeks and medieval thinkers got wrong?", "Is it fair to judge the past by what we know now?", "What, for Weinberg, finally made science work?"], "essay": {"words": 800, "main": "Argue whether Weinberg is fair to the thinkers before Newton, using his book.", "alt": ["Craft: write a short debate between Weinberg and Aristotle.", "Personal myth: what did your younger self believe that you now judge too harshly?"]}, "hrs": 10.3}, {"n": 11, "unit": 3, "short": "Was it a revolution?", "year": "the historians' debate", "figure": "The historians", "title": "Was there a Scientific Revolution?", "focus": "Was 1500 to 1700 a sudden revolution, a slow change, or an idea historians invented later?", "practice": "Write one sentence that would convince someone there was a Scientific Revolution, and one that would convince them there was not.", "items": [{"id": "w11-b", "kind": "book", "title": "The Scientific Revolution", "by": "Steven Shapin", "meta": "University of Chicago Press, 1996, about 218 to 229 pp", "url": "https://www.goodreads.com/book/show/445121.The_Scientific_Revolution", "hrs": 5.0, "note": "Famous for its first line, 'There was no such thing as the Scientific Revolution, and this is a book about it.' Replaces Kuhn's The Structure of Scientific Revolutions, which is already in your History of Science course. Confirmed via Open Library (1996).", "optional": false}, {"id": "w11-a1", "kind": "article", "title": "Scientific Revolutions", "by": "Stanford Encyclopedia of Philosophy", "meta": "Stanford Encyclopedia of Philosophy, 2009", "url": "https://plato.stanford.edu/entries/scientific-revolutions/", "hrs": 1.0, "note": "Kuhn's idea of revolutions and the debate around it, so you still get Kuhn's argument without rereading him.", "optional": false}, {"id": "w11-q", "kind": "quiz", "title": "Quiz for week 11", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 11' to Claude. Record your score in Your record."}, {"id": "w11-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Why does Shapin say there was no such thing, then write a book about it?", "What would count as a 'revolution' in knowledge?", "Where do you now stand?"], "essay": {"words": 800, "main": "Argue whether the Scientific Revolution was real, using Shapin and the Stanford entry.", "alt": ["Craft: write a museum label for 'The Scientific Revolution' that a historian would accept.", "Personal myth: what change in your own life felt sudden but was really slow?"]}, "hrs": 7.8}, {"n": 12, "unit": 3, "short": "Science and faith", "year": "1543 to today", "figure": "Science and religion", "title": "What did it do to religion?", "final": true, "focus": "Did the new science really fight with religion, or is that a myth told later, and what did it change about belief?", "practice": "Go back to your week 1 timeline and add the three changes you now think mattered most, in order.", "items": [{"id": "w12-b", "kind": "book", "title": "Galileo Goes to Jail and Other Myths about Science and Religion", "by": "edited by Ronald L. Numbers", "meta": "Harvard University Press, 2009, about 302 pp", "url": "https://www.goodreads.com/book/show/5543495-galileo-goes-to-jail-and-other-myths-about-science-and-religion", "hrs": 6.5, "note": "Short chapters by different historians, each testing one myth about science and religion. Replaces your list's pairing of Wootton (already in your History of Science course) and The Solution of Choice (a book about Christianity and the Enlightenment, not the Scientific Revolution). Confirmed via Open Library (2009).", "optional": false}, {"id": "w12-q", "kind": "quiz", "title": "Quiz for week 12", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 12' to Claude. Record your score in Your record."}, {"id": "w12-e", "kind": "essay", "title": "Final project (about 2,500 words)", "by": "", "meta": "", "url": "", "hrs": 4.0, "note": "Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Which myths in the book did you believe before this course?", "Was the Galileo affair typical or an exception?", "What did the Scientific Revolution actually change about faith?"], "essay": {"words": 2500, "main": "Final project. Was there a Scientific Revolution, and what did it do to the way people understood God, nature and themselves? Answer in 2,000 to 2,500 words, using at least one source from each unit.", "alt": ["Craft: write a dialogue between Kepler, Galileo and Newton about faith and nature.", "Personal myth: how has learning about science changed what you believe?"]}, "hrs": 10.8}], "unconfirmed": ["Books changed from your list: Kuhn's Structure of Scientific Revolutions and Wootton's The Invention of Science are already in your History of Science course, so week 11 is now Shapin's The Scientific Revolution and week 12 is Numbers's Galileo Goes to Jail. The Solution of Choice (Warner and Wilder) was dropped as it is about Christianity and the Enlightenment, not the Scientific Revolution.", "Three very long books are now optional, each with a shorter main book: Heilbron's Galileo (about 538 pages) behind Livio's Galileo and the Science Deniers; Jardine and Stewart's Bacon (about 637 pages) behind Bacon's own short The New Atlantis; Westfall's Never at Rest (about 908 pages) behind his own shortened The Life of Isaac Newton.", "Dropped from your list: the Spanish Galileo podcast (it is now a private video) and In Our Time on 'The Physics of Time' (not about this period). Added: Dust to Dust on Kepler's mother, The Complete History of Science on Vesalius, Biographics on Hooke and History Camp on Newton's secret beliefs.", "All YouTube videos were checked for title, channel, runtime and language. Two are from very new channels (Imperator and Ergo), so both are optional. The In Our Time and History of Philosophy pages were confirmed; their runtimes come from your list.", "Corrections: 'The Annotated Vesalius' is by Duffin and Wolfe, not Philip Oldfield; 'The Foundations of Newton's Alchemy' item is a 1977 book review, not an article; Ferguson's Tycho and Kepler appears in the UK as The Nobleman and His Housedog.", "Several sites block automated checks (History Today, Britannica, ResearchGate); the Islamic sciences article's author could not be confirmed. Page counts are estimates.", "Nothing has been read or watched."], "avgHours": "10"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'sci-revolution-v1';
+  var S = blank();
+  var cur = null;
+  var ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    return b;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  function wk(n) { return D.weeks.filter(function (w) { return w.n === n; })[0]; }
+  function unit(id) { return D.units.filter(function (x) { return x.id === id; })[0]; }
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function totals() {
+    var d = 0, n = 0, wkd = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wkd++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    return { d: d, n: n, wk: wkd, mins: mins, p: n ? d / n : 0, avg: qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null };
+  }
+
+  /* ---------- the voyage ---------- */
+  var X0 = 250, X1 = 1020;
+  function rx(k) { return X0 + k * (X1 - X0) / 11; }
+  function ry(x) { return 196 + Math.sin((x - X0) / 120) * 9; }
+  function drawSea() {
+    var h = '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f7f6"/><stop offset="1" stop-color="#e7eeee"/></linearGradient></defs>';
+    h += '<rect class="sky" x="0" y="0" width="1100" height="300" rx="12"/>';
+    // the two pillars
+    [[52, 96], [150, 194]].forEach(function (p) {
+      h += '<rect class="cap" x="' + (p[0] - 6) + '" y="72" width="' + (p[1] - p[0] + 12) + '" height="12" rx="2"/>';
+      h += '<rect class="pillar" x="' + p[0] + '" y="84" width="' + (p[1] - p[0]) + '" height="134"/>';
+      for (var i = 1; i < 4; i++) h += '<line x1="' + (p[0] + i * (p[1] - p[0]) / 4) + '" y1="88" x2="' + (p[0] + i * (p[1] - p[0]) / 4) + '" y2="214" stroke="#c4bdad" stroke-width="1"/>';
+      h += '<rect class="cap" x="' + (p[0] - 6) + '" y="214" width="' + (p[1] - p[0] + 12) + '" height="10" rx="2"/>';
+    });
+    h += '<text class="motto" x="30" y="40">Multi pertransibunt et augebitur scientia</text><text class="motto" x="30" y="58" style="font-size:12.5px">Many shall pass through, and knowledge shall be increased</text>';
+    // sea
+    var w1 = 'M0 222', w2 = 'M0 240';
+    for (var x = 0; x <= 1100; x += 20) { w1 += ' L' + x + ' ' + (222 + Math.sin(x / 38) * 4); w2 += ' L' + x + ' ' + (240 + Math.sin(x / 55 + 1) * 5); }
+    h += '<path class="wave1" d="' + w1 + ' L1100 300 L0 300 Z"/><path class="wave2" d="' + w2 + ' L1100 300 L0 300 Z"/>';
+    // route
+    var r = 'M120 205';
+    for (x = X0; x <= X1; x += 10) r += ' L' + x + ' ' + ry(x).toFixed(1);
+    h += '<path class="route" d="' + r + '"/>';
+    // stations
+    D.weeks.forEach(function (w, k) {
+      var sx = rx(k), sy = ry(sx), up = k % 2 === 0;
+      h += '<g class="stn" id="stn' + w.n + '" data-w="' + w.n + '" tabindex="0" role="button" aria-label="Week ' + w.n + ', ' + esc(w.title) + '">' +
+        '<rect class="hit" x="' + (sx - 32) + '" y="' + (up ? 70 : 120) + '" width="64" height="' + (up ? 140 : 100) + '" rx="8"/>' +
+        '<line class="pole" x1="' + sx + '" y1="' + sy + '" x2="' + sx + '" y2="' + (sy - 52) + '"/>' +
+        '<path class="flag" d="M' + sx + ' ' + (sy - 52) + ' L' + (sx + 24) + ' ' + (sy - 44) + ' L' + sx + ' ' + (sy - 36) + ' Z"/>' +
+        '<text class="num" x="' + sx + '" y="' + (sy + 18) + '">' + w.n + '</text>' +
+        '<text class="lab" x="' + sx + '" y="' + (up ? sy - 62 : sy + 36) + '">' + esc(w.short) + '</text></g>';
+    });
+    h += '<g class="ship" id="ship"><path class="hull" d="M-26 0 L26 0 L18 12 L-18 12 Z"/><line class="mast" x1="0" y1="0" x2="0" y2="-46"/>' +
+      '<path class="sail" d="M2 -44 L2 -8 L24 -10 Z"/><path class="sail" d="M-2 -40 L-2 -6 L-20 -9 Z"/></g>';
+    $('sea').innerHTML = h;
+    updateSea();
+  }
+  function updateSea() {
+    var t = totals(), x = 125 + t.p * (X1 - 125), y = x < X0 ? 208 : ry(x) + 8;
+    $('ship').setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ')');
+    D.weeks.forEach(function (w) {
+      var p = wp(w).p, g = $('stn' + w.n);
+      g.classList.toggle('done', p >= 1); g.classList.toggle('part', p > 0 && p < 1); g.classList.toggle('sel', cur === w.n);
+      g.setAttribute('aria-pressed', cur === w.n ? 'true' : 'false');
+    });
+    $('tally').innerHTML = '<span><b>' + t.d + ' of ' + t.n + '</b> items done</span><span><b>' + t.wk + ' of 12</b> weeks finished</span><span><b>' + (Math.round(t.mins / 6) / 10) + '</b> hours logged</span><span>Average quiz <b>' + (t.avg === null ? 'none yet' : t.avg + '%') + '</b></span><span>About <b>' + D.avgHours + '</b> hours a week</span>';
+  }
+
+  /* ---------- contents and spread ---------- */
+  var KIND = { book: 'Book', video: 'Video', podcast: 'Podcast', article: 'Reading', quiz: 'Quiz', essay: 'Essay' };
+  function tm(i) { return i.hrs ? (i.hrs < 1 ? Math.max(1, Math.round(i.hrs * 60)) + ' min' : i.hrs + ' h') : ''; }
+  function itHTML(i, main) {
+    var meta = [i.by, i.meta === i.by ? '' : i.meta, tm(i)].filter(Boolean).join('. ');
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="it' + (main ? ' main' : '') + '"><span class="bw"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="bx"></span></span>' +
+      '<span class="tx"><span class="k">' + KIND[i.kind] + '</span><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      (meta ? '<span class="m">' + esc(meta) + '</span>' : '') + (i.note ? '<span class="nn">' + esc(i.note) + '</span>' : '') + '</span></label>';
+  }
+  function progHTML(w) { var p = wp(w); return p.d + ' of ' + p.n + ' required items done. About ' + w.hrs + ' hours of required work.<i><s style="width:' + Math.round(p.p * 100) + '%"></s></i>'; }
+  function contentsHTML() {
+    var h = '<section class="contents"><h2>Contents</h2><p class="lead">Choose a chapter, or a pennant on the voyage above. Nothing is open until you do.</p>';
+    D.units.forEach(function (u, ui) {
+      h += '<p class="part-h">Part ' + ROMAN[ui + 1] + ': ' + esc(u.name) + '</p>';
+      D.weeks.filter(function (w) { return w.unit === u.id; }).forEach(function (w) {
+        var p = wp(w);
+        h += '<button type="button" class="chap' + (p.p >= 1 ? ' done' : '') + '" data-w="' + w.n + '"><span class="cn">Chapter ' + ROMAN[w.n] + '</span><span class="ct">' + esc(w.title) + '<small>' + esc(w.figure) + ', ' + esc(w.year) + '</small></span><span class="cs">' + (p.p >= 1 ? 'Finished' : p.d ? p.d + ' of ' + p.n + ' done' : 'Not started') + '</span></button>';
+      });
+    });
+    return h + '</section>';
+  }
+  function spreadHTML(w) {
+    var u = unit(w.unit);
+    var books = w.items.filter(function (i) { return i.kind === 'book'; });
+    var media = w.items.filter(function (i) { return i.kind === 'video' || i.kind === 'podcast'; });
+    var reads = w.items.filter(function (i) { return i.kind === 'article'; });
+    var tasks = w.items.filter(function (i) { return i.kind === 'quiz' || i.kind === 'essay'; });
+    var essay = w.synth
+      ? '<h3>Unit essay<small>about ' + w.synth.words + ' words, in place of the weekly essay</small></h3><p>' + esc(w.synth.prompt) + '</p><p class="sub2">Or answer one of these at the same length:</p><p>' + esc(w.essay.main) + '</p>' + w.essay.alt.map(function (a) { return '<p>' + esc(a) + '</p>'; }).join('')
+      : '<h3>' + (w.final ? 'Final project' : 'Essay') + '<small>about ' + w.essay.words + ' words</small></h3><p>' + esc(w.essay.main) + '</p>' + w.essay.alt.map(function (a) { return '<p>' + esc(a) + '</p>'; }).join('');
+    return '<article class="spread"><div class="sp-top"><span>Part ' + ROMAN[w.unit] + ', ' + esc(u.name) + '</span><span class="sp-nav"><button type="button" data-go="' + (w.n - 1) + '"' + (w.n === 1 ? ' disabled' : '') + '>Previous chapter</button><button type="button" data-go="' + (w.n + 1) + '"' + (w.n === 12 ? ' disabled' : '') + '>Next chapter</button><button type="button" data-close="1">Back to contents</button></span></div>' +
+      '<div class="pages"><section class="page l"><p class="chapno">Chapter ' + ROMAN[w.n] + ' of XII</p><h2>' + esc(w.title) + '</h2><p class="fig">' + esc(w.figure) + ', ' + esc(w.year) + '</p>' +
+      '<p class="focus">' + esc(w.focus) + '</p><p class="prog" id="prog">' + progHTML(w) + '</p>' +
+      '<h3>Read' + (books.length > 1 ? '<small>one main book, the other optional</small>' : '') + '</h3>' + books.map(function (b, k) { return itHTML(b, k === 0); }).join('') +
+      '<h3>Try this</h3><div class="practice">' + esc(w.practice) + '</div></section>' +
+      '<section class="page r">' + (media.length ? '<h3 style="margin-top:6px">Watch and listen</h3>' + media.map(function (i) { return itHTML(i); }).join('') : '') +
+      (reads.length ? '<h3>Shorter readings</h3>' + reads.map(function (i) { return itHTML(i); }).join('') : '') +
+      '<h3>Questions</h3><ol>' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol>' + essay + tasks.map(function (i) { return itHTML(i); }).join('') + '</section></div>' +
+      '<div class="record"><h3>Your record</h3><div class="fields">' +
+      '<label for="qs' + w.n + '">Quiz score, percent<input id="qs' + w.n + '" data-f="q" data-w="' + w.n + '" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es' + w.n + '">Essay status<select id="es' + w.n + '" data-f="e" data-w="' + w.n + '">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ms' + w.n + '">Minutes spent<input id="ms' + w.n + '" data-f="m" data-w="' + w.n + '" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label class="wide" for="ns' + w.n + '">Notes<textarea id="ns' + w.n + '" data-f="t" data-w="' + w.n + '">' + esc(S.t[w.n] || '') + '</textarea></label></div></div></article>';
+  }
+  function renderStage() { $('stage').innerHTML = cur ? spreadHTML(wk(cur)) : contentsHTML(); updateSea(); }
+  function openWeek(n) { cur = n; renderStage(); try { window.scrollTo({ top: $('stage').getBoundingClientRect().top + window.scrollY - 14, behavior: 'smooth' }); } catch (e) {} }
+  function closeWeek() { cur = null; renderStage(); }
+  function renderMore() {
+    var m = '';
+    m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>How to run the course</summary><p>One main book a week, in three parts of four weeks. Open a chapter from the contents or a pennant on the voyage, tick each item as you finish it, try the week\'s exercise, and fill in your record. The ship sails further out as you go, and a pennant turns green when its week is done. Optional items do not count toward finishing a week. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Weeks 4 and 8 end a part with a unit essay in place of the weekly essay; week 12 is the final project.</p></details>';
+    m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    $('more').innerHTML = m;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.closest('[data-close]')) { closeWeek(); return; }
+    var go = t.closest('[data-go]'); if (go && !go.disabled) { openWeek(Number(go.getAttribute('data-go'))); return; }
+    var s = t.closest('.stn, .chap'); if (s) openWeek(Number(s.getAttribute('data-w')));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && cur) { closeWeek(); return; }
+    var g = e.target && e.target.closest ? e.target.closest('.stn') : null;
+    if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openWeek(Number(g.getAttribute('data-w'))); }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id'), n = Number(id.split('-')[0].slice(1));
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      var pr = $('prog'); if (pr) pr.innerHTML = progHTML(wk(n));
+      updateSea(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e') { S.e[t.getAttribute('data-w')] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t.getAttribute && t.getAttribute('data-f'), n = t.getAttribute && t.getAttribute('data-w');
+    if (!f || f === 'e') return;
+    if (f === 'q') { if (t.value === '') delete S.q[n]; else S.q[n] = Math.max(0, Math.min(100, Number(t.value))); }
+    else if (f === 'm') { if (t.value === '') delete S.m[n]; else S.m[n] = Math.max(0, Number(t.value)); }
+    else if (f === 't') { if (t.value === '') delete S.t[n]; else S.t[n] = t.value; }
+    updateSea(); queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    $('question').textContent = D.question;
+    drawSea(); renderStage(); renderMore();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        updateSea();
+        if (!(document.activeElement && $('stage').contains(document.activeElement) && document.activeElement.matches('input,textarea,select'))) renderStage();
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+
+</body></html>

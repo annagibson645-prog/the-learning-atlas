@@ -1,0 +1,387 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Dose Makes the Poison</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+/* Layout: a dose-response curve at the top that you climb as you finish items,
+   then twelve weeks that open in place. Light apothecary-glass colours; dark variant included. */
+:root {
+  --bg: #E9EFEB;
+  --card: #F6F9F7;
+  --ink: #14201A;
+  --muted: #4F5F58;
+  --line: #C2CEC6;
+  --violet: #4B2C7A;
+  --violet-soft: #D8CCEA;
+  --on-violet: #FFFFFF;
+  --amber: #B97A06;
+  --red: #A8261D;
+  --zone1: #E0E9E3;
+  --zone2: #D3DFD7;
+  --zone3: #EBD6D2;
+  --serif: 'Alegreya', Georgia, 'Times New Roman', serif;
+  --sans: 'Alegreya Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1512; --card: #151F1A; --ink: #E6EEE8; --muted: #9DAEA4; --line: #2A3A31;
+    --violet: #B79BE8; --violet-soft: #2C2342; --on-violet: #14201A; --amber: #E3AE3A; --red: #E5695F;
+    --zone1: #131D18; --zone2: #19261F; --zone3: #2A1C1B; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1512; --card: #151F1A; --ink: #E6EEE8; --muted: #9DAEA4; --line: #2A3A31;
+  --violet: #B79BE8; --violet-soft: #2C2342; --on-violet: #14201A; --amber: #E3AE3A; --red: #E5695F;
+  --zone1: #131D18; --zone2: #19261F; --zone3: #2A1C1B; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 19px; line-height: 1.55;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+  padding-block: 0 72px;
+}
+.wrap { max-width: 980px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--violet); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+
+.top { padding: clamp(34px, 7vw, 72px) 0 26px; }
+.top h1 { font-size: clamp(46px, 9vw, 96px); line-height: .98; font-weight: 700; max-width: 12ch; }
+.top .question { font-size: clamp(19px, 2.2vw, 23px); line-height: 1.45; max-width: 46ch; margin-top: 22px; }
+.top .facts { font-size: 16px; color: var(--muted); margin-top: 12px; }
+
+.curve { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: clamp(14px, 3vw, 28px); }
+.curve svg { width: 100%; height: auto; display: block; }
+.curve .cap { font-size: 16.5px; color: var(--muted); margin-top: 10px; max-width: 62ch; }
+.curve .cap b { color: var(--ink); font-weight: 700; }
+.svg-zone1 { fill: var(--zone1); } .svg-zone2 { fill: var(--zone2); } .svg-zone3 { fill: var(--zone3); }
+.svg-axis { stroke: var(--muted); stroke-width: 1.4; fill: none; }
+.svg-tick { fill: var(--muted); font: 13px var(--sans); }
+.svg-label { fill: var(--muted); font: italic 15px var(--serif); }
+.svg-done { stroke: var(--violet); stroke-width: 4; fill: none; stroke-linecap: round; }
+.svg-todo { stroke: var(--muted); stroke-width: 2.4; fill: none; stroke-dasharray: 5 6; opacity: .75; }
+.svg-ld { stroke: var(--red); stroke-width: 1.5; stroke-dasharray: 3 5; }
+.svg-ldtxt { fill: var(--red); font: 700 13.5px var(--sans); }
+.svg-you { fill: var(--amber); stroke: var(--ink); stroke-width: 2; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.stat b { font-family: var(--serif); font-weight: 700; font-size: 38px; line-height: 1; display: block; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 15.5px; color: var(--muted); }
+.savenote { margin-top: 12px; font-size: 15.5px; color: var(--amber); }
+
+.weeks { margin-top: 34px; }
+.unit-head { padding: 26px 0 8px; }
+.unit-head h2 { font-size: clamp(28px, 4vw, 38px); }
+.unit-head p { font-size: 16px; color: var(--muted); margin-top: 2px; max-width: 52ch; }
+.wk { border-top: 1px solid var(--line); }
+.wk-head { width: 100%; display: grid; grid-template-columns: 50px minmax(0, 1fr) auto 22px; gap: 0 16px; align-items: center; text-align: left; background: none; border: 0; padding: 18px 0 14px; cursor: pointer; }
+.wk-head:hover .ttl { text-decoration: underline; text-underline-offset: 4px; }
+.wk .n { font-family: var(--serif); font-weight: 500; font-size: 36px; line-height: 1; color: var(--muted); }
+.wk.done .n { color: var(--violet); }
+.wk .ttl { display: block; font-family: var(--serif); font-size: 24px; font-weight: 500; line-height: 1.2; }
+.wk .bk { display: block; font-size: 16px; color: var(--muted); line-height: 1.35; margin-top: 2px; }
+.wk .prog { font-size: 15.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.wk.done .prog { color: var(--violet); font-weight: 700; }
+.chev { width: 10px; height: 10px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .18s ease; justify-self: end; margin-top: -4px; }
+.wk-head[aria-expanded="true"] .chev { transform: rotate(-135deg); margin-top: 4px; }
+.bar { height: 4px; background: var(--line); margin-left: 66px; }
+.bar i { display: block; height: 100%; background: var(--violet); width: 0; transition: width .25s ease; }
+.panel { padding: 22px 0 30px 66px; max-width: 780px; }
+.panel .focus { font-family: var(--serif); font-style: italic; font-size: 24px; line-height: 1.3; max-width: 34ch; }
+.panel .meta { font-size: 15.5px; color: var(--muted); margin-top: 8px; }
+.grp { margin-top: 26px; }
+.grp h3 { font-size: 27px; margin-bottom: 4px; }
+.item { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.boxwrap { position: relative; width: 24px; height: 24px; margin-top: 3px; }
+.item input { position: absolute; inset: 0; opacity: 0; width: 24px; height: 24px; margin: 0; cursor: pointer; }
+.item .check { display: block; width: 24px; height: 24px; border: 2px solid var(--muted); border-radius: 3px; position: relative; background: var(--card); }
+.item input:checked + .check { background: var(--violet); border-color: var(--violet); }
+.item input:checked + .check::after { content: ""; position: absolute; left: 6px; top: 1px; width: 7px; height: 13px; border: solid var(--on-violet); border-width: 0 3px 3px 0; transform: rotate(40deg); }
+.item input:focus-visible + .check { outline: 3px solid var(--violet); outline-offset: 3px; }
+.item .t { display: block; font-size: 19px; line-height: 1.35; font-weight: 500; }
+.item .m { display: block; font-size: 15.5px; color: var(--muted); line-height: 1.4; margin-top: 3px; }
+.item .nn { display: block; font-size: 16px; margin-top: 6px; }
+.item input:checked ~ .itemtext .t { opacity: .6; }
+.opt { font-size: 13.5px; font-weight: 400; border: 1px solid var(--muted); border-radius: 3px; padding: 0 6px; margin-left: 8px; color: var(--muted); white-space: nowrap; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; margin-top: 26px; }
+.card h3 { font-size: 25px; margin-bottom: 6px; }
+.card ol { padding-left: 1.2em; margin: 6px 0 0; }
+.card li { margin-bottom: 8px; }
+.card .sub { font-size: 15.5px; color: var(--muted); }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
+.fields label { display: grid; gap: 5px; font-size: 15.5px; color: var(--muted); }
+.fields .wide { grid-column: 1 / -1; }
+.fields input, .fields select, .fields textarea { font: inherit; font-size: 17px; background: var(--bg); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 9px 11px; width: 100%; }
+.fields textarea { min-height: 120px; resize: vertical; }
+.fields input:focus, .fields select:focus, .fields textarea:focus { border-color: var(--violet); outline: none; }
+
+.more { margin-top: 36px; }
+details.fold { border-top: 1px solid var(--line); padding: 14px 0 6px; }
+details.fold summary { cursor: pointer; font-family: var(--serif); font-size: 25px; padding-bottom: 8px; }
+details.fold > :not(summary) { max-width: 68ch; }
+details.fold ul { padding-left: 1.2em; margin: 6px 0 12px; }
+details.fold li { margin-bottom: 8px; }
+
+@media (prefers-reduced-motion: reduce) { .chev, .bar i { transition: none; } }
+@media (max-width: 720px) {
+  body { font-size: 18px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wk-head { grid-template-columns: 38px minmax(0, 1fr) 20px; gap: 0 12px; }
+  .wk-head .prog { display: none; }
+  .wk .n { font-size: 30px; }
+  .bar { margin-left: 50px; }
+  .panel { padding-left: 0; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<main class="wrap">
+  <header class="top">
+    <h1>The Dose Makes the Poison</h1>
+    <p class="question" id="question"></p>
+    <p class="facts" id="facts"></p>
+  </header>
+
+  <section class="curve" aria-label="Your progress as a dose-response curve">
+    <div id="chart"></div>
+    <p class="cap" id="cap"></p>
+    <div class="stats" id="stats"></div>
+    <p class="savenote" id="savenote" hidden></p>
+  </section>
+
+  <section class="weeks" id="weeks" aria-label="The twelve weeks"></section>
+  <div class="more" id="more"></div>
+</main>
+
+<script id="data" type="application/json">{"title": "The Dose Makes the Poison", "question": "What makes something a poison: the substance, the dose, the intention, or the story people tell about it? And how have kings, courts, doctors, workers and states used, feared and tried to control poison?", "outcomes": ["Explain the idea that the dose makes the poison, where it came from, and where it breaks down.", "Describe how poison has worked as a weapon, a scandal, a medicine and a charge in courts and communities, from Mithridates to the Affair of the Poisons.", "Say how forensic toxicology turned poison from a rumour into evidence, using arsenic as the case study.", "Compare industrial poisonings (lead, radium, mercury) as failures of institutions as well as of chemistry.", "Tell poison from venom, and write an account of poison's cultural history that you could publish, with every claim sourced."], "respect": "", "units": [{"id": 1, "name": "Kings and plants", "blurb": "Mithridates, deadly plants, and the first ideas of poison."}, {"id": 2, "name": "Courts and doctors", "blurb": "Scandal at Versailles, and the man who made dose a rule."}, {"id": 3, "name": "Drug, charm and ordeal", "blurb": "One Greek word, and how communities judge who is dangerous."}, {"id": 4, "name": "Poison in the modern world", "blurb": "Forensics, arsenic, lead and industrial harm."}, {"id": 5, "name": "Venom and the whole story", "blurb": "What animals teach, and putting it together."}], "weeks": [{"n": 1, "unit": 1, "title": "The poison king", "focus": "How did a king come to fear poison, defend against it, and become a legend for it?", "items": [{"id": "w1-b", "kind": "book", "title": "The Poison King: The Life and Legend of Mithradates, Rome's Deadliest Enemy", "by": "Adrienne Mayor", "meta": "Princeton University Press, hardcover 2009, paperback 2011, 480 pp", "url": "https://press.princeton.edu/books/paperback/9780691150260/the-poison-king", "hrs": 10.5, "note": "A scholarly biography that also follows the legend. It is the longest book in the course, so week 1 is heavy."}, {"id": "w1-v1", "kind": "video", "title": "History of Poison: Mithridates, the King of Poison", "by": "Flash Point History", "meta": "15:13", "url": "https://www.youtube.com/watch?v=nACLiBWUvGQ", "hrs": 0.25, "note": "An independent history channel (2021). Compare its version of the story with Mayor's.", "optional": false}, {"id": "w1-a1", "kind": "article", "title": "Poisons in the Premodern World", "by": "Yan Liu", "meta": "Encyclopedia of the History of Science, 2021", "url": "https://ethos.lps.library.cmu.edu/article/id/468/", "hrs": 0.5, "note": "A short overview of poison before 1700 across regions. Use it to place Mithridates.", "optional": false}, {"id": "w1-a2", "kind": "article", "title": "Mad Honey and the Poisoner King: A Case of Mass Grayanotoxin Poisoning in the Roman Military", "by": "Matthew D. Turner", "meta": "Cureus, 2023", "url": "https://doi.org/10.7759/cureus.38289", "hrs": 0.75, "note": "A medical case report that reads an ancient incident as a poisoning. Ask how sure it can be.", "optional": false}, {"id": "w1-q", "kind": "quiz", "title": "Quiz for week 1", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 1' to Claude. Record your score in the Your record box."}, {"id": "w1-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What is the difference between poison used in war, in court and in politics?", "What does Mayor treat as evidence, and what does the Cureus article treat as evidence? How sure can each be?", "What does the legend of a king who made himself immune say about how Romans thought about poison?"], "essay": {"words": 800, "main": "Argue what the Mithridates story shows about Roman fear of poison, using the book and the Cureus article.", "alt": ["Craft: retell one episode from Mayor in about 250 words, then mark which details come from ancient sources.", "Personal myth: what have you built a tolerance to, and what did it cost you?"]}, "hrs": 13.8}, {"n": 2, "unit": 1, "title": "Plants that kill", "focus": "How have people used deadly plants as medicine, weapon and ritual, and how do botanists describe the risk?", "items": [{"id": "w2-b", "kind": "book", "title": "Plants That Kill: A Natural History of the World's Most Poisonous Plants", "by": "Elizabeth A. Dauncey and Sonny Larsson", "meta": "Princeton University Press, 2018, 224 pp", "url": "https://press.princeton.edu/books/hardcover/9780691178769/plants-that-kill", "hrs": 4.5, "note": "A richly illustrated natural history. A quick read, which leaves room for the unit essay."}, {"id": "w2-v1", "kind": "video", "title": "Episode 42: Folklore, Fact, and the Manchineel Tree", "by": "Toxic History!", "meta": "16:56", "url": "https://www.youtube.com/watch?v=Ci2XDJlc8v4", "hrs": 0.3, "note": "A lecture from a series on the history of toxicology (2025). It separates folklore from fact.", "optional": false}, {"id": "w2-a", "kind": "article", "title": "The Prehistory of Poison Arrows (book chapter)", "by": "Valentina Borgia", "meta": "In Toxicology in Antiquity, ed. Philip Wexler, Elsevier, 2019", "url": "https://doi.org/10.1016/b978-0-12-815339-0.00001-9", "hrs": 1.0, "note": "A chapter on arrow poisons. It is paywalled, so use a library; that is why it is optional.", "optional": true}, {"id": "w2-q", "kind": "quiz", "title": "Quiz for week 2", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 2' to Claude. Record your score in the Your record box."}, {"id": "w2-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Which plants in the book have been both medicine and poison, and who decided which?", "What separates folklore from fact in the manchineel talk?", "Why does description (illustration, species, range) matter when a subject is mostly about danger?"], "synth": {"words": 1000, "prompt": "Unit 1 essay. Using weeks 1 and 2, explain how fear of poison and knowledge of poisons grew together."}, "essay": {"words": 800, "main": "Argue whether a plant can be called a poison without naming a dose and a person.", "alt": ["Craft: write honest captions for three plants from the book.", "Personal myth: what is a plant in your life that is both useful and dangerous?"]}, "hrs": 7.1}, {"n": 3, "unit": 2, "title": "The Affair of the Poisons", "focus": "How did a panic about poison turn into a political scandal at the court of Louis XIV?", "heavy": true, "items": [{"id": "w3-b", "kind": "book", "title": "The Affair of the Poisons: Murder, Infanticide, and Satanism at the Court of Louis XIV", "by": "Anne Somerset", "meta": "2003 (UK, Weidenfeld & Nicolson); the linked US edition is St. Martin's Press, about 464 pp", "url": "https://us.macmillan.com/books/9781466862807/theaffairofthepoisons/", "hrs": 10.3, "note": "A narrative history of the scandal. Dense with names, so keep a short list as you read."}, {"id": "w3-a", "kind": "article", "title": "Toxicology in the Borgias Period: The Mystery of Cantarella Poison", "by": "Marianna Karamanou, Georgios Androutsos, A. Wallace Hayes and Aristidis Tsatsakis", "meta": "Toxicology Research and Application, 2018", "url": "https://journals.sagepub.com/doi/full/10.1177/2397847318771126", "hrs": 1.0, "note": "A medical-history article on the poison tied to the Borgias. Compare its claims with the evidence.", "optional": false}, {"id": "w3-q", "kind": "quiz", "title": "Quiz for week 3", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 3' to Claude. Record your score in the Your record box."}, {"id": "w3-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What counted as evidence of poisoning in seventeenth-century France?", "Who gained from the accusations, and who was harmed?", "How does the Borgia article treat a famous poison legend, and is that like or unlike the court scandal?"], "essay": {"words": 800, "main": "Argue whether the Affair of the Poisons was mainly about poison or about power.", "alt": ["Craft: write a 300-word summary of the scandal for a general reader and note where each claim comes from.", "Personal myth: when have you seen a rumour grow into a crisis?"]}, "hrs": 13.1}, {"n": 4, "unit": 2, "title": "The dose makes the poison", "focus": "How did Paracelsus change the idea of dose, and how old is the principle?", "heavy": true, "items": [{"id": "w4-b", "kind": "book", "title": "The Devil's Doctor: Paracelsus and the World of Renaissance Magic and Science", "by": "Philip Ball", "meta": "Farrar, Straus and Giroux, 2006, about 436 pp", "url": "https://us.macmillan.com/books/9781429921824/thedevilsdoctor/", "hrs": 9.5, "note": "A biography of Paracelsus, who gave the course its title."}, {"id": "w4-v1", "kind": "video", "title": "Episode 56: What Paracelsus has to Teach Toxicologists", "by": "Toxic History!", "meta": "21:37", "url": "https://www.youtube.com/watch?v=PATtwR3rW8k", "hrs": 0.4, "note": "A lecture (Oct 2026) on what modern toxicology takes from Paracelsus.", "optional": false}, {"id": "w4-a", "kind": "article", "title": "The Dose Response Principle from Philosophy to Modern Toxicology", "by": "Aristidis M. Tsatsakis, L. Vassilopoulou, L. Kovatsi, C. Tsitsimpikou, M. Karamanou, G. Leon and others", "meta": "Toxicology Reports, 2018", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6226566/", "hrs": 1.0, "note": "A history of the dose idea from ancient philosophy to today. Free on PubMed Central.", "optional": false}, {"id": "w4-q", "kind": "quiz", "title": "Quiz for week 4", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 4' to Claude. Record your score in the Your record box."}, {"id": "w4-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did Paracelsus actually claim about dose, and what has been added to it since?", "Where does the idea fail? Think of poisons with no safe dose.", "What do the lecture and the article treat as the origin of the principle, and do they agree?"], "synth": {"words": 1000, "prompt": "Unit 2 essay. Using weeks 3 and 4, write about two ways of deciding what is a poison: by accusation and by measurement."}, "essay": {"words": 800, "main": "Argue whether the dose principle is a scientific law, a rule of thumb or a slogan.", "alt": ["Craft: explain the dose principle in 150 words to a ten-year-old, then in 150 words to a toxicologist.", "Personal myth: what do you take in a dose that helps and in excess hurts?"]}, "hrs": 13.2}, {"n": 5, "unit": 3, "title": "Poison, medicine and charm", "focus": "Why did the Greeks use one word for drug, poison and remedy?", "items": [{"id": "w5-b", "kind": "book", "title": "Pharmakon: Plato, Drug Culture, and Identity in Ancient Athens", "by": "Michael A. Rinella", "meta": "Lexington Books, 2010", "url": "https://wellcomecollection.org/works/b9fpcg2e", "hrs": 8.0, "note": "A study of the Greek word and its uses in Plato's Athens. Page count not checked, so the time is an estimate."}, {"id": "w5-v1", "kind": "video", "title": "The Amazonian Poison That Terrorized European Explorers", "by": "The Poisoned History", "meta": "15:03", "url": "https://www.youtube.com/watch?v=my4-RkCsyLY", "hrs": 0.25, "note": "An independent channel (2026) on curare, a poison that became a medicine. Check its claims against the week's ideas.", "optional": false}, {"id": "w5-q", "kind": "quiz", "title": "Quiz for week 5", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 5' to Claude. Record your score in the Your record box."}, {"id": "w5-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does it mean that one word covers poison and cure?", "Which uses of pharmakon does the book stress, and what would a sceptic ask?", "Curare moved from poison to medicine. Did the substance change, or the dose and the doctor?"], "essay": {"words": 800, "main": "Argue whether the Greek idea of pharmakon is closer to our idea of a drug or our idea of a poison.", "alt": ["Craft: write a paragraph on a modern substance that is both medicine and poison, citing the week's sources.", "Personal myth: what has been both a remedy and a risk in your own life?"]}, "hrs": 10.1}, {"n": 6, "unit": 3, "title": "Witchcraft and poison oracles", "focus": "How do communities use accusation, oracles and poison to settle who is dangerous?", "heavy": true, "items": [{"id": "w6-b", "kind": "book", "title": "Witchcraft, Violence, and Democracy in South Africa", "by": "Adam Ashforth", "meta": "University of Chicago Press, 2005, 376 pp", "url": "https://openlibrary.org/search?q=Witchcraft%2C+Violence%2C+and+Democracy+in+South+Africa", "hrs": 10.5, "note": "An ethnography of witchcraft fear in Soweto. It is about contemporary South Africa and is not itself about Azande oracles. The link is to Open Library because the publisher page was not found."}, {"id": "w6-v1", "kind": "video", "title": "Episode 38: Witchcraft, Werewolves, and Flying Ointment", "by": "Toxic History!", "meta": "19:05", "url": "https://www.youtube.com/watch?v=h-MNkN-YdUY", "hrs": 0.35, "note": "A lecture (2025) on poison claims in witchcraft history. Separate evidence from accusation.", "optional": false}, {"id": "w6-a", "kind": "article", "title": "\"Deaths by Guns Will Never Outnumber Magic\": New Oracles among the Azande", "by": "Ferenc Dávid Markó", "meta": "HAU: Journal of Ethnographic Theory, December 2024", "url": "https://www.journals.uchicago.edu/doi/10.1086/732910", "hrs": 1.0, "note": "A recent study of oracle use among the Azande. Read as ethnography, in the community's own terms where it can.", "optional": false}, {"id": "w6-q", "kind": "quiz", "title": "Quiz for week 6", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 6' to Claude. Record your score in the Your record box."}, {"id": "w6-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does an accusation of witchcraft do for a community that a court cannot?", "How do the book and the article differ in method and in what they claim?", "What would count as evidence in a poison oracle, and who decides?"], "synth": {"words": 1000, "prompt": "Unit 3 essay. Using weeks 5 and 6, write about how a society decides whether a substance is a cure, a poison or a charm."}, "essay": {"words": 800, "main": "Argue what accusation and oracle systems say about trust in a community.", "alt": ["Craft: write about a belief you do not hold in a way its believers could recognise.", "Personal myth: whom have you blamed for something that was never their doing?"]}, "hrs": 14.2}, {"n": 7, "unit": 4, "title": "The birth of forensic toxicology", "focus": "How did chemists in Jazz Age New York turn poison from a rumour into evidence?", "items": [{"id": "w7-b", "kind": "book", "title": "The Poisoner's Handbook: Murder and the Birth of Forensic Medicine in Jazz Age New York", "by": "Deborah Blum", "meta": "Penguin Press, 2010", "url": "https://www.penguinrandomhouse.com/books/301154/the-poisoners-handbook-by-deborah-blum/", "hrs": 6.5, "note": "A narrative of New York's first forensic chemists. Page count not checked, so the time is an estimate."}, {"id": "w7-v1", "kind": "video", "title": "The Science of Murder: Agatha Christie's Deadly Poisons, with Kathryn Harkup", "by": "The Royal Institution", "meta": "1:02:46", "url": "https://www.youtube.com/watch?v=miVg3eiW_Rc", "hrs": 1.05, "note": "A public lecture (2025) on the real chemistry behind Christie's poisons.", "optional": false}, {"id": "w7-v2", "kind": "video", "title": "How the Marsh Test Caught Arsenic Poisoners", "by": "How We Did It", "meta": "7:26", "url": "https://www.youtube.com/watch?v=SDJF3o7gdhQ", "hrs": 0.15, "note": "An independent channel (2026) on the first reliable arsenic test. Check it against Watson.", "optional": false}, {"id": "w7-v3", "kind": "video", "title": "The Poisoner's Handbook", "by": "PBS American Experience", "meta": "runtime not shown on the page", "url": "https://www.pbs.org/wgbh/americanexperience/films/poisoners/", "hrs": 1.0, "note": "A film by Rob Rapley (aired 2 Dec 2013) based on the same book. Optional, because it retells the week's book.", "optional": true}, {"id": "w7-a1", "kind": "article", "title": "Poisoning Crimes and Forensic Toxicology Since the 18th Century", "by": "Katherine D. Watson", "meta": "Academic Forensic Pathology, 2020", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7495674/", "hrs": 1.0, "note": "A scholarly history of poisoning crimes and the science that met them. Free on PubMed Central.", "optional": false}, {"id": "w7-a2", "kind": "article", "title": "Killed by Agatha Christie: Strychnine and the Detective Novel", "by": "Deborah Blum", "meta": "OpenLearn, The Open University, 2015", "url": "https://www.open.edu/openlearn/history-the-arts/culture/literature-and-creative-writing/literature/killed-agatha-christie-strychnine-and-the-detective-novel", "hrs": 0.4, "note": "A short essay. Blum also wrote this week's book; here it is a different kind of source (an essay about fiction).", "optional": false}, {"id": "w7-a3", "kind": "article", "title": "The Marsh Test", "by": "National Library of Medicine, Visible Proofs", "meta": "Exhibition page, undated", "url": "https://www.nlm.nih.gov/exhibition/visibleproofs/galleries/technologies/marsh_image_3.html", "hrs": 0.2, "note": "A captioned image of the 1867 Marsh apparatus. Thin, so it is optional.", "optional": true}, {"id": "w7-q", "kind": "quiz", "title": "Quiz for week 7", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 7' to Claude. Record your score in the Your record box."}, {"id": "w7-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What changed once a court could prove poison with chemistry?", "What did Christie get right and wrong about poisons?", "The Marsh test and the Jazz Age labs are decades apart. What carried over, and what changed?"], "essay": {"words": 800, "main": "Argue what made poison provable, using the book and Watson's article.", "alt": ["Craft: explain a chemical test to a jury in 200 words, using only what you can cite.", "Personal myth: when has proof changed how you saw someone?"]}, "hrs": 10.9}, {"n": 8, "unit": 4, "title": "Arsenic in the Victorian home", "focus": "How did a poison end up in wallpaper, dresses and sweets, and why did it take so long to stop?", "heavy": true, "items": [{"id": "w8-b", "kind": "book", "title": "The Arsenic Century: How Victorian Britain Was Poisoned at Home, Work, and Play", "by": "James C. Whorton", "meta": "Oxford University Press, 2010", "url": "https://search.worldcat.org/title/444383899", "hrs": 9.0, "note": "A social history of arsenic. Page count not checked, so the time is an estimate."}, {"id": "w8-v1", "kind": "video", "title": "The Dark History of Arsenic, Neil Bradbury", "by": "TED-Ed", "meta": "6:08", "url": "https://www.youtube.com/watch?v=qH0tUg4Enn0", "hrs": 0.1, "note": "A short animated lesson (2025).", "optional": false}, {"id": "w8-v2", "kind": "video", "title": "Episode 39: The Mary Lafarge Affair, How the 'King of Poisons' Lost its Crown", "by": "Toxic History!", "meta": "17:15", "url": "https://www.youtube.com/watch?v=Z4VJeQ6AwME", "hrs": 0.3, "note": "A lecture (2025) on the 1840 trial that used the Marsh test.", "optional": false}, {"id": "w8-a1", "kind": "article", "title": "Mathieu Joseph Bonaventure Orfila (1787-1853): The Founder of Modern Toxicology", "by": "Spyros N. Michaleas, Aristidis S. Veskoukis, George Samonis, Constantinos Pantos, Georges Androutsos and Marianna Karamanou", "meta": "Maedica, 2022", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9375880/", "hrs": 0.75, "note": "A short biography of the man who testified in the Lafarge trial.", "optional": false}, {"id": "w8-a2", "kind": "article", "title": "Managing Uncertainty in the Academy and the Courtroom: Normal Arsenic and Nineteenth-Century Toxicology", "by": "José Ramón Bertomeu-Sánchez", "meta": "Isis, 2013", "url": "https://www.journals.uchicago.edu/doi/10.1086/670945", "hrs": 1.0, "note": "A history of the problem that arsenic is naturally in bodies, so a trace proves little.", "optional": false}, {"id": "w8-q", "kind": "quiz", "title": "Quiz for week 8", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 8' to Claude. Record your score in the Your record box."}, {"id": "w8-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Why was arsenic so widely used if it was known to kill?", "What does the 'normal arsenic' problem say about the limits of proof?", "How did the public, the industry and the state each respond to arsenic in the home?"], "essay": {"words": 800, "main": "Argue why arsenic stayed in Victorian homes long after its dangers were known.", "alt": ["Craft: write the label for a Victorian arsenic product as it should have been written.", "Personal myth: what are you living with that you suspect is harming you?"]}, "hrs": 12.9}, {"n": 9, "unit": 4, "title": "Lead and the water crisis", "focus": "How does a poison become a public failure of trust?", "items": [{"id": "w9-b", "kind": "book", "title": "The Poisoned City: Flint's Water and the American Urban Tragedy", "by": "Anna Clark", "meta": "Metropolitan Books, 2018, about 305 pp", "url": "https://us.macmillan.com/books/9781250181619/thepoisonedcity/", "hrs": 6.8, "note": "A reported account of the Flint water crisis."}, {"id": "w9-a1", "kind": "article", "title": "Lead Poisoning: Historical Aspects of a Paradigmatic \"Occupational and Environmental Disease\"", "by": "Michele Augusto Riva, Alessandra Lafranconi, Marco Italo D'Orso and Giancarlo Cesana", "meta": "Safety and Health at Work, 2012", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3430923/", "hrs": 1.0, "note": "A long history of lead from antiquity to industry. Free on PubMed Central.", "optional": false}, {"id": "w9-a2", "kind": "article", "title": "A Lead Poisoning Crisis Enters Its Second Century", "by": "David Rosner", "meta": "Health Affairs, 2016", "url": "https://pubmed.ncbi.nlm.nih.gov/27140979/", "hrs": 0.75, "note": "A historian of public health on why lead exposure persisted.", "optional": false}, {"id": "w9-q", "kind": "quiz", "title": "Quiz for week 9", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 9' to Claude. Record your score in the Your record box."}, {"id": "w9-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Who knew what, and when, in the Flint story?", "How does a century of lead history change how you read a single crisis?", "What does it take for a community to be believed about its own water?"], "essay": {"words": 800, "main": "Argue whether the Flint crisis was a failure of science, of government or of trust.", "alt": ["Craft: write a one-page briefing for a new official on the history of lead.", "Personal myth: when has a system you relied on failed you?"]}, "hrs": 10.3}, {"n": 10, "unit": 4, "title": "Workers, radium and mercury", "focus": "What happens when workers and communities are poisoned by industry, and who gets believed?", "items": [{"id": "w10-b", "kind": "book", "title": "The Radium Girls: The Dark Story of America's Shining Women", "by": "Kate Moore", "meta": "Sourcebooks (US), 2017; UK first edition 2016, about 480 pp", "url": "https://www.kate-moore.com/the-radium-girls", "hrs": 9.6, "note": "A narrative history of the radium-dial painters and their fight for compensation."}, {"id": "w10-v1", "kind": "video", "title": "Episode 41: Radiant Tragedy", "by": "Toxic History!", "meta": "31:24", "url": "https://www.youtube.com/watch?v=4kRLxjnpIls", "hrs": 0.55, "note": "A lecture (2025) on the radium craze and what followed.", "optional": false}, {"id": "w10-v2", "kind": "video", "title": "Mercury and Minamata Disease: a Lesson from Japan", "by": "United Nations (UN in Action)", "meta": "6:11", "url": "https://www.youtube.com/watch?v=80KJ9gqHrYo", "hrs": 0.1, "note": "A short UN film (2021). The UN has an interest in mercury regulation, so note its framing.", "optional": false}, {"id": "w10-a", "kind": "article", "title": "Minamata Disease: Catastrophic Poisoning Due to a Failed Public Health Response", "by": "Takashi Tsuda, Takashi Yorifuji, Soshi Takao, Maki Miyai and Akira Babazono", "meta": "Journal of Public Health Policy, 2009", "url": "https://pubmed.ncbi.nlm.nih.gov/19367301/", "hrs": 1.0, "note": "A public-health account of Minamata. Only the abstract is on PubMed; check for full access.", "optional": false}, {"id": "w10-q", "kind": "quiz", "title": "Quiz for week 10", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 10' to Claude. Record your score in the Your record box."}, {"id": "w10-s", "kind": "essay", "title": "Unit synthesis essay (about 1500 words)", "by": "", "meta": "", "url": "", "hrs": 2.5, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did the companies and doctors know, and what did workers and families see?", "What did the legal fights change?", "What do radium and mercury have in common with lead, and what differs?"], "synth": {"words": 1500, "prompt": "Unit 4 essay. Using weeks 7 to 10, write about how poison became something that evidence, workers and institutions fight over."}, "essay": {"words": 800, "main": "Argue who should carry the burden of proof when workers say they are being poisoned.", "alt": ["Craft: compare how the book and the UN film tell a story of industrial poisoning.", "Personal myth: when have you had to prove you were harmed?"]}, "hrs": 14.0}, {"n": 11, "unit": 5, "title": "Venom and the chemistry of survival", "focus": "How is venom different from poison, and what can evolution teach about toxins?", "items": [{"id": "w11-b", "kind": "book", "title": "Venomous: How Earth's Deadliest Creatures Mastered Biochemistry", "by": "Christie Wilcox", "meta": "Scientific American / Farrar, Straus and Giroux, 2016", "url": "https://academic.macmillan.com/academictrade/9780374537104/venomous/", "hrs": 7.0, "note": "A science-writing tour of venoms. Page count not checked, so the time is an estimate."}, {"id": "w11-v1", "kind": "video", "title": "Poison vs. Venom: What's the Difference? Rose Eveleth", "by": "TED-Ed", "meta": "3:56", "url": "https://www.youtube.com/watch?v=KnJ4_xRfxpA", "hrs": 0.07, "note": "A short animated lesson.", "optional": false}, {"id": "w11-v2", "kind": "video", "title": "What Is Venom? How Snails and Aphids Are Redefining Science", "by": "Natural History Museum, London", "meta": "11:16", "url": "https://www.youtube.com/watch?v=Y7bh7Jw-LDU", "hrs": 0.2, "note": "A museum film (2026) on how the definition of venom is changing.", "optional": false}, {"id": "w11-a", "kind": "article", "title": "Insights into How Development and Life-History Dynamics Shape the Evolution of Venom", "by": "Joachim M. Surm and Yehu Moran", "meta": "EvoDevo, 2021", "url": "https://link.springer.com/article/10.1186/s13227-020-00171-w", "hrs": 1.0, "note": "A technical review. Read the abstract and the discussion closely and skim the rest.", "optional": false}, {"id": "w11-q", "kind": "quiz", "title": "Quiz for week 11", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 11' to Claude. Record your score in the Your record box."}, {"id": "w11-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What is the working difference between a poison and a venom, and where does it blur?", "How does an evolutionary account change the question of what a poison is for?", "What do animals add to a history that has so far been about people?"], "essay": {"words": 800, "main": "Argue whether venom belongs in a history of poison or needs its own.", "alt": ["Craft: explain the venom-poison difference in a paragraph for a field guide.", "Personal myth: what do you carry that protects you and could hurt someone else?"]}, "hrs": 10.1}, {"n": 12, "unit": 5, "title": "The whole history of poison", "focus": "What do kings, courts, doctors, workers and animals teach together about poison?", "final": true, "items": [{"id": "w12-b", "kind": "book", "title": "Poisons: From Hemlock to Botox and the Killer Bean of Calabar", "by": "Peter Macinnis", "meta": "Arcade Publishing, 2005", "url": "https://books.google.com/books?id=qQiZ2crV31MC", "hrs": 8.0, "note": "A broad popular history. Page count not checked, so the time is an estimate."}, {"id": "w12-v1", "kind": "video", "title": "Episode 40: The Deadly Art of Seeing Green", "by": "Toxic History!", "meta": "15:38", "url": "https://www.youtube.com/watch?v=qUs98BIf2no", "hrs": 0.26, "note": "A lecture (2025) on arsenic pigments, which ties back to week 8.", "optional": false}, {"id": "w12-q", "kind": "quiz", "title": "Quiz for week 12", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 12' to Claude. Record your score in the Your record box."}, {"id": "w12-e", "kind": "essay", "title": "Final project (about 2,500 words)", "by": "", "meta": "", "url": "", "hrs": 4.0, "note": "Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Which week changed your idea of what a poison is?", "Where did the sources disagree with each other, and how did you decide?", "What is the strongest claim in your answer, and what would overturn it?"], "essay": {"words": 2500, "main": "Final project. Answer the course question in 2,000 to 2,500 words, drawing on sources from at least four of the five units.", "alt": ["Craft: write a one-page version for a general reader.", "Personal myth: what has this course changed about how you think about danger and trust?"]}, "hrs": 12.6}], "unconfirmed": ["Page counts were read for Mayor (480), Dauncey (224), Somerset (about 464), Ball (about 436), Ashforth (376), Clark (about 305) and Moore (about 480), from Princeton, Open Library or the publisher. They were not checked for Rinella, Blum, Whorton, Wilcox or Macinnis, so their times are estimates.", "Mayor: the hardcover is 2009 and the linked Princeton paperback is 27 March 2011. Your list said 2010.", "Ashforth: the University of Chicago Press link in your list is a dead page (404). The book is confirmed, but the link here goes to Open Library.", "Rinella: the Wellcome Collection page was rate-limited when checked; the book is confirmed in Open Library (Lexington Books, 2010).", "PBS The Poisoner's Handbook: the page gives no runtime. It adapts the week-7 book, so it is optional.", "Four videos come from independent channels (Flash Point History, The Poisoned History, How We Did It, Toxic History!). They exist and the runtimes were read, but none was watched and their claims should be checked.", "Toxic History! appears five times and Blum twice (book and OpenLearn essay), against the one-source-per-author rule. Say if you want any swapped.", "The Borgia chapter (week 2) is paywalled; the Markó article (HAU) and the Minamata article (PubMed abstract) may need library access. Not checked.", "The NLM Marsh test page is only a captioned image, so it is optional.", "Corrections to your list: Mayor paperback is 2011; Dauncey has a second author (Larsson); the Minamata article is by Tsuda and others in the Journal of Public Health Policy, not Harada; the Borgia article is in Toxicology Research and Application; the poison-arrows chapter is by Valentina Borgia, not Wexler; the 'venom' videos were mislabelled; the ACS webinar and the PBS Radium Girls chat were dropped; four videos were added.", "Nothing has been read or watched. Every link, title, author, year and runtime was checked against the live page, a DOI record, PubMed, Open Library or YouTube metadata."], "avgHours": "12"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'dose-v1';
+  var S = blank();
+  var open = {};
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    return b;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  function wk(n) { return D.weeks.filter(function (w) { return w.n === n; })[0]; }
+
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function totals() {
+    var d = 0, n = 0, wkd = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wkd++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    return { d: d, n: n, wk: wkd, mins: mins, avg: qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null, p: n ? d / n : 0 };
+  }
+
+  /* ---------- the dose-response curve ---------- */
+  var X0 = 60, X1 = 690, Y0 = 250, Y1 = 36;
+  function sig(x) { return 1 / (1 + Math.exp(-10 * (x - 0.5))); }
+  function eff(x) { return (sig(x) - sig(0)) / (sig(1) - sig(0)); }
+  function px(x) { return X0 + x * (X1 - X0); }
+  function py(y) { return Y0 - y * (Y0 - Y1); }
+  function pathFor(a, b) {
+    var s = '', steps = Math.max(2, Math.round((b - a) * 80));
+    for (var i = 0; i <= steps; i++) { var x = a + (b - a) * i / steps; s += (i ? 'L' : 'M') + px(x).toFixed(1) + ' ' + py(eff(x)).toFixed(1) + ' '; }
+    return s;
+  }
+  function drawChart(p) {
+    var s = '<svg viewBox="0 0 720 300" role="img" aria-label="Dose-response curve. You are at ' + Math.round(p * 100) + ' percent of the dose.">';
+    s += '<rect class="svg-zone1" x="' + px(0) + '" y="' + Y1 + '" width="' + (px(.25) - px(0)) + '" height="' + (Y0 - Y1) + '"/>';
+    s += '<rect class="svg-zone2" x="' + px(.25) + '" y="' + Y1 + '" width="' + (px(.75) - px(.25)) + '" height="' + (Y0 - Y1) + '"/>';
+    s += '<rect class="svg-zone3" x="' + px(.75) + '" y="' + Y1 + '" width="' + (px(1) - px(.75)) + '" height="' + (Y0 - Y1) + '"/>';
+    s += '<text class="svg-label" x="' + px(.125) + '" y="' + (Y1 + 20) + '" text-anchor="middle">Trace</text>';
+    s += '<text class="svg-label" x="' + px(.5) + '" y="' + (Y1 + 20) + '" text-anchor="middle" dx="-62">Working dose</text>';
+    s += '<text class="svg-label" x="' + px(.875) + '" y="' + (Y1 + 20) + '" text-anchor="middle">Heavy dose</text>';
+    s += '<line class="svg-ld" x1="' + px(.5) + '" y1="' + (Y1 + 30) + '" x2="' + px(.5) + '" y2="' + Y0 + '"/>';
+    s += '<text class="svg-ldtxt" x="' + (px(.5) + 8) + '" y="' + (Y1 + 46) + '">LD50: halfway</text>';
+    s += '<path class="svg-axis" d="M' + X0 + ' ' + Y1 + ' V' + Y0 + ' H' + X1 + '"/>';
+    [0, .25, .5, .75, 1].forEach(function (t) {
+      s += '<line class="svg-axis" x1="' + px(t) + '" y1="' + Y0 + '" x2="' + px(t) + '" y2="' + (Y0 + 6) + '"/>';
+      s += '<text class="svg-tick" x="' + px(t) + '" y="' + (Y0 + 22) + '" text-anchor="middle">' + Math.round(t * 100) + '%</text>';
+    });
+    s += '<text class="svg-tick" x="' + ((X0 + X1) / 2) + '" y="' + (Y0 + 44) + '" text-anchor="middle">Items finished</text>';
+    s += '<text class="svg-tick" transform="translate(18 ' + ((Y0 + Y1) / 2) + ') rotate(-90)" text-anchor="middle">Effect on the reader</text>';
+    s += '<path class="svg-todo" d="' + pathFor(p, 1) + '"/>';
+    if (p > 0) s += '<path class="svg-done" d="' + pathFor(0, p) + '"/>';
+    var cx = px(p), cy = py(eff(p));
+    s += '<rect class="svg-you" x="' + (cx - 9) + '" y="' + (cy - 9) + '" width="18" height="18" transform="rotate(45 ' + cx + ' ' + cy + ')"/>';
+    s += '</svg>';
+    $('chart').innerHTML = s;
+  }
+
+  function renderTop() {
+    $('question').textContent = D.question;
+    var nb = 0, nv = 0, na = 0;
+    D.weeks.forEach(function (w) { w.items.forEach(function (i) { if (i.kind === 'book') nb++; if (i.kind === 'video') nv++; if (i.kind === 'article') na++; }); });
+    $('facts').textContent = D.weeks.length + ' weeks, ' + nb + ' books, ' + nv + ' videos, ' + na + ' articles. About ' + D.avgHours + ' hours a week on average.';
+    updateTop();
+  }
+  function updateTop() {
+    var t = totals(), pct = Math.round(t.p * 100);
+    drawChart(t.p);
+    $('cap').innerHTML = 'You are at <b>' + pct + '%</b> of the dose. ' +
+      (pct < 25 ? 'A trace: no effect yet.' : pct < 50 ? 'A working dose, building toward the LD50 line.' : pct < 75 ? 'Past the LD50, the dose that kills half a test group. You are in no danger.' : pct < 100 ? 'A heavy dose.' : 'The full dose. The course is done.') +
+      ' The diamond moves along the curve as you tick items.';
+    $('stats').innerHTML =
+      '<div class="stat"><b>' + t.d + ' of ' + t.n + '</b><span>items done</span></div>' +
+      '<div class="stat"><b>' + t.wk + ' of ' + D.weeks.length + '</b><span>weeks finished</span></div>' +
+      '<div class="stat"><b>' + (Math.round(t.mins / 6) / 10) + '</b><span>hours logged</span></div>' +
+      '<div class="stat"><b>' + (t.avg === null ? '–' : t.avg + '%') + '</b><span>average quiz score</span></div>';
+  }
+
+  /* ---------- the weeks ---------- */
+  function itemHTML(i) {
+    var meta = [i.by, i.meta].filter(Boolean).join(' · ');
+    var hrs = i.hrs ? (meta ? ' · ' : '') + 'about ' + (i.hrs < 1 ? Math.round(i.hrs * 60) + ' min' : i.hrs + ' h') : '';
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="item"><span class="boxwrap"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="check"></span></span>' +
+      '<span class="itemtext"><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      ((meta || hrs) ? '<span class="m">' + esc(meta) + esc(hrs) + '</span>' : '') +
+      (i.note ? '<span class="nn">' + esc(i.note) + '</span>' : '') + '</span></label>';
+  }
+  function group(title, items) { return items.length ? '<div class="grp"><h3>' + title + '</h3>' + items.map(itemHTML).join('') + '</div>' : ''; }
+
+  function panelHTML(w) {
+    var books = w.items.filter(function (i) { return i.kind === 'book'; });
+    var vids = w.items.filter(function (i) { return i.kind === 'video'; });
+    var arts = w.items.filter(function (i) { return i.kind === 'article'; });
+    var work = w.items.filter(function (i) { return i.kind === 'quiz' || i.kind === 'essay'; });
+    var h = '<p class="focus">' + esc(w.focus) + '</p><p class="meta">About ' + w.hrs + ' hours' + (w.heavy ? ' · a heavy week' : '') + '</p>';
+    h += group('The book', books) + group('Videos', vids) + group('Articles', arts) + group('Quiz and writing', work);
+    h += '<div class="card"><h3>Questions to hold</h3><ol>' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></div>';
+    if (w.synth) {
+      h += '<div class="card"><h3>Unit synthesis essay</h3><p><b>About ' + w.synth.words + ' words. This replaces the weekly essay.</b> ' + esc(w.synth.prompt) + '</p>' +
+        '<p class="sub" style="margin-top:10px">Or answer one of these at the same length:</p><p style="margin-top:6px">' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p style="margin-top:8px">' + esc(a) + '</p>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="card"><h3>' + (w.final ? 'Final project' : 'Essay prompts') + '</h3><p><b>' + (w.final ? 'About ' : 'Main, about ') + w.essay.words + ' words.</b> ' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p style="margin-top:8px">' + esc(a) + '</p>'; }).join('') + '</div>';
+    }
+    h += '<div class="card"><h3>Your record</h3><div class="fields">' +
+      '<label for="qs' + w.n + '">Quiz score, percent<input id="qs' + w.n + '" data-f="q" data-w="' + w.n + '" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es' + w.n + '">Essay status<select id="es' + w.n + '" data-f="e" data-w="' + w.n + '">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ms' + w.n + '">Minutes spent<input id="ms' + w.n + '" data-f="m" data-w="' + w.n + '" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label class="wide" for="ns' + w.n + '">Notes<textarea id="ns' + w.n + '" data-f="t" data-w="' + w.n + '">' + esc(S.t[w.n] || '') + '</textarea></label>' +
+      '</div></div>';
+    return h;
+  }
+
+  function renderWeeks() {
+    var html = '';
+    D.units.forEach(function (u) {
+      html += '<div class="unit-head"><h2>' + esc(u.name) + '</h2><p>' + esc(u.blurb) + '</p></div>';
+      D.weeks.filter(function (w) { return w.unit === u.id; }).forEach(function (w) {
+        var p = wp(w), b = w.items.filter(function (i) { return i.kind === 'book'; })[0];
+        var isOpen = !!open[w.n];
+        html += '<div class="wk' + (p.p >= 1 ? ' done' : '') + '" id="wk' + w.n + '" data-week="' + w.n + '">' +
+          '<button class="wk-head" aria-expanded="' + isOpen + '" aria-controls="p' + w.n + '">' +
+          '<span class="n">' + w.n + '</span>' +
+          '<span><span class="ttl">' + esc(w.title) + '</span><span class="bk">' + esc(b.title.split(':')[0]) + ', ' + esc(b.by) + '</span></span>' +
+          '<span class="prog">' + (p.p >= 1 ? 'finished' : p.d + ' of ' + p.n) + '</span><span class="chev" aria-hidden="true"></span></button>' +
+          '<div class="bar"><i style="width:' + Math.round(p.p * 100) + '%"></i></div>' +
+          '<div class="panel" id="p' + w.n + '"' + (isOpen ? '' : ' hidden') + '>' + (isOpen ? panelHTML(w) : '') + '</div></div>';
+      });
+    });
+    $('weeks').innerHTML = html;
+  }
+  function updateWeek(n) {
+    var w = wk(n), p = wp(w), el = $('wk' + n);
+    el.classList.toggle('done', p.p >= 1);
+    el.querySelector('.prog').textContent = p.p >= 1 ? 'finished' : p.d + ' of ' + p.n;
+    el.querySelector('.bar i').style.width = Math.round(p.p * 100) + '%';
+  }
+
+  function renderMore() {
+    var m = '';
+    m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    if (D.respect) m += '<details class="fold"><summary>A note on respect</summary><p>' + esc(D.respect) + '</p></details>';
+    m += '<details class="fold"><summary>How to run the course</summary><p>One whole book a week. Open a week, tick each item as you finish it, and log your quiz score, essay status and minutes. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Optional items do not count toward finishing a week. Weeks 2, 4, 6 and 10 end a unit and carry a synthesis essay in place of the weekly essay; week 12 is the final project.</p></details>';
+    m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    $('more').innerHTML = m;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var hd = e.target.closest ? e.target.closest('.wk-head') : null;
+    if (!hd) return;
+    var wkEl = hd.parentNode, n = Number(wkEl.getAttribute('data-week')), p = $('p' + n);
+    var now = hd.getAttribute('aria-expanded') !== 'true';
+    open[n] = now;
+    hd.setAttribute('aria-expanded', now ? 'true' : 'false');
+    if (now) { p.innerHTML = panelHTML(wk(n)); p.hidden = false; } else { p.hidden = true; p.innerHTML = ''; }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id'), n = Number(id.split('-')[0].slice(1));
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      updateWeek(n); updateTop(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e') { S.e[t.getAttribute('data-w')] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t.getAttribute && t.getAttribute('data-f'), n = t.getAttribute && t.getAttribute('data-w');
+    if (!f || f === 'e') return;
+    if (f === 'q') { if (t.value === '') delete S.q[n]; else S.q[n] = Math.max(0, Math.min(100, Number(t.value))); updateTop(); }
+    else if (f === 'm') { if (t.value === '') delete S.m[n]; else S.m[n] = Math.max(0, Number(t.value)); updateTop(); }
+    else if (f === 't') { if (t.value === '') delete S.t[n]; else S.t[n] = t.value; }
+    queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+  function fullRender() { renderTop(); renderWeeks(); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    fullRender(); renderMore();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        if (!(document.activeElement && $('weeks').contains(document.activeElement))) fullRender(); else updateTop();
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+
+</body></html>

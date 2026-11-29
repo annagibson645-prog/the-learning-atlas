@@ -1,0 +1,520 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>Maratha History Tracker</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Hind:wght@400;500;600&display=swap">
+<style>
+/* Concept: a Deccan hill fort. Sixteen towers along one ridge, one per week, grouped by unit. Each tower fills with saffron as its week's items are ticked and flies a pennant when the week is done. Monsoon-mist ground, basalt-green ink, saffron for progress. */
+:root{
+  --bg:#E6E9E2; --panel:#F2F5EE; --raise:#FFFFFF; --ink:#1B2619; --muted:#53604E; --line:rgba(27,38,25,.16);
+  --moss:#47693A; --flame:#C2620F; --flame-deep:#8E4309; --flame-ink:#FFFFFF; --ash:#D3D9CC; --bead:#F6F8F2; --stone:#C9D0C1; --gold:#8A5A0B;
+  --glow:rgba(71,105,58,.15);
+  --font-display:"Tiro Devanagari Hindi","Noto Serif Devanagari",Georgia,serif;
+  --font-body:"Hind","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1511; --panel:#171F19; --raise:#1F2921; --ink:#E9EFE6; --muted:#9DAA97; --line:rgba(233,239,230,.14);
+  --moss:#8FB87A; --flame:#F0A03A; --flame-deep:#F2B15B; --flame-ink:#1A0E03; --ash:#26322A; --bead:#1F2921; --stone:#2A362D; --gold:#E8B04A;
+  --glow:rgba(240,160,58,.10); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0F1511; --panel:#171F19; --raise:#1F2921; --ink:#E9EFE6; --muted:#9DAA97; --line:rgba(233,239,230,.14);
+  --moss:#8FB87A; --flame:#F0A03A; --flame-deep:#F2B15B; --flame-ink:#1A0E03; --ash:#26322A; --bead:#1F2921; --stone:#2A362D; --gold:#E8B04A;
+  --glow:rgba(240,160,58,.10); color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:radial-gradient(ellipse 70% 45% at 85% -8%,var(--glow),transparent 70%),var(--bg);color:var(--ink);
+  font:400 16px/1.6 var(--font-body);padding-block:44px 96px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flame);outline-offset:3px;border-radius:6px}
+.page{max-width:960px;margin-inline:auto}
+
+.mast{display:grid;gap:28px;margin-bottom:34px}
+@media(min-width:800px){.mast{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:end;gap:52px}}
+.kick{font:400 clamp(2.6rem,9vw,4.6rem)/1 var(--font-display);color:var(--flame);margin:0 0 6px}
+h1{font:400 clamp(1.7rem,4.6vw,2.4rem)/1.18 var(--font-display);margin:0 0 10px;text-wrap:balance}
+.sub{margin:0;color:var(--muted);max-width:46ch}
+.read{display:grid;gap:16px}
+.pct{display:flex;align-items:baseline;gap:8px}
+.pct b{font:400 4rem/1 var(--font-display);font-variant-numeric:tabular-nums}
+.pct span{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:0;padding:0;list-style:none;font-variant-numeric:tabular-nums}
+.stats li{border-top:1px solid var(--line);padding-top:8px;color:var(--muted);font-size:.9rem}
+.stats b{display:block;color:var(--ink);font:400 1.5rem/1.2 var(--font-display)}
+.go{justify-self:start;font:500 1rem/1 var(--font-body);background:var(--flame);color:var(--flame-ink);border:0;border-radius:999px;padding:14px 22px;cursor:pointer;transition:background-color .15s,transform .1s}
+.go:hover{background:var(--flame-deep)}
+.go:active{transform:scale(.97)}
+
+.mala{margin:0 0 30px;overflow-x:auto;scrollbar-width:thin}
+.mala svg{display:block;width:100%;min-width:760px;height:auto;overflow:visible}
+.ground{fill:var(--stone)}
+.tw{cursor:pointer}
+.tw .wall{fill:var(--stone);stroke:var(--line);stroke-width:1.5;transition:stroke .2s}
+.tw .fill{fill:var(--flame);transition:y .7s cubic-bezier(.2,.8,.2,1),height .7s cubic-bezier(.2,.8,.2,1)}
+.tw .mer{fill:var(--stone);stroke:var(--line);stroke-width:1.2}
+.tw .pole{stroke:var(--ink);stroke-width:2}
+.tw .flag{fill:var(--flame)}
+.tw .door{fill:var(--bg);opacity:.55}
+.tw text{font:600 15px var(--font-body);fill:var(--ink);text-anchor:middle;pointer-events:none;font-variant-numeric:tabular-nums}
+.tw:hover .wall{stroke:var(--flame)}
+.tw.done .mer{fill:var(--flame);stroke:var(--flame)}
+.tw .sel{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:4 5;opacity:0}
+.tw[aria-current="true"] .sel{opacity:1}
+.tw:focus-visible{outline:none}
+.tw:focus-visible .sel{opacity:1;stroke:var(--flame);stroke-dasharray:none}
+.unitlab{font:500 14px var(--font-body);fill:var(--muted);text-anchor:middle}
+@keyframes rise{0%{transform:translateY(5px)}100%{transform:translateY(0)}}
+.tw.just .flag,.tw.just .pole{animation:rise .5s ease-out}
+
+.tabs{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap}
+.tabs button{font:500 .92rem/1 var(--font-body);background:none;border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;color:var(--muted)}
+.tabs button:hover{color:var(--ink);border-color:var(--flame)}
+.tabs button[aria-selected="true"]{background:var(--flame);color:var(--flame-ink);border-color:var(--flame)}
+
+.reader{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,34px);scroll-margin-top:16px}
+.rhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px clamp(14px,3vw,26px);align-items:center;margin-bottom:18px}
+.rnum{font:400 clamp(3.4rem,10vw,5rem)/.9 var(--font-display);color:var(--flame);font-variant-numeric:tabular-nums;grid-row:span 2}
+.rhead h2{font:400 clamp(1.4rem,4vw,2rem)/1.2 var(--font-display);margin:0;text-wrap:balance}
+.rmeta{color:var(--muted);font-size:.9rem;margin:0}
+.focus{margin:0 0 22px;padding:2px 0 2px 18px;border-left:3px solid var(--flame);font:italic 400 1.15rem/1.5 var(--font-display);max-width:56ch}
+.prog{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:.92rem;margin-bottom:6px;color:var(--muted)}
+.prog b{color:var(--ink);font-weight:600}
+.bar{height:5px;border-radius:3px;background:var(--ash);flex:1 1 140px;min-width:120px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--flame);width:0;transition:width .4s}
+.gap{margin:14px 0;padding:6px 0 6px 14px;border-left:3px solid var(--gold);color:var(--muted);font-size:.93rem;max-width:64ch}
+.items{list-style:none;margin:8px 0 0;padding:0}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr) auto;gap:14px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:1px 0 0;border-radius:8px;border:1.5px solid var(--muted);background:transparent;cursor:pointer;transition:background-color .15s,border-color .15s}
+.item input[type=checkbox]:hover{border-color:var(--flame)}
+.item input[type=checkbox]:checked{background-color:var(--flame);border-color:var(--flame);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:100% 100%}
+.item .t{min-width:0}
+.item label{cursor:pointer;overflow-wrap:anywhere;line-height:1.5}
+.item.done label{color:var(--muted);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--muted) 50%,transparent)}
+.meta{display:block;font-size:.85rem;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;font-size:.68rem;font-weight:600;padding:1px 7px;margin-right:8px;border-radius:999px;border:1px solid currentColor;vertical-align:1px}
+.tg-book{color:var(--flame-deep)} .tg-article{color:var(--iron)} .tg-primary{color:var(--gold)} .tg-audio{color:var(--iron)} .tg-video{color:var(--muted)} .tg-task{color:var(--ink)}
+.tag.opt{color:var(--muted);border-style:dashed} .tag.pop{color:var(--gold)}
+.side{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.min{font-size:.82rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.open{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;color:var(--muted);margin:-4px -6px 0 0}
+.open:hover{background:var(--ash);color:var(--flame-deep)}
+.open svg{width:17px;height:17px}
+.log{display:grid;gap:14px;margin-top:8px;padding-top:22px;border-top:1px solid var(--line)}
+@media(min-width:560px){.log{grid-template-columns:repeat(3,minmax(0,1fr))}.log .wide{grid-column:1/-1}}
+.log h3{grid-column:1/-1;font:400 1.1rem/1.3 var(--font-display);margin:0}
+.log label{display:grid;gap:6px;font-size:.88rem;color:var(--muted);font-weight:500}
+.log input,.log select,.log textarea{background:var(--raise);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;color:var(--ink)}
+.log textarea{min-height:92px;resize:vertical}
+.rnav{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.rnav button{background:none;border:1px solid var(--line);border-radius:999px;padding:10px 18px;cursor:pointer;font-weight:500}
+.rnav button:hover:not(:disabled){border-color:var(--flame);color:var(--flame-deep)}
+.rnav button:disabled{opacity:.35;cursor:default}
+
+.lib h2,.guide h2{font:400 1.5rem/1.2 var(--font-display);margin:34px 0 6px}
+.lib h2:first-child,.guide h2:first-child{margin-top:0}
+.lead{color:var(--muted);margin:0 0 12px;font-size:.93rem;max-width:64ch}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.tbl table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:560px}
+.tbl th{text-align:left;font-weight:600;color:var(--muted);font-size:.8rem;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.n{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums}
+.tbl a{color:var(--ink);text-decoration-color:var(--line);text-underline-offset:3px;overflow-wrap:anywhere}
+.tbl a:hover{color:var(--flame-deep)}
+.guide ul{margin:0 0 6px;padding-left:20px;display:grid;gap:6px;max-width:66ch}
+.guide p{max-width:66ch;color:var(--muted);margin:0 0 10px}
+
+.bottom{margin-top:48px;display:grid;gap:12px;color:var(--muted);font-size:.88rem;max-width:64ch}
+.bottom p{margin:0}
+.reset{justify-self:start;background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;color:var(--muted)}
+.reset:hover{color:var(--flame-deep);border-color:var(--flame)}
+.reset.armed{background:var(--flame);color:var(--flame-ink);border-color:var(--flame)}
+[hidden]{display:none!important}
+@media(max-width:560px){.item{grid-template-columns:26px minmax(0,1fr)}.item .side{grid-column:2;justify-content:space-between}}
+@media(prefers-reduced-motion:reduce){.tw .fill,.bar i{transition:none}.tw.just .flag,.tw.just .pole{animation:none}}
+</style>
+
+<div class="page">
+  <header class="mast">
+    <div>
+      <p class="kick" lang="hi">स्वराज्य</p>
+      <h1>The Marathas</h1>
+      <p class="sub">Sixteen weeks, one book at a time, on how the Marathas built a state in the Deccan, how it governed, and how its memory has been remade.</p>
+    </div>
+    <div class="read">
+      <div class="pct"><b id="pct">0%</b><span>of the course read, heard and written</span></div>
+      <ul class="stats" id="stats"></ul>
+      <button class="go" id="go" type="button"></button>
+    </div>
+  </header>
+
+  <section class="mala" id="mala" aria-label="The sixteen weeks as towers on a fort ridge"></section>
+
+  <div class="tabs" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tab-course" aria-selected="true">Week by week</button>
+    <button type="button" role="tab" id="tab-lib" aria-selected="false">Library</button>
+    <button type="button" role="tab" id="tab-guide" aria-selected="false">How to read this</button>
+  </div>
+
+  <main class="reader" id="reader" aria-live="polite"></main>
+  <section class="lib" id="lib" hidden></section>
+  <section class="guide" id="guide" hidden></section>
+
+  <footer class="bottom">
+    <p id="save" role="status"></p>
+    <p>Every source was checked against a catalog, publisher or episode page. Three YouTube links open but their runtimes were not confirmed, and some listings disagree on page counts or lengths. Items marked optional do not count toward finishing a week.</p>
+    <button class="reset" id="reset" type="button">Reset all progress</button>
+  </footer>
+</div>
+
+<script>
+(function(){
+var UNITS=[
+ {n:"Overview and Shivaji",s:"Shivaji",w:[1,2,3]},
+ {n:"Kingship and memory",s:"Kingship",w:[4,5,6]},
+ {n:"The machinery of state",s:"The state",w:[7,8,9,10]},
+ {n:"Peshwa society and memory",s:"Peshwa and memory",w:[11,12,13,14]},
+ {n:"Your answer",s:"Your answer",w:[15,16]}
+];
+var TYPES={book:"Book",article:"Article",primary:"Primary source",audio:"Audio",video:"Video",task:"Task"};
+function I(type,text,min,o){o=o||{};return {type:type,text:text,min:min,link:o.link||"",acc:o.acc||"",opt:!!o.opt,pop:!!o.pop,note:o.note||""};}
+var QUIZ=function(l){return I("task",l||"Quiz (ask Claude)",30)};
+var RIT=function(){return I("task","Study ritual with Claude",45)};
+var ES=function(w,l){return I("task","Essay, about "+w+" words"+(l?" ("+l+")":""),w>=1500?210:w>=1200?150:w>=1000?120:100)};
+var GORDON="https://cmu.marmot.org/Record/.b2573751x";
+var SARKAR="https://books.google.com/books/about/Shivaji_and_His_Times.html?id=0-FxqlGMmM0C";
+var KRUIJ="https://scholarlypublications.universiteitleiden.nl/access/item%3A2728551/view";
+var SEN="https://archive.org/details/in.ernet.dli.2015.31182";
+var WINK="https://history.wisc.edu/publications/land-and-sovereignty-in-india-agrarian-society-and-politics-under-the-eighteenth-century-maratha-svarajya/";
+var DESH="https://oeaw.ac.at/resources/Record/9780231511438";
+var WEEKS=[
+{n:1,title:"Gordon, The Marathas 1600–1818",focus:"What were the Marathas, and what do historians disagree about?",items:[
+ I("book","Gordon, The Marathas 1600–1818 (Cambridge UP, 1993, xv + 202 pp), the whole book",485,{link:GORDON,acc:"Library or paid"}),
+ I("video","Uday S. Kulkarni, “The Maratha Century – A Talk” (YouTube)",68,{link:"https://www.youtube.com/watch?v=yNMi0pmiFw0",acc:"Free",opt:true,note:"Title confirmed; the 68 minutes is from another list. Kulkarni is a naval surgeon turned historian."}),
+ I("audio","Brown Pundits, “Episode 18 – The Maratha Empire” (21 Jan 2023)",87,{link:"https://www.brownpundits.com/2023/01/21/episode-18-the-maratha-empire/",acc:"Free",opt:true,note:"A discussion, not a scholar lecture."}),
+ QUIZ(),ES(800),RIT()]},
+{n:2,title:"Sarkar, Shivaji and His Times, part 1",focus:"How did a jagirdar’s son become a king, and how reliable are the accounts?",items:[
+ I("book","Sarkar, Shivaji and His Times (2nd ed. 1920, 475 pp): the first half, about 237 pages",420,{link:SARKAR,acc:"Full-view copies of the 1920 edition on Google Books; reissue paid",note:"The 2024 reissue is 340 pages."}),
+ I("primary","Grant Duff, A History of the Mahrattas (1826; 1921 edition scan): skim the opening chapters",60,{link:"https://archive.org/download/historyofmahratt01duff/historyofmahratt01duff.pdf",acc:"Free",opt:true,note:"A colonial official’s history, a source to read as a source."}),
+ QUIZ(),ES(1000),RIT()]},
+{n:3,title:"Sarkar, part 2, and Unit 1 review",focus:"How did Shivaji rule, and how did he die?",items:[
+ I("book","Sarkar, Shivaji and His Times: the second half, about 238 pages",420,{link:SARKAR,acc:"Full-view copies of the 1920 edition on Google Books"}),
+ I("article","Gordon, “Forts and Social Control in the Maratha State”, Modern Asian Studies 13(1), 1979, pp. 1–17",45,{link:"https://www.cambridge.org/core/journals/modern-asian-studies/article/forts-and-social-control-in-the-maratha-state/D1E629B2E7063E293273AC84E33BC4B7",acc:"Library or paid (abstract only)"}),
+ QUIZ(),ES(1200,"Unit 1 synthesis"),RIT()]},
+{n:4,title:"Laine, Shivaji: Hindu King in Islamic India",focus:"Was Shivaji a Hindu king in a conflict with Islam, or something more complicated?",items:[
+ I("book","Laine, Shivaji: Hindu King in Islamic India (Oxford UP, 2003), the whole book",360,{link:"https://libcat.library.tamu.edu/Record/in00005707535",acc:"Library or paid",note:"Contested and controversial: banned in Maharashtra in 2004; search results report an OUP India apology in January 2026. Page count unconfirmed."}),
+ QUIZ(),ES(1000),RIT()]},
+{n:5,title:"Kruijtzer, Xenophobia, part 1",focus:"Did Hindu–Muslim antagonism shape seventeenth-century politics?",items:[
+ I("book","Kruijtzer, Xenophobia in Seventeenth-Century India (Leiden UP, 2009, about 324 pp): the first half",360,{link:KRUIJ,acc:"Free (open access)",note:"Argues communalism preceded colonialism: contested."}),
+ QUIZ(),ES(1000),RIT()]},
+{n:6,title:"Kruijtzer, part 2, and Unit 2 review",focus:"How does the Shivaji case fit Kruijtzer’s argument?",gap:"No verified book on Sambhaji, Rajaram or Tarabai.",items:[
+ I("book","Kruijtzer, Xenophobia in Seventeenth-Century India: the second half, including the chapter on Shivaji",360,{link:KRUIJ,acc:"Free (open access)"}),
+ I("video","The Quint: Manu S. Pillai on “Chhaava” vs Aurangzeb (27 Mar 2025)",20,{link:"https://www.thequint.com/news/politics/historian-dr-manu-s-pillai-on-aurangzeband-chhatrapati-sambhaji-facts-political-narratives-nagpur-riots-chhaava",acc:"Transcript page opened; runtime unknown",opt:true,pop:true,note:"A news interview about a film controversy."}),
+ QUIZ(),ES(1500,"Unit 2 synthesis"),RIT()]},
+{n:7,title:"Sen, Administrative System, part 1",focus:"How did Maratha government work on paper?",items:[
+ I("book","Sen, Administrative System of the Marathas (K. P. Bagchi, 1925; 452 pages in one catalog): the first half",450,{link:SEN,acc:"Free (public domain scan)",note:"A 1920s scholar quoting original sources. Google Books gives 1923 and 633 pages for another edition."}),
+ QUIZ(),ES(1000),RIT()]},
+{n:8,title:"Sen, part 2",focus:"What did the Marathas collect, and from whom?",items:[
+ I("book","Sen, Administrative System of the Marathas: the second half",450,{link:SEN,acc:"Free (public domain scan)"}),
+ I("article","Vendell, “The Scribal Household in Flux”, IESHR 57(4), 2020, pp. 535–566",90,{link:"https://ideas.repec.org/a/sae/indeco/v57y2020i4p535-566.html",acc:"Probably free (full text not opened)"}),
+ QUIZ(),ES(1000),RIT()]},
+{n:9,title:"Wink, Land and Sovereignty, part 1",focus:"How did the Marathas turn raiding into a tax system?",items:[
+ I("book","Wink, Land and Sovereignty in India (Cambridge UP, 1986, xviii + 417 pp): the first half, about 208 pages",500,{link:WINK,acc:"Library",note:"His fitna thesis is contested."}),
+ QUIZ(),ES(1000),RIT()]},
+{n:10,title:"Wink, part 2, and Unit 3 review",focus:"Was Maratha expansion fitna or administration?",items:[
+ I("book","Wink, Land and Sovereignty in India: the second half",500,{link:WINK,acc:"Library"}),
+ I("article","Wink, “Maratha Revenue Farming”, Modern Asian Studies 17(4), 1983, pp. 591–628",90,{link:"https://www.cambridge.org/core/journals/modern-asian-studies/article/maratha-revenue-farming/EF3694D2F40C0211D50A3701C59749C6",acc:"Library or paid (extract only)",opt:true}),
+ QUIZ(),ES(1500,"Unit 3 synthesis"),RIT()]},
+{n:11,title:"Gordon, Marathas, Marauders and State Formation",focus:"Were the Marathas raiders or state-builders?",items:[
+ I("book","Gordon, Marathas, Marauders and State Formation in Eighteenth-Century India (Oxford UP, 1994, xi + 223 pp), the whole book",535,{link:"https://ci.nii.ac.jp/ncid/BA2485015X?l=en",acc:"Library or paid"}),
+ I("article","Gordon, “The Slow Conquest”, Modern Asian Studies 11(1), 1977, pp. 1–40",100,{link:"https://www.cambridge.org/core/journals/modern-asian-studies/article/slow-conquest-administrative-integration-of-malwa-into-the-maratha-empire-17201760/3203253507F66BB5E5A1E4AA75BDF915",acc:"Library or paid (abstract only)",opt:true,note:"Reprinted in the book."}),
+ QUIZ(),ES(1000),RIT()]},
+{n:12,title:"Gokhale, Poona in the Eighteenth Century",focus:"What did the Peshwa capital look like, and who ran it?",items:[
+ I("book","Gokhale, Poona in the Eighteenth Century (Oxford UP, 1988, 225 or 240 pp), the whole book",480,{link:"https://ci.nii.ac.jp/ncid/BA06834435",acc:"Library"}),
+ I("article","Guha, “Serving the barbarian to preserve the dharma”, IESHR 47(4), 2010, pp. 497–525",80,{link:"https://ideas.repec.org/a/sae/indeco/v47y2010i4p497-525.html",acc:"Library or paid"}),
+ I("article","O’Hanlon, “Letters Home: Banaras pandits and the Maratha regions”, Modern Asian Studies 44(2), 2010, pp. 201–240",90,{link:"https://www.cambridge.org/core/journals/modern-asian-studies/article/abs/letters-home-banaras-pandits-and-the-maratha-regions-in-early-modern-india/65916FEC569C7909C1182DBD377DEDBC",acc:"Library or paid (abstract only)",opt:true}),
+ QUIZ(),ES(1000),RIT()]},
+{n:13,title:"Deshpande, Creative Pasts, part 1",focus:"How was the Maratha past written down and rewritten?",items:[
+ I("book","Deshpande, Creative Pasts (Columbia UP, 2007, 320 pp): the first half, from “Bakhar Historiography” to “History, Print, and Education”",360,{link:DESH,acc:"Library or paid"}),
+ QUIZ(),ES(1000),RIT()]},
+{n:14,title:"Deshpande, part 2, and Unit 4 review",focus:"Who has claimed the Maratha past, and for what?",items:[
+ I("book","Deshpande, Creative Pasts: the second half, from “Historiography and Nationalism” to “Caste, Identity, and Difference”",360,{link:DESH,acc:"Library or paid"}),
+ I("article","Deshpande, “Caste as Maratha”, IESHR 41(1), 2004, pp. 7–32",75,{link:"https://ideas.repec.org/a/sae/indeco/v41y2004i1p7-32.html",acc:"Library or paid"}),
+ QUIZ(),ES(1500,"Unit 4 synthesis"),RIT()]},
+{n:15,title:"Contested claims, and a stretch book",focus:"Which claims in this course are strong, mixed or unverified?",gap:"No scholarly narrative of the Peshwas or Panipat was verified; the stretch books below are the best leads.",items:[
+ I("task","Claims table: ten claims, each tagged on the record, mixed or unverified, with its source",120),
+ I("task","One-page outline for the final project",60),
+ I("book","Stretch: Sen, Military System of the Marathas (1928, 297 pp)",420,{link:"https://books.google.com/books/about/Military_System_of_the_Marathas.html?id=o9tBAAAAIAAJ",acc:"Preview on Google Books",opt:true}),
+ I("book","Stretch: Sardesai, New History of the Marathas, vol. 2 (1946, 602 pp)",840,{link:"https://archive.org/details/in.ernet.dli.2015.32142",acc:"Free (public domain)",opt:true,note:"Dated, nationalist-era."}),
+ I("book","Stretch: Kulkarni, The Mastery of Hindustan (Mula Mutha, 2024, 607 pp)",840,{link:"https://www.exoticindiaart.com/book/details/mastery-of-hindustan-triumphs-travails-of-madhavrao-peshwa-hbm405/",acc:"Paid",opt:true}),
+ I("video","Kings and Generals, “Battle of Panipat 1761” (YouTube)",25,{link:"https://www.youtube.com/watch?v=svbQq3oype4",acc:"Free",opt:true,pop:true,note:"Runtime unconfirmed (at least 21 min)."}),
+ QUIZ(),RIT()]},
+{n:16,title:"Final project",focus:"How did the Marathas build a state in the Deccan, how did it work, and how has its memory been remade?",items:[
+ I("task","Draft the final project, about 3,000 words, citing books from at least four units",360),
+ I("task","Revise after feedback from Claude",120),
+ I("task","Submit the final project",30),
+ I("book","Compare your reading with a real syllabus: University of Mumbai TYBA History of the Marathas",30,{link:"https://mu.ac.in/old/wp-content/uploads/2024/11/TYBA-History-of-Maratha.pdf",acc:"Free (found in a search, not opened)",opt:true})]}
+];
+WEEKS.forEach(function(w){w.items.forEach(function(it,i){it.id="w"+w.n+"i"+(i+1)});});
+
+var state={checks:{},minutes:{},quiz:{},essay:{},notes:{}};
+var cur=0,tab="course"; /* every week starts closed: 0 means none chosen */
+var ESS=["Not started","Submitted","Revised"];
+var $=function(id){return document.getElementById(id)};
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function sv(tag,attrs,txt){var e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(txt!=null)e.textContent=txt;return e}
+function clean(s){s=s&&typeof s==="object"?s:{};return {checks:Object.assign({},s.checks),minutes:Object.assign({},s.minutes),quiz:Object.assign({},s.quiz),essay:Object.assign({},s.essay),notes:Object.assign({},s.notes)}}
+function req(w){return w.items.filter(function(i){return !i.opt})}
+function doneCount(w){return req(w).filter(function(i){return state.checks[i.id]}).length}
+function pct(w){var r=req(w).length;return r?doneCount(w)/r:0}
+function planned(w){return req(w).reduce(function(s,i){return s+i.min},0)}
+function hrs(m){var h=m/60;return (Math.round(h*10)/10)+" h"}
+function unitOf(n){return UNITS.filter(function(u){return u.w.indexOf(n)>-1})[0]}
+var ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+
+/* the fort */
+var BEADS={};
+function buildMala(){
+  var box=$("mala");box.textContent="";
+  var svg=sv("svg",{viewBox:"0 0 1000 285",role:"group","aria-label":"Sixteen weeks as towers on a fort ridge"});
+  var H=[66,82,74,92,78,100,86,108,90,116,96,104,112,100,120,140],BASE=212,W=40,PITCH=54,GAPX=34;
+  svg.appendChild(sv("rect",{"class":"ground",x:0,y:BASE,width:1000,height:10,rx:2}));
+  var x=7;
+  UNITS.forEach(function(u,ui){
+    var x0=x,x1=x;
+    u.w.forEach(function(n){
+      var h=H[n-1],y=BASE-h;
+      var g=sv("g",{"class":"tw",tabindex:"0",role:"button"});
+      g.appendChild(sv("rect",{"class":"sel",x:x-5,y:y-14,width:W+10,height:h+19,rx:4}));
+      g.appendChild(sv("rect",{"class":"wall",x:x,y:y,width:W,height:h,rx:2}));
+      var fill=sv("rect",{"class":"fill",x:x,y:BASE,width:W,height:0});
+      g.appendChild(fill);
+      [2,15.5,29].forEach(function(dx){g.appendChild(sv("rect",{"class":"mer",x:x+dx,y:y-9,width:9,height:9,rx:1}))});
+      g.appendChild(sv("path",{"class":"door",d:"M"+(x+16)+" "+BASE+" v-16 a4 4 0 0 1 8 0 v16 z"}));
+      var pole=sv("line",{"class":"pole",x1:x+W/2,y1:y-9,x2:x+W/2,y2:y-34,style:"display:none"});
+      var flag=sv("path",{"class":"flag",d:"M"+(x+W/2)+" "+(y-34)+" l16 6 l-16 6 z",style:"display:none"});
+      g.appendChild(pole);g.appendChild(flag);
+      g.appendChild(sv("text",{x:x+W/2,y:BASE+30},String(n)));
+      g.addEventListener("click",function(){go(n,true)});
+      g.addEventListener("keydown",function(e){
+        if(e.key==="Enter"||e.key===" "){e.preventDefault();go(n,true)}
+        var to=e.key==="ArrowRight"?n+1:e.key==="ArrowLeft"?n-1:0;
+        if(to>=1&&to<=16){e.preventDefault();go(to,false);BEADS[to].g.focus()}
+      });
+      svg.appendChild(g);
+      BEADS[n]={g:g,fill:fill,pole:pole,flag:flag,h:h,base:BASE};
+      x1=x+W;x+=PITCH;
+    });
+    svg.appendChild(sv("text",{"class":"unitlab",x:(x0+x1)/2,y:BASE+58},u.s));
+    x+=GAPX-(PITCH-W);
+  });
+  box.appendChild(svg);
+}
+
+/* the reader */
+function renderReader(){
+  var box=$("reader");box.textContent="";
+  if(!cur){box.appendChild(el("p","rmeta","Choose a week above to open it."));return}
+  var w=WEEKS[cur-1];
+  var u=unitOf(cur);
+  var head=el("div","rhead");
+  head.appendChild(el("span","rnum",String(cur)));
+  head.appendChild(el("h2",null,w.title));
+  head.appendChild(el("p","rmeta",u.n+" · Week "+cur+" of 16"));
+  box.appendChild(head);
+  box.appendChild(el("p","focus",w.focus));
+  var r=req(w).length,d=doneCount(w);
+  var pr=el("div","prog");
+  var b=el("span");b.appendChild(el("b",null,d+" of "+r));b.appendChild(document.createTextNode(" required items done"));pr.appendChild(b);
+  var bar=el("div","bar");var bi=el("i");bi.style.width=(r?100*d/r:0)+"%";bar.appendChild(bi);pr.appendChild(bar);
+  pr.appendChild(el("span",null,hrs(+(state.minutes[cur]||0))+" logged of "+hrs(planned(w))+" planned"));
+  box.appendChild(pr);
+  if(w.gap)box.appendChild(el("p","gap","Known gap: "+w.gap));
+  var ul=el("ul","items");
+  w.items.forEach(function(it){
+    var on=!!state.checks[it.id];
+    var li=el("li","item"+(on?" done":""));
+    var cb=document.createElement("input");cb.type="checkbox";cb.id=it.id;cb.checked=on;
+    cb.addEventListener("change",function(){
+      if(cb.checked)state.checks[it.id]=1;else delete state.checks[it.id];
+      var was=BEADS[cur]&&BEADS[cur].g;persist();
+      refresh(pct(w)===1?cur:0);
+    });
+    li.appendChild(cb);
+    var t=el("div","t");
+    var lab=document.createElement("label");lab.htmlFor=it.id;
+    lab.appendChild(el("span","tag tg-"+it.type,TYPES[it.type]));
+    if(it.opt)lab.appendChild(el("span","tag opt","Optional"));
+    if(it.pop)lab.appendChild(el("span","tag pop","Popular"));
+    lab.appendChild(document.createTextNode(it.text));
+    t.appendChild(lab);
+    var m=[];if(it.acc)m.push(it.acc);if(it.note)m.push(it.note);
+    if(m.length)t.appendChild(el("span","meta",m.join(" · ")));
+    li.appendChild(t);
+    var side=el("span","side");
+    side.appendChild(el("span","min",it.min>=60?hrs(it.min):it.min+" min"));
+    if(it.link){var a=el("a","open");a.href=it.link;a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("aria-label","Open: "+it.text);a.innerHTML=ICON;side.appendChild(a)}
+    li.appendChild(side);
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+
+  var log=el("div","log");log.appendChild(el("h3",null,"Your log"));
+  function field(label,ctrl,cls){var l=document.createElement("label");if(cls)l.className=cls;l.appendChild(el("span",null,label));l.appendChild(ctrl);return l}
+  var mi=document.createElement("input");mi.type="number";mi.min="0";mi.step="15";mi.id="minutes";mi.value=state.minutes[cur]||"";mi.placeholder="0";
+  mi.addEventListener("change",function(){var v=Math.max(0,parseInt(mi.value,10)||0);if(v)state.minutes[cur]=v;else delete state.minutes[cur];persist();refresh(0)});
+  log.appendChild(field("Minutes this week",mi));
+  var qi=document.createElement("input");qi.type="number";qi.min="0";qi.max="100";qi.id="quiz";qi.value=state.quiz[cur]==null?"":state.quiz[cur];qi.placeholder="%";
+  qi.addEventListener("change",function(){var v=parseInt(qi.value,10);if(isNaN(v))delete state.quiz[cur];else state.quiz[cur]=Math.min(100,Math.max(0,v));persist();renderTop()});
+  log.appendChild(field("Quiz score (%)",qi));
+  var se=document.createElement("select");se.id="essay";
+  ESS.forEach(function(o){var op=document.createElement("option");op.value=o;op.textContent=o;if((state.essay[cur]||ESS[0])===o)op.selected=true;se.appendChild(op)});
+  se.addEventListener("change",function(){if(se.value===ESS[0])delete state.essay[cur];else state.essay[cur]=se.value;persist();renderTop()});
+  log.appendChild(field("Essay",se));
+  var ta=document.createElement("textarea");ta.id="notes";ta.value=state.notes[cur]||"";ta.placeholder="What stood out, what to revisit, claims to check";
+  ta.addEventListener("change",function(){if(ta.value)state.notes[cur]=ta.value;else delete state.notes[cur];persist()});
+  log.appendChild(field("Notes",ta,"wide"));
+  box.appendChild(log);
+
+  var nav=el("div","rnav");
+  var pv=el("button",null,"Previous week");pv.type="button";pv.disabled=cur===1;pv.addEventListener("click",function(){go(cur-1,true)});
+  var nx=el("button",null,"Next week");nx.type="button";nx.disabled=cur===16;nx.addEventListener("click",function(){go(cur+1,true)});
+  nav.appendChild(pv);nav.appendChild(nx);box.appendChild(nav);
+}
+
+/* top: stats, beads, go button */
+var justDone=0;
+function renderTop(){
+  var tr=0,td=0,lm=0,pl=0,wd=0,qs=[],es=0;
+  WEEKS.forEach(function(w){tr+=req(w).length;td+=doneCount(w);pl+=planned(w);lm+=+(state.minutes[w.n]||0);if(pct(w)===1)wd++;if(state.quiz[w.n]!=null)qs.push(state.quiz[w.n]);if(state.essay[w.n])es++});
+  $("pct").textContent=(tr?Math.round(100*td/tr):0)+"%";
+  var st=$("stats");st.textContent="";
+  [[td+" of "+tr,"required items done"],[wd+" of 16","weeks complete"],[hrs(lm),"logged of "+hrs(pl)],[qs.length?Math.round(qs.reduce(function(a,b){return a+b},0)/qs.length)+"%":"–","quiz average · "+es+" essays in"]].forEach(function(x){
+    var li=el("li");li.appendChild(el("b",null,x[0]));li.appendChild(document.createTextNode(x[1]));st.appendChild(li)});
+  WEEKS.forEach(function(w){
+    var B=BEADS[w.n],p=pct(w),done=p===1,fh=B.h*p;
+    B.fill.setAttribute("y",(B.base-fh).toFixed(1));B.fill.setAttribute("height",fh.toFixed(1));
+    B.g.classList.toggle("done",done);
+    B.pole.style.display=done?"":"none";B.flag.style.display=done?"":"none";
+    B.g.classList.remove("just");if(justDone===w.n&&done){void B.g.getBoundingClientRect();B.g.classList.add("just")}
+    B.g.setAttribute("aria-current",w.n===cur?"true":"false");
+    B.g.setAttribute("aria-label","Week "+w.n+", "+w.title+", "+doneCount(w)+" of "+req(w).length+" required items done");
+  });
+  var nxt=null;
+  for(var i=0;i<WEEKS.length&&!nxt;i++){var it=req(WEEKS[i]).filter(function(x){return !state.checks[x.id]})[0];if(it)nxt={w:WEEKS[i].n,id:it.id}}
+  var g=$("go");g.hidden=!nxt||tab!=="course"&&false;
+  if(nxt){g.hidden=false;g.textContent=td?"Continue with week "+nxt.w:"Begin with week 1";g.onclick=function(){setTab("course");go(nxt.w,false);var c=document.getElementById(nxt.id);if(c){c.scrollIntoView({block:"center"});c.focus({preventScroll:true})}}}
+  else g.hidden=true;
+}
+function refresh(jd){justDone=jd||0;renderReader();renderTop();justDone=0}
+
+/* library and guide */
+function canon(t){var i=t.indexOf("): ");return i>-1?t.slice(0,i+1):t}
+function buildLib(){
+  var lib=$("lib");lib.textContent="";
+  var groups=[["book","Books"],["article","Articles"],["primary","Primary source in translation"],["audio","Podcast episodes"],["video","Lectures, films and courses"]];
+  var seen={};
+  WEEKS.forEach(function(w){w.items.forEach(function(it){
+    if(!it.link||it.type==="task")return;
+    var k=it.type+"|"+it.link;
+    if(!seen[k])seen[k]={type:it.type,title:canon(it.text),link:it.link,acc:it.acc,opt:true,weeks:[],pop:it.pop,note:it.note};
+    if(seen[k].weeks.indexOf(w.n)<0)seen[k].weeks.push(w.n);
+    if(!it.opt)seen[k].opt=false;
+  })});
+  var rows=Object.keys(seen).map(function(k){return seen[k]});
+  lib.appendChild(el("h2",null,"Everything you will read, hear and watch"));
+  lib.appendChild(el("p","lead",rows.length+" sources, each listed once with the weeks that use it. Open any title to reach its page."));
+  groups.forEach(function(g){
+    var rs=rows.filter(function(r){return r.type===g[0]});if(!rs.length)return;
+    lib.appendChild(el("h2",null,g[1]+" ("+rs.length+")"));
+    var wrap=el("div","tbl"),t=document.createElement("table"),hr=document.createElement("tr");
+    ["Title","Access","Weeks"].forEach(function(h){hr.appendChild(el("th",null,h))});t.appendChild(hr);
+    rs.forEach(function(r){
+      var tr=document.createElement("tr"),td=el("td");
+      var a=el("a",null,r.title);a.href=r.link;a.target="_blank";a.rel="noopener noreferrer";td.appendChild(a);
+      if(r.opt)td.appendChild(document.createTextNode(" (optional)"));
+      if(r.pop)td.appendChild(document.createTextNode(" (popular)"));
+      tr.appendChild(td);tr.appendChild(el("td",null,r.acc||"–"));tr.appendChild(el("td","n",r.weeks.join(", ")));
+      t.appendChild(tr)});
+    wrap.appendChild(t);lib.appendChild(wrap);
+  });
+}
+function buildGuide(){
+  var g=$("guide");g.textContent="";
+  g.appendChild(el("h2",null,"How to read this"));
+  g.appendChild(el("p",null,"Each week is built around one whole book (the longer ones take two weeks), with a quiz, an essay and a study ritual with Claude. Tick every item as you finish it. The tower for each week fills with saffron as you tick required items, and flies a pennant when the week is complete."));
+  g.appendChild(el("h2",null,"The tags"));
+  var ul=el("ul");
+  [["Book / Article","Scholarship: monographs and journal articles."],["Primary source","Original text in translation. Anandamath is the only one verified."],["Audio / Video","Podcasts, lectures and films. Popular items are labelled."],["Task","Quiz, essay and study ritual. Ask Claude for each."],["Optional","Does not count toward finishing the week."]].forEach(function(x){var li=el("li");li.appendChild(el("b",null,x[0]+": "));li.appendChild(document.createTextNode(x[1]));ul.appendChild(li)});
+  g.appendChild(ul);
+  g.appendChild(el("h2",null,"Known gaps"));
+  g.appendChild(el("p",null,"These could not be verified from sources that were opened, so the course does not claim to cover them."));
+  var gl=el("ul");
+  ["Any primary source in translation (a bakhar, Peshwa-era record or Persian chronicle)","A verified book on Sambhaji, Rajaram or Tarabai (1680 to 1707)","A scholarly narrative of the Peshwas or of Panipat (see the week 15 stretch books)","Scholarly video: only popular and author-talk videos are listed, all optional","A MOOC on the Marathas"].forEach(function(t){gl.appendChild(el("li",null,t))});
+  g.appendChild(gl);
+  g.appendChild(el("h2",null,"Working with Claude"));
+  g.appendChild(el("p",null,"Ask for the week's quiz, the essay prompt (with two alternates), feedback on a pasted essay, or the study ritual. Say “progress” for a summary and “finish” for the final project and certificate."));
+}
+
+/* navigation */
+function setTab(t){
+  tab=t;
+  $("reader").hidden=t!=="course";$("lib").hidden=t!=="lib";$("guide").hidden=t!=="guide";
+  [["course","tab-course"],["lib","tab-lib"],["guide","tab-guide"]].forEach(function(p){$(p[1]).setAttribute("aria-selected",p[0]===t?"true":"false")});
+  try{history.replaceState(null,"",t==="course"?(cur?"#week-"+cur:"#"):t==="lib"?"#library":"#guide")}catch(e){}
+}
+function go(n,scroll){
+  cur=n;setTab("course");refresh(0);
+  if(scroll)$("reader").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+}
+function fromHash(){
+  var h=location.hash,m=/^#week-(\d+)$/.exec(h);
+  if(m){var n=+m[1];if(n>=1&&n<=16)cur=n;tab="course"}else if(h==="#library")tab="lib";else if(h==="#guide")tab="guide";
+}
+$("tab-course").addEventListener("click",function(){setTab("course")});
+$("tab-lib").addEventListener("click",function(){setTab("lib")});
+$("tab-guide").addEventListener("click",function(){setTab("guide")});
+var armT=null,rb=$("reset");
+function disarm(){clearTimeout(armT);rb.classList.remove("armed");rb.textContent="Reset all progress"}
+rb.addEventListener("click",function(){
+  if(!rb.classList.contains("armed")){rb.classList.add("armed");rb.textContent="Tap again to erase everything";armT=setTimeout(disarm,4000);return}
+  disarm();state=clean(null);persist();refresh(0);
+});
+
+/* saving: shared database when available, this browser otherwise */
+var dbDoc=null,writing=false,dirty=false,LS="maratha-history-tracker";
+function setStatus(t){$("save").textContent=t||""}
+function persist(){
+  try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}
+  if(!dbDoc)return;dirty=true;flush();
+}
+function flush(){
+  if(writing||!dirty)return;writing=true;dirty=false;setStatus("Saving");
+  dbDoc.set(JSON.parse(JSON.stringify(state))).then(function(){setStatus("Saved")},function(){setStatus("Could not save; progress is kept in this browser")}).then(function(){writing=false;if(dirty)flush()});
+}
+
+try{var raw=localStorage.getItem(LS);if(raw)state=clean(JSON.parse(raw))}catch(e){}
+buildMala();buildLib();buildGuide();fromHash();setTab(tab);refresh(0);
+window.addEventListener("hashchange",function(){fromHash();setTab(tab);refresh(0)});
+
+if(window.claude&&claude.use){
+  claude.use("db").then(function(db){
+    if(!db){setStatus("Saved in this browser only");return}
+    dbDoc=db.doc("tracker/state");
+    var first=true,timer=setTimeout(function(){setStatus("Can’t reach saved progress yet; showing this browser’s copy")},10000);
+    dbDoc.onSnapshot(function(s){
+      if(!s.metadata.fromCache)clearTimeout(timer);
+      if(writing||dirty)return;
+      if(s.exists){state=clean(s.data());setStatus("");refresh(0)}
+      else if(first&&Object.keys(state.checks).length){persist()}
+      first=false;
+    },function(){clearTimeout(timer);setStatus("Saved in this browser only")});
+  },function(){setStatus("Saved in this browser only")});
+}else{setStatus("Saved in this browser only")}
+})();
+</script>
+
+</body></html>

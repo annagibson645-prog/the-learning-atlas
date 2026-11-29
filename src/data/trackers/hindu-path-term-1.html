@@ -1,0 +1,269 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>Hindu Path, Term 1</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap">
+<style>
+/* Layout: a quiet one-line header with a thin progress line, then a single reading column. */
+:root{ --night:#1b0e14;--panel:#2d1921;--petal:#40252f;--line:#3a2029;--line-strong:#57343f;--text:#f1e6d8;--dim:#bfa9a4;--flame:#e6a53c;--warn:#efc48f;
+  --display:"Tiro Devanagari Sanskrit",Georgia,serif; --body:"Alegreya Sans","Gill Sans",Calibri,sans-serif;
+  color-scheme:dark }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--text);font:400 18px/1.5 var(--body);padding-block:0 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--flame);text-underline-offset:3px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--flame);outline-offset:2px;border-radius:3px}
+.wrap{max-width:1160px;margin-inline:auto}
+header.top{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between;padding-block:18px 12px}
+.brand{font:400 18px/1.3 var(--display)}
+nav.tabs{display:flex;gap:18px}
+nav.tabs button{background:none;border:0;padding:2px 0;cursor:pointer;color:var(--dim);font-size:16px}
+nav.tabs button[aria-current=page],nav.tabs button:hover{color:var(--text)}
+.bar{height:3px;background:var(--petal);border-radius:2px;overflow:hidden}
+.bar div{height:100%;width:0;background:var(--flame);transition:width .3s}
+.stats{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:16px;color:var(--dim);margin-top:28px}
+.stats b{font-weight:500;color:var(--text);font-variant-numeric:tabular-nums}
+.saved{margin-left:auto}
+.weekpick{appearance:none;-webkit-appearance:none;background:none;border:0;padding:0;color:var(--dim);font-size:16px;cursor:pointer;max-width:100%;min-width:0;flex:1 1 0;text-overflow:ellipsis}
+.weekpick{padding-right:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23999'/%3E%3C/svg%3E") right center/9px no-repeat}
+.weekpick:hover{color:var(--text)}
+.weekpick option{background:var(--panel);color:var(--text)}
+main{max-width:760px;margin-inline:auto;padding-top:36px}
+.weekhead{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.pager{display:flex;gap:14px;flex:none}
+.pager button{background:none;border:0;padding:0;cursor:pointer;color:var(--dim);font-size:16px}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager button:hover:not(:disabled){color:var(--text)}
+h1{font:400 clamp(30px,5vw,44px)/1.15 var(--display);margin:8px 0 10px;text-wrap:balance}
+h2{font:400 24px/1.25 var(--display);margin:0;text-wrap:balance}
+.focus{font-size:21px;line-height:1.4;max-width:62ch;margin:0 0 6px;color:var(--text)}
+.dates{color:var(--dim);font-size:16px;margin:0}
+section.sec{margin-top:28px}
+.sechead{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sechead span{color:var(--dim);font-size:15px;white-space:nowrap}
+ul.items{list-style:none;margin:0;padding:0}
+ul.items li{border-bottom:1px solid var(--line)}
+label.item{display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;padding:12px 0;cursor:pointer}
+label.item input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:2px 0 0;border-radius:4px;background:var(--petal);cursor:pointer}
+label.item input:checked{background:var(--flame) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M5 11.5l4 4 8-9' fill='none' stroke='%23151015' stroke-width='2.6'/%3E%3C/svg%3E") center/100% no-repeat}
+.ititle{max-width:66ch;display:block}
+.done .ititle{color:var(--dim)}
+.imeta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:15px;color:var(--dim);margin-top:2px;align-items:center}
+.inote{display:block;font-size:16px;color:var(--dim);max-width:66ch;margin-top:3px}
+.chip{background:var(--panel);color:var(--text);border-radius:4px;padding:0 8px;font-size:14px;line-height:1.6}
+.chip.warn{background:var(--warn);color:var(--night)}
+.chip.opt{background:var(--petal)}
+.log{margin-top:32px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px}
+.log label{display:block;font-size:15px;color:var(--dim);margin-bottom:4px}
+.log input,.log textarea,.startrow input{width:100%;background:var(--panel);border:0;border-radius:6px;padding:9px 11px}
+.log textarea{min-height:110px;resize:vertical;display:block}
+.page{max-width:820px;padding-top:28px;display:grid;gap:32px;margin-inline:auto}
+.page p,.page li{max-width:68ch}
+.page ol,.page ul{margin:10px 0 0;padding-left:22px;display:grid;gap:6px}
+.q{font:400 clamp(24px,3.6vw,32px)/1.3 var(--display);margin:0;text-wrap:balance}
+.tablebox{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px}
+th{font-weight:500;color:var(--dim);text-align:left;padding:6px 12px 6px 0;border-bottom:1px solid var(--line-strong)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.srclist{list-style:none;padding:0!important;gap:0!important}
+.srclist li{padding:9px 0;border-bottom:1px solid var(--line);max-width:none;display:flex;gap:16px;justify-content:space-between}
+.srclist span{color:var(--dim);font-size:15px;white-space:nowrap}
+.startrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:10px}.startrow input{width:auto}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+@media (max-width:860px){.log{grid-template-columns:minmax(0,1fr)}.saved{margin-left:0;width:100%}}
+@media (max-width:480px){.srclist li{flex-direction:column;gap:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Hindu Path, Term 1</div>
+    <nav class="tabs" aria-label="Sections">
+      <button id="t-week" data-v="week">Weeks</button><button id="t-library" data-v="library">Library</button><button id="t-about" data-v="about">Course</button>
+    </nav>
+  </header>
+  <div class="bar" role="progressbar" aria-label="Term progress" aria-valuemin="0" aria-valuemax="100" id="bar"><div id="barfill"></div></div>
+  <div id="root"></div>
+</div>
+<script>
+const COURSE = {
+  key: "term1",
+  title: "Hindu Path, Term 1",
+  subtitle: "History, the Gita, Vedanta, and Bhakti",
+  meta: "Beginner to advanced, devotional and historical. 10 hours a week for 12 weeks.",
+  question: "How do the Vedic and Upanishadic past, the Bhagavad Gita, the Vedanta schools, and the bhakti tradition fit together as paths to the same goal, and how do they differ?",
+  outcomes: [
+    "Place the Vedic, Upanishadic, epic, and bhakti periods on a timeline of early India.",
+    "Explain the Gita's three paths (action, knowledge, devotion) in your own words.",
+    "Describe the five Vedanta schools and where they disagree.",
+    "Read the Narada Bhakti Sutras with Paramahamsa Vishwananda's commentary and say what bhakti asks of a person.",
+    "Place Shivaji in the longer story of Hindu political and religious history."
+  ],
+  budget: [["Reading","about 4 to 6 hours"],["Two Lal lectures","about 1 hour 40 minutes"],["Another video","about 1 hour"],["Podcast (on the go)","about 1 hour"],["Writing","about 1 hour 30 minutes"]],
+  books: [
+    ["Audrey Truschke, <i>India: 5,000 Years of History on the Subcontinent</i> (Princeton University Press, 2025)","Weeks 1 to 4","Library or paid","About 712 pages"],
+    ["Dr. Bhaskar Bora, <i>The Complete Bhagavad Gita: Teachings for Today's Life</i> (Oct 2025)","Weeks 5 to 7","Kindle ($3.99) or Kindle Unlimited","18 chapters; page count not seen"],
+    ["Dr. Bhaskar Bora, <i>The Five Schools of Vedanta</i> (Feb 2026)","Weeks 8 and 9","Kindle or Kindle Unlimited","Page count not seen"],
+    ["Paramahamsa Vishwananda, <i>Nārada-bhakti-sūtra: Commentary on the Perfection of Devotion</i> (Bhakti Marga, 2023)","Weeks 10 and 11","Apple Books ($3.99) or paperback","428 pages; 84 sutras"],
+    ["Vaibhav Purandare, <i>Shivaji: India's Great Warrior King</i> (Juggernaut)","Week 12","Library or paid","About 250 pages plus notes"]
+  ],
+  notes: [
+    "Bora's books are recent self-published Kindle titles with very few ratings (the Gita shows 3.0 stars on 2 ratings), and no scholarly reviews were found. Treat them as modern devotional commentary and check them against the lectures and Truschke.",
+    "Vinay Lal's <i>History of Indian Civilization</i> (26 lectures of 41 to 52 minutes) is the backbone: two lectures a week. The captions of lectures 2, 3, 5 to 24, and 26 were read. Lectures 1, 4, and 25 have no captions, so they are described by number only.",
+    "Later terms from your database: The Complete Upanishads, the Yoga Sutras, the Shiva Purana, and Shakti and Tantra (all by Bora); Upinder Singh's <i>The Idea of Ancient India</i>; Hawley's <i>A Storm of Songs</i>; and Stewart Gordon's <i>The Marathas</i>."
+  ],
+  marks: {c:"Captions read", o:"Listing only", w:"Needs your check"},
+  units: [
+    {name:"Early India: the long background", weeks:[
+      {t:"Land, sources, and the Indus", q:"What counts as evidence for early India, and what do we know about the Indus world?", s:[
+        ["Reading","about 4 h",[{k:"read",t:"Audrey Truschke, <i>India: 5,000 Years of History on the Subcontinent</i>, <b>pages 1 to 178</b>",n:"Covers the Indus civilization to the present and gives voice to women, religious minorities, and lower classes, with primary-source excerpts in each chapter (per Princeton's description and a review). About 5 hours a week. Assign chapters from the Contents page.",m:"ow"}]],
+        ["Lectures","about 1 h 40 min",[{k:"lec",t:"Vinay Lal, Lecture 1",d:"46 min 37 s",l:1,n:"No captions.",m:"o"},{k:"lec",t:"Vinay Lal, Lecture 2",d:"50 min 15 s",l:1,n:"Spends much of its time on the Harappan (Indus) civilization.",m:"c"}]],
+        ["Another video","about 1 h",[{k:"vid",t:"Conversations with India's Ancient Past, Prof. Romila Thapar",d:"1 h 10 min",u:"https://www.youtube.com/watch?v=Wsu1Jc3y_sM",n:"Karwaan Heritage.",m:"o"}]],
+        ["Writing","about 1 h 30 min",[{k:"wri",t:"300 to 350 words: What kinds of evidence does Truschke use in her opening chapters, and how does Lal's Lecture 2 use the Indus evidence?"}]]]},
+      {t:"The Vedas", q:"What are the Vedas, who made them, and how do historians date them?", s:[
+        ["Reading","about 4 h",[{k:"read",t:"Truschke, <b>pages 179 to 356</b>",m:"w"}]],
+        ["Lectures","about 1 h 40 min",[{k:"lec",t:"Lal, Lecture 3",d:"41 min 8 s",l:1,n:"The Vedas, with notes on Shiva and temples.",m:"c"},{k:"lec",t:"Lal, Lecture 4",d:"47 min 45 s",l:1,n:"No captions.",m:"o"}]],
+        ["Another video","about 1 h",[{k:"vid",t:"Making of Cultures in Early India (with Romila Thapar)",d:"57 min",u:"https://www.youtube.com/watch?v=uzfiXRAelrM",n:"Bangalore International Centre.",m:"o"}]],
+        ["Writing","about 1 h 30 min",[{k:"wri",t:"350 words: Pick one Vedic idea Truschke discusses and say how Lal's Lecture 3 presents it."}]]]},
+      {t:"Upanishads, Buddhism, and the Mauryas", q:"How do the Upanishads change the Vedic picture, and what challenge do Buddhism and Jainism pose?", s:[
+        ["Reading","about 4 h",[{k:"read",t:"Truschke, <b>pages 357 to 534</b>",m:"w"}]],
+        ["Lectures","about 1 h 40 min",[{k:"lec",t:"Lal, Lecture 5",d:"48 min 37 s",l:1,n:"Mostly the Upanishads, with Buddhism and the Veda.",m:"c"},{k:"lec",t:"Lal, Lecture 6",d:"47 min 47 s",l:1,n:"Buddhism and Jainism.",m:"c"}]],
+        ["Another video","about 1 h",[{k:"vid",t:"Swami Sarvapriyananda, The Wisdom of the Upanishads I",d:"1 h 16 min",u:"https://www.youtube.com/watch?v=bzLHJXQMCGA",n:"Vedanta Society of Southern California. A monk of the Ramakrishna order teaching the tradition from within. Practitioner, free.",m:"o"}]],
+        ["Writing","about 1 h 30 min",[{k:"wri",t:"350 words: What does the Upanishadic teaching add to Vedic ritual, and how does Lal present Buddhism's response?"}]]]},
+      {t:"Empires, Puranas, and the epics", q:"How did Ashoka, the Guptas, and the Puranas shape what we now call Hinduism?", s:[
+        ["Reading","about 4 h",[{k:"read",t:"Truschke, <b>pages 535 to 712</b>, then the notes",n:"A podcast summary says the book reaches the Mughals and the Marathas, so Shivaji's period should fall in this stretch. His treatment was not confirmed.",m:"w"}]],
+        ["Lectures","about 1 h 40 min",[{k:"lec",t:"Lal, Lecture 7",d:"48 min 51 s",l:1,n:"Buddhism and Ashoka, with the Manu text and the Guptas.",m:"c"},{k:"lec",t:"Lal, Lecture 8",d:"51 min 8 s",l:1,n:"The Puranas, Vishnu and Shiva, and the Ramayana.",m:"c"}]],
+        ["Another video","about 1 h",[{k:"vid",o:1,t:"Tadatmananda (ArshaBodha), Truth is ONE. Why so much divisiveness? Advaita vs. Vishishta Advaita vs. Dvaita",d:"29 min",u:"https://www.youtube.com/watch?v=8-hwSgKNHD4",n:"A preview of Unit 3.",m:"o"}]],
+        ["Writing","about 1 h 30 min",[{k:"wri",t:"400 words: Summarize what Truschke and Lal each say about how Vishnu and Shiva worship emerged."}]]]}
+    ]},
+    {name:"The Bhagavad Gita", weeks:[
+      {t:"The Gita, chapters 1 to 6", q:"What problem does Arjuna have, and what does Krishna's first answer say about action?", s:[
+        ["Reading","about 4 h",[{k:"read",t:"Dr. Bhaskar Bora, <i>The Complete Bhagavad Gita: Teachings for Today's Life</i>, <b>chapters 1 to 6</b>",n:"Modern commentary. Kindle ($3.99) or Kindle Unlimited. Page count not seen.",m:"o"}]],
+        ["Lectures","about 1 h 40 min",[{k:"lec",t:"Lal, Lecture 9",d:"49 min 6 s",l:1,n:"The Mahabharata and Ramayana, with Krishna.",m:"c"},{k:"lec",t:"Lal, Lecture 10",d:"48 min 8 s",l:1,n:"The Gita, with the Mahabharata and the idea of bhakti.",m:"c"}]],
+        ["Another video","about 1 h",[{k:"vid",t:"Swami Sarvapriyananda, Bhagavad Gita, Chapter 1 Summary",d:"1 h 6 min",u:"https://www.youtube.com/watch?v=y9Kt7Db9MxA",n:"Vedanta Society of New York.",m:"o"}]],
+        ["Podcast","about 1 h",[{k:"pod",t:"Pragmatic Bhagavad Gita (krsnadaasa), an episode on Chapter 3",u:"https://pragmaticgita.com/how-to-control-desire/",n:"For example the lecture on controlling desire, 3.39 to 3.43, which the link writes up. Spotify or Apple Podcasts. Pick the episode.",m:"ow"}]],
+        ["Writing","about 1 h 30 min",[{k:"wri",t:"350 words: In Bora's treatment of Chapters 1 to 6, what is the dilemma at the start of the Gita, and what is Krishna's first teaching?"}]]]},
+      {t:"The Gita, chapters 7 to 12", q:"How does the Gita move from knowledge toward devotion?", s:[
+        ["Reading","about 4 h",[{k:"read",t:"Bora, <i>The Complete Bhagavad Gita</i>, <b>chapters 7 to 12</b>",n:"Chapter 12 is the devotion chapter.",m:"o"}]],
+        ["Lectures","about 1 h 40 min",[{k:"lec",t:"Lal, Lecture 11",d:"49 min 8 s",l:1,n:"Mostly the Mahabharata, with the Gita.",m:"c"},{k:"lec",t:"Lal, Lecture 12",d:"47 min 29 s",l:1,n:"Tantra, Arthashastra, and temples.",m:"c"}]],
+        ["Another video","about 1 h",[{k:"vid",t:"Swami Sarvapriyananda, The Heart of Bhagavad Gita",d:"1 h 51 min; watch the first hour",u:"https://www.youtube.com/watch?v=AwSb7mqx2I4",n:"VivekaVani.",m:"o"}]],
+        ["Podcast","about 1 h",[{k:"pod",t:"Pragmatic Bhagavad Gita: an episode on Chapter 12 (devotion)",m:"ow"}]],
+        ["Writing","about 1 h 30 min",[{k:"wri",t:"350 words: What does Bora say Krishna asks of the devotee in Chapter 12, and how does it differ from the path of knowledge in the chapters before it?"}]]]},
+      {t:"The Gita, chapters 13 to 18", q:"How does the Gita end, and what does surrender mean?", s:[
+        ["Reading","about 4 h",[{k:"read",t:"Bora, <i>The Complete Bhagavad Gita</i>, <b>chapters 13 to 18</b>",n:"Chapter 18 is the conclusion.",m:"o"}]],
+        ["Lectures","about 1 h 40 min",[{k:"lec",t:"Lal, Lecture 13",d:"43 min 48 s",l:1,n:"Buddhism and Tantra.",m:"c"},{k:"lec",t:"Lal, Lecture 14",d:"42 min 45 s",l:1,n:"The Gupta period and Sanskrit.",m:"c"}]],
+        ["Another video","about 1 h",[{k:"vid",t:"Swami Sarvapriyananda, Introduction to the Katha Upanishad",d:"1 h 19 min",u:"https://www.youtube.com/watch?v=T9LqW5m0K4U",n:"Vedanta Society of New York.",m:"o"}]],
+        ["Podcast","about 1 h",[{k:"pod",t:"Pragmatic Bhagavad Gita: an episode on Chapter 18 or the closing teaching",m:"ow"}]],
+        ["Writing","about 1 h 30 min",[{k:"wri",t:"400 words: Using Bora's account of Chapters 13 to 18, what are the three paths the Gita offers, and which does it end on?"}]]]}
+    ]},
+    {name:"Vedanta", weeks:[
+      {t:"The Vedanta schools, the first half", q:"What do the Vedanta schools disagree about?", s:[
+        ["Reading","about 5 h",[{k:"read",t:"Dr. Bhaskar Bora, <i>The Five Schools of Vedanta: A Philosophical Study of Brahman, Self, World, and Liberation</i>, the <b>first half</b>",n:"The introduction and the first schools, likely Advaita and Vishishtadvaita. Kindle or Kindle Unlimited. Check the chapter list in the Kindle preview.",m:"ow"}]],
+        ["Lectures","about 1 h 40 min",[{k:"lec",t:"Lal, Lecture 15",d:"48 min 6 s",l:1,n:"Buddhism, the Guptas, Sanskrit, and the Upanishads.",m:"c"},{k:"lec",t:"Lal, Lecture 16",d:"48 min 15 s",l:1,n:"The arrival of Islam, with Buddhism and Shankara.",m:"c"}]],
+        ["Another video","about 1 h",[{k:"vid",t:"Tadatmananda: Advaita vs. Vishishta Advaita vs. Dvaita",d:"29 min",u:"https://www.youtube.com/watch?v=8-hwSgKNHD4",m:"o"},{k:"vid",t:"Philosophy Zone: Schools of Vedanta philosophy",d:"11 min 32 s",u:"https://www.youtube.com/watch?v=g9hMphLqRqQ",n:"Popular.",m:"o"}]],
+        ["Writing","about 1 h 30 min",[{k:"wri",t:"350 words: Using the first half of Bora's book, state in your own words what Advaita and Vishishtadvaita each say about the self and Brahman."}]]]},
+      {t:"The Vedanta schools, the second half", q:"What do the devotional schools add?", s:[
+        ["Reading","about 5 h",[{k:"read",t:"Bora, <i>The Five Schools of Vedanta</i>, the <b>second half</b>",n:"The remaining schools and the conclusion.",m:"ow"}]],
+        ["Lectures","about 1 h 40 min",[{k:"lec",t:"Lal, Lecture 17",d:"44 min 16 s",l:1,n:"Temples and sultans.",m:"c"},{k:"lec",t:"Lal, Lecture 18",d:"49 min 28 s",l:1,n:"The sultanate, with bhakti.",m:"c"}]],
+        ["Another video","about 1 h",[{k:"vid",o:1,t:"Re-watch the Tadatmananda talk with Bora's chapters open",u:"https://www.youtube.com/watch?v=8-hwSgKNHD4",m:"o"}]],
+        ["Writing","about 1 h 30 min",[{k:"wri",t:"400 words: Make a table of the five schools (one line each on Brahman, the self, the world, and liberation) from Bora's book."}]]]}
+    ]},
+    {name:"Bhakti", weeks:[
+      {t:"The Narada Bhakti Sutras, first half", q:"What is bhakti, according to Narada and to Paramahamsa Vishwananda?", s:[
+        ["Reading","about 6 h",[{k:"read",t:"Paramahamsa Vishwananda, <i>Nārada-bhakti-sūtra: Commentary on the Perfection of Devotion</i>, <b>the first half (about pages 1 to 214, roughly sutras 1 to 40)</b>",n:"Practitioner commentary. Apple Books ($3.99) or paperback (about €24). Check the sutra split in the book.",m:"ow"}]],
+        ["Lectures","about 1 h 40 min",[{k:"lec",t:"Lal, Lecture 19",d:"48 min 22 s",l:1,n:"Bhakti and Kabir, with Islam.",m:"c"},{k:"lec",t:"Lal, Lecture 20",d:"50 min 42 s",l:1,n:"Akbar and Islam, with some mention of the Gita.",m:"c"}]],
+        ["Another video","about 1 h",[{k:"vid",t:"DharmaNation, Narada Bhakti Sutras: Session One",d:"57 min",u:"https://www.youtube.com/watch?v=u971No7_224",n:"Another teacher's commentary, to compare with Vishwananda's.",m:"o"}]],
+        ["Podcast","about 1 h",[{k:"pod",t:"Pragmatic Bhakti Sutras (krsnadaasa), the first episodes, or the written series Divine Love: Narada Bhakti Sutra",u:"https://pragmaticgita.com/divine-love-narada-bhakti-sutra-introduction/",n:"Podcast episode list not confirmed.",m:"ow"}]],
+        ["Writing","about 1 h 30 min",[{k:"wri",t:"350 words: In the first sutras and Vishwananda's commentary, how is bhakti defined, and how is it different from ritual or knowledge?"}]]]},
+      {t:"The Narada Bhakti Sutras, second half", q:"What does the path of devotion require of a person?", s:[
+        ["Reading","about 6 h",[{k:"read",t:"Vishwananda, <i>Nārada-bhakti-sūtra</i>, <b>the second half (about pages 215 to 428, sutras 41 to 84)</b>",m:"ow"}]],
+        ["Lectures","about 1 h 40 min",[{k:"lec",t:"Lal, Lecture 21",d:"41 min 48 s",l:1,n:"Nanak and Sikhism, with Akbar.",m:"c"},{k:"lec",t:"Lal, Lecture 22",d:"51 min 10 s",l:1,n:"Temples and Akbar, with the British period and brief mentions of Shivaji.",m:"c"}]],
+        ["Another video","about 1 h",[{k:"vid",t:"DharmaNation, The Epistemology of Bhakti, Narada Bhakti Sutras, Session Fifteen",d:"1 h 21 min",u:"https://www.youtube.com/watch?v=RxZv9Z5Abqg",m:"o"}]],
+        ["Podcast","about 1 h",[{k:"pod",t:"Pragmatic Bhakti Sutras: later episodes, or the rest of the written series",u:"https://pragmaticgita.com/divine-love-narada-bhakti-sutra-introduction/",m:"ow"}]],
+        ["Writing","about 1 h 30 min",[{k:"wri",t:"400 words: What does Vishwananda say a devotee should do and avoid in the second half, and which sutra do you find hardest?"}]]]}
+    ]},
+    {name:"Shivaji and synthesis", weeks:[
+      {t:"Shivaji and the long view", q:"Where does Shivaji fit in the story of Hindu political and religious history?", s:[
+        ["Reading","about 5 h",[{k:"read",t:"Vaibhav Purandare, <i>Shivaji: India's Great Warrior King</i>",n:"Modern biography, about 250 pages plus notes. Library or paid. Not opened; contents unknown. A free older option: Jadunath Sarkar, <i>Shivaji and His Times</i>, on the Internet Archive.",m:"ow"}]],
+        ["Lectures","about 1 h 40 min",[{k:"lec",t:"Lal, Lecture 23",d:"52 min 17 s",l:1,n:"The British and colonial period, with a good deal on Shivaji.",m:"c"},{k:"lec",t:"Lal, Lecture 24",d:"49 min 28 s",l:1,n:"Mostly the British and colonial period.",m:"c"},{k:"lec",o:1,t:"Lal, Lecture 25",l:1,n:"No captions.",m:"o"},{k:"lec",o:1,t:"Lal, Lecture 26",l:1,n:"Gandhi, colonialism, and Islam.",m:"c"}]],
+        ["Another video","about 1 h",[{k:"vid",t:"StudyIQ IAS, Maratha Empire History Full Timeline: Shivaji vs. Aurangzeb",d:"19 min",u:"https://www.youtube.com/watch?v=mDAvWi0_wr8",n:"Popular.",m:"o"},{k:"vid",t:"Mighty Monk, The Rise of Chhatrapati Shivaji Maharaj",d:"28 min",u:"https://www.youtube.com/watch?v=fQgiwQhG-Sg",n:"Popular.",m:"o"}]],
+        ["Writing","about 3 h",[{k:"wri",t:"600 to 700 words: The Gita, the Vedanta schools, and the Narada Bhakti Sutras each offer a path. Which fits Shivaji's world, and which fits yours?",n:"Tag claims on the record, mixed, or unverified."}]],
+        ["Finish","",[{k:"cls",t:"Synthesis saved"},{k:"cls",t:"One question for Term 2"}]]]}
+    ]}
+  ],
+  lalUrl: "https://www.youtube.com/playlist?list=PLy3KRgc0HE8B4neta_B8LPM0G9UWy-Cqe"
+};
+
+</script>
+<script>
+const WEEKS=[]; COURSE.units.forEach((u,ui)=>u.weeks.forEach(w=>{w.unit=ui;w.n=WEEKS.length+1;WEEKS.push(w)}));
+WEEKS.forEach(w=>{let i=0;w.items=[];w.s.forEach(sec=>sec[2].forEach(it=>{it.id="w"+w.n+"-"+(i++);if(it.l&&COURSE.lalUrl)it.u=COURSE.lalUrl;w.items.push(it)}));
+  const c={k:"cls",t:"Minutes logged",id:"w"+w.n+"-log"};w.s.push(["Close the week","",[c]]);w.items.push(c)});
+const KIND={read:"Reading",lec:"Lecture",vid:"Video",pod:"Podcast",wri:"Writing",cls:""};
+const LS="hindu-path-"+COURSE.key;
+let S={checked:{},minutes:{},notes:{},start:""}, view="week", sel=null, DB=null, saving=false, pending=false, status="Saved in this browser";
+try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const $=id=>document.getElementById(id);
+const req=w=>w.items.filter(i=>!i.o), doneIn=w=>req(w).filter(i=>S.checked[i.id]).length;
+const curWeek=()=>(WEEKS.find(w=>doneIn(w)<req(w).length)||WEEKS[WEEKS.length-1]).n;
+const pct=()=>{const a=WEEKS.flatMap(req);return a.length?a.filter(i=>S.checked[i.id]).length/a.length:0};
+const totalMin=()=>Object.values(S.minutes).reduce((a,b)=>a+(+b||0),0);
+function persist(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  if(!DB){setStatus("Saved in this browser only");return}
+  if(saving){pending=true;return} saving=true;setStatus("Saving");
+  DB.set(JSON.parse(JSON.stringify(S))).then(()=>setStatus("Saved")).catch(()=>setStatus("Saved in this browser only. Your account did not accept the change.")).finally(()=>{saving=false;if(pending){pending=false;persist()}})}
+function setStatus(t){status=t;const e=$("saved");if(e)e.textContent=t}
+function picker(){return `<select class="weekpick" id="weekpick" aria-label="Choose a week">${WEEKS.map(w=>`<option value="${w.n}" ${w.n===sel?"selected":""}>Week ${w.n} of ${WEEKS.length}${doneIn(w)===req(w).length?" (done)":""}: ${w.t}</option>`).join("")}</select>`}
+function stats(){return `<div class="stats"><span><b>${Math.round(pct()*100)}%</b> of required items</span><span>Next open week: <b>${curWeek()}</b></span><span><b>${(totalMin()/60).toFixed(1)}</b> hours logged</span><span class="saved" id="saved" role="status">${status}</span></div>`}
+function weekDates(n){if(!S.start)return "";const d=new Date(S.start+"T12:00:00");if(isNaN(d))return "";d.setDate(d.getDate()+(n-1)*7);const e=new Date(d);e.setDate(e.getDate()+6);const f=x=>x.toLocaleDateString(undefined,{month:"short",day:"numeric"});return f(d)+" to "+f(e)}
+function itemHTML(it){const on=!!S.checked[it.id],ms=(it.m||"");
+  const title=it.u?`<a href="${it.u}" target="_blank" rel="noopener">${it.t}</a>`:it.t;
+  const chips=[];if(KIND[it.k])chips.push(`<span>${KIND[it.k]}</span>`);if(it.d)chips.push(`<span>${it.d}</span>`);if(it.o)chips.push('<span class="chip opt">Optional</span>');
+  if(ms.includes("c"))chips.push(`<span class="chip">${COURSE.marks.c}</span>`);if(ms.includes("w"))chips.push(`<span class="chip warn">${COURSE.marks.w}</span>`);
+  return `<li class="${on?"done":""}"><label class="item" for="${it.id}"><input type="checkbox" id="${it.id}" ${on?"checked":""}><span><span class="ititle">${title}</span>${it.n?`<span class="inote">${it.n}</span>`:""}<span class="imeta">${chips.join("")}</span></span></label></li>`}
+function weekHTML(){const w=WEEKS[sel-1],dd=weekDates(w.n);
+  return `<div class="weekhead">${picker()}<span class="pager"><button id="prev" ${w.n===1?"disabled":""} aria-label="Previous week">Previous</button><button id="next" ${w.n===WEEKS.length?"disabled":""} aria-label="Next week">Next</button></span></div>
+  <h1>${w.t}</h1><p class="focus">${w.q}</p>${dd?`<p class="dates">${dd}</p>`:""}
+  ${w.s.map(s=>`<section class="sec"><div class="sechead"><h2>${s[0]}</h2><span>${s[1]}</span></div><ul class="items">${s[2].map(itemHTML).join("")}</ul></section>`).join("")}
+  <div class="log"><div><label for="min-${w.n}">Minutes this week</label><input id="min-${w.n}" type="number" min="0" step="5" inputmode="numeric" value="${S.minutes[w.n]||""}"></div>
+  <div><label for="note-${w.n}">Notes and one question to carry forward</label><textarea id="note-${w.n}"></textarea></div></div><div id="statbox"></div>`}
+function esc(s){const d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function libraryHTML(){const seen=new Map();WEEKS.forEach(w=>w.items.forEach(i=>{if(!i.u)return;if(!seen.has(i.u))seen.set(i.u,{t:i.t,wk:[],k:i.k,l:i.l});const e=seen.get(i.u);if(!e.wk.includes(w.n))e.wk.push(w.n)}));
+  const rows=[...seen.entries()].map(([u,e])=>`<li><a href="${u}" target="_blank" rel="noopener">${e.l?"Vinay Lal, <i>History of Indian Civilization</i> (playlist of 26 lectures)":e.t}</a><span>${e.wk.length>1?"Weeks "+e.wk[0]+" to "+e.wk[e.wk.length-1]:"Week "+e.wk[0]}</span></li>`).join("");
+  return `<div class="page"><section><h1>Library</h1><div class="tablebox"><table><thead><tr><th>Book</th><th>When</th><th>Access</th><th>Size</th></tr></thead><tbody>${COURSE.books.map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td><td>${b[2]}</td><td>${b[3]}</td></tr>`).join("")}</tbody></table></div></section>
+  <section><h2>Linked talks, lectures, and pages</h2><ul class="srclist">${rows}</ul></section></div>`}
+function aboutHTML(){const startId="start-date";return `<div class="page"><section><h1>${COURSE.subtitle}</h1></section><section><h2>Course question</h2><p class="q" style="margin-top:10px">${COURSE.question}</p><p class="dates" style="margin-top:12px">${COURSE.meta}</p></section>
+  <section><h2>Start date</h2><div class="startrow"><label for="${startId}">Monday you begin</label><input id="${startId}" type="date" value="${S.start||""}"></div></section>
+  <section><h2>What you will be able to do</h2><ol>${COURSE.outcomes.map(o=>`<li>${o}</li>`).join("")}</ol></section>
+  <section><h2>Your ten hours a week</h2><div class="tablebox"><table style="min-width:0"><tbody>${COURSE.budget.map(b=>`<tr><td>${b[0]}</td><td>${b[1]}</td></tr>`).join("")}</tbody></table></div></section>
+  <section><h2>How far each source was checked</h2><div class="legend"><span class="chip">${COURSE.marks.c}</span><span class="chip warn">${COURSE.marks.w}</span></div><p>Items with no check label were confirmed from a listing only.</p><ul>${COURSE.notes.map(n=>`<li>${n}</li>`).join("")}</ul></section></div>`}
+function refreshSide(){const p=Math.round(pct()*100);$("barfill").style.width=p+"%";$("bar").setAttribute("aria-valuenow",p);const e=$("statbox");if(e)e.innerHTML=stats()}
+function render(keep){document.querySelectorAll("nav.tabs button").forEach(b=>{if(b.dataset.v===view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+  const r=$("root");
+  if(view==="week"){r.innerHTML=`<main id="m">${weekHTML()}</main>`;
+    refreshSide();setStatus(status);const n=$("note-"+sel);if(n)n.value=S.notes[sel]||""}
+  else{r.innerHTML=view==="library"?libraryHTML():aboutHTML();refreshSide()}
+  if(!keep)window.scrollTo(0,0)}
+function go(v,w){view=v;if(w)sel=w;const h=v==="week"?"week-"+sel:v;try{if(location.hash!=="#"+h)location.hash=h}catch(e){}render()}
+function route(){const h=(location.hash||"").slice(1),m=h.match(/^week-(\d+)$/);if(m&&WEEKS[+m[1]-1]){view="week";sel=+m[1]}else if(h==="library"||h==="about"){view=h;sel=sel||curWeek()}else{view="about";sel=sel||curWeek()}render()}
+document.addEventListener("click",e=>{const t=e.target;
+  const tb=t.closest&&t.closest("nav.tabs button");if(tb)return go(tb.dataset.v);
+    if(t.id==="prev")return go("week",sel-1);if(t.id==="next")return go("week",sel+1)});
+document.addEventListener("change",e=>{const t=e.target;
+  if(t.id==="weekpick")return go("week",+t.value);
+  if(t.type==="checkbox"){if(t.checked)S.checked[t.id]=true;else delete S.checked[t.id];t.closest("li").classList.toggle("done",t.checked);refreshSide();persist()}
+  else if(t.id==="start-date"){S.start=t.value;persist()}
+  else if(t.id&&t.id.startsWith("min-")){S.minutes[t.id.slice(4)]=Math.max(0,+t.value||0);refreshSide();persist()}
+  else if(t.id&&t.id.startsWith("note-")){S.notes[t.id.slice(5)]=t.value;persist()}});
+window.addEventListener("hashchange",route);
+route();
+if(window.claude&&claude.use){claude.use("db").then(async db=>{if(!db){setStatus("Saved in this browser only");return}
+  const doc=db.doc("progress/mine");DB=doc;
+  try{const snap=await doc.get();const v=snap&&(typeof snap.data==="function"?snap.data():snap);
+    if(v&&v.checked){S=Object.assign({checked:{},minutes:{},notes:{},start:""},v);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(document.activeElement.tagName!=="TEXTAREA"){if(!location.hash)sel=curWeek();render(true)}setStatus("Saved")}
+    else if(Object.keys(S.checked).length||S.start)persist();else setStatus("Saved");
+  }catch(e){setStatus("Saved in this browser only")}}).catch(()=>setStatus("Saved in this browser only"))}
+else setStatus("Saved in this browser only");
+</script>
+
+</body></html>

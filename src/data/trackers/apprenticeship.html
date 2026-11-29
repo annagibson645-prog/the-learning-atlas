@@ -1,0 +1,417 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Apprenticeship</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Design plan.
+   Concept: a set of engineering drawings. The page is blueprint paper: deep cobalt with a faint drafting grid, white linework,
+   yellow annotation, cyan for secondary lines. One committed look, no light theme.
+   Type: Barlow Condensed, the lettering of technical drawings, for titles; IBM Plex Sans for reading; IBM Plex Mono for numbers
+   and the title block.
+   Layout: a title sheet with a drawing of a chisel and mallet that is inked in as you progress (dashed construction lines at
+   the start, solid linework and hatching at the end), a drawing index of twelve sheets grouped by stage, and each sheet opens
+   in place as a bill of materials (books, videos and articles are the parts), general notes, a fabrication note and an
+   inspection record. */
+:root {
+  --bg: #0C2F7D;
+  --bg2: #082055;
+  --grid: rgba(130, 175, 255, .15);
+  --grid2: rgba(130, 175, 255, .07);
+  --line: #EAF3FF;
+  --muted: #A5C0F2;
+  --rule: rgba(190, 215, 255, .35);
+  --yellow: #FFD84A;
+  --cyan: #7FD3FF;
+  --on-yellow: #0A2257;
+  --panel: rgba(255, 255, 255, .055);
+  --head: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+    linear-gradient(var(--grid2) 1px, transparent 1px), linear-gradient(90deg, var(--grid2) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  color: var(--line); font-family: var(--sans); font-size: 17.5px; line-height: 1.6;
+  padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px));
+  padding-block: 0 96px;
+}
+.wrap { max-width: 1120px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--head); font-weight: 600; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--yellow); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--yellow); color: var(--on-yellow); }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+/* Title sheet */
+.sheet0 { margin-top: clamp(18px, 4vw, 44px); border: 2px solid var(--line); background: rgba(8, 32, 85, .55); position: relative; }
+.sheet0::before { content: ""; position: absolute; inset: 7px; border: 1px solid var(--rule); pointer-events: none; }
+.s0grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 0; }
+.s0left { padding: clamp(22px, 4vw, 44px); border-right: 1px solid var(--rule); display: flex; flex-direction: column; }
+.s0left h1 { font-size: clamp(40px, 6.6vw, 84px); line-height: .92; font-weight: 700; letter-spacing: -0.005em; text-transform: none; }
+.s0left .q { font-size: 18.5px; line-height: 1.5; color: var(--muted); max-width: 36ch; margin-top: 22px; }
+.s0left .facts { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-top: auto; padding-top: 24px; }
+.s0right { padding: clamp(14px, 3vw, 30px); display: flex; flex-direction: column; justify-content: center; }
+.s0right svg { width: 100%; height: auto; display: block; }
+.ghost { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 5 5; opacity: .55; }
+.ink { fill: none; stroke: var(--line); stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+.cl { fill: none; stroke: var(--cyan); stroke-width: 1.2; stroke-dasharray: 18 5 3 5; opacity: .8; }
+.dim { fill: none; stroke: var(--yellow); stroke-width: 1.4; }
+.dimt { fill: var(--yellow); font-family: var(--mono); font-size: 14px; text-anchor: middle; }
+.hatch { stroke: var(--cyan); stroke-width: 1.2; opacity: .9; }
+.titleblock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--line); font-family: var(--mono); }
+.tb { padding: 10px 14px 12px; border-right: 1px solid var(--rule); border-top: 1px solid var(--rule); }
+.tb:nth-child(4n) { border-right: 0; }
+.tb:nth-child(-n+4) { border-top: 0; }
+.tb small { display: block; font-size: 11.5px; color: var(--muted); }
+.tb b { font-family: var(--head); font-weight: 600; font-size: 24px; line-height: 1.15; letter-spacing: .01em; display: block; font-variant-numeric: tabular-nums; }
+.savenote { font-family: var(--mono); font-size: 13px; color: var(--yellow); margin-top: 10px; }
+
+/* Drawing index */
+.index-h { margin: 44px 0 6px; display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.index-h h2 { font-size: clamp(30px, 4.4vw, 46px); font-weight: 700; }
+.index-h p { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+.stage-row { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 0 12px; padding: 26px 0 8px; border-bottom: 2px solid var(--line); align-items: end; }
+.stage-row b { font-family: var(--mono); font-weight: 500; font-size: 13px; color: var(--yellow); padding-bottom: 6px; }
+.stage-row h3 { font-size: 30px; font-weight: 700; line-height: 1; }
+.stage-row span { display: block; font-size: 15px; color: var(--muted); margin-top: 4px; }
+.sh { border-bottom: 1px solid var(--rule); }
+.sh-head { width: 100%; display: grid; grid-template-columns: 74px minmax(0, 1fr) 150px 32px; gap: 0 12px; align-items: center; text-align: left; background: none; border: 0; padding: 14px 0; cursor: pointer; }
+.sh-head:hover { background: var(--panel); }
+.sh .no { font-family: var(--mono); font-size: 15px; color: var(--muted); }
+.sh.done .no { color: var(--yellow); }
+.sh .tt { font-family: var(--head); font-weight: 600; font-size: 26px; line-height: 1.1; }
+.sh .tt small { display: block; font-family: var(--sans); font-weight: 400; font-size: 15px; color: var(--muted); line-height: 1.4; margin-top: 3px; }
+.sh .stat { font-family: var(--mono); font-size: 12.5px; color: var(--muted); text-align: right; }
+.sh.done .stat { color: var(--yellow); }
+.track { display: block; height: 8px; margin-top: 6px; background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 10px); border-bottom: 1px solid var(--rule); position: relative; }
+.track i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--yellow); width: 0; transition: width .3s ease; }
+.pm { width: 12px; height: 12px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .18s ease; justify-self: end; margin-top: -4px; }
+.sh-head[aria-expanded="true"] .pm { transform: rotate(-135deg); margin-top: 4px; }
+
+/* An opened sheet */
+.sheet { margin: 6px 0 26px 86px; border: 2px solid var(--line); background: rgba(8, 32, 85, .62); position: relative; }
+.sheet::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--rule); pointer-events: none; }
+.sheet-in { padding: clamp(18px, 3.2vw, 34px); position: relative; }
+.sheet h2 { font-size: clamp(34px, 5vw, 54px); font-weight: 700; line-height: 1; }
+.sheet .focus { font-size: 18.5px; line-height: 1.5; color: var(--muted); max-width: 52ch; margin-top: 12px; }
+.sec { margin-top: 28px; }
+.sec h3 { font-size: 22px; font-weight: 700; padding-bottom: 6px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+.sec h3 em { font-family: var(--mono); font-style: normal; font-weight: 400; font-size: 12.5px; color: var(--muted); align-self: end; }
+.bom-head, .part { display: grid; grid-template-columns: 30px 38px minmax(0, 1fr) 84px; gap: 0 12px; align-items: start; }
+.bom-head { font-family: var(--mono); font-size: 11.5px; color: var(--muted); padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.part { padding: 14px 0; border-bottom: 1px solid var(--rule); cursor: pointer; }
+.part .n { font-family: var(--mono); font-size: 13.5px; color: var(--muted); padding-top: 3px; }
+.part .t { display: block; font-size: 17px; line-height: 1.4; font-weight: 600; }
+.part .m { display: block; font-size: 14px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+.part .nn { display: block; font-size: 15px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+.part .tm { font-family: var(--mono); font-size: 13px; color: var(--cyan); text-align: right; padding-top: 3px; }
+.part input:checked ~ .desc .t { opacity: .55; }
+.boxwrap { position: relative; width: 22px; height: 22px; margin-top: 2px; }
+.part input { position: absolute; inset: 0; opacity: 0; width: 22px; height: 22px; margin: 0; cursor: pointer; }
+.part .check { display: block; width: 22px; height: 22px; border: 2px solid var(--line); position: relative; }
+.part input:checked + .check { background: var(--yellow); border-color: var(--yellow); }
+.part input:checked + .check::after { content: ""; position: absolute; left: 5px; top: 0; width: 6px; height: 12px; border: solid var(--on-yellow); border-width: 0 2.5px 2.5px 0; transform: rotate(40deg); }
+.part input:focus-visible + .check { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.opt { font-family: var(--mono); font-size: 11.5px; border: 1px solid var(--muted); padding: 0 6px; margin-left: 8px; color: var(--muted); white-space: nowrap; font-weight: 400; }
+.note { margin-top: 12px; }
+.note ol { padding-left: 1.5em; margin: 8px 0 0; }
+.note li { margin-bottom: 8px; }
+.note .sub2 { font-size: 14.5px; color: var(--muted); }
+.tag { display: inline-block; font-family: var(--mono); font-size: 12px; background: var(--yellow); color: var(--on-yellow); padding: 1px 8px; margin-right: 8px; }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 12px; }
+.fields label { display: grid; gap: 5px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.fields .wide { grid-column: 1 / -1; }
+.fields input, .fields select, .fields textarea { font: inherit; font-family: var(--sans); font-size: 16.5px; background: var(--bg2); color: var(--line); border: 1px solid var(--rule); border-radius: 0; padding: 9px 11px; width: 100%; }
+.fields textarea { min-height: 120px; resize: vertical; }
+.fields input:focus, .fields select:focus, .fields textarea:focus { border-color: var(--yellow); outline: none; }
+.sbar { height: 8px; margin-top: 18px; max-width: 420px; background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 10px); border-bottom: 1px solid var(--rule); position: relative; }
+.sbar i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--yellow); width: 0; transition: width .25s ease; }
+.slabel { font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 8px; }
+
+.more { margin-top: 56px; }
+details.fold { border-top: 1px solid var(--rule); padding: 16px 0 8px; }
+details.fold summary { cursor: pointer; font-family: var(--head); font-weight: 600; font-size: 26px; padding-bottom: 8px; }
+details.fold > :not(summary) { max-width: 68ch; color: var(--muted); }
+details.fold ul { padding-left: 1.2em; margin: 6px 0 12px; }
+details.fold li { margin-bottom: 8px; }
+
+@media (prefers-reduced-motion: reduce) { .track i, .sbar i, .pm { transition: none; } }
+@media (max-width: 900px) {
+  .s0grid { grid-template-columns: minmax(0, 1fr); }
+  .s0left { border-right: 0; border-bottom: 1px solid var(--rule); }
+  .titleblock { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tb:nth-child(4n) { border-right: 1px solid var(--rule); } .tb:nth-child(2n) { border-right: 0; }
+  .tb:nth-child(-n+4) { border-top: 1px solid var(--rule); } .tb:nth-child(-n+2) { border-top: 0; }
+  .sheet { margin-left: 0; }
+}
+@media (max-width: 640px) {
+  body { font-size: 17px; }
+  .stage-row { grid-template-columns: 1fr; }
+  .sh-head { grid-template-columns: 44px minmax(0, 1fr) 28px; gap: 0 10px; }
+  .sh-head .stat { display: none; }
+  .sh .tt { font-size: 23px; }
+  .bom-head { display: none; }
+  .part { grid-template-columns: 30px minmax(0, 1fr); }
+  .part .n { display: none; }
+  .part .tm { grid-column: 2; text-align: left; padding-top: 4px; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<main class="wrap">
+  <section class="sheet0" aria-label="Title sheet">
+    <div class="s0grid">
+      <div class="s0left">
+        <h1>Apprenticeship</h1>
+        <p class="q" id="question"></p>
+        <p class="facts" id="facts"></p>
+      </div>
+      <div class="s0right">
+        <svg id="draw" viewBox="0 0 760 380" role="img" aria-label="A technical drawing of a chisel and a mallet, inked in as you progress"></svg>
+      </div>
+    </div>
+    <div class="titleblock" id="tb"></div>
+  </section>
+  <p class="savenote" id="savenote" hidden></p>
+
+  <div class="index-h"><h2>Drawing index</h2><p>Open a sheet to see its bill of materials.</p></div>
+  <section id="weeks" aria-label="The twelve sheets"></section>
+  <div class="more" id="more"></div>
+</main>
+
+<script id="data" type="application/json">{"title": "Apprenticeship", "question": "How have masters taught skill, from scribal schools and cathedral lodges to the modern workshop, and what does it take to learn a craft and master it?", "outcomes": ["Trace how skill was taught from Mesopotamian scribal schools and Renaissance workshops through cathedral lodges and guilds to American craft and the modern trades.", "Explain what guilds and workshops gave an apprentice, what they cost, and how historians now judge them.", "Describe what research and craft writers say about how skill is learned: tacit knowledge, deliberate practice, apprenticeship phases, and the case for range.", "Compare apprenticeship across cultures (Japan, India, Germany, the Islamic world, Nigeria) with examples of masters actually teaching.", "Design and describe your own apprenticeship in a craft: what you would learn, from whom, and how you would know you had mastered it."], "respect": "", "units": [{"id": 1, "name": "Apprentice", "blurb": "The history of the trade: workshops, cathedral lodges, guilds and the craftsman."}, {"id": 2, "name": "Journeyman", "blurb": "The craft today: the intelligence of work, learning a trade, manual skill and mastery."}, {"id": 3, "name": "Master", "blurb": "Mastery: deep practice, expertise, learning how to learn, and the case for range."}], "weeks": [{"n": 1, "unit": 1, "short": "The workshop manual", "title": "The Renaissance workshop manual", "focus": "How was a painter trained around 1400, and what did a master tell an apprentice to do first?", "practice": "Copy one drawing or line of handwriting slowly for 20 minutes, the way Cennini tells a beginner to, and note what your hand learned.", "items": [{"id": "w1-b", "kind": "book", "title": "The Craftsman's Handbook (Il Libro dell'Arte)", "by": "Cennino Cennini, translated by Daniel V. Thompson Jr.", "meta": "Dover Publications, 1954 (written about 1400), about 142 pp", "url": "https://openlibrary.org/search?q=The+Craftsman%27s+Handbook+Cennini", "hrs": 4.0, "note": "A primary text: a working painter's manual for apprentices, still readable and often funny. Confirmed via Open Library. The link is Open Library's search page."}, {"id": "w1-v1", "kind": "video", "title": "The Life of Verrocchio: Leonardo da Vinci's Mentor", "by": "National Gallery of Art", "meta": "19:08", "url": "https://www.youtube.com/watch?v=py3QdKJjQ_E", "hrs": 0.32, "note": "A 2019 documentary on Verrocchio's workshop and his training of artists. Your list gave 17 or 30 minutes; the video is 19:08.", "optional": false}, {"id": "w1-v2", "kind": "video", "title": "How Renaissance Artists Were Trained", "by": "Art Uncovered", "meta": "5:36", "url": "https://www.youtube.com/watch?v=xTDVz4y6f5Q", "hrs": 0.1, "note": "A short explainer (2023). A popular channel.", "optional": false}, {"id": "w1-q", "kind": "quiz", "title": "Quiz for week 1", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 1' to Claude. Record your score in the Your record box."}, {"id": "w1-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Cennini tell a beginner to do before he touches a panel, and why?", "What does a workshop manual leave out that an apprentice learns by watching?", "How does Verrocchio's studio fit or break the picture in the handbook?"], "essay": {"words": 800, "main": "Argue what Cennini's handbook shows about how a Renaissance master trained an apprentice.", "alt": ["Craft: write a five-line manual for a skill of your own in Cennini's plain voice.", "Personal myth: what did you copy as a beginner before you were allowed to make something yourself?"]}, "hrs": 6.2}, {"n": 2, "unit": 1, "short": "The lodges", "title": "Cathedral builders and the guilds", "focus": "How did medieval masons, carpenters and guild apprentices learn their trades, and what held the system together?", "practice": "Look at one old building or object near you and write down what trades must have worked on it and how they probably learned.", "items": [{"id": "w2-b", "kind": "book", "title": "The Cathedral Builders", "by": "Jean Gimpel", "meta": "Harper and Row, 1961 (first published in French), about 163 pp", "url": "https://openlibrary.org/search?q=The+Cathedral+Builders+Gimpel", "hrs": 5.0, "note": "A short, lively history of the men who built the cathedrals, their lodges and their training. Confirmed via Open Library."}, {"id": "w2-v1", "kind": "video", "title": "What Life Was Like As a Medieval Guild Apprentice", "by": "Worse Back Then", "meta": "16:00", "url": "https://www.youtube.com/watch?v=qbJ9uei7hAU", "hrs": 0.27, "note": "A popular history channel (2026). Check its claims against Gimpel and the articles.", "optional": false}, {"id": "w2-v2", "kind": "video", "title": "Apprenticeship in Early Modern London: City Apprentices in the 16th and 17th Centuries, Dr Patrick Wallis", "by": "Gresham College", "meta": "1:02:06", "url": "https://www.youtube.com/watch?v=K8amCFGJe6w", "hrs": 1.05, "note": "A public lecture (2012) on apprentice movement, contracts and London's training system. The most academic video here; watch it for the stories of individual apprentices.", "optional": false}, {"id": "w2-a1", "kind": "article", "title": "Guilds in Late Medieval Flanders: Myths and Realities of Guild Life in an Export-Oriented Environment", "by": "Peter Stabel", "meta": "Journal of Medieval History, 30(2), June 2004", "url": "https://doi.org/10.1016/j.jmedhist.2004.03.003", "hrs": 1.0, "note": "A study that tests common claims about guilds against Flemish evidence.", "optional": false}, {"id": "w2-a2", "kind": "article", "title": "The Noble Traders: The Islamic Tradition of 'Spiritual Chivalry' (Futuwwa) in Bosnian Trade-Guilds (16th-19th centuries)", "by": "I. Aščerić-Todd", "meta": "The Muslim World, 97(2), April 2007", "url": "https://doi.org/10.1111/j.1478-1913.2007.00168.x", "hrs": 1.0, "note": "How an ethical code shaped craft guilds in the Islamic Balkans.", "optional": false}, {"id": "w2-a3", "kind": "article", "title": "Journeymen Migration and Settlement in Eighteenth-century Holland", "by": "Piet Groot and Ruben Schalk", "meta": "Continuity and Change, 37(2), 2022", "url": "https://doi.org/10.1017/S0268416022000157", "hrs": 1.0, "note": "An open-access study of how journeymen moved and settled.", "optional": false}, {"id": "w2-q", "kind": "quiz", "title": "Quiz for week 2", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 2' to Claude. Record your score in the Your record box."}, {"id": "w2-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How did a mason's lodge pass on skill that was never written down?", "What did the guild promise an apprentice, and what did it ask in return?", "How do the Flemish and Bosnian cases change the picture of 'the medieval guild'?"], "essay": {"words": 800, "main": "Argue what a medieval apprentice gained and gave up in a guild or lodge.", "alt": ["Craft: describe a cathedral building site in 200 words using only what Gimpel reports.", "Personal myth: what group has decided whether you were good enough?"]}, "hrs": 11.1}, {"n": 3, "unit": 1, "short": "American craft", "title": "Craft in American history", "focus": "How did craft and skilled labour shape America, and what happened when mass production arrived?", "practice": "Make or mend one small thing by hand this week and keep a note of every mistake.", "items": [{"id": "w3-b", "kind": "book", "title": "Craft: An American History", "by": "Glenn Adamson", "meta": "Bloomsbury, 2021, about 400 pp", "url": "https://www.bloomsbury.com/in/craft-9781635574586/", "hrs": 9.0, "note": "A lively history placing craft and skilled labour in America's social and economic story. Confirmed via Open Library."}, {"id": "w3-v1", "kind": "video", "title": "The Master Craftsman", "by": "PBS Western Reserve", "meta": "29:28", "url": "https://www.youtube.com/watch?v=eN9Tjw2m7RY", "hrs": 0.5, "note": "A 2023 documentary on a master craftsman and his work.", "optional": false}, {"id": "w3-v2", "kind": "video", "title": "The Master of a Fading Art: A Tailoring Documentary", "by": "SP films", "meta": "5:13", "url": "https://www.youtube.com/watch?v=c3IuGxxRQKQ", "hrs": 0.09, "note": "A short 2022 film on a tailor and the trade he learned.", "optional": false}, {"id": "w3-a", "kind": "article", "title": "How New Technology Affects Educational Choices: Lessons from English Apprenticeships after the Arrival of Steam Power", "by": "Alexandra de Pleijt, Chris Minns and Patrick Wallis", "meta": "Economic History Society, 2017", "url": "https://ehs.org.uk/how-new-technology-affects-educational-choices-lessons-from-english-apprenticeships-after-the-arrival-of-steam-power/", "hrs": 0.5, "note": "A short summary of research on how steam changed apprenticeship. Easy to read.", "optional": false}, {"id": "w3-q", "kind": "quiz", "title": "Quiz for week 3", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 3' to Claude. Record your score in the Your record box."}, {"id": "w3-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How does Adamson define craft, and does his definition include factory work?", "What happened to apprenticeship when machines and wage labour arrived?", "What do the tailor and the master craftsman say about learning a trade that is disappearing?"], "essay": {"words": 800, "main": "Argue whether craft survives in an industrial society, using Adamson.", "alt": ["Craft: write a 150-word description of a handmade object you own and who made it.", "Personal myth: what do you refuse to have made by a machine?"]}, "hrs": 11.9}, {"n": 4, "unit": 1, "short": "The craftsman", "title": "The craftsman", "focus": "What is craftsmanship, how far back does the idea go, and how did ancient schools and workshops teach it?", "practice": "Spend 30 minutes repeating one small task slowly and carefully, and notice when attention drifts and what brings it back.", "items": [{"id": "w4-b", "kind": "book", "title": "The Craftsman", "by": "Richard Sennett", "meta": "Yale University Press, 2008, about 336 pp", "url": "https://yalebooks.yale.edu/book/9780300151190/the-craftsman/", "hrs": 8.0, "note": "A readable philosophical history of skill and work from the Greeks to the present. More interpretive than a history of apprenticeship."}, {"id": "w4-v1", "kind": "video", "title": "What Did You Learn in School Today? A Day in the Life of a Mesopotamian Student, Paul Delnero", "by": "The Institute for the Study of Ancient Cultures", "meta": "51:08", "url": "https://www.youtube.com/watch?v=2zw8BAf_1lE", "hrs": 0.87, "note": "A lecture (2023) that reads students' exercise tablets as a day in the life. One of the most vivid pieces of evidence for ancient training.", "optional": false}, {"id": "w4-a1", "kind": "article", "title": "Schools in Ancient Mesopotamia", "by": "Niek Veldhuis", "meta": "Oxford Bibliographies in Biblical Studies, 29 April 2015", "url": "https://doi.org/10.1093/obo/9780195393361-0196", "hrs": 0.75, "note": "A reference guide to the scholarship.", "optional": false}, {"id": "w4-a2", "kind": "article", "title": "Scribal Training in Ancient Egypt", "by": "Ronald J. Williams", "meta": "Journal of the American Oriental Society, 92(2), 1972", "url": "https://doi.org/10.2307/600648", "hrs": 0.75, "note": "A classic older article. It replaces Lazaridis's UCLA Encyclopedia entry on your list, which I could not confirm. May need library access.", "optional": false}, {"id": "w4-a3", "kind": "article", "title": "Apprenticeship Contracts in Classical Athens", "by": "Mills McArthur", "meta": "The Classical Quarterly, 73(1), 2023", "url": "https://doi.org/10.1017/S0009838823000125", "hrs": 1.0, "note": "A recent study of what contracts for training promised in classical Athens.", "optional": false}, {"id": "w4-q", "kind": "quiz", "title": "Quiz for week 4", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 4' to Claude. Record your score in the Your record box."}, {"id": "w4-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Apprentice stage essay. Using weeks 1 to 4, write about what stayed the same and what changed in how skill was taught from ancient schools to the guild, with one example from each."}, "guiding": ["What does Sennett say makes a craftsman, and do you agree?", "What did a Mesopotamian pupil copy, and what did copying teach beyond the signs?", "What did an Athenian apprenticeship contract promise?"], "essay": {"words": 800, "main": "Argue whether craftsmanship can be taught or only caught, using Sennett and one ancient source.", "alt": ["Craft: describe a school tablet or a contract in 150 words, separating what is said from what you infer.", "Personal myth: who first showed you what good work looks like?"]}, "hrs": 13.7}, {"n": 5, "unit": 2, "short": "The mind at work", "title": "The mind at work", "focus": "What kinds of intelligence do waitresses, welders, plumbers and hairdressers use, and how do they learn them?", "practice": "Watch someone do skilled work for 15 minutes and list every decision they make that you could not have named.", "items": [{"id": "w5-b", "kind": "book", "title": "The Mind at Work: Valuing the Intelligence of the American Worker", "by": "Mike Rose", "meta": "Viking, 2004, about 269 pp", "url": "https://openlibrary.org/search?q=The+Mind+at+Work+Mike+Rose", "hrs": 6.0, "note": "A humane, readable study of the intelligence in manual and service work. Confirmed via Open Library."}, {"id": "w5-v1", "kind": "video", "title": "Mike Rowe on How Much Welding and Other SkillsUSA Trades Can Make You, Somebody's Gotta Do It", "by": "Mike Rowe", "meta": "17:17", "url": "https://www.youtube.com/watch?v=HJRyMQiTJF4", "hrs": 0.29, "note": "A 2023 talk on skilled trades and training from the host of Dirty Jobs. An advocate's view, so note what he is selling.", "optional": false}, {"id": "w5-a", "kind": "article", "title": "The Five-Stage Model of Adult Skill Acquisition", "by": "Stuart E. Dreyfus", "meta": "Bulletin of Science, Technology and Society, 24(3), June 2004", "url": "https://doi.org/10.1177/0270467604264992", "hrs": 1.0, "note": "The author of the model restates it: novice to expert. Read it beside Rose.", "optional": false}, {"id": "w5-q", "kind": "quiz", "title": "Quiz for week 5", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 5' to Claude. Record your score in the Your record box."}, {"id": "w5-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Rose mean by cognitive complexity in manual work?", "How do the Dreyfus stages describe a plumber's or a welder's learning?", "Why do we undervalue the thinking in hands-on work?"], "essay": {"words": 800, "main": "Argue whether manual work is thinking work, using Rose and one example you observed.", "alt": ["Craft: describe a skilled worker's judgement in 150 words without using the word 'experience'.", "Personal myth: what thinking in your own work has gone unrecognised?"]}, "hrs": 9.1}, {"n": 6, "unit": 2, "short": "Why we make", "title": "Why we make things", "focus": "What is it like to be trained in a craft in our own time, and what does the making teach about the maker?", "practice": "Pick a craft, find one workshop or class near you, and write down what a first month there would be like.", "items": [{"id": "w6-b", "kind": "book", "title": "Why We Make Things and Why It Matters: The Education of a Craftsman", "by": "Peter Korn", "meta": "David R. Godine, 2013 (Open Library lists 2014), about 176 pp", "url": "https://openlibrary.org/search?q=Why+We+Make+Things+and+Why+It+Matters+Peter+Korn", "hrs": 4.0, "note": "A woodworker and teacher's memoir of learning and teaching a craft. Short and absorbing. Confirmed via Open Library."}, {"id": "w6-v1", "kind": "video", "title": "The Secrets of Violin Making: A Master Luthier Shares His Craft", "by": "Mansard Studios", "meta": "16:55", "url": "https://www.youtube.com/watch?v=LGk3LT64ikA", "hrs": 0.28, "note": "A 2023 film in which a master luthier explains how he works and what he teaches.", "optional": false}, {"id": "w6-a", "kind": "article", "title": "Modelling the Invisible: The Pedagogy of Craft Apprenticeship", "by": "Jeanne Gamble", "meta": "Studies in Continuing Education, 23(2), November 2001", "url": "https://eric.ed.gov/?id=EJ638669", "hrs": 1.0, "note": "A study of cabinetmaking apprentices and how a master shows what cannot be said. Your list gave Trevor Marchand as author; the ERIC and Crossref records name Jeanne Gamble.", "optional": false}, {"id": "w6-q", "kind": "quiz", "title": "Quiz for week 6", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 6' to Claude. Record your score in the Your record box."}, {"id": "w6-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did Korn learn from his teachers that he could not have learned from a book?", "What does a master do in a workshop that Gamble calls modelling the invisible?", "What is a craft education for, if not only a job?"], "essay": {"words": 800, "main": "Argue what a master's presence adds to learning a craft, using Korn and Gamble.", "alt": ["Craft: write a 200-word account of the first week in a workshop, real or imagined.", "Personal myth: what have you made that taught you more than you taught it?"]}, "hrs": 7.1}, {"n": 7, "unit": 2, "short": "Shop class", "title": "Shop class as soulcraft", "focus": "What is the case for manual skill as a good life, and how do modern vocational systems train for it?", "practice": "Fix or build one thing this week instead of buying it, and write down what you now understand that you did not.", "items": [{"id": "w7-b", "kind": "book", "title": "Shop Class as Soulcraft: An Inquiry into the Value of Work", "by": "Matthew B. Crawford", "meta": "Penguin Press, 2009, about 246 pp", "url": "https://www.penguinrandomhouse.com/books/301618/shop-class-as-soulcraft-by-matthew-b-crawford/9780143117469/", "hrs": 6.0, "note": "A philosopher-mechanic's argument for manual skill and work. Not a historical survey."}, {"id": "w7-v1", "kind": "video", "title": "Dual VET: Vocational Education and Training in Germany (English)", "by": "Bundesinstitut für Berufsbildung (BIBB)", "meta": "8:00", "url": "https://www.youtube.com/watch?v=sXhSRoSFxuU", "hrs": 0.13, "note": "An official explainer (2017) from the German institute that oversees vocational training.", "optional": false}, {"id": "w7-v2", "kind": "video", "title": "Dual Vocational Training: Germany's Successful System, Made in Germany", "by": "DW News", "meta": "5:17", "url": "https://www.youtube.com/watch?v=fzNM2BqKsxs", "hrs": 0.09, "note": "A broadcaster's short report (2015). It replaces the IHK24 clip, which is only 3 minutes long.", "optional": false}, {"id": "w7-a1", "kind": "article", "title": "The German System of Vocational Education and Training: Challenges of Gender, Academisation and the Integration of Low-Achieving Youth", "by": "Simone R. Haasler", "meta": "Transfer: European Review of Labour and Research, 26(1), 2020", "url": "https://publikationen.bibliothek.kit.edu/1000117454", "hrs": 1.0, "note": "An open-access study of the German dual system's strengths and weaknesses.", "optional": false}, {"id": "w7-a2", "kind": "article", "title": "Entrepreneurial Learning in Informal Apprenticeship Programs: Exploring the Learning Process of the Igbo Apprenticeship System (IAS) in Nigeria", "by": "B. Irene, E. O. Chukwuma-Nwuba, J. Lockyer and C. Onoshakpor", "meta": "Cogent Business and Management, 11(1), 2024", "url": "https://doi.org/10.1080/23311975.2024.2399312", "hrs": 1.0, "note": "A study of a large informal apprenticeship system. Your list gave Chukwuma-Nwuba alone; Crossref lists four authors.", "optional": false}, {"id": "w7-q", "kind": "quiz", "title": "Quiz for week 7", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 7' to Claude. Record your score in the Your record box."}, {"id": "w7-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Crawford claim manual work gives that office work does not?", "How do the German and Igbo systems each solve the problem of paying for training?", "Which kind of apprenticeship would you choose, and why?"], "essay": {"words": 800, "main": "Argue whether a society should invest in apprenticeship, using Crawford and one national system.", "alt": ["Craft: summarise Germany's dual system in 150 words for a teenager.", "Personal myth: what would you do with your hands if money did not matter?"]}, "hrs": 10.0}, {"n": 8, "unit": 2, "short": "Mastery", "title": "Mastery", "focus": "What does Robert Greene say a master's path looks like, and how does it match the history of apprenticeship and the Asian traditions?", "practice": "Pick the skill you most want to master and write the first three things an apprentice in it would do, with a master.", "items": [{"id": "w8-b", "kind": "book", "title": "Mastery", "by": "Robert Greene", "meta": "Profile Books, 2012, about 344 pp", "url": "https://openlibrary.org/search?q=Mastery+Robert+Greene", "hrs": 8.0, "note": "A popular study of how masters from Leonardo to Mozart to modern figures reached mastery, built around an apprenticeship phase. Readable and opinionated. Confirmed via Open Library."}, {"id": "w8-v1", "kind": "video", "title": "A Rare Glimpse Inside a Samurai Sword Workshop: The Japanese Sword as the Soul of the Samurai", "by": "Aeon Video", "meta": "24:03", "url": "https://www.youtube.com/watch?v=_UxL1AxztNg", "hrs": 0.4, "note": "A 2022 documentary on a sword workshop and its training.", "optional": false}, {"id": "w8-v2", "kind": "video", "title": "How a Frenchman Became a Knifemaker in Japan", "by": "The Heart of Discovery", "meta": "9:32", "url": "https://www.youtube.com/watch?v=9WtfO8XTRJQ", "hrs": 0.16, "note": "A 2026 film on a foreigner's apprenticeship in a Japanese trade.", "optional": false}, {"id": "w8-a1", "kind": "article", "title": "Preserving Intangible Heritage in Japan: The Role of the Iemoto System", "by": "Voltaire Garces Cang", "meta": "International Journal of Intangible Heritage, 3, 2008", "url": "https://www.ijih.org/volumes/article/35", "hrs": 1.0, "note": "Open access. On the hereditary master system (iemoto).", "optional": false}, {"id": "w8-a2", "kind": "article", "title": "Crafting Fidelity: Pedagogical Creativity in Kathak Dance", "by": "Monica Dalidowicz", "meta": "Journal of the Royal Anthropological Institute, 21(4), 2015", "url": "https://doi.org/10.1111/1467-9655.12290", "hrs": 1.0, "note": "An anthropological study of guru-shishya teaching in Indian classical dance.", "optional": false}, {"id": "w8-a3", "kind": "article", "title": "Learning Craft Skills in China: Apprenticeship and Social Capital in an Artisan Community of Practice", "by": "Geoffrey Gowlland", "meta": "Anthropology and Education Quarterly, 43(4), 2012", "url": "https://doi.org/10.1111/j.1548-1492.2012.01190.x", "hrs": 1.0, "note": "How craft apprentices learn in a Chinese workshop community.", "optional": false}, {"id": "w8-q", "kind": "quiz", "title": "Quiz for week 8", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 8' to Claude. Record your score in the Your record box."}, {"id": "w8-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Journeyman stage essay. Using weeks 5 to 8, write about what a good workshop teaches that words cannot, using one example from the West and one from Asia."}, "guiding": ["What are Greene's phases of mastery, and where does apprenticeship fit?", "How do iemoto, guru-shishya and the Chinese workshop each shape the apprentice's identity?", "What do the Japanese films show that Greene does not discuss?"], "essay": {"words": 800, "main": "Argue what Greene's apprenticeship phase leaves out that the Asian traditions include.", "alt": ["Craft: describe a master's setup ritual in 150 words using one source.", "Personal myth: which community has taught you who to be?"]}, "hrs": 13.9}, {"n": 9, "unit": 3, "short": "The talent code", "title": "The talent code", "focus": "What does coaching research say about deep practice and master coaches, and how does the Indian guru-shishya tradition compare?", "practice": "Pick a skill and practise it for 20 minutes at the edge of your ability, stopping each time you fail to ask what went wrong.", "items": [{"id": "w9-b", "kind": "book", "title": "The Talent Code: Greatness Isn't Born, It's Grown", "by": "Daniel Coyle", "meta": "Bantam, 2009, about 256 pp", "url": "https://openlibrary.org/search?q=The+Talent+Code+Daniel+Coyle", "hrs": 6.0, "note": "A readable account of deep practice, ignition and master coaching, drawn from visits to talent hotbeds. Journalism, so check its science against Peak next week. Confirmed via Open Library."}, {"id": "w9-v1", "kind": "video", "title": "The Guru-shishya Parampara: Kanhaiyalal Mishra and His Students", "by": "Growing Into Music", "meta": "33:27", "url": "https://www.youtube.com/watch?v=sazVis59QjI", "hrs": 0.56, "note": "A 2021 film on a teacher and his pupils in Indian classical music.", "optional": false}, {"id": "w9-q", "kind": "quiz", "title": "Quiz for week 9", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 9' to Claude. Record your score in the Your record box."}, {"id": "w9-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Coyle say makes practice 'deep'?", "What do master coaches do that ordinary teachers do not?", "How does Mishra's way of teaching compare with the coaches in the book?"], "essay": {"words": 800, "main": "Argue what makes a master coach, using Coyle and the guru-shishya film.", "alt": ["Craft: describe one deep-practice session in 150 words as an instruction to someone else.", "Personal myth: who coached you in a way you still hear?"]}, "hrs": 8.4}, {"n": 10, "unit": 3, "short": "Peak", "title": "Peak: the science of expertise", "focus": "What does expertise research say about how experts are made, and where do critics push back?", "practice": "Design a 20-minute deliberate-practice session: a clear goal, immediate feedback and a task just beyond your level.", "items": [{"id": "w10-b", "kind": "book", "title": "Peak: Secrets from the New Science of Expertise", "by": "K. Anders Ericsson and Robert Pool", "meta": "Houghton Mifflin Harcourt, 2016, about 336 pp", "url": "https://www.harpercollins.com/products/peak-anders-ericssonrobert-pool", "hrs": 7.5, "note": "The researcher's own account of expertise and deliberate practice. The publisher is now part of HarperCollins; the book was first published by Houghton Mifflin Harcourt."}, {"id": "w10-a", "kind": "article", "title": "Deliberate Practice and Performance in Music, Games, Sports, Education, and Professions: A Meta-Analysis", "by": "Brooke N. Macnamara, David Z. Hambrick and Frederick L. Oswald", "meta": "Psychological Science, 25(8), 2014", "url": "https://doi.org/10.1177/0956797614535810", "hrs": 1.0, "note": "The main critical challenge to the strongest form of the deliberate-practice claim. Read it for its figures on how much practice explains.", "optional": false}, {"id": "w10-q", "kind": "quiz", "title": "Quiz for week 10", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 10' to Claude. Record your score in the Your record box."}, {"id": "w10-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What makes practice 'deliberate', and how does it differ from apprenticeship?", "What does the meta-analysis find about how much practice explains performance?", "Which skill in your life could you build deliberate practice for?"], "essay": {"words": 800, "main": "Argue how far deliberate practice explains mastery, using Ericsson and Macnamara.", "alt": ["Craft: write a one-page practice plan for a skill, with each step's purpose.", "Personal myth: what have you repeated for years without improving, and why?"]}, "hrs": 10.3}, {"n": 11, "unit": 3, "short": "The art of learning", "title": "The art of learning", "focus": "What does a chess prodigy turned martial-arts champion say about learning, and how does a master-disciple pair really work?", "practice": "Write down one thing you did badly this week in your chosen skill and how you would practise exactly that.", "items": [{"id": "w11-b", "kind": "book", "title": "The Art of Learning: A Journey in the Pursuit of Excellence", "by": "Josh Waitzkin", "meta": "Free Press, 2007, about 288 pp", "url": "https://openlibrary.org/search?q=The+Art+of+Learning+Josh+Waitzkin", "hrs": 6.5, "note": "A champion's memoir of learning two disciplines through teachers and failures. Confirmed via Open Library."}, {"id": "w11-v1", "kind": "video", "title": "The Last Master Swordsmiths in Japan: Master and His Last Disciple, Katana Documentary", "by": "I Love Docs", "meta": "1:04:05", "url": "https://www.youtube.com/watch?v=1y_aoK0ZcB4", "hrs": 1.1, "note": "A 2021 documentary on a master and his last apprentice. The longest video in the course.", "optional": false}, {"id": "w11-q", "kind": "quiz", "title": "Quiz for week 11", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 11' to Claude. Record your score in the Your record box."}, {"id": "w11-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Waitzkin mean by learning the 'macro from the micro'?", "How do his teachers differ from the swordsmith in the film?", "What do you do with a failure, according to him?"], "essay": {"words": 800, "main": "Argue what the master-disciple relationship gives that deliberate practice alone does not.", "alt": ["Craft: describe your most useful failure in 150 words.", "Personal myth: whose approval did you chase, and what did it cost you?"]}, "hrs": 9.4}, {"n": 12, "unit": 3, "short": "Range", "title": "Range: the case for the generalist", "final": true, "focus": "Is the road to mastery always early and narrow, or can range make a better master?", "practice": "Design your own apprenticeship on one page: the craft, the master, the first year, and how you will know you have mastered it.", "items": [{"id": "w12-b", "kind": "book", "title": "Range: Why Generalists Triumph in a Specialized World", "by": "David Epstein", "meta": "Riverhead Books, 2019, about 352 pp", "url": "https://openlibrary.org/search?q=Range+David+Epstein", "hrs": 8.0, "note": "A readable counterpoint to deliberate practice, arguing for sampling and breadth. Confirmed via Open Library."}, {"id": "w12-q", "kind": "quiz", "title": "Quiz for week 12", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 12' to Claude. Record your score in the Your record box."}, {"id": "w12-e", "kind": "essay", "title": "Final project (about 2,500 words)", "by": "", "meta": "", "url": "", "hrs": 4.0, "note": "Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Which of Epstein's examples seem to contradict Ericsson, and which fit?", "What kind of apprenticeship would you design if you took both books seriously?", "What is the strongest claim in your own answer, and what would overturn it?"], "essay": {"words": 2500, "main": "Final project. Answer the course question in 2,000 to 2,500 words, drawing on sources from at least two of the three stages, and end with your own one-page apprenticeship plan.", "alt": ["Craft: write a one-page version for someone choosing a trade.", "Personal myth: what has this course changed about the skill you want to master?"]}, "hrs": 12.3}], "unconfirmed": ["Page counts shown are Open Library's median figures and were not checked against a specific edition; all book times are estimates. Week 3 (Adamson) and week 8 (Greene) are the longest reads.", "Cennini, Gimpel, Adamson, Sennett, Rose, Korn, Crawford, Greene, Coyle, Ericsson, Waitzkin and Epstein were all confirmed in Open Library. Korn's year is 2013 for the original hardcover; Open Library lists 2014.", "Swapped on your request for more readable and more contemporary books and videos while keeping the history: the academic books by Kraus, Wendrich, Farr, Ogilvie, De Munck, Polanyi, Collins and Wenger-Trayner were replaced, and Wallis's The Market for Skill (which I could not confirm) was dropped. Adamson, Sennett, Crawford and Ericsson stayed from your list.", "Your Brill link for Kraus went to an unrelated book, and the Princeton, Bloomsbury and Routledge pages block automated checks, which is why several links go to Open Library.", "Lazaridis's UCLA Encyclopedia entry could not be confirmed, so it was replaced with Williams's 1972 article on scribal training.", "Marchand is not the author of 'Modelling the Invisible': the ERIC and Crossref records name Jeanne Gamble. The Igbo apprenticeship article has four authors, led by B. Irene.", "Runtimes confirmed from the videos themselves. The NGA Verrocchio documentary is 19:08 (not 17 or 30 minutes).", "Dropped from your video list: the History Hit episodes (paywall, no runtime), PBS Leonardo (about 1 h 56 min), Great Courses on Apple TV, the Gresham livery companies lecture, the Paulus lecture, London Guided Walks and History Shorts (no runtime), the IHK24 clip and the HistoryExtra clip. The Delnero and Wallis lectures stay for the history.", "Several videos come from popular channels (Worse Back Then, Art Uncovered, Mike Rowe). They exist and the runtimes were read, but none was watched.", "Some articles may need library access (Williams, McArthur, Stabel, Aščerić-Todd, Groot and Schalk, Gamble, Dalidowicz, Gowlland, Dreyfus, Macnamara). Cang, Haasler and the EHS summary are open.", "Nothing has been read or watched. Every link, title, author, year and runtime was checked against the live page, a DOI record, Open Library or YouTube metadata."], "avgHours": "10"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'apprenticeship-v2';
+  var S = blank();
+  var open = {};
+  var LEVELS = ['Apprentice', 'Journeyman', 'Master'];
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    return b;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  function wk(n) { return D.weeks.filter(function (w) { return w.n === n; })[0]; }
+  function unit(id) { return D.units.filter(function (x) { return x.id === id; })[0]; }
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function totals() {
+    var d = 0, n = 0, wkd = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wkd++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    return { d: d, n: n, wk: wkd, mins: mins, avg: qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null, p: n ? d / n : 0 };
+  }
+
+  /* ---------- the drawing ---------- */
+  // each part: id, path, start of its reveal window (0..1 of overall progress), window length
+  var PARTS = [
+    { d: 'M40 156 L74 140 H330 V172 H74 Z', s: 0.00, w: 0.22 },                    // chisel blade
+    { d: 'M74 156 H330 M74 140 L74 172', s: 0.00, w: 0.22, thin: true },
+    { d: 'M330 134 H352 V178 H330 Z', s: 0.20, w: 0.12 },                          // ferrule
+    { d: 'M352 136 H520 C554 138 566 148 566 156 C566 164 554 174 520 176 H352 Z', s: 0.30, w: 0.2 }, // handle
+    { d: 'M150 238 H330 L342 250 V294 L330 304 H150 L138 294 V250 Z', s: 0.50, w: 0.2 },   // mallet head
+    { d: 'M342 262 H560 V280 H342', s: 0.68, w: 0.17 },                              // mallet handle
+    { d: 'M560 258 V284', s: 0.8, w: 0.05, thin: true }
+  ];
+  function reveal(p, s, w) { return Math.max(0, Math.min(1, (p - s) / w)); }
+  function buildDrawing() {
+    var h = '<defs><pattern id="hp" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="9" class="hatch"/></pattern></defs>';
+    h += '<path class="cl" d="M18 156 H590"/><path class="cl" d="M18 270 H590"/>';
+    PARTS.forEach(function (p, i) { h += '<path class="ghost" d="' + p.d + '"/>'; });
+    h += '<rect id="hatch1" x="354" y="138" width="168" height="36" fill="url(#hp)" opacity="0"/>';
+    h += '<rect id="hatch2" x="152" y="240" width="176" height="52" fill="url(#hp)" opacity="0"/>';
+    PARTS.forEach(function (p, i) { h += '<path class="ink" id="ink' + i + '" d="' + p.d + '" pathLength="1" stroke-dasharray="0 1"' + (p.thin ? ' style="stroke-width:1.5"' : '') + '/>'; });
+    // dimensions
+    h += '<g id="dims" opacity="0">' +
+      '<path class="dim" d="M40 100 V128 M566 100 V128 M40 112 H566"/><path class="dim" d="M40 112 L52 108 M40 112 L52 116 M566 112 L554 108 M566 112 L554 116"/><text class="dimt" x="303" y="104">520</text>' +
+      '<path class="dim" d="M40 196 V216 M330 196 V216 M40 206 H330"/><path class="dim" d="M40 206 L52 202 M40 206 L52 210 M330 206 L318 202 M330 206 L318 210"/><text class="dimt" x="185" y="198">290</text>' +
+      '<path class="dim" d="M138 318 V338 M342 318 V338 M138 328 H342"/><path class="dim" d="M138 328 L150 324 M138 328 L150 332 M342 328 L330 324 M342 328 L330 332"/><text class="dimt" x="240" y="350">204</text>' +
+      '<path class="dim" d="M600 238 H624 M600 304 H624 M612 238 V304"/><path class="dim" d="M612 238 L608 250 M612 238 L616 250 M612 304 L608 292 M612 304 L616 292"/><text class="dimt" x="640" y="276" style="text-anchor:start">66</text>' +
+      '</g>';
+    h += '<text class="dimt" x="620" y="150" style="text-anchor:start;fill:var(--cyan);font-size:12px" id="dlabel">paring chisel, 1:2</text>';
+    $('draw').innerHTML = h;
+  }
+  function updateDrawing(p) {
+    PARTS.forEach(function (pt, i) {
+      var q = reveal(p, pt.s, pt.w);
+      var el = $('ink' + i); if (el) el.setAttribute('stroke-dasharray', q + ' 1');
+    });
+    $('hatch1').setAttribute('opacity', String(0.5 * reveal(p, 0.55, 0.2)));
+    $('hatch2').setAttribute('opacity', String(0.5 * reveal(p, 0.7, 0.2)));
+    $('dims').setAttribute('opacity', String(reveal(p, 0.82, 0.18)));
+  }
+
+  function renderTop() {
+    $('question').textContent = D.question;
+    var nb = 0, nv = 0, na = 0;
+    D.weeks.forEach(function (w) { w.items.forEach(function (i) { if (i.kind === 'book') nb++; if (i.kind === 'video') nv++; if (i.kind === 'article') na++; }); });
+    $('facts').textContent = D.weeks.length + ' sheets · ' + nb + ' books · ' + nv + ' videos · ' + na + ' articles · about ' + D.avgHours + ' h a week';
+    buildDrawing(); updateTop();
+  }
+  function updateTop() {
+    var t = totals();
+    updateDrawing(t.p);
+    var lvl = t.p >= 1 ? 'Master' : LEVELS[Math.min(2, Math.floor(t.p * 3))];
+    $('tb').innerHTML =
+      '<div class="tb"><small>Level reached</small><b>' + lvl + '</b></div>' +
+      '<div class="tb"><small>Sheets issued</small><b>' + t.wk + ' / ' + D.weeks.length + '</b></div>' +
+      '<div class="tb"><small>Drawing inked</small><b>' + Math.round(t.p * 100) + '%</b></div>' +
+      '<div class="tb"><small>Items checked</small><b>' + t.d + ' / ' + t.n + '</b></div>' +
+      '<div class="tb"><small>Hours logged</small><b>' + (Math.round(t.mins / 6) / 10) + '</b></div>' +
+      '<div class="tb"><small>Average quiz</small><b>' + (t.avg === null ? '–' : t.avg + '%') + '</b></div>' +
+      '<div class="tb"><small>Drawn by</small><b>Anna</b></div>' +
+      '<div class="tb"><small>Scale</small><b>One skill at a time</b></div>';
+  }
+
+  /* ---------- the sheets ---------- */
+  var KIND = { book: 'BOOK', video: 'VIDEO', article: 'ARTICLE', quiz: 'QUIZ', essay: 'ESSAY' };
+  function partHTML(i, no) {
+    var meta = [i.by, i.meta].filter(Boolean).join(' · ');
+    var tm = i.hrs ? (i.hrs < 1 ? Math.max(1, Math.round(i.hrs * 60)) + ' min' : i.hrs + ' h') : '';
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="part"><span class="boxwrap"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="check"></span></span>' +
+      '<span class="n">' + pad(no) + '</span><span class="desc"><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      (meta ? '<span class="m">' + esc(meta) + '</span>' : '') + (i.note ? '<span class="nn">' + esc(i.note) + '</span>' : '') + '</span>' +
+      '<span class="tm">' + esc(KIND[i.kind]) + (tm ? '<br>' + esc(tm) : '') + '</span></label>';
+  }
+  function sheetHTML(w) {
+    var p = wp(w), u = unit(w.unit), no = 0;
+    var parts = w.items.map(function (i) { no++; return partHTML(i, no); }).join('');
+    var h = '<div class="sheet"><div class="sheet-in">' +
+      '<h2>' + esc(w.title) + '</h2><p class="focus">' + esc(w.focus) + '</p>' +
+      '<div class="sbar"><i id="wbar' + w.n + '" style="width:' + Math.round(p.p * 100) + '%"></i></div><p class="slabel" id="wlabel' + w.n + '">' + esc(u.name) + ' · ' + p.d + ' of ' + p.n + ' parts checked · about ' + w.hrs + ' h' + (w.heavy ? ' · heavy sheet' : '') + '</p>' +
+      '<div class="sec"><h3>Bill of materials<em>tick each part when done</em></h3><div class="bom-head"><span></span><span>No.</span><span>Part</span><span style="text-align:right">Type, time</span></div>' + parts + '</div>';
+    if (w.practice) h += '<div class="sec"><h3>Fabrication note</h3><p class="note"><span class="tag">DO THIS WEEK</span>' + esc(w.practice) + '</p></div>';
+    h += '<div class="sec"><h3>General notes</h3><ol class="note">' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></div>';
+    if (w.synth) {
+      h += '<div class="sec"><h3>Stage test piece<em>about ' + w.synth.words + ' words, replaces the weekly essay</em></h3><p class="note">' + esc(w.synth.prompt) + '</p>' +
+        '<p class="note sub2">Or answer one of these at the same length:</p><p class="note">' + esc(w.essay.main) + '</p>' + w.essay.alt.map(function (a) { return '<p class="note">' + esc(a) + '</p>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="sec"><h3>' + (w.final ? 'Final test piece' : 'Test piece') + '<em>about ' + w.essay.words + ' words</em></h3><p class="note">' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p class="note">' + esc(a) + '</p>'; }).join('') + '</div>';
+    }
+    h += '<div class="sec"><h3>Inspection record</h3><div class="fields">' +
+      '<label for="qs' + w.n + '">QUIZ SCORE, PERCENT<input id="qs' + w.n + '" data-f="q" data-w="' + w.n + '" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es' + w.n + '">ESSAY STATUS<select id="es' + w.n + '" data-f="e" data-w="' + w.n + '">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ms' + w.n + '">MINUTES SPENT<input id="ms' + w.n + '" data-f="m" data-w="' + w.n + '" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label class="wide" for="ns' + w.n + '">NOTES<textarea id="ns' + w.n + '" data-f="t" data-w="' + w.n + '">' + esc(S.t[w.n] || '') + '</textarea></label></div></div>';
+    return h + '</div></div>';
+  }
+  function renderWeeks() {
+    var h = '';
+    D.units.forEach(function (u, ui) {
+      h += '<div class="stage-row"><b>STAGE ' + (ui + 1) + '</b><div><h3>' + esc(u.name) + '</h3><span>' + esc(u.blurb) + '</span></div></div>';
+      D.weeks.filter(function (w) { return w.unit === u.id; }).forEach(function (w) {
+        var p = wp(w), isOpen = !!open[w.n];
+        h += '<div class="sh' + (p.p >= 1 ? ' done' : '') + '" id="sh' + w.n + '" data-week="' + w.n + '">' +
+          '<button class="sh-head" aria-expanded="' + isOpen + '" aria-controls="sp' + w.n + '"><span class="no">' + pad(w.n) + '</span>' +
+          '<span class="tt">' + esc(w.title) + '<small>' + esc(w.focus) + '</small></span>' +
+          '<span><span class="stat">' + (p.p >= 1 ? 'ISSUED' : (p.d ? 'IN PROGRESS ' + p.d + '/' + p.n : 'NOT STARTED')) + '</span><span class="track"><i style="width:' + Math.round(p.p * 100) + '%"></i></span></span>' +
+          '<span class="pm" aria-hidden="true"></span></button><div id="sp' + w.n + '"' + (isOpen ? '' : ' hidden') + '>' + (isOpen ? sheetHTML(w) : '') + '</div></div>';
+      });
+    });
+    $('weeks').innerHTML = h;
+  }
+  function updateWeek(n) {
+    var w = wk(n), p = wp(w), el = $('sh' + n);
+    el.classList.toggle('done', p.p >= 1);
+    el.querySelector('.stat').textContent = p.p >= 1 ? 'ISSUED' : (p.d ? 'IN PROGRESS ' + p.d + '/' + p.n : 'NOT STARTED');
+    el.querySelector('.track i').style.width = Math.round(p.p * 100) + '%';
+  }
+  function renderMore() {
+    var m = '';
+    m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>How to run the course</summary><p>One whole book a week, in three stages of four weeks: Apprentice (the history), Journeyman (the craft today) and Master (mastery). Open a sheet, tick each part of its bill of materials as you finish it, do the week\'s fabrication note, and log your quiz score, essay status and minutes. The chisel and mallet on the title sheet are inked in as your progress grows. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Optional parts do not count toward issuing a sheet. Weeks 4 and 8 end a stage and carry a stage test piece in place of the weekly essay; week 12 is the final test piece.</p></details>';
+    m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    $('more').innerHTML = m;
+  }
+  function fullRender() { renderTop(); renderWeeks(); }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var hd = e.target.closest ? e.target.closest('.sh-head') : null;
+    if (!hd) return;
+    var n = Number(hd.parentNode.getAttribute('data-week')), box = $('sp' + n), now = hd.getAttribute('aria-expanded') !== 'true';
+    open[n] = now; hd.setAttribute('aria-expanded', now ? 'true' : 'false');
+    if (now) { box.innerHTML = sheetHTML(wk(n)); box.hidden = false; } else { box.hidden = true; box.innerHTML = ''; }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id'), n = Number(id.split('-')[0].slice(1));
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      var w = wk(n), p = wp(w), u = unit(w.unit);
+      var bar = $('wbar' + n); if (bar) bar.style.width = Math.round(p.p * 100) + '%';
+      var lab = $('wlabel' + n); if (lab) lab.textContent = u.name + ' · ' + p.d + ' of ' + p.n + ' parts checked · about ' + w.hrs + ' h' + (w.heavy ? ' · heavy sheet' : '');
+      updateWeek(n); updateTop(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e') { S.e[t.getAttribute('data-w')] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t.getAttribute && t.getAttribute('data-f'), n = t.getAttribute && t.getAttribute('data-w');
+    if (!f || f === 'e') return;
+    if (f === 'q') { if (t.value === '') delete S.q[n]; else S.q[n] = Math.max(0, Math.min(100, Number(t.value))); updateTop(); }
+    else if (f === 'm') { if (t.value === '') delete S.m[n]; else S.m[n] = Math.max(0, Number(t.value)); updateTop(); }
+    else if (f === 't') { if (t.value === '') delete S.t[n]; else S.t[n] = t.value; }
+    queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY) || localStorage.getItem('apprenticeship-v1'); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    fullRender(); renderMore();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        if (!(document.activeElement && $('weeks').contains(document.activeElement))) fullRender(); else updateTop();
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+
+</body></html>

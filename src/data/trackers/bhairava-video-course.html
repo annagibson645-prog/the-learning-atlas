@@ -1,0 +1,791 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Bhairava Night Watch</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,400&family=Jost:wght@300;400&family=Noto+Serif+Devanagari:wght@400&display=swap">
+<style>
+/* Layout: a centred altar (title and trident emblem), then twelve week tiles in a grid.
+   A tile fills with gold from its base as the week is finished, and unfolds into the week panel when opened.
+   Dark is the default; light is available by system setting or the toggle. */
+:root{
+  --bg:#07050F;
+  --panel:#0D0A1D;
+  --ink:#EDE6D8;
+  --mist:#ADA6C2;
+  --faint:#7A7394;
+  --gold:#D8B268;
+  --gold-hi:#F6E0A4;
+  --gold-rgb:216,178,104;
+  --hi-rgb:246,224,164;
+  --ember:#C2432A;
+  --ray:#E8C77E;
+  --g1:#F6E0A4;--g2:#D8B268;--g3:#9b7a3c;
+  --t1:#F6E0A4;--t2:#D8B268;--t3:#9b7a3c;
+  --halo1:rgba(246,224,164,.9);--halo2:rgba(216,178,104,.45);--halo3:rgba(194,67,42,.18);
+  --glow1:rgba(80,48,150,.38);--glow2:rgba(194,67,42,.14);
+  --tile:rgba(255,255,255,.025);
+  --tile-hi:rgba(216,178,104,.10);
+  --ctrl-ink:#1a0d12;
+  --shadow:rgba(0,0,0,.5);
+  --scrim:rgba(5,3,12,.72);
+  --line:rgba(var(--gold-rgb),.16);
+  --line2:rgba(var(--gold-rgb),.34);
+  --serif:"Cormorant Garamond","Palatino Linotype",Georgia,serif;
+  --sans:"Jost","Segoe UI",system-ui,sans-serif;
+  --deva:"Noto Serif Devanagari","Nirmala UI",serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#F6F3FB;--panel:#FFFFFF;--ink:#1D1634;--mist:#5A5473;--faint:#7E7899;
+    --gold:#8A5E0E;--gold-hi:#6B4708;--gold-rgb:138,94,14;--hi-rgb:107,71,8;--ember:#B5361D;--ray:#A9741A;
+    --g1:#E6B947;--g2:#B98418;--g3:#7A520C;--t1:#B98418;--t2:#8A5E0E;--t3:#5E3F06;
+    --halo1:rgba(230,185,71,.75);--halo2:rgba(185,132,24,.30);--halo3:rgba(181,54,29,.10);
+    --glow1:rgba(150,120,230,.20);--glow2:rgba(255,170,120,.20);
+    --tile:rgba(255,255,255,.7);--tile-hi:rgba(185,132,24,.12);--ctrl-ink:#FFF8E6;--shadow:rgba(40,24,80,.22);--scrim:rgba(40,28,80,.45);
+    color-scheme:light;
+  }
+}
+:root[data-theme="light"]{
+  --bg:#F6F3FB;--panel:#FFFFFF;--ink:#1D1634;--mist:#5A5473;--faint:#7E7899;
+  --gold:#8A5E0E;--gold-hi:#6B4708;--gold-rgb:138,94,14;--hi-rgb:107,71,8;--ember:#B5361D;--ray:#A9741A;
+  --g1:#E6B947;--g2:#B98418;--g3:#7A520C;--t1:#B98418;--t2:#8A5E0E;--t3:#5E3F06;
+  --halo1:rgba(230,185,71,.75);--halo2:rgba(185,132,24,.30);--halo3:rgba(181,54,29,.10);
+  --glow1:rgba(150,120,230,.20);--glow2:rgba(255,170,120,.20);
+  --tile:rgba(255,255,255,.7);--tile-hi:rgba(185,132,24,.12);--ctrl-ink:#FFF8E6;--shadow:rgba(40,24,80,.22);--scrim:rgba(40,28,80,.45);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100%;color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.65;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%,var(--glow1),transparent 70%) top/100% 900px no-repeat,
+    radial-gradient(ellipse 60% 50% at 50% 100%,var(--glow2),transparent 70%) bottom/100% 700px no-repeat,
+    var(--bg);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:0 80px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;
+  transition:background-color .5s,color .5s;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{position:relative;z-index:1;max-width:1040px;margin-inline:auto}
+a{color:var(--gold-hi);text-decoration-color:var(--line2);text-underline-offset:4px;text-decoration-thickness:1px}
+a:hover{text-decoration-color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:6px}
+button{font:inherit;color:inherit}
+
+/* Theme toggle */
+.themebtn{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 14px);right:max(16px,env(safe-area-inset-right,0px));
+  background:var(--tile);border:1px solid var(--line2);border-radius:999px;padding:6px 16px;font-size:14px;cursor:pointer;color:var(--ink);transition:border-color .25s,color .25s}
+.themebtn:hover{border-color:var(--gold);color:var(--gold-hi)}
+
+/* Hero */
+.hero{text-align:center;padding-block:calc(env(safe-area-inset-top,0px) + 64px) 8px}
+.deva{margin:0;font-family:var(--deva);font-weight:300;font-size:26px;color:var(--gold);letter-spacing:.18em;text-indent:.18em}
+.hero h1{margin:6px 0 0;font-family:var(--serif);font-weight:300;font-size:clamp(68px,15vw,150px);line-height:.95;letter-spacing:.015em;
+  background:linear-gradient(180deg,var(--t1) 0%,var(--t2) 55%,var(--t3) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero .q{margin:18px auto 0;max-width:24ch;font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(22px,3.4vw,30px);line-height:1.3;color:var(--ink);text-wrap:balance}
+.altar{position:relative;width:min(94vw,540px);margin:34px auto 0}
+.altar svg{display:block;width:100%;height:auto;overflow:visible}
+.altar .tick{cursor:pointer}
+.altar .tick:focus-visible{outline:none}
+.altar .tick:focus-visible line{stroke:var(--gold-hi)}
+.y-line{fill:none;stroke:rgba(var(--gold-rgb),.38)}
+.pct{margin:6px 0 0;font-family:var(--serif);font-weight:300;font-size:22px;color:var(--mist);letter-spacing:.04em}
+.pct b{font-weight:400;font-size:44px;color:var(--gold-hi);margin-right:8px;letter-spacing:0}
+
+/* Stats */
+.stats{display:flex;flex-wrap:wrap;justify-content:center;margin-top:36px;border-block:1px solid var(--line)}
+.stat{flex:1 1 150px;padding:22px 12px;text-align:center}
+.stat+.stat{border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.1;color:var(--gold-hi)}
+.stat span{color:var(--mist);font-size:14px;letter-spacing:.02em}
+
+/* Units and tiles */
+.unit{padding-top:60px}
+.unit h2{display:flex;align-items:center;gap:18px;margin:0 0 4px;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(24px,4vw,30px);color:var(--gold);justify-content:center;text-align:center}
+.unit h2::before,.unit h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line2))}
+.unit h2::after{background:linear-gradient(270deg,transparent,var(--line2))}
+.unit h2 span{flex:none;max-width:min(80%,640px);text-wrap:balance}
+.range{text-align:center;color:var(--faint);font-size:14px;margin:0 0 22px;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.tile{position:relative;display:flex;flex-direction:column;gap:8px;text-align:left;min-height:236px;padding:20px 22px 18px;cursor:pointer;color:var(--ink);overflow:hidden;
+  background:var(--panel);border:1px solid var(--line2);border-radius:2px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tile>*{position:relative}
+.tile .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,rgba(var(--gold-rgb),.06),rgba(var(--gold-rgb),.30))}
+.tile .fill::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-hi),transparent);opacity:.9}
+.tile .no{font-family:var(--serif);font-weight:300;font-size:46px;line-height:1;color:var(--gold)}
+.tile .t{font-family:var(--serif);font-weight:500;font-size:clamp(23px,3vw,27px);line-height:1.12}
+.tile .q{color:var(--mist);font-size:14.5px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tile .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--mist);font-size:14px;padding-top:10px;border-top:1px solid var(--line)}
+.tile .foot b{font-family:var(--serif);font-weight:500;font-size:22px;color:var(--ink)}
+@media (hover:hover) and (pointer:fine) and (min-width:761px){
+  .tile{--cut:16px;border:0;overflow:visible;background:linear-gradient(var(--line2),var(--line2));
+    clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut));
+    transition:transform .35s cubic-bezier(.2,.8,.2,1);animation:rise .6s both cubic-bezier(.2,.8,.2,1)}
+  .tile::before{content:"";position:absolute;inset:1px;z-index:0;background:var(--panel);
+    clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+  .tile .fill{left:1px;right:1px;bottom:1px;z-index:1;transition:height .9s cubic-bezier(.2,.7,.2,1);
+    clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%)}
+  .tile>*:not(.fill){z-index:2}
+  .tile::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(var(--hi-rgb),.22) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .tile:hover{transform:translateY(-5px)}
+  .tile:hover::after{transform:translateX(120%)}
+}
+@keyframes rise{from{opacity:.35;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Panel (a tile unfolds into this) */
+.scrim{position:fixed;inset:0;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .4s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;inset:0;margin:auto;z-index:50;width:min(800px,94vw);height:min(90vh,980px);overflow-y:auto;overscroll-behavior:contain;
+  background:radial-gradient(ellipse 90% 30% at 50% 0%,var(--glow1),transparent 70%),var(--panel);
+  border:1px solid var(--line2);box-shadow:0 30px 90px var(--shadow);transform-origin:0 0}
+.sheet[hidden]{display:none}
+.sh-in{padding:calc(env(safe-area-inset-top,0px) + 24px) max(30px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 56px) 34px}
+.sh-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--faint);font-size:14px;letter-spacing:.04em}
+.close{background:transparent;border:1px solid var(--line2);border-radius:999px;padding:7px 20px;cursor:pointer;font-size:14px;color:var(--ink)}
+.close:hover{border-color:var(--gold);color:var(--gold-hi)}
+.sheet .num{margin:26px 0 0;font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold)}
+.sheet h2{margin:2px 0 12px;font-family:var(--serif);font-weight:400;font-size:clamp(34px,7vw,48px);line-height:1.05;text-wrap:balance;color:var(--gold-hi)}
+.sheet .fq{margin:0 0 10px;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.4;max-width:60ch}
+.sheet .meta{margin:0;color:var(--mist);font-size:14px}
+.sheet h3{margin:38px 0 10px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:22px;color:var(--gold);display:flex;align-items:center;gap:14px}
+.sheet h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line2),transparent)}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:17px;height:17px;margin:6px 4px 0 4px;border:1.5px solid var(--line2);border-radius:2px;transform:rotate(45deg);background:transparent;display:block;cursor:pointer;transition:background .25s,box-shadow .25s,border-color .25s,transform .25s}
+input[type=checkbox]:hover{border-color:var(--gold);transform:rotate(45deg) scale(1.15)}
+input[type=checkbox]:checked{background:var(--gold);border-color:var(--gold-hi);box-shadow:0 0 14px rgba(var(--gold-rgb),.6)}
+.item .nm{font-weight:400;line-height:1.4;overflow-wrap:anywhere}
+.item>div{min-width:0}
+.item .nm a{text-decoration:none;color:var(--ink)}
+.item .nm a:hover{color:var(--gold-hi)}
+.item.done .nm a{color:var(--faint);text-decoration:line-through;text-decoration-color:var(--line2)}
+.item .sub{color:var(--faint);font-size:13.5px;margin-top:2px}
+.opt{font-size:12.5px;color:var(--ember);margin-left:8px;font-weight:400;letter-spacing:.03em}
+.gq{margin:0;padding-left:20px;display:grid;gap:10px;font-family:var(--serif);font-size:19px;line-height:1.4}
+.cb{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;align-items:center}
+.fld{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px;color:var(--mist);font-size:14.5px}
+.fld input[type=number]{width:88px;background:transparent;border:1px solid var(--line2);border-radius:8px;color:var(--ink);padding:7px 10px;font:inherit}
+textarea{width:100%;min-height:96px;background:rgba(var(--gold-rgb),.04);border:1px solid var(--line2);border-radius:12px;color:var(--ink);padding:12px 14px;font:inherit;resize:vertical}
+.prompt{margin:10px 0 0;font-family:var(--serif);font-size:19px;line-height:1.45}
+.alt{margin:8px 0 0;color:var(--mist);font-size:15px}
+.hint{color:var(--faint);font-size:13.5px;margin:8px 0 0}
+
+/* Details */
+details.how{margin-top:72px;border-top:1px solid var(--line);padding-top:22px}
+details.how summary{cursor:pointer;color:var(--mist);font-size:15px;text-align:center}
+details.how div{margin-top:16px;color:var(--mist);font-size:15.5px;max-width:68ch;margin-inline:auto}
+details.how h4{margin:22px 0 4px;color:var(--gold);font-family:var(--serif);font-style:italic;font-weight:500;font-size:21px}
+details.how ul{margin:6px 0 0;padding-left:20px}
+details.how li{margin:5px 0}
+
+@media (max-width:760px),(pointer:coarse){
+  .scrim{transition:none}
+  .tile .fill{transition:none}
+}
+@media (max-width:760px){
+  .hero{padding-block:calc(env(safe-area-inset-top,0px) + 52px) 4px}
+  .deva{font-size:22px}
+  .stat{flex:1 1 45%;padding:16px 8px}
+  .stat+.stat{border-left:0}
+  .stat:nth-child(even){border-left:1px solid var(--line)}
+  .grid{grid-template-columns:1fr;gap:14px}
+  .tile{min-height:0}
+  .sheet{inset:0;margin:0;width:auto;height:auto;border:0;box-shadow:none}
+  .sh-in{padding-left:22px;padding-right:max(20px,env(safe-area-inset-right,0px))}
+}
+@media (prefers-reduced-motion:reduce){
+  .tile,.tile::after,.tile .fill,.scrim,body,input[type=checkbox]{transition:none;animation:none}
+}
+</style>
+
+<button class="themebtn" id="themebtn" type="button" aria-label="Switch between light and dark">Light</button>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--g1)"/><stop offset=".55" style="stop-color:var(--g2)"/><stop offset="1" style="stop-color:var(--g3)"/></linearGradient>
+  <radialGradient id="halo"><stop offset="0" style="stop-color:var(--halo1)"/><stop offset=".4" style="stop-color:var(--halo2)"/><stop offset=".75" style="stop-color:var(--halo3)"/><stop offset="1" stop-color="transparent"/></radialGradient>
+</defs></svg>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="deva" lang="sa">भैरव</p>
+    <h1>Bhairava</h1>
+    <p class="q">Who is Bhairava, and what does a person do about him?</p>
+    <div class="altar"><svg id="yantra" viewBox="-300 -300 600 600" role="img" aria-label="A gold trident inside an eight-pointed star that fills with light as you finish videos"></svg></div>
+    <p class="pct" id="pct"><b>0%</b>illuminated</p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+  <div id="weeks"></div>
+
+  <details class="how">
+    <summary>What you will be able to do, how it was built, and what is not confirmed</summary>
+    <div>
+      <h4>By the end you will be able to</h4>
+      <ul>
+        <li>Tell the main stories (Brahma's fifth head, Kashi's guardian, the child Batuka) and say which are from the Puranas and which are lineage teaching.</li>
+        <li>Name the eight Ashta Bhairavas and the ten Dasa Maha Bhairavas and how they pair with the Goddess.</li>
+        <li>Describe how outsiders, art historians and other traditions (Newar, Tamil, Buddhist) see Bhairava, and how that differs from the teachers.</li>
+        <li>Lay out what teachers say comes before practice (guru, mantra, vow, timing, offering) and where they disagree.</li>
+        <li>Tell a practitioner, a scholar, a documentary maker and a talk-show host apart as sources.</li>
+      </ul>
+      <h4>How it was built</h4>
+      <p><span id="hc"></span> required items from <span id="hv"></span> channels and speakers, all YouTube videos, none a book or article. Title, channel and runtime of each were read from YouTube itself. Each week is about 8 hours of video plus a 15 minute quiz and a 45 minute essay, about 9 to 10 hours in all. Week 12 trades video time for the final project. Daiva Anugraha, Praveen Radhakrishnan and Rajarshi Nandy are the three most thorough English teachers of Bhairava practice, and they make up about <span id="h3"></span> of the required watch time. The rest comes from other podcasts, documentaries, historians, storytellers and teachers, spread through every week.</p>
+      <h4>Evidence key</h4>
+      <ul>
+        <li><b>practitioner</b>: a teacher inside a tradition. Several sell courses or groups, so note what each one wants.</li>
+        <li><b>scholar</b>: academic, curator, art historian or mythologist.</li>
+        <li><b>documentary</b> and <b>outsider's account</b>: films and first-person stories by people outside the lineages. Treat them as sources to analyze, not authorities.</li>
+        <li><b>interview</b>: a host-led show. <b>explainer</b>, <b>story</b>: short popular retellings.</li>
+      </ul>
+      <h4>Not confirmed</h4>
+      <ul>
+        <li>English was judged from titles and YouTube language tags, not by listening to every video. The Ranveer Show episodes are often a Hindi and English mix, so only ones labeled or tagged English are used.</li>
+        <li>The Reza Aslan film in Week 3 is a re-upload of CNN's original on a third-party channel.</li>
+        <li>Buddhist Vajrabhairava and the Tibetan Mahakala are included in Week 8 as other traditions' fierce protectors. Whether they count as forms of Bhairava is a question the week asks, not one it answers.</li>
+        <li>Kapala Bhairava, the eighth of the Ashta Bhairavas, is covered by Rajarshi Nandy's Ashta Bhairava Series video in Week 6. Daiva Anugraha has no stand-alone video on him.</li>
+        <li>Several Ranveer Show and BeerBiceps episodes do not name the guest in their descriptions. They are labeled by the show.</li>
+        <li>The storytelling channels (Forgotten Gods of the Vedas, Theera Talks, The Temple Girl and others) are popular retellings of the Puranic story, not scholarship.</li>
+        <li>Some Daiva Anugraha videos carry a Hindi language tag on YouTube, but their original captions are English.</li>
+        <li>No English-language Newar scholar on Bhairava was found, so Nepal appears only through Nepa Rudraksha (Week 8) and the Ahuja lecture on a Bhairava mask.</li>
+        <li>Runtimes can shift if a channel re-uploads.</li>
+      </ul>
+      <p>Ticks, quiz scores, minutes and notes are saved in this browser only.</p>
+    </div>
+  </details>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></aside>
+
+<script>
+(function(){
+"use strict";
+var BY={DA:"Daiva Anugraha",PR:"Praveen Radhakrishnan",RN:"Rajarshi Nandy",SG:"Sadhguru",RS:"Dr. Robert Svoboda",TR:"The Ranveer Show",SC:"The Sanskrit Channel",NR:"Nepa Rudraksha",MY:"Mythik Entertainment",OR:"On Record India",CS:"CoreSpirituality",SK:"Shree Ji (Acharya Shree Kumar)",JR:"The J Report",VW:"Vidya Warrier",ST:"Speaking Tree",JC:"Just Curious India",PS:"Prna Stories",TS:"Tantrik Spirituality",BW:"Benebell Wen",TK:"Tsem Rinpoche",MT:"The Met",DW:"DW Documentary",DK:"dakota of earth",MB:"Ma Bahurupa",CK:"Chris Kermis",BH:"Be Here Now Network",AH:"Prof. Naman Ahuja (Karwaan Heritage)",CE:"CEC-UGC lecture series",SP:"Spiritualified",TY:"Tarkshya Yatra",DP:"Devdutt Pattanaik (Devlok Mini)",CN:"CNN, Believer with Reza Aslan",LL:"Legion of Lilith",IR:"The iRonik Show",VS:"Vaishnavi the Storyteller",FG:"Forgotten Gods of the Vedas",TT:"Theera Talks",TG:"The Temple Girl",BS:"BedtimeStories-Shiva",AC:"Abhijit Chavda Podcast",SB:"Something Bigger Show",HD:"Hanuman Dass",SJY:"Shankara Jyotish",SV:"Satva TV",JS:"Just Shreem",PC:"Pillai Center Practice",AA:"Arya Akasha",IF:"Infuse Pictures",NF:"Nepali Folk Tales",MW:"Maa Shiva English"};
+var TAG={p:"practitioner",s:"scholar",i:"interview",st:"story",x:"explainer",d:"documentary",o:"outsider's account"};
+/* item: [youtubeId, minutes, byKey, title, tag, optional] */
+var UNITS=[
+ {name:"Meeting Bhairava",weeks:[1,2]},
+ {name:"Outside and inside",weeks:[3,4]},
+ {name:"The Goddess, the forms and the land",weeks:[5,6,7,8]},
+ {name:"Practice and its risks",weeks:[9,10,11]},
+ {name:"Putting it together",weeks:[12]}
+];
+var W=[
+{n:1,title:"The fierce guardian",q:"Who is Bhairava, and why do devotees both fear and trust him?",
+ items:[
+ ["4-YcRgLkWHI",4,"SG","Kalabhairava: A Deadly Form of Shiva","p"],
+ ["D5tMYboCeoY",5,"RS","Kala Bhairava: 5 Minutes with Dr. Robert","s"],
+ ["v04QHDPiYzE",5,"SK","Why People Still Fear Bhairava's Judgement","p"],
+ ["V2stQ38E41E",6,"SK","The Mystery of Bhairava and His Vahana","p"],
+ ["_JYLRIq8SsI",7,"MY","Fury of Shiva: The Story of Kaal Bhairav","st"],
+ ["Jn-e57jZ7xc",10,"TR","Shri Kaal Bhairav, the Fierce Form of Lord Shiva, Explained in 10 Minutes (with Om Dhumatkar)","i"],
+ ["Q2i6xH3xofQ",10,"VS","Story of Lord Kaal Bhairav","st"],
+ ["Ys-zIhGw3tA",13,"SG","Who Is Kalabhairava?","p"],
+ ["f7vGjNodMZY",32,"PR","The Bhairava Podcast, Kali Gita Ep 1","p"],
+ ["FH5O8gkrjOU",33,"SG","Sadhguru 360 Ep 2: Kalabhairava, the Master of Life, Death and Time","p"],
+ ["t3yPeWvRIV8",35,"TR","How Kaal Bhairav Can Transform Your Life, with Rajarshi Nandy","i"],
+ ["nWmvVzLbfeI",35,"TR","Why Kaal Bhairav Worship Can Change Your Life: Kaal Bhairav Ashtami Special","i"],
+ ["jb0eTcfwZFc",47,"DA","Five Elements, One Bhairava","p"],
+ ["vLntUtJffS0",54,"DA","The Path of Bhairava: A Journey Through Death, Desire and the Divine","p"],
+ ["N6aHt-2v8NY",54,"RN","A Tribute to Bhagwan Kalabhairava","p"],
+ ["D7fMS6RYvZ0",76,"IR","Reality of Tantra, Bhairav Sadhana and Maa Kamakhya, with Parakh Om Bhatt","i"],
+ ["YljuU9VR_Tw",105,"LL","Interview: Forbidden Teachings of Tantra with a Bhairava Sadhaka","i"],
+ ["qqZ5funoSuA",122,"TR","Understanding Shiva: Rajarshi Nandy on Mahakal and Bhairava","i",1],
+ ["AVZkSb99Uzk",22,"PR","Bhairava Sadhana: Before the Basics","p",1],
+ ["YAxWeUBQOfA",37,"PR","Sadhguru, Rajarshi Nandy and Kala Bhairava Consciousness","p",1],
+ ["t_Y3HAhwF5c",44,"DA","Bhairava and Devi Names: One Consciousness","p",1],
+ ["y-OKEWHbTu4",10,"RN","Bhairava Sadhana for Beginners, Simplified","p",1]],
+ gq:["Which words do the speakers use for Bhairava's fierceness, and what is each word protecting against?","Where do Sadhguru, Svoboda, Nandy and Radhakrishnan agree on who Bhairava is, and where does each seem to point at a different Bhairava?","Which videos introduce, which sell, and which teach?"],
+ essay:"In about 600 words give your working definition of Bhairava, drawing on at least four of this week's speakers. End with the one claim you cannot yet check.",
+ alts:["Argument: Is Bhairava better understood as a guardian deity or as a state of consciousness? Defend one.","Personal myth: Name a time something fierce turned out to be protecting you."]},
+{n:2,title:"The skull and the city",q:"What does the story of Brahma's severed head say, and why is Bhairava the guardian of Kashi?",
+ items:[
+ ["tt8A2OxUYYc",11,"SK","Why Isha Needs Kala Bhairava Urgently (Kshetrapala in the Shaiva Agamas)","p"],
+ ["MiginYzREfw",8,"TG","Why Shiva Never Left Kashi: The Story of Kala Bhairava","st"],
+ ["ijggfC0I4Es",10,"TR","Lord Shiva's Most Fierce Form: Kaal Bhairav Explained in 10 Minutes","i"],
+ ["2YZFV9nHMAc",16,"TT","Why Did Shiva Cut Brahma's Fifth Head? The Story of Kalabhairava and Kashi","st"],
+ ["9CkxnxwNfow",18,"BS","The Origin of Lord Bhairava: Shiva's Fierce Protector","st"],
+ ["E_sAaFFPVRw",17,"TR","Kaal Bhairav: The Deity You Need in Your Life, with an Advanced Shiva Worshipper","i"],
+ ["NMl8CllBFVE",35,"DA","Kashi Rahasya Ep 1: The Secret of Bhatuka Bhairava","p"],
+ ["Gdf4e_tcrt0",38,"DA","Hidden Truth of Kashi: A Tantric and Puranic Perspective","p"],
+ ["lQASYgfOQHc",47,"DA","Kashi Rahasya Ep 2: The Living Yantra of Kashi","p"],
+ ["spQU5a3gZEo",49,"PR","Secret and Method of Kala Bhairava Ashtakam, Verses 1 and 2","p"],
+ ["WW82bPgXhMA",55,"DA","The Skull Bhairava Could Not Drop","p"],
+ ["963Le1wSJOU",52,"SG","Varanasi: The Eternal City","p"],
+ ["Yi9QWEwdowo",78,"AC","Glory, Destruction, Tragedies and Defiant Resilience of Eternal Kashi, with Dr. Meenakshi Jain","s"],
+ ["xnX46ZdOBFk",93,"FG","Why Lord Shiva Created Kaal Bhairav and Why Brahma Lost His Fifth Head","st"],
+ ["wEucqopklig",31,"PR","Kala Bhairava Ashtakam, Verses 3 and 4","p",1],
+ ["V9Bpodr4j_g",36,"DA","Kashi Rahasya Ep 3: Batuka Bhairava, Mysteries of Tantra","p",1],
+ ["pxtDHZPsOqg",42,"DA","Kalabhairava Ashtakam Rahasya","p",1],
+ ["qF5dipDTIAs",49,"PR","Bhairava Sadhana: Moksha, Material Chase, Kashi and the Jiva","p",1],
+ ["BfbT1ZWvW7o",66,"DA","The Epic Transformation: Vatuka Bhairava to Kalabhairava","p",1],
+ ["sk81K_9DuDc",6,"SC","Learn Kalabhairava Ashtakam in Complete Detail, Shloka 1","x",1]],
+ gq:["Which parts of the Brahma story do the tellers tell the same way, and which do they bend?","What job does Kashi do in the story: a place, a body, a yantra?","How does the Ashtakam read as a poem, and how do the teachers read it as a method?"],
+ essay:"In about 600 words retell the story of the skull and the city in your own voice, then say what two of this week's tellers each add.",
+ alts:["Craft: What makes a story about a severed head feel sacred and not gruesome?","Argument: Is Kashi a geography, a symbol, or a practice in these videos?"]},
+{n:3,title:"Seen from outside",q:"How do documentary makers, travellers and scholars describe Bhairava and the people who follow him, and what do they miss?",
+ items:[
+ ["yYmkLPulfKw",34,"CE","Bhairava in Indian Sculpture","s"],
+ ["JDyNvfBQ4Cs",26,"DK","Aghori: Holy Men of the Dead","d"],
+ ["1mm4ICRyp1k",24,"MB","Aghora, Part One","d"],
+ ["bfQjarePbys",42,"CN","Believer with Reza Aslan: The Aghori of Varanasi (re-upload)","d"],
+ ["n_LwI2OQHh8",42,"DW","Varanasi: Facing Death Without Fear","d"],
+ ["wbrPY-SJtKs",25,"TR","Aghori Transformed Into Shiva in Front of Me: A Tantric Shares His Story","i"],
+ ["tjiEB9DedTc",23,"DK","Meeting the Bhavani Baba (Aghori Interview)","o"],
+ ["2h6NHp1iFoM",43,"BH","I Joined the Aghori: Everything Went Wrong","o"],
+ ["ivfxbtN6eNk",61,"CK","I Spent the Day with an Aghori in Varanasi","o"],
+ ["M4n8M8KFvG4",79,"RS","Aghoris, Deities and Supreme Power, with Dr. Robert Svoboda","i"],
+ ["zRVYgAY_TvI",83,"BH","Encounters with the Aghori: Dr. Svoboda and Dakota Wint","i"],
+ ["ybtpVeXURl0",73,"DA","Adi Aghori: The Last Flame of the Forgotten Path","p",1],
+ ["YXr1UZwapR0",100,"RS","An American Tantric's Spiritual Awakening, with Dr. Robert Svoboda","i",1]],
+ gq:["Which of these makers is a believer, which a skeptic, and which is selling something?","Where does an outsider's account of an Aghori match what Svoboda and Daiva Anugraha say, and where does it clash?","What does the sculpture lecture show about Bhairava that no interview mentions?"],
+ essay:"In about 600 words compare an outsider's picture of Bhairava's followers with a practitioner's, using one film and one teacher.",
+ alts:["Argument: Is it fair to film Aghoris at all? Defend a position using this week's films.","Craft: What does the DW film do with silence that the vlogs do not?"]},
+{n:4,title:"Gurus, saints and the Nath current",q:"How did Bhairava's teaching reach human lineages through Adinatha, Matsyendranath and the saints, and how do teachers like Svoboda describe their own gurus?",
+ items:[
+ ["bKGLA43dI3I",4,"SK","Devata Speaks Through the Guru","p"],
+ ["qzjxKj67sls",8,"RN","Bamakhepa: Mad Saint of Tarapith","p"],
+ ["HK5iTTAW_bA",16,"RN","Bamakhepa and Tara Bhairava","p"],
+ ["ml0ukMErR8A",32,"PS","One Small Step From You: Devathas Will Re-align Your Life, with Acharya Shree Kumar Ji","i"],
+ ["qBU2UnBfAsM",63,"JS","The Fascinating Origins of Kaula Tantra: Meet Matsyendranath","s"],
+ ["YXr1UZwapR0",100,"RS","An American Tantric's Spiritual Awakening, with Dr. Robert Svoboda","i"],
+ ["_hwshi0wwGg",86,"HD","From America to India: Dr. Svoboda's 50 Year Journey into Ayurveda, Tantra and Indian Spirituality","i"],
+ ["m8oM8ujCBoA",62,"DA","Adinatha, the First Guru: Alakh Niranjan","p"],
+ ["WkM35FeJWgQ",68,"DA","Matsyendranath: The Boy Who Heard Bhairava's Secret Tantra","p"],
+ ["Rwvryzm64kk",67,"DA","Matsyendranatha's Revelation: The Birth of Bhairava Kaula Tantra","p"],
+ ["jQWHVtNBIas",61,"DA","The Ultimate Guru: After 24 Teachings, Bhairava Stood Before Him","p",1],
+ ["wTv5zVwEGac",64,"DA","Guru Tattva Revealed: Kala Bhairava's Teaching to Maha Vishnu","p",1],
+ ["Dgeqc5RsHi0",64,"DA","The Sage Who Became Bhairava","p",1]],
+ gq:["What does a lineage story prove, and what does it only assert?","How do the Nath stories and the saints' stories differ in what they ask of the listener?","What is the difference between Kaula, Nath and Aghora as these speakers use the words?"],
+ essay:"In about 600 words trace one teaching from Bhairava to a living teacher. Mark each link as story, claim or witness.",
+ alts:["Argument: Is lineage a method of proof or a method of trust?","Personal myth: Who handed you something you are still carrying?"]},
+{n:5,title:"Kali, the Mahavidyas and Bhairava",q:"Why is Bhairava never alone, and how do the Goddess forms and Bhairava belong together?",
+ items:[
+ ["wNin-VPMb4I",3,"SK","Mahavidya Without Ganesha Backfires","p"],
+ ["X0wX9t7YmeE",5,"RS","The Goddess Kali: 5 Minutes with Dr. Svoboda","s"],
+ ["ye0hCYWjBjM",48,"TR","Kaali Ma and Advanced Tantra Secrets, with Avadhuta Baba","i"],
+ ["y7GWbYMu2jk",30,"RN","Forms of Ma Kali","p"],
+ ["xqhT4KGr2Wc",55,"DA","Bagalamukhi and Ekavaktra: The Most Mysterious Union in Tantra","p"],
+ ["eDO8V5VXpb8",70,"DA","Kameshwara: The Hidden Crown of the 10 Bhairavas","p"],
+ ["UIFsbcycxFU",70,"ST","Hidden Secrets of Ganesha Tantra: 10 Mahavidyas and Baglamukhi, with Shree Kumar","i"],
+ ["rGUv7hMqo_w",84,"TR","Tantric Wisdom and Mystical Rituals: Bhavesh on Aghoris and Deities","i"],
+ ["wrbn-yy5xcE",142,"TR","10 Mahavidyas Explained: Worship, Siddhis and Sadhana, with Rajarshi Nandy","i"],
+ ["WN6-ytBXYzk",111,"TR","Kaali Maa Special: Secrets of Tantra, Bhairav and Shakti Upasana, with Rajarshi Nandy","i",1],
+ ["9nhMgupuylA",116,"TR","The Unseen Power of Devi: Tantra, Maa Kamakhya and Spiritual Secrets","i",1],
+ ["5M1nJ50UMfk",57,"DA","Dhumavati Is Not a Widow: Dhumavanta Bhairava","p",1]],
+ gq:["What does each speaker say the Goddess does that Bhairava cannot?","Why pair every Mahavidya with a Bhairava at all?","What changes in the way people talk about fear when the subject moves from Bhairava to Kali?"],
+ essay:"In about 600 words argue what the pairing of Goddess and Bhairava teaches that Bhairava alone does not.",
+ alts:["Craft: How does a long podcast keep a listener through two hours on tantra?","Personal myth: Which pairing in your own life (strength and tenderness, say) does this remind you of?"]},
+{n:6,title:"The eight and the ten",q:"What does each of the eight Bhairavas guard, how do some of the ten Dasa Maha Bhairavas pair with Mahavidyas, and what is the logic of the numbers?",
+ items:[
+ ["RNPuoiPEFCk",6,"SK","What You Didn't Know About These Bhairava Forms","p"],
+ ["SpvVxkTEa2E",19,"IF","Hayagriva Bhairav: History in English","x"],
+ ["mpl-lAZiVzQ",21,"RN","Ashta Bhairava Sadhana: Spiritual Protection","p"],
+ ["xMBx5s908yY",26,"CS","Ashta Bhairava: The 8 Forms Explained","x"],
+ ["Ciu7QihkmMM",38,"SC","The 8 Forms of Kalabhairava Explained","x"],
+ ["r7-dFsgVkBc",41,"DA","Ruru Bhairava Swaroopa","p"],
+ ["qccj5R6EybM",42,"DA","Krodha Bhairava Swaroopa","p"],
+ ["HaFE5nHC-kM",66,"DA","Samhara Bhairava Swaroopa","p"],
+ ["erTo_88FU6E",83,"DA","Bhairava's Eight Elemental Forms","p"],
+ ["6s1-cmjb0Ss",57,"DA","Mahakal Bhairava: Born from the Death of Divine Pride","p"],
+ ["CcgTkVilfLg",62,"DA","Headless God: The Untold Story of Kabandha Bhairava","p"],
+ ["2TK_rCksu9w",54,"DA","Chanda Bhairava Swaroopa","p",1],
+ ["PhpyVmM7qG0",60,"DA","Tryambaka Bhairava: A Daiva Who Burns Without Moving","p",1],
+ ["j6BVrKQmF7E",34,"DA","Asitanga Bhairava Swaroopa","p",1],
+ ["174fk42VSn0",64,"DA","Unmatta Bhairava Swaroopa","p",1],
+ ["swIG_dnKrEU",79,"DA","Bheeshana Bhairava Swaroopa","p",1]],
+ gq:["Which of the eight names describes a state of mind, and which describes a function?","How do the eight map to the directions and the Matrikas?","Where do the overview videos disagree with the single-form videos?"],
+ essay:"In about 600 words pick one of the eight or ten and write a one-page portrait: what he guards, what he looks like, what a devotee asks of him.",
+ alts:["Argument: Are the eight a list, a map or a ladder?","Craft: What makes a 60 minute video on one form hold attention?"]},
+{n:7,title:"The child, the guardian and the giver",q:"Why is one Bhairava worshipped as a child, a protector who clears obstacles, and a giver of wealth?",
+ items:[
+ ["1BcamVfI56U",3,"SK","Ganapati Sadhaka? Why Add Batuka Bhairava","p"],
+ ["Ra0d6dsUAN8",3,"SK","Batuka Bhairava: A Guide and Protector","p"],
+ ["49wJtRDqPYw",12,"SG","How Shiva as Mahakal Propels You Towards Mukti","p"],
+ ["HJQhFKMw_0Q",16,"SK","Batuk Bhairav: Sadhana and Mantra Upasana","p"],
+ ["Gt8bzXCzI6s",21,"AA","The Black Mysteries of Kala Bhairava Jayanti","x"],
+ ["03UBMWPDrBA",27,"PC","Kalabhairava's Birthday: Dr. Pillai's Teaching","p"],
+ ["Ag0vPywWQbg",42,"RN","Batuka Mahabhairava: Son of Kali and Guardian of Upasakas","p"],
+ ["uOWN57iQ_IE",45,"PR","Swarnakarshana Bhairava: The Secret Tantric Ritual to All Desires","p"],
+ ["Q79YcFPlU54",53,"PR","Bhairava Sadhana: Batuka Bhairava and Durga Mata","p"],
+ ["AFfmxsHfEws",33,"DA","Swarnakarshana Bhairava Swaroopa, Part 1","p"],
+ ["fHSO15rz9Kw",32,"DA","Swarnakarshana Bhairava Swaroopa, Part 2","p"],
+ ["DhpVDyAy9Gs",51,"DA","Swarnakarshana Bhairava Swaroopa, Part 3","p"],
+ ["LpvaBYWw5F0",41,"DA","Why Wealth Leaves Your Life? The Hidden Guardian","p"],
+ ["a5FnTjfdn5c",26,"PR","Money, Money, Money, But How?","p"],
+ ["08gCGm0IKyY",54,"DA","Ucchista Ganapati: Why Did Bhairava Reveal Him?","p",1],
+ ["ufQd_5Avp3Y",70,"DA","The Guardian Beneath the World: The Secret of Patala Bhairava","p",1],
+ ["l8MOX_GNg-I",32,"RN","Batuka Bhairava Sadhana: Answering Questions","p",1],
+ ["zrepvD0GEPI",27,"RN","Batuka Bhairava Jayanti Sadhana","p",1]],
+ gq:["How do these teachers separate wanting wealth from being given wealth?","What does it mean that a child is the form most people can approach?","Why does a Ganapati teacher say Bhairava belongs beside Ganesha?"],
+ essay:"In about 600 words say why a tradition about death and fear would also build a god of wealth and a god who is a child.",
+ alts:["Craft: Compare how Nandy and Praveen open a Batuka video.","Argument: Is wealth worship here a corruption of the tradition or part of it?"]},
+{n:8,title:"Guardians across the land",q:"Where else does Bhairava live, as a village guardian, a Newar god, a Buddhist protector or a folk deity, and what stays the same?",
+ items:[
+ ["Pp9PYFFDtrY",2,"TS","Lord Khandoba: Kuladevata of Maharashtra Is a Form of Bhairav, Explained by Rajarshi Nandy","p"],
+ ["lmT3J1rdCro",3,"DP","Why Visit the Bhairav Temple During the Vaishno Devi Yatra","s"],
+ ["gipMN__1bXo",3,"SK","Why Kali, Bhairava and Karuppaswamy Look So Fierce","p"],
+ ["9gPTOKcwp3c",3,"MT","The Dark Lord (a Mahakala painting, 82nd and Fifth)","s"],
+ ["c9tmBYvMrbE",3,"SK","Why Every Sadhaka Needs a Protector Deity","p"],
+ ["CdaBHP0JHU0",4,"SK","Meet Karuppa Swami: The Fierce Amsha of Bhairava","p"],
+ ["XdSfkJMqLno",8,"MW","What Secrets Lie Behind Bhairava and the Black Dog in Hindu Mythology?","x"],
+ ["9VaPAFz-Q_o",11,"SP","The Temple Where God Drinks Alcohol: Kal Bhairav, Ujjain","x"],
+ ["ntvloohzP48",11,"TY","Who Is Karuppasamy? India's Mysterious Guardian God","x"],
+ ["qpru7293nBY",14,"IF","Why Mahadev's Angry Face Kaal Bhairav Smiles in Kathmandu","x"],
+ ["WGLKlwvyZdA",18,"NF","Mahakal Bhairav and the Alcohol Offering: Vairav Temples and Newar Folk Tales","x"],
+ ["i_NZLRD9C2M",15,"NR","Bhairav of Nepal: Untold Secrets of Bhairav Sadhana","x"],
+ ["Xd_VAPlRTNg",16,"TK","Yamantaka, the Vajra Terrifier","p"],
+ ["FSA4hUS9saA",27,"DA","Bhairava and Kuladevi: The Divine Forces That Will Transform Your Life","p"],
+ ["pyrVsTheRI4",39,"BW","Wrath of Wisdom and Buddhist Magic: The Rites of Yamantaka","s"],
+ ["Xvz9AwgVCiY",60,"VW","On Grama Devatas, Karuppuswamy and Fierce Oracle Traditions, with Shree Ji","i"],
+ ["OuqhiodDf8c",105,"AH","The Mask of Bhairav, with Prof. Naman P. Ahuja","s"],
+ ["EWi6Gh39vrM",122,"JC","Ancient Secrets of Energy and Divinity: Deities, Tantra and Spirituality, with Shree Kumar","i"],
+ ["vyX-1OAfGhs",48,"DA","Akasha Bhairava: The Infinite Swaroopa of Bhairava","p",1]],
+ gq:["What do Karuppa Swami, Khandoba, Bhairon Nath and Vajrabhairava share with Kalabhairava, and what is different?","Who is allowed to approach each of them, and how?","Which of these is a form of Bhairava by the tradition's own account, and which only by comparison?"],
+ essay:"In about 600 words choose two regional or foreign guardians and argue whether they are forms of Bhairava or something that only looks like him.",
+ alts:["Argument: Is Vajrabhairava Bhairava?","Personal myth: Who guards the edges of your own life?"]},
+{n:9,title:"Before you begin",q:"What do these teachers say must be in place before anyone starts Bhairava practice, and where do they disagree?",
+ items:[
+ ["RLDzr761wfg",3,"SK","How to Start Mantra Practice Without a Guru?","p"],
+ ["qvhlfvQHr5I",3,"SK","Finding Time for Sadhana: Practical Tips","p"],
+ ["UH6f6mRNz4U",4,"SK","Beginner's Guide: The One Safe Mantra Anyone Can Chant","p"],
+ ["nu0cQEIDjI4",4,"SK","How to Connect with Your Ishta Devata","p"],
+ ["GUBSeH17rfg",5,"SK","The Truth About Mantra Siddhi","p"],
+ ["XBBDkaOqBv8",20,"RN","43 Days Kalabhairava Sadhana","p"],
+ ["IOH5JBUUGcA",23,"RN","Bhairava Sadhana: Next Steps and Advanced Practices","p"],
+ ["QCkoCBkRv6k",36,"PR","Praveen Radhakrishnan on Bhairava Sadhana Without a Guru","p"],
+ ["UZMPkBqCxTY",39,"DA","Guru Diksha: A Life-Changing Spiritual Initiation","p"],
+ ["IxeSBqAdZNk",42,"PR","Praveen Radhakrishnan Guides Beginners: Japa Mala, Asana, Rules","p"],
+ ["XxOwivsJTDI",57,"PR","Biggest Mistakes in Sadhana: Bhairava and Kali","p"],
+ ["7r4J5vLbkvU",41,"SV","Dr. Robert Svoboda Explores the Connection Between Devatas, Tantra and Ayurveda","i"],
+ ["dPzdwBJP8K4",54,"DA","Importance of the Guru in Bhairava Sadhana","p"],
+ ["qXQjTcy9v3Q",59,"DA","Understanding Kripa (Grace) and Bhairava's Blessings","p"],
+ ["hjIPYJf4hvE",67,"DA","Bhairava Aradhana","p"],
+ ["n85Po-2RE1U",48,"DA","Power of Bhairava Nama Japa","p",1],
+ ["xPAeWXgxUSw",50,"DA","Mantra, Ucharan and Bhavana","p",1],
+ ["qm2tB2jt3C8",44,"DA","Power of Mantra in Sadhana Paddhati","p",1],
+ ["D6F5pNyMtEM",46,"DA","Bhairava Path: Fix This Before Sadhana","p",1]],
+ gq:["Shree Ji and Praveen Radhakrishnan say a person can begin without a guru, and Daiva Anugraha stresses the guru. What is each really claiming?","Which preparation is about the practitioner and which is about protection?","What would you want to know about a teacher before following any of this?"],
+ essay:"In about 600 words set out the strongest case for and against starting Bhairava practice without a guru, using only this week's videos.",
+ alts:["Argument: Is grace (kripa) a precondition or a result?","Personal myth: Where in your life have you started something without the teacher you needed?"]},
+{n:10,title:"Time, vow and offering",q:"How does Bhairava practice use the calendar (ashtami, eclipse, the four rathris), the vow (sankalpa) and the offering, including the offering of meat and blood?",
+ items:[
+ ["kc-xzOBAruA",3,"TS","Shukla Paksha and Krishna Paksha Ashtami Tithi Importance in Deity Worship","p"],
+ ["TylP4HOmdt8",3,"SK","The Real Reason Behind Animal Sacrifice","p"],
+ ["1PmjUHy46wI",3,"SK","Is Ritual Meat Wrong? The Logic You've Never Heard","p"],
+ ["W93ZK_Mpruo",4,"SK","Do Gods Accept Animal Sacrifice?","p"],
+ ["P-f54lVTWGc",5,"SK","Why Tantriks Do Pujas in Smashan: The Real Reason","p"],
+ ["gFRpoyEaNWo",21,"RN","Upcoming Kalabhairava Jayanti Sadhana","p"],
+ ["WKS2s3s1BC4",37,"DA","Four Most Powerful Rathris for Tantra Sadhana","p"],
+ ["RfShlYW8fVY",38,"DA","Chandra Grahan Sadhana as per Tantra Shastra","p"],
+ ["hGF0pFbRBKo",41,"DA","Sankalpa in Sadhana: The Sacred Bridge to Bhairava's Anugraha","p"],
+ ["G54LHFDuhbA",54,"DA","Ashtami Bhairava Sadhana","p"],
+ ["ypNkbBWfpPQ",56,"DA","Sankalpa Rahasya: The Tantric Secret That Conquers Fear, Time and Death","p"],
+ ["Mha91deLZQo",62,"TR","Dark Secrets of Aghori, Tantra and Ugra Explained","i"],
+ ["s2MBw8tg-EY",74,"SB","The Aghoris and Tantra: Exploring the Dark Side of Spirituality, with Dr. Robert Svoboda","i"],
+ ["LhQBuNKXytc",30,"DA","Kalabhairava Sadhana Padathi","p",1],
+ ["wYOSdReId68",33,"DA","Shanideva and Bhairava: The Eternal Connection","p",1],
+ ["qREWpObc6X8",47,"DA","The Hidden Mystery of Kali Chaturdasi","p",1],
+ ["6hu0ogVExkY",54,"DA","Nine Nights. One Divine Mystery.","p",1],
+ ["ejhcSySAtO8",58,"DA","Secret Power of Swaha and Phat","p",1]],
+ gq:["Why do the teachers tie practice to particular nights and not just to a daily routine?","What does a vow do that an intention does not?","How do the teachers defend the offering of meat and blood, and what would a vegetarian devotee of Bhairava say?"],
+ essay:"In about 600 words explain how time and offering work as tools in this tradition and name the one rule you find hardest to defend.",
+ alts:["Craft: How does Daiva Anugraha structure a one hour teaching?","Personal myth: What vow have you kept, and what did keeping it cost?"]},
+{n:11,title:"The shadow side",q:"What are the real risks and misunderstandings around Bhairava and tantra practice, according to its own teachers and its skeptics?",
+ items:[
+ ["KvoeBE0R31E",3,"SK","A Real Encounter with a Negative Being","p"],
+ ["3InKjx0_ryQ",3,"SK","The Real Truth About Possession: Mental, Environmental, or Something Else?","p"],
+ ["Kgvecpoogq4",5,"SK","Why Tantra Says Desire Is Divine (Not Sin)","p"],
+ ["FHfDkHkeH3s",27,"RN","Answering Questions on Recent Controversy, Bhairava Japa and Spiritual Life","p"],
+ ["0N0Z1B3pc3w",66,"PR","Lust Is the Secret: Podcast on Bhairava and Tantra, Kali Gita Ep 2","p"],
+ ["dL97NU66xgw",49,"DA","The Dark Secrets of Tantra: Shatkarmas and Bhairava Sadhana","p"],
+ ["S_XQMe4ZkiA",66,"JR","Is Tantra's Popularity a Fake Spiritual Trend? Shree Kumar on The J Report","i"],
+ ["nFDSxMMsJYU",94,"TR","Encountering a Real Ghost: Rajarshi Nandy on Demonic Entities and the Occult","i"],
+ ["rvaJedUwwI0",106,"SJY","Dr. Svoboda: A Look at the Real and Authentic Practices of Tantra","i"],
+ ["skD7aRuJvqo",93,"TR","The Truth About Occult Powers and Tantra, with Bhavesh Bhimanathani","i"],
+ ["o2UU-zsOgJE",40,"PR","Bhairava Sadhana: Family, Desires, Karma and the Jiva","p",1],
+ ["RuV_-RbTlJY",56,"DA","Brahmacharyam: Are You Controlling Desire or Is Desire Controlling You?","p",1],
+ ["eg2sMq1xAoU",105,"PR","Sexual Orientation, Curses and Spiritual Life: Kali Gita Ep 3","p",1]],
+ gq:["Which warnings are about the body, which about the mind, and which about other people?","Where does a teacher's own interest show up in a warning?","What would a skeptic say to each claim, and could the teacher answer?"],
+ essay:"In about 600 words write the strongest case that this tradition is dangerous without a teacher, then the strongest case that the warnings are partly marketing.",
+ alts:["Argument: Is desire the obstacle or the fuel in these teachings?","Personal myth: When has a warning kept you safe and when has it kept you small?"]},
+{n:12,title:"What remains",q:"Who is Bhairava, and what does a person do about him? Answer in your own words.",
+ items:[
+ ["q3wD_x8CfQU",50,"SG","Sadhguru 360 Ep 3: What Happens at the Moment of Death? Kalabhairava and Bhairavi Yatana","p"],
+ ["7lZwsFmM7qw",51,"OR","Ep 6: Devi, Tantra and Navaratri Sadhana, with Rajarshi Nandy","i"],
+ ["fji3x35L1Ss",60,"DA","Hidden Bhairava Inside Every Shiva Devotee","p"],
+ ["Q3U_PsLIZ7U",100,"TR","Dr. Robert Svoboda Opens Up on Aghoris, Tantra and Dark Experiences","i"],
+ ["Oky6CeD7F6k",62,"TR","Aghoris Explained: Black Magic and Spiritual Growth, with Mayur Kalbag","i"],
+ ["HJlByU0au-c",198,"PR","Uncut: The Bhairava Podcast on Tantra, Sadhana and Guru, Kali Gita Ep 4","p",1],
+ ["fQIzuyWvrhY",161,"TR","The Dark Truth About Shiva, Bhairava and Spiritual Awakening","i",1]],
+ gq:["Look back at your Week 1 definition. What would you cross out, and what would you add?","Which three sources changed your mind, and which one did you trust too fast?","What would you do next, if anything?"],
+ essay:"Final project, about 2,500 words: answer the course question using at least one source from every unit. Mark each claim as scholarship, lineage teaching, personal experience or unconfirmed.",
+ alts:["Format option: a 10 minute talk script you could record, with the same evidence marking.","Format option: a one page field guide to Bhairava for a friend, plus a source list."],
+ finalMins:150}
+];
+
+W.forEach(function(w){
+  w.req=w.items.filter(function(i){return !i[5];});
+  w.vmin=w.req.reduce(function(a,i){return a+i[1];},0);
+  w.total=w.req.length+2;
+});
+var TOTAL=W.reduce(function(a,w){return a+w.total;},0);
+var VTOTAL=W.reduce(function(a,w){return a+w.vmin;},0);
+var NREQ=W.reduce(function(a,w){return a+w.req.length;},0);
+var VOICES={};W.forEach(function(w){w.items.forEach(function(i){VOICES[i[2]]=1;});});
+document.getElementById("hc").textContent=NREQ;
+document.getElementById("hv").textContent=Object.keys(VOICES).length;
+var t3=0,tall=0;W.forEach(function(w){w.req.forEach(function(i){tall+=i[1];if(i[2]==="DA"||i[2]==="PR"||i[2]==="RN")t3+=i[1];});});
+document.getElementById("h3").textContent=Math.round(t3/tall*100)+"%";
+var ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+var REDUCE=false;try{REDUCE=window.matchMedia("(prefers-reduced-motion: reduce)").matches;}catch(e){}
+
+var KEY="bhairava-night-watch-v1";
+var S={c:{},q:{},qs:{},e:{},m:{},n:{}};
+try{var raw=localStorage.getItem(KEY);if(raw){var p=JSON.parse(raw);if(p&&typeof p==="object"){for(var k in S){if(p[k]&&typeof p[k]==="object")S[k]=p[k];}}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+function weekDone(w){var d=0;w.req.forEach(function(i){if(S.c[w.n+":"+i[0]])d++;});if(S.q[w.n])d++;if(S.e[w.n])d++;return d;}
+function allDone(){return W.reduce(function(a,w){return a+weekDone(w);},0);}
+function videoMinDone(){var m=0;W.forEach(function(w){w.req.forEach(function(i){if(S.c[w.n+":"+i[0]])m+=i[1];});});return m;}
+function fmt(min){var h=Math.floor(min/60),m=Math.round(min%60);return h?(h+"h "+(m<10?"0":"")+m+"m"):(m+"m");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+/* ---------- Theme ---------- */
+var themeBtn=document.getElementById("themebtn"),root=document.documentElement;
+function isLight(){
+  var t=root.getAttribute("data-theme");
+  if(t==="light")return true;if(t==="dark")return false;
+  try{return window.matchMedia("(prefers-color-scheme: light)").matches;}catch(e){return false;}
+}
+function syncThemeBtn(){themeBtn.textContent=isLight()?"Dark":"Light";}
+try{var th=localStorage.getItem("bhairava-theme");if(th==="light"||th==="dark")root.setAttribute("data-theme",th);}catch(e){}
+syncThemeBtn();
+themeBtn.addEventListener("click",function(){
+  var next=isLight()?"dark":"light";
+  root.setAttribute("data-theme",next);
+  try{localStorage.setItem("bhairava-theme",next);}catch(e){}
+  syncThemeBtn();
+});
+try{window.matchMedia("(prefers-color-scheme: light)").addEventListener("change",syncThemeBtn);}catch(e){}
+
+/* ---------- Emblem ---------- */
+var NS="http://www.w3.org/2000/svg";
+var yantra=document.getElementById("yantra");
+var Y={ticks:[],stars:[]};
+function mk(tag,attrs,parent){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function buildYantra(){
+  Y.halo=mk("ellipse",{cx:0,cy:-10,rx:270,ry:270,fill:"url(#halo)",opacity:0.1},yantra);
+  [[215,0],[215,45],[150,0],[150,45]].forEach(function(q,i){
+    var r=q[0],a=q[1],pts=[];
+    for(var k=0;k<4;k++){var t=(a+k*90-90)*Math.PI/180;pts.push((Math.cos(t)*r).toFixed(1)+","+(Math.sin(t)*r).toFixed(1));}
+    var el=mk("polygon",{points:pts.join(" "),class:"y-line","stroke-width":i<2?1.3:.8,"stroke-linejoin":"miter"},yantra);
+    Y.stars.push(el);
+  });
+  for(var i=0;i<12;i++){
+    var t=mk("g",{class:"tick",tabindex:"0",role:"button",transform:"rotate("+(i*30)+")"},yantra);
+    t.setAttribute("aria-label","Open week "+(i+1)+": "+W[i].title);
+    mk("line",{x1:0,y1:-238,x2:0,y2:-286,stroke:"transparent","stroke-width":34},t);
+    var ln=mk("line",{x1:0,y1:-246,x2:0,y2:-278,style:"stroke:var(--ray)","stroke-linecap":"butt","stroke-width":2,opacity:.4},t);
+    (function(n,el){
+      el.addEventListener("click",function(){openWeek(n,el);});
+      el.addEventListener("keydown",function(ev){if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();openWeek(n,el);}});
+    })(i+1,t);
+    Y.ticks.push({ln:ln});
+  }
+  var tri='<path d="M0,-176 L0,196" /><path d="M0,-58 C-8,-58 -58,-64 -58,-112 L-58,-150" /><path d="M0,-58 C8,-58 58,-64 58,-112 L58,-150" />';
+  var tips='<path d="M0,-212 L11,-172 L-11,-172 Z" /><path d="M-58,-192 L-48,-152 L-68,-152 Z" /><path d="M58,-192 L68,-152 L48,-152 Z" /><path d="M-18,-40 L0,-30 L18,-40 L18,-26 L0,-16 L-18,-26 Z" /><path d="M0,196 L7,218 L-7,218 Z" />';
+  var base=mk("g",{},yantra);
+  base.innerHTML='<g fill="none" class="y-line" stroke-width="6" stroke-linecap="butt" stroke-linejoin="miter">'+tri+'</g><g class="y-line" style="fill:rgba(var(--gold-rgb),.16)" stroke-width="1.2">'+tips+'</g>';
+  var cp=mk("clipPath",{id:"tclip"},yantra);
+  Y.clip=mk("rect",{x:-300,y:300,width:600,height:600},cp);
+  var lit=mk("g",{"clip-path":"url(#tclip)"},yantra);
+  lit.innerHTML='<g fill="none" stroke="url(#gg)" stroke-width="6" stroke-linecap="butt" stroke-linejoin="miter">'+tri+'</g><g fill="url(#gg)" stroke="url(#gg)" stroke-width="1.2">'+tips+'</g>';
+}
+function paintYantra(){
+  var p=allDone()/TOTAL;
+  Y.halo.setAttribute("opacity",(0.08+p*0.55).toFixed(2));
+  Y.clip.setAttribute("y",(230-460*p).toFixed(1));
+  Y.stars.forEach(function(st){
+    st.style.stroke=p>0?"rgba(var(--hi-rgb),"+(0.38+p*0.55).toFixed(2)+")":"";
+  });
+  W.forEach(function(w,i){
+    var f=weekDone(w)/w.total,t=Y.ticks[i];
+    t.ln.setAttribute("opacity",(0.4+0.6*f).toFixed(2));
+    t.ln.setAttribute("stroke-width",(2+f*3).toFixed(1));
+    t.ln.setAttribute("y1",(-246-f*14).toFixed(1));
+  });
+}
+
+/* ---------- Count-up numbers ---------- */
+var shown={};
+function countTo(el,key,target,render){
+  var from=shown[key]==null?0:shown[key];
+  shown[key]=target;
+  if(REDUCE||from===target){el.innerHTML=render(target);return;}
+  var t0=null,dur=800;
+  function step(ts){
+    if(t0===null)t0=ts;
+    var f=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-f,3);
+    el.innerHTML=render(Math.round(from+(target-from)*e));
+    if(f<1)requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+  setTimeout(function(){el.innerHTML=render(target);},dur+250);
+}
+
+/* ---------- Page ---------- */
+function renderStats(){
+  var done=allDone(),qs=[],k;
+  for(k in S.qs){var v=parseFloat(S.qs[k]);if(!isNaN(v)&&S.q[k])qs.push(v);}
+  var avg=qs.length?Math.round(qs.reduce(function(a,b){return a+b;},0)/qs.length)+"%":"none yet";
+  var lit=W.filter(function(w){return weekDone(w)===w.total;}).length;
+  var logged=0;for(k in S.m){var mm=parseFloat(S.m[k]);if(!isNaN(mm))logged+=mm;}
+  var host=document.getElementById("stats");
+  if(!host.firstChild){
+    host.innerHTML='<div class="stat"><b id="s1"></b><span>boxes ticked</span></div><div class="stat"><b id="s2"></b><span>weeks finished</span></div><div class="stat"><b id="s3"></b><span id="s3l"></span></div><div class="stat"><b id="s4"></b><span>time logged</span></div><div class="stat"><b id="s5"></b><span>quiz average</span></div>';
+  }
+  countTo(document.getElementById("s1"),"s1",done,function(v){return v+' of '+TOTAL;});
+  document.getElementById("s2").textContent=lit+' of 12';
+  countTo(document.getElementById("s3"),"s3",videoMinDone(),fmt);
+  document.getElementById("s3l").textContent='of '+fmt(VTOTAL)+' watched';
+  document.getElementById("s4").textContent=fmt(Math.round(logged));
+  document.getElementById("s5").textContent=avg;
+  countTo(document.getElementById("pct"),"pct",Math.round(done/TOTAL*100),function(v){return '<b>'+v+'%</b>illuminated';});
+}
+var firstTiles=true;
+function renderWeeks(){
+  var out="",delay=0;
+  UNITS.forEach(function(u){
+    var first=u.weeks[0],last=u.weeks[u.weeks.length-1];
+    out+='<section class="unit"><h2><span>'+esc(u.name)+'</span></h2><p class="range">'+(first===last?'Week '+first:'Weeks '+first+' to '+last)+'</p><div class="grid">';
+    u.weeks.forEach(function(n){
+      var w=W[n-1],d=weekDone(w),f=d/w.total;
+      out+='<button class="tile" data-w="'+n+'" style="'+(firstTiles?'animation-delay:'+(delay*70)+'ms':'animation:none')+'" aria-label="Open week '+n+': '+esc(w.title)+', '+d+' of '+w.total+' done">'+
+        '<span class="fill" style="height:'+Math.round(f*100)+'%"></span>'+
+        '<span class="no">'+ROMAN[n-1]+'</span>'+
+        '<span class="t">'+esc(w.title)+'</span>'+
+        '<span class="q">'+esc(w.q)+'</span>'+
+        '<span class="foot"><span>'+fmt(w.vmin)+'</span><b>'+d+'/'+w.total+'</b></span></button>';
+      delay++;
+    });
+    out+='</div></section>';
+  });
+  document.getElementById("weeks").innerHTML=out;
+  firstTiles=false;
+}
+function refresh(){paintYantra();renderStats();renderWeeks();}
+
+/* ---------- Panel with unfold animation ---------- */
+var LITEQ=null;try{LITEQ=window.matchMedia("(max-width:760px), (pointer:coarse)");}catch(e){}
+function lite(){return REDUCE||(LITEQ&&LITEQ.matches);}
+var sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim"),openN=0,anim=null;
+function itemHTML(w,i){
+  var id=w.n+":"+i[0],on=!!S.c[id];
+  return '<li class="item'+(on?' done':'')+'"><input type="checkbox" data-item="'+esc(id)+'" id="c-'+w.n+'-'+i[0]+'"'+(on?' checked':'')+' aria-label="Watched: '+esc(i[3])+'">'+
+   '<div><div class="nm"><a href="https://www.youtube.com/watch?v='+i[0]+'" target="_blank" rel="noopener noreferrer">'+esc(i[3])+'</a>'+(i[5]?'<span class="opt">optional</span>':'')+'</div>'+
+   '<div class="sub">'+esc(BY[i[2]]||i[2])+' · '+i[1]+' min · '+TAG[i[4]]+'</div></div></li>';
+}
+function tileRect(n,from){
+  var el=document.querySelector('.tile[data-w="'+n+'"]');
+  var r=(from&&from.getBoundingClientRect&&from.isConnected?from:el||from);
+  return r&&r.getBoundingClientRect?r.getBoundingClientRect():null;
+}
+function openWeek(n,from){
+  try{openWeekInner(n,from);}catch(err){try{console.error("openWeek failed",err&&err.message,err&&err.stack);sheet.hidden=false;scrim.classList.add("on");openN=n;}catch(e2){}}
+}
+function openWeekInner(n,from){
+  var w=W[n-1];openN=n;
+  var req=w.req,opt=w.items.filter(function(i){return i[5];});
+  var html='<div class="sh-in" id="sh-in"><div class="sh-top"><span>'+esc(UNITS.filter(function(u){return u.weeks.indexOf(n)>-1;})[0].name)+'</span><button class="close" id="close" type="button">Close</button></div>'+
+   '<p class="num">Week '+ROMAN[n-1]+'</p>'+
+   '<h2 id="sheet-title">'+esc(w.title)+'</h2>'+
+   '<p class="fq">'+esc(w.q)+'</p>'+
+   '<p class="meta">'+req.length+' videos, '+fmt(w.vmin)+' of watching · quiz 15 min · '+(n===12?'final project about 2h 30m':'essay about 45 min')+'</p>'+
+   '<h3>Watch</h3><ul class="items">'+req.map(function(i){return itemHTML(w,i);}).join("")+'</ul>'+
+   (opt.length?'<h3>Optional</h3><ul class="items">'+opt.map(function(i){return itemHTML(w,i);}).join("")+'</ul>':'')+
+   '<h3>Think while you watch</h3><ol class="gq">'+w.gq.map(function(q){return '<li>'+esc(q)+'</li>';}).join("")+'</ol>'+
+   '<h3>Quiz</h3><label class="cb"><input type="checkbox" id="quiz-done"'+(S.q[n]?' checked':'')+'><span>Quiz taken</span></label>'+
+   '<div class="fld"><label for="quiz-score">Score (percent)</label><input type="number" id="quiz-score" min="0" max="100" inputmode="numeric" value="'+esc(S.qs[n]==null?"":S.qs[n])+'"></div>'+
+   '<p class="hint">Tell Claude "quiz week '+n+'" and it will write eight questions from these videos.</p>'+
+   '<h3>'+(n===12?'Final project':'Essay')+'</h3><label class="cb"><input type="checkbox" id="essay-done"'+(S.e[n]?' checked':'')+'><span>'+(n===12?'Final project submitted for feedback':'Essay submitted for feedback')+'</span></label>'+
+   '<p class="prompt">'+esc(w.essay)+'</p>'+w.alts.map(function(a){return '<p class="alt">'+esc(a)+'</p>';}).join("")+
+   '<p class="hint">Paste your draft to Claude and say "submit week '+n+'".</p>'+
+   '<h3>Time and notes</h3><div class="fld" style="margin-top:0"><label for="mins">Minutes logged this week</label><input type="number" id="mins" min="0" inputmode="numeric" value="'+esc(S.m[n]==null?"":S.m[n])+'"></div>'+
+   '<p class="hint" style="margin:16px 0 8px">One thing I will write, make or do:</p><textarea id="note" aria-label="Notes for week '+n+'">'+esc(S.n[n]||"")+'</textarea></div>';
+  if(anim){try{anim.cancel();}catch(e){}anim=null;}
+  sheet.innerHTML=html;
+  sheet.hidden=false;
+  sheet.scrollTop=0;
+  scrim.classList.add("on");
+  var inner=document.getElementById("sh-in");
+  var T=tileRect(n,from),F=sheet.getBoundingClientRect();
+  if(!lite()&&T&&sheet.animate&&F.width>0){
+    var sx=Math.max(.05,T.width/F.width),sy=Math.max(.05,T.height/F.height);
+    var dx=T.left-F.left,dy=T.top-F.top;
+    anim=sheet.animate([
+      {transform:"translate("+dx+"px,"+dy+"px) scale("+sx+","+sy+")",opacity:.4},
+      {transform:"none",opacity:1}
+    ],{duration:560,easing:"cubic-bezier(.2,.8,.2,1)"});
+    inner.style.visibility="hidden";
+    var settled=false;
+    var settle=function(){if(settled)return;settled=true;try{if(anim)anim.cancel();}catch(e){}anim=null;inner.style.visibility="";};
+    anim.onfinish=settle;
+    setTimeout(settle,800);
+  }
+  document.getElementById("close").focus({preventScroll:true});
+}
+function closeSheet(){
+  if(!openN)return;
+  var n=openN;openN=0;
+  scrim.classList.remove("on");
+  var T=tileRect(n,null),F=sheet.getBoundingClientRect();
+  var closed=false;
+  function done(){if(closed)return;closed=true;sheet.hidden=true;try{if(anim)anim.cancel();}catch(e){}anim=null;var t=document.querySelector('.tile[data-w="'+n+'"]');if(t){try{t.focus({preventScroll:true});}catch(e){}}}
+  if(anim){try{anim.cancel();}catch(e){}}
+  if(!lite()&&T&&sheet.animate&&F.width>0){
+    var sx=Math.max(.05,T.width/F.width),sy=Math.max(.05,T.height/F.height);
+    var dx=T.left-F.left,dy=T.top-F.top;
+    document.getElementById("sh-in").style.visibility="hidden";
+    anim=sheet.animate([
+      {transform:"none",opacity:1},
+      {transform:"translate("+dx+"px,"+dy+"px) scale("+sx+","+sy+")",opacity:.3}
+    ],{duration:460,easing:"cubic-bezier(.5,0,.2,1)",fill:"forwards"});
+    anim.onfinish=done;
+    setTimeout(done,700);
+  }else done();
+}
+scrim.addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&openN)closeSheet();});
+sheet.addEventListener("click",function(e){if(e.target.id==="close")closeSheet();});
+sheet.addEventListener("change",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.dataset&&t.dataset.item){
+    if(t.checked)S.c[t.dataset.item]=1;else delete S.c[t.dataset.item];
+    var li=t.closest(".item");if(li)li.classList.toggle("done",t.checked);
+  }else if(t.id==="quiz-done"){if(t.checked)S.q[n]=1;else delete S.q[n];}
+  else if(t.id==="essay-done"){if(t.checked)S.e[n]=1;else delete S.e[n];}
+  else return;
+  save();refresh();
+});
+sheet.addEventListener("input",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.id==="quiz-score"){var v=t.value===""?null:Math.max(0,Math.min(100,parseFloat(t.value)));if(v==null||isNaN(v))delete S.qs[n];else S.qs[n]=v;}
+  else if(t.id==="mins"){if(t.value==="")delete S.m[n];else S.m[n]=Math.max(0,parseFloat(t.value)||0);}
+  else if(t.id==="note"){if(t.value==="")delete S.n[n];else S.n[n]=t.value;}
+  else return;
+  save();renderStats();
+});
+document.getElementById("weeks").addEventListener("click",function(e){var b=e.target.closest(".tile");if(b)openWeek(parseInt(b.dataset.w,10),b);});
+
+buildYantra();
+refresh();
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,365 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sacred Time</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#D5E0DE; --leaf:#FFFFFF; --ink:#10262B; --ink-2:#4B6168; --line:rgba(16,38,43,.2);
+  --u1:#1F7A6B; --u2:#A8720C; --u3:#A33A52; --u4:#2F5FA3; --good:#1F7A6B; --link:#2F5FA3;
+  --serif:'Fraunces',Georgia,serif; --sans:'Schibsted Grotesk',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --page:#0A1719; --leaf:#12262A; --ink:#E7F0EE; --ink-2:#A2B8B5; --line:rgba(231,240,238,.24);
+    --u1:#5DC7B2; --u2:#E4B04A; --u3:#E4768F; --u4:#7FA9E6; --good:#5DC7B2; --link:#8FB8F0;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0A1719; --leaf:#12262A; --ink:#E7F0EE; --ink-2:#A2B8B5; --line:rgba(231,240,238,.24);
+  --u1:#5DC7B2; --u2:#E4B04A; --u3:#E4768F; --u4:#7FA9E6; --good:#5DC7B2; --link:#8FB8F0;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.6;display:flex;flex-direction:column;overflow:hidden}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--u2);outline-offset:2px}
+/* ruler */
+.ruler{flex:0 0 auto;padding:8px 12px 10px;border-bottom:2px solid var(--ink);display:grid;gap:6px;background:var(--page)}
+.rtop{display:flex;gap:8px 16px;align-items:baseline;flex-wrap:wrap}
+.rtop h1{font-size:1.35rem;margin:0;font-weight:800;letter-spacing:-.01em}
+.rstat{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);flex:1}
+.rstat b{color:var(--ink);font-weight:600}
+.ticks{display:flex;gap:3px}
+.tick{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 0;min-width:20px;height:30px;display:flex;align-items:center;justify-content:center;font-family:var(--sans);font-size:.7rem;font-weight:600;border:2px solid var(--tc,var(--ink));color:var(--ink);background:transparent}
+.tick:hover{background:var(--leaf)}
+.tick:focus-visible{outline:3px solid var(--u2);outline-offset:1px}
+.tick.done{background:var(--tc,var(--ink));color:var(--leaf)}
+.tick.cur{box-shadow:0 3px 0 0 var(--ink)}
+.tick.cover{flex:0 0 auto;min-width:48px;padding:0 6px;--tc:var(--ink)}
+button.t{font-family:var(--sans);font-size:.8rem;padding:6px 10px;background:transparent;border:1px solid var(--ink);color:var(--ink);cursor:pointer;border-radius:2px}
+button.t:hover{background:var(--ink);color:var(--page)}
+/* strip */
+.strip{flex:1 1 auto;min-height:0;display:flex;gap:16px;padding:14px 14px 18px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;scroll-padding:14px}
+.leaf{position:relative;flex:0 0 min(430px,88vw);height:100%;overflow-y:auto;background:var(--leaf);border:1px solid var(--line);border-top:0;scroll-snap-align:start;padding:34px 20px 28px}
+.leaf.cover,.leaf.notes{flex-basis:min(560px,90vw)}
+.leaf::before{content:"";position:absolute;top:10px;left:50%;width:150px;height:8px;margin-left:-75px;background:radial-gradient(circle,var(--page) 3.4px,transparent 4px) 0 0/50px 8px repeat-x;opacity:1}
+.leaf::after{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--tc,var(--ink))}
+.band{font-family:var(--sans);font-size:.78rem;color:var(--ink-2);margin:0 0 2px}
+.num{font-weight:800;font-size:clamp(5rem,16vw,7.5rem);line-height:.9;letter-spacing:-.05em;color:var(--tc);margin:2px 0 8px}
+.leaf h2{font-size:1.55rem;line-height:1.18;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+.focus{font-style:italic;margin:0 0 10px}
+.meter{height:6px;background:var(--line)}
+.meter i{display:block;height:100%;background:var(--tc);width:0}
+.cnt{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);margin:4px 0 12px}
+.stamp{position:absolute;right:16px;top:44px;width:84px;height:84px;border:3px solid var(--good);border-radius:50%;color:var(--good);font-family:var(--sans);font-weight:600;font-size:.8rem;display:none;align-items:center;justify-content:center;transform:rotate(-14deg);letter-spacing:.06em;background:var(--leaf)}
+.leaf.full .stamp{display:flex}
+.body h3{font-family:var(--sans);font-size:1rem;margin:18px 0 6px;font-weight:600}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:9px 0;border-bottom:1px dotted var(--line)}
+.item input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--good);cursor:pointer}
+.item label{cursor:pointer;display:block}
+.item .ti{font-weight:600}
+.item.checked .ti{text-decoration:line-through;text-decoration-color:var(--ink-2);color:var(--ink-2)}
+.meta{display:block;font-family:var(--sans);font-size:.82rem;color:var(--ink-2);margin-top:1px}
+.meta .tag{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+.opt{font-family:var(--sans);font-size:.75rem;border:1px solid var(--ink-2);padding:0 5px;border-radius:2px;margin-left:6px;color:var(--ink-2)}
+.note{display:block;font-size:.95rem;margin-top:3px}
+.gq{margin:0;padding-left:1.2em}.gq li{margin:3px 0}
+.track{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:14px;padding:12px;background:var(--page);border:1px solid var(--line)}
+.track label{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);display:grid;gap:3px}
+.track input,.track select{font:inherit;font-family:var(--sans);font-size:.95rem;padding:6px 8px;background:var(--leaf);color:var(--ink);border:1px solid var(--ink-2);border-radius:2px;width:100%}
+.ask{font-family:var(--sans);font-size:.85rem;color:var(--ink-2);margin:8px 0 0}
+.ask code{font-family:inherit;background:var(--page);padding:0 4px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.primary{background:var(--ink)}.dot.scholar{background:var(--u4)}.dot.debate{background:var(--u3)}.dot.doc{background:transparent;border:2px solid var(--u2)}
+/* cover and notes */
+.cover h1{font-size:clamp(2.6rem,9vw,4.2rem);line-height:.98;letter-spacing:-.03em;font-weight:800;margin:0}
+.cover .sub{font-style:italic;color:var(--ink-2);margin:6px 0 16px}
+.question{font-size:1.4rem;line-height:1.3;margin:0 0 12px;font-weight:600}
+.outcomes{padding-left:1.2em}
+.note-box{border-left:4px solid var(--u2);padding:4px 0 4px 14px;margin:14px 0;font-size:.95rem}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--sans);font-size:.82rem;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.hint{font-family:var(--sans);font-size:.85rem;color:var(--ink-2)}
+.notes h2{font-size:1.3rem;margin:0 0 6px}
+.notes p,.notes li{font-size:.95rem}
+footer{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);margin:22px 0 0}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.next{font-weight:600;margin:10px 0}
+@media(prefers-reduced-motion:reduce){.strip{scroll-behavior:auto}}
+.strip{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<header class="ruler">
+  <div class="rtop"><h1>Sacred Time</h1><div class="rstat" id="rstat"></div><button class="t" id="go">Go to my next week</button></div>
+  <div class="ticks" id="ticks" role="navigation" aria-label="Weeks"></div>
+</header>
+<main class="strip" id="strip" tabindex="-1">
+  <article class="leaf cover" id="leaf-cover">
+    <h1>Sacred Time</h1>
+    <p class="sub">Calendars, festivals, and the idea that time comes back</p>
+    <p class="question">Why do people treat some times as holy, how do rituals and calendars make time return, and what happens when clocks and railways replace them?</p>
+    <p>You start with Mircea Eliade's idea of the eternal return, then look at how cultures built calendars and the seven-day week. You read the Sabbath, the British ritual year, the Night of Power and the Prophet's birthday, then Hindu and Aboriginal ideas of great cycles. You end with liminal time, the end of time, Nietzsche's recurrence, and the clocks and railways of modern life. Twelve weeks at about ten hours a week.</p>
+    <p class="hint">Each leaf of the calendar is one week. Scroll sideways, use the numbered strip at the top, or press "Go to my next week". Leaves start closed: choose "Open the material" on one to see its checklist.</p>
+    <ul class="outcomes">
+      <li>Explain sacred time and profane time, and the main ways calendars make time cyclical or linear.</li>
+      <li>Compare the sacred calendars of at least four traditions without forcing them into one pattern.</li>
+      <li>Say what festivals, Sabbaths and rites of passage do for a community.</li>
+      <li>Judge Eliade's eternal return against the scholars who criticise it.</li>
+      <li>Write your own account of what a sacred time is for.</li>
+    </ul>
+    <p class="note-box">Several of these calendars belong to living faiths: the Sabbath, the Night of Power, the Hindu yugas and the Aboriginal Dreaming. The course reads them as the teaching of each tradition and as history. It does not weigh their truth claims, and each tradition's own teachers remain the authority on it. Where a source is a teacher speaking from inside a tradition, it is tagged as a primary source.</p>
+    <div class="key" aria-label="Evidence key">
+      <span><i class="dot primary"></i>Primary text or voice from the tradition</span>
+      <span><i class="dot scholar"></i>Scholarship</span>
+      <span><i class="dot debate"></i>Critique or test</span>
+      <span><i class="dot doc"></i>Documentary or talk, check its framing</span>
+    </div>
+    <p class="next" id="next"></p>
+    <div class="bar"><button class="t" id="theme">Light or dark</button><button class="t" id="reset">Reset progress</button></div>
+  </article>
+  <!-- week leaves are inserted here -->
+  <article class="leaf notes" id="leaf-notes">
+    <h2>What was checked</h2>
+    <p>Every article's authors, journal, year and pages were confirmed in this session against Crossref, and every video's title and channel against YouTube. Every book was found in Open Library (author, year and publisher).</p>
+    <ul>
+      <li>Not confirmed here: the translation of Nietzsche, the publisher of Gould's book, the details of Evans-Pritchard, Le Roy Ladurie and Anderson, and the translator of Bakhtin. Each is noted on its item.</li>
+      <li>Three items are book chapters, not journal articles (Mosshammer, Reddy and McNeil). Each is marked "book chapter".</li>
+      <li>No video was watched, and no book or article was read. Descriptions come from titles, abstracts and catalogue listings.</li>
+      <li>One author or speaker per source: no one appears twice. Zerubavel's second book, Hidden Rhythms, was left out for that reason.</li>
+      <li>Videos cover the subject, not the author: only one video (week 1) is about Eliade, one (week 10) about Nietzsche, and the rest are documentaries, lectures on the topic, or voices from the tradition.</li>
+      <li>English sources only. French and German studies of sacred time were left out for that reason.</li>
+      <li>There is no Egypt week: I looked for a scholarly article on Egyptian cyclical and linear time and found none I could verify, so it is left out.</li>
+      <li>Some documentaries are YouTube creator channels, not broadcasters. They are included on purpose and flagged.</li>
+      <li>Items marked "extra, not on your list" are optional and not counted toward progress.</li>
+    </ul>
+    <footer>Progress is saved in this browser only. Ask Claude for <code>quiz week N</code>, <code>essay</code> or <code>submit</code> when you are ready.</footer>
+  </article>
+</main>
+
+<script>
+/* ---------- data ---------- */
+const YT = id => 'https://www.youtube.com/watch?v=' + id;
+const doi = d => 'https://doi.org/' + d;
+const wc = q => 'https://search.worldcat.org/search?q=' + encodeURIComponent(q);
+const mk = type => (id,title,by,note,link,ev,x) => Object.assign({id,type,title,by,note,link,ev:ev||'scholar'},x||{});
+const B = mk('book'), V = mk('video'), A = mk('article'), T = mk('text');
+const OPT = {optional:true,extra:true};
+
+const WEEKS = [
+ {unit:0,title:'Eliade and the myth of the eternal return',focus:'What did Eliade mean by saying that people in older societies lived in a time that comes back?',
+  gq:['What does Eliade say a ritual does to time, and why does he call history a "terror"?','Which of his examples feel convincing, and which look like he picked the evidence to fit?'],
+  items:[
+   B('b1','The Myth of the Eternal Return: Cosmos and History','Mircea Eliade, translated by Willard R. Trask, Princeton University Press (1954; first published in French in 1949)','The course’s own starting point: archaic people repeat a sacred pattern, and modern people live in history. Read it as a theory to test, not as fact.',wc('Eliade The Myth of the Eternal Return Cosmos and History Princeton University Press'),'scholar'),
+   V('v1','Dr. Darren Staloff, Mircea Eliade’s Cosmos and History and Cyclical Time','Michael Sugrue (channel)','A university-style talk on the same book. Use it to check that you caught the argument.',YT('hTMboybiiHg'),'scholar')
+  ]},
+ {unit:0,title:'Calendars across cultures',focus:'How have different peoples counted days, months and years, and what did they count them for?',
+  heavy:'Aveni’s book is long. Skim the clock chapters if you must, but finish the calendar chapters.',
+  gq:['What can a calendar tell you about a people’s fears and hopes?','Why did the Maya treat time as a force that had to be managed by ritual?'],
+  items:[
+   B('b2','Empires of Time: Calendars, Clocks, and Cultures','Anthony Aveni, Basic Books (1989; later editions from Tauris Parke and University Press of Colorado)','A survey of how cultures made calendars and clocks, from the Maya to the modern West.',wc('Aveni Empires of Time Calendars Clocks and Cultures'),'scholar'),
+   A('a1','Time, Power, and the Maya','Prudence M. Rice, Latin American Antiquity 19.3 (2008) 275–298','How Maya rulers used calendar cycles to claim power over time.',doi('10.1017/s1045663500007951'),'scholar'),
+   V('v2','A brief History of the Calendar and Time Keeping','UM School of Business and Economics (channel)','A long university talk. Check its dates and claims against Aveni.',YT('OaYMK2n9Aow'),'doc'),
+   V('x2','How Time Was Measured Before Time Existed – SECRETS of the First Calendars','Whispers of History (creator channel)','A very long creator documentary. Treat it as popular history and check it.',YT('kRa7r2G3wjY'),'doc',OPT),
+   A('x3','The Role of Solar Observations in Developing the Preclassic Maya Calendar','Susan Milbrath, Latin American Antiquity 28.1 (2017) 88–104','A scholarly article on the roots of the Maya calendar.',doi('10.1017/laq.2016.4'),'scholar',OPT)
+  ]},
+ {unit:0,title:'The week and the social clock',focus:'The seven-day week has no basis in the sun or the moon, so who invented it and why does it hold?',
+  review:'Unit review essay (longer): what do Eliade’s eternal return and the seven-day week each say about how a society makes time shared and sacred?',
+  gq:['Why does the week keep going while so many other calendar cycles have faded?','What does J. Z. Smith think Eliade ignored, and is he right?'],
+  items:[
+   B('b3','The Seven Day Circle: The History and Meaning of the Week','Eviatar Zerubavel, Free Press (1985; University of Chicago Press reprint 1989)','A sociologist’s history of the week, from Babylon to the French revolution’s ten-day week.',wc('Zerubavel The Seven Day Circle The History and Meaning of the Week'),'scholar'),
+   A('a2','The Cultural Anthropology of Time: A Critical Essay','Nancy D. Munn, Annual Review of Anthropology 21 (1992) 93–123','A review of how anthropologists have studied time. Use it to place Eliade and Zerubavel.',doi('10.1146/annurev.an.21.100192.000521'),'scholar'),
+   A('a3','The Wobbling Pivot','Jonathan Z. Smith, The Journal of Religion 52.2 (1972) 134–149','A historian of religions’ criticism of Eliade’s patterns.',doi('10.1086/486294'),'debate'),
+   V('v3','A Strange History of the Calendar','Answer Archive (creator channel)','A short creator explainer on how our calendar came about.',YT('sI4C301xsJE'),'doc'),
+   B('x4','The Nuer: A Description of the Modes of Livelihood and Political Institutions of a Nilotic People','E. E. Evans-Pritchard, Clarendon Press (1940; details not confirmed here)','A classic field study with a famous chapter on how the Nuer reckon time by cattle and seasons.',wc('Evans-Pritchard The Nuer Clarendon Press'),'scholar',OPT)
+  ]},
+ {unit:1,title:'The Sabbath: a palace in time',focus:'What does it mean to say that a holy day is a sanctuary in time instead of in space?',
+  gq:['Why does Heschel say Judaism cares more about time than about places?','What does keeping a Sabbath do to the other six days?'],
+  items:[
+   B('b4','The Sabbath: Its Meaning for Modern Man','Abraham Joshua Heschel, Farrar, Straus and Young (1951; later Noonday Press and Farrar, Straus and Giroux)','A short, much-loved essay on the Sabbath as time made holy.',wc('Heschel The Sabbath Its Meaning for Modern Man'),'primary'),
+   V('v4','How to Observe Shabbat: Guidance for Jews and Non-Jews Alike','Benei Avraham (channel)','A short guide to how Shabbat is kept, from inside the tradition. Use it to see the practice the book describes.',YT('EhiqS4Jy098'),'primary'),
+   V('v5','The Radical Notion of Rest: Reflections on the Meaning of the Sabbath','College of Saint Benedict and Saint John’s University','A long lecture on Sabbath rest. Check the speaker’s own tradition and framing.',YT('HNwwWsh1YVw'),'doc')
+  ]},
+ {unit:1,title:'The ritual year in Britain',focus:'How did a people pile Christian feasts, pagan survivals and farming seasons into one year, and who decided what was ancient?',
+  heavy:'Hutton’s book is long, about 450 pages. Plan extra hours and move the videos to the weekend.',
+  gq:['Which festivals does Hutton say are truly old, and which are newer than people think?','What did Easter need that the sun and moon could not give by themselves?'],
+  items:[
+   B('b5','The Stations of the Sun: A History of the Ritual Year in Britain','Ronald Hutton, Oxford University Press (1996)','A scholar’s history of every major British festival, and what is and is not known about its origins.',wc('Hutton The Stations of the Sun A History of the Ritual Year in Britain Oxford University Press'),'scholar'),
+   T('t1','Easter and the Passover Moon (chapter 3)','Alden A. Mosshammer, in The Easter Computus and the Origins of the Christian Era, Oxford University Press (2008)','A book chapter on how Christians set the date of Easter. Read it for how time was made holy by calculation.',doi('10.1093/acprof:oso/9780199543120.003.0003'),'scholar'),
+   V('v6','Solstice at Stonehenge','Ben White Films (creator channel)','A film of the modern midsummer gathering. Compare it with what Hutton says about the evidence.',YT('fcLDyf-l76Q'),'doc'),
+   V('v7','The Liturgical Year','Catholic Central (channel)','A short explainer from inside the Catholic tradition on the church year.',YT('FFh2vemurik'),'primary'),
+   B('x5','Rabelais and His World','Mikhail Bakhtin, MIT Press (English translation)','The classic study of carnival time, when the world is turned upside down.',wc('Bakhtin Rabelais and His World MIT Press'),'scholar',OPT),
+   B('x6','Carnival in Romans','Emmanuel Le Roy Ladurie, George Braziller (English translation; details not confirmed here)','A historian’s account of one carnival that ended in a massacre.',wc('Le Roy Ladurie Carnival in Romans Braziller'),'scholar',OPT)
+  ]},
+ {unit:1,title:'The Night of Power and the Prophet’s birthday',focus:'How do Muslims set apart nights and days in the lunar year, and how did the celebration of the Prophet’s birth grow?',
+  heavy:'This week and the next are the two living-tradition weeks. Read with respect: the tradition’s own teachers are the authority on their faith.',
+  gq:['What makes one night better than a thousand months, and how does the book treat that claim?','What do the arguments over celebrating the birthday show about who decides what time is sacred?'],
+  items:[
+   B('b6','The Birth of the Prophet Muhammad: Devotional Piety in Sunni Islam','Marion Holmes Katz, Routledge (2007)','A history of the Mawlid and the arguments over it, from medieval Cairo to today.',wc('Katz The Birth of the Prophet Muhammad Devotional Piety in Sunni Islam Routledge'),'scholar'),
+   V('v8','The Night of Power (Laylat Al Qadr)','Imam Zaid Shakir, MCC East Bay (channel)','A talk by a Muslim teacher, from inside the tradition. Treat it as a source from the faith itself.',YT('j1W0-HNQDs4'),'primary')
+  ]},
+ {unit:1,title:'Cosmic cycles: the yugas and the Dreaming',focus:'What does it mean when time is a great wheel of ages, or when the founding time is still present?',
+  review:'Unit review essay (longer): compare how two traditions in this unit make a holy time return, and say what each treats as the danger of losing it.',
+  heavy:'Doniger’s book is a sourcebook. Read the myths of creation, the ages and the end of the world closely, and skim the rest.',
+  gq:['What does a kalpa tell you that a calendar year cannot?','Why do some scholars say the Dreaming is not "the past" at all?'],
+  items:[
+   B('b7','Hindu Myths: A Sourcebook Translated from the Sanskrit','Wendy Doniger (translator), Penguin Classics (1975)','Primary myths in translation, including those of creation, the ages of the world and its dissolution.',wc('Doniger Hindu Myths A Sourcebook Translated from the Sanskrit Penguin Classics'),'primary'),
+   T('t2','Hindu concepts of time','Satish Reddy, chapter in The Experience of Time, Routledge (2018)','A short scholarly overview of Hindu ideas of time, from the rites to the great cycles.',doi('10.4324/9780429481710-11'),'scholar'),
+   V('v9','Time Before Time: Kalpa, Yuga and Pralaya Explained','Mythology Medley (creator channel)','A short creator explainer on the yuga cycle. Check it against Doniger.',YT('qoV9Mw3nXQo'),'doc'),
+   V('v10','Journey into the Dreamtime with Aunty Munya Andrews','Evolve Communities (channel)','An Aboriginal woman speaks about the Dreaming. Listen as a source from inside the tradition.',YT('IuzqofEBhM8'),'primary')
+  ]},
+ {unit:2,title:'Rites of passage and liminal time',focus:'What is the "time out of time" that rites of passage and pilgrimage create?',
+  gq:['What does Turner mean by liminality and communitas?','Is liminal time sacred time, or something else?'],
+  items:[
+   B('b8','The Ritual Process: Structure and Anti-Structure','Victor Turner, Aldine (1969; Cornell University Press reprint)','The classic account of the in-between stage of ritual, and the community it creates.',wc('Turner The Ritual Process Structure and Anti-Structure'),'scholar'),
+   V('v11','6 Rituals and Rites of Passage','Anth 103, Gettysburg College (channel)','A short university lecture on rites of passage and the in-between stage. It covers the subject, not Turner alone.',YT('mtWsBVczyp0'),'scholar')
+  ]},
+ {unit:2,title:'The end of time',focus:'Where did the idea of a final battle and a new world come from, and how did it change the way people lived in time?',
+  gq:['What did the ancient myths of a struggle with chaos share with later apocalyptic hopes?','How does a promise of an end change the meaning of the present?'],
+  items:[
+   B('b9','Cosmos, Chaos and the World to Come: The Ancient Roots of Apocalyptic Faith','Norman Cohn, Yale University Press (1993)','A historian traces the end-of-the-world story from Egypt and Iran to the Jewish and Christian apocalypses.',wc('Cohn Cosmos Chaos and the World to Come Yale University Press'),'scholar'),
+   V('v12','Exploring Medieval Apocalypse With Eleanor Janega','History Hit (channel)','A historian talks about medieval fears of the end. Use it to see how apocalypse shaped ordinary time.',YT('W7hgBR2y-tg'),'scholar')
+  ]},
+ {unit:2,title:'Nietzsche and the eternal recurrence',focus:'What if your life had to be lived again, exactly as it was, forever? Is that a doctrine, a test, or a joke?',
+  review:'Unit review essay (longer): which of the three ideas in this unit (liminal time, the end of time, eternal recurrence) says the most about how people bear time, and why?',
+  gq:['Is eternal recurrence meant as a fact about the world or a test of how you live?','How is Nietzsche’s return different from the sacred return Eliade described in week 1?'],
+  items:[
+   B('b10','Thus Spoke Zarathustra','Friedrich Nietzsche (translation not confirmed here; Kaufmann, Hollingdale and Parkes are common)','The book where the eternal recurrence is first named. Read the whole thing, in a translation you can follow.',wc('Nietzsche Thus Spoke Zarathustra translation Kaufmann Hollingdale Parkes'),'primary'),
+   T('t3','Nietzsche and the Idea of Eternal Recurrence','Bevis E. McNeil, in Nietzsche and Eternal Recurrence, Springer (2020), pp. 1–50','A scholarly chapter on what the doctrine says and how it has been read.',doi('10.1007/978-3-030-55296-1_1'),'scholar'),
+   V('v13','Rick Roderick on Nietzsche and the Eternal Recurrence','The Partially Examined Life (channel)','A full-length lecture on the idea.',YT('CPa7lkblha0'),'scholar')
+  ]},
+ {unit:3,title:'Clocks, railways and the loss of sacred time',focus:'When clocks, factories and railway timetables took over, what happened to the old sacred rhythms?',
+  heavy:'This is a heavy week: one book, three articles and one video. Do the book first and the Benjamin article last.',
+  gq:['Does Thompson show that factory time was a break with the older rhythms, or a continuation of them?','What does Gould mean when he says arrow and cycle are metaphors that shape what scientists see?'],
+  items:[
+   B('b11','Time’s Arrow, Time’s Cycle: Myth and Metaphor in the Discovery of Geological Time','Stephen Jay Gould, Harvard University Press (1987; publisher not confirmed here)','Shows how the old images of time as an arrow or a cycle shaped how geologists read the rocks.',wc('Gould Time’s Arrow Time’s Cycle Myth and Metaphor in the Discovery of Geological Time'),'scholar'),
+   A('a4','Time, Work-Discipline, and Industrial Capitalism','E. P. Thompson, Past and Present 38 (1967) 56–97','The classic article on how clock time came to rule working life.',doi('10.1093/past/38.1.56'),'scholar'),
+   A('a5','Whose Time Is It? The Pluralization of Time and the Global Condition, 1870s–1940s','Vanessa Ogle, The American Historical Review 118.5 (2013) 1376–1402','How standard time was fought over, and not simply accepted, around the world.',doi('10.1093/ahr/118.5.1376'),'scholar'),
+   A('a6','Messianic History in Benjamin and Metz','Steven T. Ostovich, Philosophy and Theology 8.4 (1994) 271–289','On Walter Benjamin’s idea that the past can break into the present, a modern version of sacred time.',doi('10.5840/philtheol19948411'),'scholar'),
+   V('v15','How the World Became Divided into Time Zones','History Time TV (creator channel)','A creator documentary on standard time. Check it against Ogle.',YT('Qdcrser92Zs'),'doc'),
+   V('x9','How did trains standardize time in the United States?','William Heuisler, TED-Ed (channel)','A three-minute animated explainer.',YT('UBpTohx1BOc'),'doc',OPT),
+   B('x10','Imagined Communities','Benedict Anderson, Verso (details not confirmed here)','Argues that a shared, empty clock time is what lets strangers feel like a nation.',wc('Anderson Imagined Communities Verso'),'scholar',OPT)
+  ]},
+ {unit:3,title:'Final project',focus:'Answer the course question, using sources from all three units.',
+  final:true,
+  gq:['What does a people need from a time that returns, and what happens when it stops returning?','Which source in this course changed your mind the most?'],
+  items:[
+   {id:'f1',type:'task',ev:'scholar',title:'Plan: choose your thesis and list the sources you will use',by:'Your own work',note:'One page, with five or more sources from at least four weeks.'},
+   {id:'f2',type:'task',ev:'scholar',title:'Draft the project',by:'Your own work',note:'Write the argument in full, then revise it once.'},
+   {id:'f3',type:'task',ev:'scholar',title:'Final project: 3,000 to 4,000 words answering the course question',by:'Your own work',note:'Cite sources from at least four different weeks.'}
+  ]}
+];
+const UNITS = [
+ {n:'Unit 1: The idea',d:'Weeks 1 to 3'},
+ {n:'Unit 2: Calendars of faith',d:'Weeks 4 to 7'},
+ {n:'Unit 3: Return and rupture',d:'Weeks 8 to 10'},
+ {n:'Unit 4: Modern time',d:'Weeks 11 and 12'}
+];
+
+
+/* ---------- state ---------- */
+const KEY = 'sacred-time-course-v1';
+let S = {checks:{},mins:{},quiz:{},essay:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const TYPE_LABEL = {book:'Book',article:'Article',video:'Video',text:'Book chapter',task:'Task'};
+const EV_LABEL = {primary:'Primary text or voice',scholar:'Scholarship',debate:'Critique or test',doc:'Documentary or talk'};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const weekKeys = (w,i) => { const k = w.items.filter(x=>!x.optional).map(x=>'i:'+x.id); k.push('q:'+i,'e:'+i); return k; };
+function isDone(key){
+  if (key.startsWith('i:')) return !!S.checks[key.slice(2)];
+  if (key.startsWith('q:')) { const v=S.quiz[key.slice(2)]; return v!==undefined && v!==''; }
+  if (key.startsWith('e:')) return ['Submitted','Revised'].includes(S.essay[key.slice(2)]);
+}
+const prog = (w,i) => { const k=weekKeys(w,i), d=k.filter(isDone).length; return {d,n:k.length,full:d===k.length}; };
+const UV = ['var(--u1)','var(--u2)','var(--u3)','var(--u4)'];
+const $ = id => document.getElementById(id);
+const N = WEEKS.length;
+
+function itemHTML(it){
+  const kind = it.type==='task' ? '' : `<span class="tag">${TYPE_LABEL[it.type]}</span>`;
+  const title = it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title);
+  return `<li class="item${S.checks[it.id]?' checked':''}"><input type="checkbox" id="c-${it.id}" data-id="${it.id}"${S.checks[it.id]?' checked':''}>
+    <label for="c-${it.id}"><span class="ti">${title}</span>${it.optional?'<span class="opt">optional</span>':''}${it.extra?'<span class="opt">extra, not on your list</span>':''}
+    <span class="meta">${kind}<span class="tag"><i class="dot ${it.ev}"></i>${EV_LABEL[it.ev]}</span>${esc(it.by||'')}</span>${it.note?`<span class="note">${esc(it.note)}</span>`:''}</label></li>`;
+}
+function leafHTML(w,i){
+  return `<article class="leaf wk" id="leaf-${i}" data-w="${i}" style="--tc:${UV[w.unit]}">
+    <div class="band">${esc(UNITS[w.unit].n)}</div>
+    <div class="num" aria-hidden="true">${i+1}</div>
+    <h2>Week ${i+1}: ${esc(w.title)}</h2>
+    <p class="focus">${esc(w.focus)}</p>
+    <div class="meter"><i id="mb${i}"></i></div><p class="cnt" id="mc${i}"></p>
+    <div class="stamp" aria-hidden="true">DONE</div>
+    <button class="t" data-open="${i}" aria-expanded="false" aria-controls="body-${i}">Open the material</button>
+    <div class="body" id="body-${i}" hidden>
+      ${w.heavy?`<p class="ask"><strong>Note.</strong> ${esc(w.heavy)}</p>`:''}
+      <h3>Material</h3><ul class="items">${w.items.map(itemHTML).join('')}</ul>
+      <h3>Guiding questions</h3><ol class="gq">${w.gq.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+      <h3>Quiz and essay</h3>
+      <p class="ask">${w.final?'The final project is your essay.':(w.review?esc(w.review):'Essay: 800 to 1,200 words on one of three prompts (argument, craft, personal myth).')} Ask Claude: <code>quiz week ${i+1}</code> or <code>essay week ${i+1}</code>.</p>
+      <div class="track">
+        <label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-k="quiz" data-w="${i}" value="${esc(S.quiz[i]??'')}"></label>
+        <label>Essay<select data-k="essay" data-w="${i}">${['Not started','Drafting','Submitted','Revised'].map(o=>`<option${(S.essay[i]||'Not started')===o?' selected':''}>${o}</option>`).join('')}</select></label>
+        <label>Minutes logged<input type="number" min="0" step="5" inputmode="numeric" data-k="mins" data-w="${i}" value="${esc(S.mins[i]??'')}"></label>
+      </div>
+    </div></article>`;
+}
+function build(){
+  $('leaf-cover').insertAdjacentHTML('afterend', WEEKS.map(leafHTML).join(''));
+  $('ticks').innerHTML = `<button class="tick cover" data-go="cover" aria-label="Go to the cover">Start</button>` +
+    WEEKS.map((w,i)=>`<button class="tick" id="tk${i}" data-go="${i}" style="--tc:${UV[w.unit]}" aria-label="Go to week ${i+1}: ${esc(w.title)}">${i+1}</button>`).join('');
+}
+function update(){
+  let total=0,done=0,hrs=0,nx=-1;
+  WEEKS.forEach((w,i)=>{
+    const p=prog(w,i); total+=p.n; done+=p.d; if(!p.full&&nx<0) nx=i; hrs+=Number(S.mins[i]||0);
+    $('mb'+i).style.width=(100*p.d/p.n)+'%'; $('mc'+i).textContent=p.d+' of '+p.n+' done';
+    $('leaf-'+i).classList.toggle('full',p.full); $('tk'+i).classList.toggle('done',p.full);
+  });
+  $('rstat').innerHTML=`<b>${Math.round(100*done/total)}%</b> complete · ${done} of ${total} tasks · ${(hrs/60).toFixed(1)} hours logged`;
+  $('next').textContent = nx<0 ? 'Every leaf is stamped.' : (done===0?'Start with week 1: ':'Next: week '+(nx+1)+': ')+WEEKS[nx].title;
+  $('go').dataset.w = nx<0 ? 'cover' : nx;
+}
+function goTo(k){
+  const el = k==='cover' ? $('leaf-cover') : $('leaf-'+k);
+  if(el) el.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'});
+}
+/* mark the leaf nearest the left edge as current */
+function markCurrent(){
+  const strip=$('strip'), left=strip.getBoundingClientRect().left+20; let cur=-1;
+  WEEKS.forEach((w,i)=>{const r=$('leaf-'+i).getBoundingClientRect(); if(r.left<=left+60 && r.right>left) cur=i;});
+  WEEKS.forEach((w,i)=>$('tk'+i).classList.toggle('cur',i===cur));
+}
+$('strip').addEventListener('scroll',()=>{clearTimeout(markCurrent.t);markCurrent.t=setTimeout(markCurrent,60);},{passive:true});
+$('ticks').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goTo(b.dataset.go);});
+$('go').addEventListener('click',()=>goTo($('go').dataset.w));
+$('strip').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-open]'); if(!b) return;
+  const i=b.dataset.open, body=$('body-'+i), open=body.hidden;
+  body.hidden=!open; b.setAttribute('aria-expanded',open); b.textContent=open?'Close the material':'Open the material';
+});
+$('strip').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches('input[type=checkbox]')){S.checks[t.dataset.id]=t.checked;t.closest('.item').classList.toggle('checked',t.checked);}
+  else if(t.dataset.k){const w=t.dataset.w,k=t.dataset.k;
+    if(k==='quiz')S.quiz[w]=t.value===''?'':Math.max(0,Math.min(100,Number(t.value)));
+    if(k==='mins')S.mins[w]=t.value; if(k==='essay')S.essay[w]=t.value;}
+  save();update();
+});
+$('strip').addEventListener('input',e=>{const t=e.target;if(t.dataset.k==='mins'){S.mins[t.dataset.w]=t.value;save();update();}});
+$('theme').addEventListener('click',()=>{const r=document.documentElement;const dark=getComputedStyle(r).getPropertyValue('--page').trim()==='#0A1719';r.setAttribute('data-theme',dark?'light':'dark');});
+$('reset').addEventListener('click',()=>{if(confirm('Reset all progress in this browser? This cannot be undone.')){S={checks:{},mins:{},quiz:{},essay:{}};save();document.querySelectorAll('.wk').forEach(n=>n.remove());build();update();}});
+build(); update(); markCurrent();
+</script>
+</body>
+</html>
+
+</body></html>

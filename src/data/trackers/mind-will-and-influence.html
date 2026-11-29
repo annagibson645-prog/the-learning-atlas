@@ -1,0 +1,558 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+
+<title>Mind, Will and Influence</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* Concept: a marionette's control bar. Influence is who holds the strings, so the top of the page is a bar with 24 strings, one per week. A string hangs slack until you pull it taut by finishing the week. Below, a thread runs down the list and knots at each week. Dark stage first, light as the day-lit version. */
+:root {
+  --bg: #15101f; --card: #201832; --ink: #f0ebf7; --dim: #b3a8c6; --line: #3a2d56; --soft: #2b2142; --thread: #9a8cbd; --bar: #3b2e57;
+  --u0: #ff8aa5; --u1: #7cc0ff; --u2: #f0c15a; --u3: #7fdcaa; --u4: #b9a2ff; --u5: #ff9d6e;
+  --f-display: "Abril Fatface", Georgia, serif; --f-body: "Hanken Grotesk", system-ui, sans-serif;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #ece8f3; --card: #fbfaff; --ink: #1c1330; --dim: #5c5372; --line: #cfc6e0; --soft: #e3ddee; --thread: #6f5f93; --bar: #cfc6e0;
+    --u0: #b3263e; --u1: #1c6aa8; --u2: #8f6606; --u3: #2a7547; --u4: #6743b5; --u5: #b84a18; color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #ece8f3; --card: #fbfaff; --ink: #1c1330; --dim: #5c5372; --line: #cfc6e0; --soft: #e3ddee; --thread: #6f5f93; --bar: #cfc6e0;
+  --u0: #b3263e; --u1: #1c6aa8; --u2: #8f6606; --u3: #2a7547; --u4: #6743b5; --u5: #b84a18; color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--f-body); padding-block: 44px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+.wrap { max-width: 920px; margin: 0 auto; }
+h1 { font: 400 clamp(3rem, 11vw, 6.6rem)/.9 var(--f-display); letter-spacing: -.01em; margin: 0 0 16px; text-wrap: balance; }
+.sub { margin: 0 0 26px; max-width: 54ch; color: var(--dim); font-size: 1.05rem; }
+
+/* control bar */
+.rows { display: grid; gap: 4px; margin-bottom: 10px; }
+.rows svg { display: block; width: 100%; height: auto; overflow: visible; }
+.str { fill: none; stroke: var(--thread); stroke-width: 1.4; }
+.bead { cursor: pointer; }
+.bead circle.b { fill: var(--card); stroke: var(--c); stroke-width: 2.2; }
+.bead.done circle.b { fill: var(--c); }
+.bead text { font: 700 11px var(--f-body); fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.bead.done text { fill: var(--bg); }
+.bead.now circle.ring { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.bead:hover circle.b { stroke-width: 3.2; }
+.ut { font: 600 10.5px var(--f-body); text-anchor: middle; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 10px 28px; align-items: center; margin: 14px 0 30px; color: var(--dim); font-size: .92rem; }
+.bar b { color: var(--ink); font: 400 1.5rem/1 var(--f-display); margin-right: 6px; }
+.go { border: 0; border-radius: 999px; background: var(--ink); color: var(--bg); padding: 11px 22px; font-weight: 700; cursor: pointer; }
+.go:disabled { opacity: .5; cursor: default; }
+.start { display: flex; gap: 8px; align-items: center; font-size: .85rem; }
+.start input { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; }
+
+.tabs { display: flex; gap: 22px; flex-wrap: wrap; margin-bottom: 26px; border-bottom: 1px solid var(--line); }
+.tabs button { background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 0 10px; color: var(--dim); cursor: pointer; font-weight: 600; margin-bottom: -1px; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+.unit-h { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 44px 0 14px 34px; }
+.unit-h:first-child { margin-top: 0; }
+.unit-h h2 { font: 400 1.6rem/1.15 var(--f-display); margin: 0; color: var(--c); text-wrap: balance; }
+.unit-h span { color: var(--dim); font-size: .84rem; white-space: nowrap; }
+
+/* weeks hang on one thread, knotted at each week */
+details.week { position: relative; margin: 0 0 12px 34px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; scroll-margin-top: 14px; }
+details.week::before { content: ""; position: absolute; left: -23px; top: -13px; bottom: -13px; border-left: 2px dashed var(--thread); opacity: .7; }
+details.week.complete::before { border-left-style: solid; border-left-color: var(--c); opacity: 1; }
+details.week::after { content: ""; position: absolute; left: -31px; top: 22px; width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid var(--c); background: var(--bg); }
+details.week.complete::after { background: var(--c); }
+details.week[open] { border-color: var(--c); }
+details.week > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 2.4ch minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 14px 18px; }
+details.week > summary::-webkit-details-marker { display: none; }
+.wn { font: 400 2rem/1 var(--f-display); color: var(--c); }
+.wt { font: 700 1.05rem/1.3 var(--f-body); }
+.wt small { display: block; font-weight: 400; color: var(--dim); font-size: .8rem; }
+.wc { color: var(--dim); font-size: .84rem; white-space: nowrap; }
+details.week.complete .wc { color: var(--c); font-weight: 700; }
+.body { padding: 4px 20px 22px; display: grid; gap: 14px; }
+.focus { margin: 0; font: 400 1.3rem/1.35 var(--f-display); max-width: 40ch; text-wrap: balance; }
+.grp h3 { margin: 12px 0 2px; font: 700 .92rem/1.3 var(--f-body); color: var(--c); }
+.grp .hint { margin: 0 0 4px; color: var(--dim); font-size: .84rem; }
+.it { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--soft); }
+.it:last-child { border-bottom: 0; }
+.it input[type=checkbox] { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; margin: 2px 0 0; border: 1.5px solid var(--dim); border-radius: 50%; cursor: pointer; background: transparent; display: grid; place-items: center; }
+.it input[type=checkbox]:checked { background: var(--c); border-color: var(--c); }
+.it input[type=checkbox]:checked::after { content: ""; width: 5px; height: 10px; border: solid var(--bg); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.it label { cursor: pointer; line-height: 1.5; overflow-wrap: anywhere; }
+.it input:checked + label { color: var(--dim); }
+.it input:checked + label .tx { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--dim) 50%, transparent); }
+.tag { display: inline-block; font-size: .72rem; font-weight: 600; border: 1px solid currentColor; border-radius: 999px; padding: 0 8px; margin-right: 6px; vertical-align: 1px; color: var(--dim); }
+.tag.free { color: var(--u3); } .tag.paid { color: var(--u5); } .tag.sosa { color: var(--u4); } .tag.opt { border-style: dashed; }
+.it a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--dim); }
+.it a:hover { color: var(--c); }
+.it a.nt { text-decoration-color: var(--c); }
+.note { color: var(--dim); font-size: .86rem; margin: 0; }
+ol.q { margin: 4px 0 0; padding-left: 1.3em; }
+.log-in { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 4px; }
+@media (min-width: 560px) { .log-in { grid-template-columns: 1fr 1fr; } .wide { grid-column: 1 / -1; } }
+.log-in label, .lf label { display: grid; gap: 4px; font-size: .82rem; color: var(--dim); font-weight: 500; }
+.log-in input, .log-in select, .log-in textarea, .lf input, .lf select, .lf textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; }
+textarea { min-height: 70px; resize: vertical; }
+.lf { display: grid; gap: 10px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 18px; }
+@media (min-width: 560px) { .lf { grid-template-columns: 1fr 1fr 110px 110px; } .lf .wide { grid-column: 1 / -1; } }
+.btn { justify-self: start; border: 0; background: var(--ink); color: var(--bg); border-radius: 999px; padding: 10px 20px; cursor: pointer; font-weight: 700; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th { text-align: left; color: var(--dim); font-size: .78rem; font-weight: 600; padding: 9px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td { padding: 9px 12px; border-bottom: 1px solid var(--soft); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+td a { color: var(--ink); text-underline-offset: 3px; }
+.x { background: none; border: 0; color: var(--dim); cursor: pointer; font-size: 1rem; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; margin-bottom: 12px; }
+.panel h3 { font: 400 1.25rem/1.2 var(--f-display); margin: 0 0 4px; }
+.panel p { margin: 0 0 8px; max-width: 64ch; }
+.lead { color: var(--dim); max-width: 64ch; }
+.foot { margin-top: 44px; color: var(--dim); font-size: .84rem; max-width: 70ch; display: grid; gap: 8px; }
+.foot p { margin: 0; }
+.reset { justify-self: start; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; color: var(--dim); cursor: pointer; }
+.reset.armed { background: var(--u0); color: var(--bg); border-color: var(--u0); }
+#saved { min-height: 1.2em; }
+@media (max-width: 520px) { details.week, .unit-h { margin-left: 26px; } details.week::before { left: -17px; } details.week::after { left: -25px; } details.week > summary { gap: 12px; padding: 12px 14px; } }
+</style>
+<div class="wrap">
+  <h1>Mind, Will and Influence</h1>
+  <p class="sub">The sources behind Cipher Datasets. 24 weeks of whole books, a daily practice, a log that keeps you honest, and a link to every post in his Notion archive.</p>
+  <div class="rows" id="tape"></div>
+  <div class="bar" id="bar"></div>
+  <div class="tabs" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="t-weeks" aria-selected="true">Weeks</button>
+    <button type="button" role="tab" id="t-log" aria-selected="false">Practice log</button>
+    <button type="button" role="tab" id="t-lib" aria-selected="false">Library</button>
+    <button type="button" role="tab" id="t-how" aria-selected="false">How to use this</button>
+  </div>
+  <main id="weeks"></main>
+  <section id="log" hidden></section>
+  <section id="lib" hidden></section>
+  <section id="how" hidden></section>
+  <footer class="foot">
+    <p id="saved" role="status"></p>
+    <p>I did not read any of these books or papers. The sources and access notes come from the Notion course page, which says each outside source was checked when it was built. The post links open pages in your own Notion workspace. Items marked Forbidden Archive come from the SOSA Self Hypnosis Blueprint article; those links go to scans hosted by third parties, and for books still in copyright I could not confirm the scan is authorised. Week 4 is empty because the Notion page lists Unit 1 as Weeks 1 to 4 but has no Week 4. Cipher's posts are starting points, not authorities. Free links go to public-domain texts.</p>
+    <button class="reset" id="reset" type="button">Reset all progress</button>
+  </footer>
+</div>
+<script>
+(function () {
+  "use strict";
+  var KEY = "mind-will-influence-v1";
+  var UNITS = [
+    { n: "Ancient roots: Hermes, gnosis and the daimon", s: "Ancient roots", w: [1, 2, 3, 4], c: "--u0" },
+    { n: "The American mind-cure", s: "Mind-cure", w: [5, 6, 7, 8], c: "--u1" },
+    { n: "William Walker Atkinson and the New Thought masters", s: "Atkinson", w: [9, 10, 11, 12], c: "--u2" },
+    { n: "Autosuggestion, imagination and the subconscious", s: "Autosuggestion", w: [13, 14, 15, 16], c: "--u3" },
+    { n: "Altered states: trance, dreams, breath and flow", s: "Altered states", w: [17, 18, 19, 20], c: "--u4" },
+    { n: "Will, power and influence", s: "Will and power", w: [21, 22, 23, 24], c: "--u5" }
+  ];
+  /* item: [type, text, url, access]   type: P primary, S scholarship, A audio, V video, L article */
+  var GB = "https://www.gutenberg.org/ebooks/", NP = "https://app.notion.com/p/", SC = "Archive scan";
+  function post(t, id) { return [t, NP + id]; }
+  var W = {
+    1: { t: "The Emerald Tablet and the Kybalion", f: "What is 'Hermetic wisdom', and who actually wrote the Kybalion that Cipheron quotes so often?",
+      core: [["P", "The Kybalion: The Definitive Edition, ed. Philip Deslippe (Tarcher, 2011), cover to cover: the introduction arguing William Walker Atkinson wrote it, the full 1908 text, and Atkinson's Seven Cosmic Laws. The attribution is persuasive but argued. The bare 1908 text is free at Gutenberg.", GB + "14209", "Library or paid"],
+        ["P", "Joshua Armstrong, The Seekers: Finding Felons and Guiding Men: A Bounty Hunter's Story (added by you; no source note)", "", "Library or paid"]],
+      comp: [], more: [], practice: "Once a day, take one Kybalion principle and log a real situation you read through it. Then ask how the Seekers principles apply to daily life.",
+      qs: ["If Atkinson wrote the Kybalion, what does that change about Cipheron's '5,000-year-old' framing?", "'As above, so below': a metaphor, a method or a metaphysics?"], essay: "600 words: 'The Kybalion is a 1908 New Thought book wearing an ancient mask.' Defend or rebut.",
+      posts: [post("Secret Knowledge of the Emerald Tablet", "3fbaf94c5f8d816681f8ef6597ca0f68"), post("7 Universal Laws That Govern Reality", "3fcaf94c5f8d818cbff4f2dc6c8646f8"), post("THE 12 LAWS OF THE UNIVERSE: The Complete Architecture of Reality", "3fbaf94c5f8d81798261d279b025b0ea")] },
+    2: { t: "Daimon and destiny", f: "Is a 'calling' written into a life?",
+      core: [["S", "James Hillman, The Soul's Code: In Search of Character and Calling (Random House, 1996). A Jungian psychologist offering a myth, not a measurement.", "", "Library or paid"],
+        ["P", "Plato, Republic Book X, the Myth of Er (the story Hillman builds on)", GB + "55201", "Free"]],
+      comp: [], more: [], practice: "Hillman's 'acorn' exercise: trace three childhood fascinations into your present work.",
+      qs: ["In the Myth of Er, who chooses the life: the soul or the fates?", "When does believing in a destiny help you act, and when does it excuse you?"], essay: "700 words, personal myth: what is your 'acorn', and what would change your mind about it?",
+      posts: [post("DAIMON: The Guiding Voice of Destiny Within You", "3fcaf94c5f8d81afa629f4cbaef67d04"), post("CIPHER PROTOCOL I: INSTALLING YOUR PURPOSE", "3fbaf94c5f8d81fea389c2f2f91d4527"), post("TERRIBLE PURPOSE", "3fbaf94c5f8d8103becaef8fa6b16dee"), post("THE CHOSEN ONE?", "3fcaf94c5f8d81c49572d4d90374f239"), post("What Leads a Man to Greatness?", "3fbaf94c5f8d81f8ba4ec391d5562f34")] },
+    3: { t: "Review: the Hermetica in history", f: "What were the Hermetic texts actually for?", review: true,
+      core: [["S", "Florian Ebeling, The Secret History of Hermes Trismegistus", "", "Library or paid"],
+        ["S", "Gary Lachman, The Quest for Hermes Trismegistus: From Ancient Egypt to the Modern World", "", "Library or paid"],
+        ["A", "BBC In Our Time, 'Renaissance Magic' (2004), the full episode (45 min)", "https://podscripts.co/podcasts/in-our-time/renaissance-magic", "Free"]],
+      comp: [], more: [], practice: "", qs: [], essay: "1,500-word synthesis: 'Hermes, the Gnostics and the daimon: what is ancient, and what was added in 1908?'", posts: [] },
+    4: { t: "Not in the Notion page", f: "The Notion page lists Unit 1 as Weeks 1 to 4 but has no Week 4. Decide what goes here, or use it to catch up.", gap: true,
+      core: [], comp: [], more: [], practice: "", qs: [], essay: "", posts: [] },
+    5: { t: "Emerson, Quimby and the birth of positive thinking", f: "How did 'your mind shapes your world' become an American creed?",
+      core: [["S", "Mitch Horowitz, One Simple Idea: How Positive Thinking Reshaped Modern Life (Crown, 2014). A sympathetic insider-historian.", "", "Library or paid"],
+        ["P", "Ralph Waldo Emerson, 'Self-Reliance' (1841), the complete essay (about 1 h)", GB + "2944", "Free"]],
+      comp: [["P", "The Quimby Manuscripts, ed. Horatio Dresser (1921). Long.", "https://sacred-texts.com/nth/qm/qm25.htm", "Free"],
+        ["P", "William James, The Varieties of Religious Experience (1902). Long; Lectures IV and V are on mind-cure.", GB + "621", "Free"]], more: [],
+      practice: "A daily 'self-trust' entry: one moment you followed your own judgment against outside pressure.",
+      qs: ["Where does Emerson's self-reliance end and 'manifestation' begin?", "What does Horowitz concede to the critics, and what doesn't he?"], essay: "700 words, craft: what makes 'Self-Reliance' persuasive at sentence level?",
+      posts: [post("RETURN TO THE SOURCE", "3fbaf94c5f8d81ae9100cf287dd35c67"), post("YOU'VE BEEN ROBBED OF YOUR FREEDOM.", "3fbaf94c5f8d81cb9bbef73a2468a137"), post("Anemoia: Nostalgia for Something You Have Never Experienced", "3fbaf94c5f8d81cfb68dea7f8159c449"), post("IN LOVE WITH THE GAME", "3fcaf94c5f8d8128ab33f07f16f31c77")] },
+    6: { t: "Mental Science: Troward, Behrend and Trine", f: "What model of mind sits under 'speak to the universe'?",
+      core: [["P", "Thomas Troward, The Edinburgh Lectures on Mental Science (1904)", GB + "10390", "Free"],
+        ["P", "Geneviève Behrend, Your Invisible Power (1921). Behrend was Troward's only personal student.", "https://truthunity.net/books/genevieve-behrend-your-invisible-power", "Free"],
+        ["P", "Ralph Waldo Trine, In Tune with the Infinite (1897)", GB + "23559", "Free"]],
+      comp: [], more: [["A", "Thomas Troward, The Edinburgh Lectures on Mental Science, free LibriVox audio (if you would rather listen than read the Gutenberg text)", "https://archive.org/details/edinburgh_lectures_1207_librivox", "Free"]],
+      practice: "Behrend's method: hold one clear mental picture for 10 minutes a day, then log what you did differently.",
+      qs: ["How does Troward's 'subjective mind' compare with Cipheron's 'subconscious'?", "Trine sells peace, Behrend sells results. Which claim is easier to test?"], essay: "700 words: translate one Cipheron post back into Troward's vocabulary and judge what changed.",
+      posts: [post("This Is How to Speak to the Universe", "3fbaf94c5f8d8125a59ceab461c7ebd0"), post("You Need a Focus of “GOD” to Manifest", "3fbaf94c5f8d81bfa19fdfbd2d971e83"), post("This is How to Use Your Imagination", "3fbaf94c5f8d814ab3e0c5a370bb7d34"), post("Reality is a Mental Projection", "3fbaf94c5f8d81098a62ef2538fc4679")] },
+    7: { t: "Thought as seed: Allen and occult America", f: "If thoughts are seeds, who gets blamed for the harvest?",
+      core: [["P", "James Allen, As a Man Thinketh (1903)", GB + "4507", "Free"],
+        ["S", "Mitch Horowitz, Occult America (Bantam, 2009). Reviews were mixed.", "", "Library or paid"]],
+      comp: [], more: [], practice: "An Allen thought audit. Three times a day, write the thought you are 'planting' and what you expect it to grow.",
+      qs: ["Allen says circumstance reveals the person. Where is that true, and where is it cruel?", "Which Cipheron posts on 'old self', 'curses' and 'self-sabotage' are Allen in modern dress?"], essay: "700 words, craft: how does Allen make a moral claim feel like a law of nature?",
+      posts: [post("How to DESTROY Your Old-Self that Won’t Let Go", "3fbaf94c5f8d81a0a24ed9aa730b9104"), post("How to End Your GENERATIONAL CURSE Forever", "3fbaf94c5f8d81f19386e6b2586ccbab"), post("How to Destroy the Spirit of Self-Sabotage Before It Destroys You", "3fbaf94c5f8d811e95a3f7db28aab74d"), post("How to DESTROY Overthinking Once and for All", "3fbaf94c5f8d8182bb82c7d2f0ab38d6"), post("The 3 Magic Words You CAN'T Manifest Without", "3fbaf94c5f8d81c0b9e4c538534f87b6")] },
+    8: { t: "Review: the critic's case", f: "What does positive thinking cost the people who practise it?", review: true,
+      core: [["S", "Barbara Ehrenreich, Bright-Sided: How the Relentless Promotion of Positive Thinking Has Undermined America (Metropolitan, 2009). A critic; read it against Horowitz.", "", "Library or paid"]],
+      comp: [], more: [], practice: "", qs: [], essay: "1,500-word synthesis: 'Quimby to Allen: what was inherited, what was invented, and what was sold.' Test Cipheron's 'evil people manifest' posts against Ehrenreich's self-blame argument.",
+      posts: [post("You Have to be ‘EVIL’ to Manifest", "3fbaf94c5f8d811d849de1a2d24e3324"), post("Why Only EVIL People can Manifest", "3fbaf94c5f8d815ab259f37e9d76c23f")] },
+    9: { t: "Atkinson I: thought vibration", f: "Where did 'frequency', 'vibration' and the 'Law of Attraction' vocabulary come from?",
+      core: [["P", "William Walker Atkinson, Thought Vibration, or The Law of Attraction in the Thought World (1906). Free LibriVox audiobook; print and ebook editions are widely available.", "https://librivox.org/thought-vibration-or-the-law-of-attraction-in-the-thought-by-william-walker-atkinson", "Free"],
+        ["A", "Philip Deslippe on the life and work of William Walker Atkinson, Occult of Personality podcast, the full episode", "https://occultofpersonality.net/philip-deslippe-on-the-life-and-work-of-william-walker-atkinson/", "Free"]],
+      comp: [], more: [["P", "William Walker Atkinson, Mind Power", "https://ia801405.us.archive.org/3/items/mindpowersecret00atkigoog/mindpowersecret00atkigoog.pdf", SC],
+        ["P", "William Walker Atkinson, Personal Power (1922)", "https://dn760003.eu.archive.org/0/items/william-walker-atkinson-book-collection/William%20Walker%20Atkinson%20-%20Personal%20Power%20%281922%29.pdf", SC]],
+      practice: "Atkinson's 'I AM' and positive-thought drills, exactly as written, twice a day.",
+      qs: ["Atkinson calls thought a 'vibration'. Physics, metaphor or sales term?", "What does writing under ten pen names tell you about the New Thought market?"], essay: "700 words: source-check one of Cipheron's 'frequency' posts against Thought Vibration, line by line.",
+      posts: [post("Reality is a Game of Frequencies", "3fbaf94c5f8d81198270fb048a09dccb"), post("The Law of Attraction", "3fbaf94c5f8d8127b186d0d5772c937d"), post("DELUSIONAL BY DESIGN", "3fcaf94c5f8d8105a1d8f26008808c84"), post("How to Radiate a MAGNETIC Aura", "3fbaf94c5f8d81619fbae83d60bb59d0")] },
+    10: { t: "Atkinson II: mental influence and mesmerism", f: "What did Atkinson teach about influencing other minds, and where did he get it?",
+      core: [["P", "Atkinson, Practical Mental Influence (1908). Public domain.", "https://works.wellcomecollection.org/works/vu99bx2m", "Free"],
+        ["S", "Robert Darnton, Mesmerism and the End of the Enlightenment in France (Harvard, 1968). Atkinson's 'fascination' descends from Mesmer.", "", "Library or paid"]],
+      comp: [["P", "Atkinson, Mental Fascination (1907)", "https://archive.org/download/mentalfascinatio00atki/mentalfascinatio00atki.pdf", "Free"]],
+      more: [["P", "George Barth, The Mesmerist's Manual of Phenomena and Practice. A working mesmerist's own instructions, the tradition Atkinson draws on.", "https://dn760108.eu.archive.org/0/items/mesmeristsmanual00bart/mesmeristsmanual00bart.pdf", SC],
+        ["P", "Edmund Shaftesbury, Personal Magnetism. A direct cousin of Atkinson's influence books.", "https://dn720809.ca.archive.org/0/items/instantaneousper0000edmu_d8x0/instantaneousper0000edmu_d8x0.pdf", SC]],
+      practice: "Atkinson's concentration and 'steady gaze' drills, 10 minutes a day. Log the effect on your own composure. Do not use them on anyone.",
+      qs: ["Which 'influence' effects can confidence, attention and expectation explain on their own?", "How did the 1784 royal commission test animal magnetism, and what did it find?"], essay: "800 words: 'Personal magnetism: real skill, or a story about one?'",
+      posts: [post("How to be SO Calm it Makes People Nervous", "3fbaf94c5f8d81e78724c604829246f8"), post("THE ART OF IDENTITY CASTING", "3fbaf94c5f8d817d8971f40a795330be"), post("How to Create a Cult-Like Following", "3fbaf94c5f8d81d3913ee7fd2e74a4e5")] },
+    11: { t: "The prosperity masters: Wattles, Haanel and Shinn", f: "How did New Thought turn into a money method, and why 'the game of life'?",
+      core: [["P", "Wallace D. Wattles, The Science of Getting Rich (1910)", GB + "59844", "Free"],
+        ["P", "Florence Scovel Shinn, The Game of Life and How to Play It (1925)", GB + "74878", "Free"],
+        ["P", "Charles F. Haanel, The Master Key System (24-part course, 1912; book c. 1916-17), all 24 parts", "", "Library"]],
+      comp: [], more: [], practice: "Haanel's sitting exercise (still, 15 minutes a day), plus one Shinn affirmation per day.",
+      qs: ["Wattles calls getting rich an 'exact science'. What would a failed experiment look like in his system?", "Shinn calls life a game with rules. Who wrote the rules, and who loses?"], essay: "700 words: is 'money is a mental game' useful advice or a trap?",
+      posts: [post("How to OUTSMART Your Bank Balance", "3fbaf94c5f8d818e8b4de9bb7ae7cc86"), post("This is How to Play the Game of Reality", "3fbaf94c5f8d81e08473c54c87f79e47"), post("Reality is a Chess Game", "3fbaf94c5f8d81039931fe9e549880e6"), post("Manifest So Fast It Feels Illegal", "3fbaf94c5f8d81fcb6b5c7ed3a803df8"), post("How to Manifest ANYTHING Without Even Trying", "3fbaf94c5f8d81a789baf3d4022e5762"), post("The Mind of Rockefeller", "3fbaf94c5f8d818dbe74e126407efe7d"), post("Game Theory: How to OUTSMART 99%", "3fbaf94c5f8d81b2bf6fe71217e8d4da")] },
+    12: { t: "Review: Atkinson and the masters", f: "What did Atkinson and the masters add to the Hermetic and mind-cure roots, and what did they invent?", review: true,
+      core: [], comp: [], more: [], practice: "No new book. Finish any companion you started (Week 9 and 10 have four from the Forbidden Archive), and review your Practice Log for Weeks 9 to 11.", qs: [], essay: "1,500-word synthesis: 'William Walker Atkinson: inventor, translator or salesman of the mind-power tradition?'",
+      posts: [post("The 3 Stages of ASCENSION to Rise Above Any Difficulty", "3fbaf94c5f8d810d8e57ca63f26f31b0"), post("JUST LET GO.", "3fbaf94c5f8d8145b929f4c9f68e2ff8")] },
+    13: { t: "The unconscious", f: "What does the unconscious actually do, and how does it compare with the self-help 'subconscious'?",
+      core: [["S", "John Bargh, Before You Know It: The Unconscious Reasons We Do What We Do (2017). Some priming findings in this field failed to replicate.", "", "Library or paid"]],
+      comp: [["S", "C. G. Jung et al., Man and His Symbols (Doubleday, 1964). Also the Week 18 companion. Also in the Forbidden Archive as a scan.", "https://ia800403.us.archive.org/13/items/B-001-004-443-ALL/Carl%20Gustav%20Jung%20-%20Man%20and%20his%20Symbols%20%2819xx%29.pdf", "Library, or archive scan"]], more: [],
+      practice: "An automaticity log: three behaviours a day you did 'before you knew it', and the cue behind each.",
+      qs: ["Is the 'subconscious' a servant awaiting orders (Troward) or a set of fast habits and cues (Bargh)?", "How would you check claims like 'conscious mind = 0.0004%' or '11 million bits per second'?"], essay: "700 words: rewrite the iceberg metaphor so it is accurate to Bargh but still useful to a practitioner.",
+      posts: [post("The Conscious vs. Subconscious Mind: a Complete Guide", "3fbaf94c5f8d8109bcafe10006e530d4"), post("Jungian Archetypes: Primal Instincts and Forbidden Desires", "3fbaf94c5f8d8195acf2ebd3170c9f77"), post("METACOGNITION: The Science of Controlling Your Mind", "3fcaf94c5f8d81ba89fdec2e547d48b1"), post("OPEN THIS: Initiation to The Lodge", "3fcaf94c5f8d81fab177e9522882d31b"), post("The Cognitive Point of No Return", "3fbaf94c5f8d819d8799f9573b462de3"), post("How to Develop Killer Instincts and Conquer Hesitation Once and For All.", "3fbaf94c5f8d8116978cc18c2057b875"), post("TAKE CONTROL OF YOUR MIND", "3fbaf94c5f8d8118baa7c6b682414300")] },
+    14: { t: "Coué, Marcus Aurelius and the science of repetition", f: "Why did Coué say imagination beats willpower, and what does research say about repeated suggestion?",
+      core: [["P", "Émile Coué, Self Mastery Through Conscious Autosuggestion (1922)", GB + "27203", "Free"],
+        ["P", "Marcus Aurelius, Meditations. Cipheron calls it the first written record of deliberate autosuggestion.", GB + "2680", "Free"],
+        ["S", "Three complete papers (about 2 h): Stetter and Kupper, 'Autogenic Training: A Meta-Analysis of Clinical Outcome Studies' (2002); Kaptchuk et al., 'Placebos without Deception' (2010); Lally et al., 'How Are Habits Formed' (2010), the source of '66 days' (a median, range 18 to 254).", "", "Library"]],
+      comp: [], more: [["P", "Karl Robert Rosa, Autogenic Training. The practice behind the 'my right arm is heavy' exercise below.", "https://ia902802.us.archive.org/24/items/AutogenicTraining/autogenic%20training.pdf", SC]],
+      practice: "About 2 h: Coué's method exactly as written, on a knotted string, plus Schultz's autogenic 'my right arm is heavy/warm' for 10 minutes a day.",
+      qs: ["What does Lally's study support about '66 days', and what does it not?", "Is Marcus doing autosuggestion, philosophy, or both?"], essay: "700 words: a practitioner report on your 7-day Coué and autogenic trial.",
+      posts: [post("CIPHER PROTOCOL III: INTRODUCING AUTOSUGGESTION", "3fcaf94c5f8d81508a1fcf00010509ad"), post("The Occult Science of Affirmations: How to Program Your Subconscious Through Repetition", "3fcaf94c5f8d81b8ab7feea3fc3588dd"), post("How to OUTSMART Your Addiction", "3fbaf94c5f8d81ac9c17f716e21dfe24")] },
+    15: { t: "Napoleon Hill and Claude Bristol", f: "How did autosuggestion become a success system, and why does Cipheron build his Protocols on it?",
+      core: [["P", "Napoleon Hill, Think and Grow Rich (1937 original text). A promoter with a record of exaggerated credentials.", "", "Library or paid"]],
+      comp: [["P", "Claude M. Bristol, The Magic of Believing (1948). Cipheron quotes Bristol on repetition.", "", "Library or paid"]],
+      more: [["P", "Russell Symonds, Celibacy and Transmutation of Sexual Energy for Deeper Meditation. Read it as the claim behind Hill's 'sex transmutation', and test it against the evidence.", "https://dn710201.ca.archive.org/0/items/celibacy-and-transmutation-of-sexual-energy-for-deeper-meditation/Celibacy_and_Transmutation_of_Sexual_Energy_for_Deeper_Meditation.pdf", SC]],
+      practice: "Hill's written statement read aloud morning and night, plus one 'invisible council' session a week (Cipheron uses it in Protocol II).",
+      qs: ["Hill's 'sex transmutation' reappears in Cipheron's anger post. What is the claim, and is there evidence?", "Which parts of Hill are technique, and which are sales?"], essay: "800 words: 'Delusional self-belief: useful fuel or a trap?'",
+      posts: [post("CIPHER PROTOCOL II: EXPANDING YOUR IMAGINATION", "3fcaf94c5f8d8151af26f1afc0886a7a"), post("The Power of Delusional Self-Belief", "3fbaf94c5f8d81229d9fec2fb86c2d97"), post("HOW TO WEAPONIZE YOUR ANGER", "3fbaf94c5f8d81a5a246fc210f3b4b10"), post("The Point of No Return: Total Obsession", "3fbaf94c5f8d81ee852ad049fd96d5b0"), post("How to Develop Reality-Bending Confidence", "3fbaf94c5f8d81d8a143d5096a94ac17"), post("EMOTIONAL ALCHEMY: How to Turn Your Raw Emotions into Fuel", "3fcaf94c5f8d81e9b86df4e4ff4d2cf7")] },
+    16: { t: "Review: Maltz, Goddard and the end state", f: "What is 'living in the end', and is it one technique in many costumes?", review: true,
+      core: [["S", "Maxwell Maltz, Psycho-Cybernetics (1960). Also in the Forbidden Archive as a scan.", "https://ia803204.us.archive.org/27/items/maxwell-maltz-psycho-cybernetics/Maxwell-Maltz-PsychoCybernetics.pdf", "Library, or archive scan"],
+        ["P", "Neville Goddard, Feeling Is the Secret (1944). Public-domain status unconfirmed.", "https://ia601509.us.archive.org/25/items/conciencia_202207/001.-Neville-Goddard-Feeling-is-the-secret.pdf", "Free"]],
+      comp: [["P", "Joseph Murphy, The Power of Your Subconscious Mind (Prentice-Hall, 1963)", "", "Library or paid"]],
+      more: [["S", "E. R. Jaensch, Eidetic Imagery. The research on vivid mental pictures that sits under visualisation practice.", "https://dn760109.eu.archive.org/0/items/eideticimageryty0084erja/eideticimageryty0084erja.pdf", SC]],
+      practice: "Goddard's technique in the 'state akin to sleep' for 5 nights. Log it.", qs: [], essay: "1,500-word synthesis: 'Coué, Hill, Maltz, Goddard: one technique in four costumes?' Use your trial data.",
+      posts: [post("The Secret of Self Image", "3fbaf94c5f8d812fa3f2dcdcbd174e9f"), post("The Visualization Playbook: How to Program Your Mind Through Repeated Imagery", "3fbaf94c5f8d81e88830d3c3f0664f7a"), post("Visualize So Clearly, It Actually Shows up in Your Reality", "3fbaf94c5f8d8118ba82e87739ad5a59"), post("This Is How to Time Travel", "3fbaf94c5f8d8117b026c09936bbd70f")] },
+    17: { t: "The Gateway report", f: "What do the declassified files actually say, and what do viral posts claim they say?",
+      core: [["P", "Lt. Col. Wayne M. McDonnell, 'Analysis and Assessment of Gateway Process' (US Army, 1983; declassified 2003), the complete report. An assessment, not a scientific study.", "https://www.theblackvault.com/documentarchive/stargate-collection-analysis-and-assessment-of-gateway-process-9-june-1983/", "Free"],
+        ["P", "Robert Monroe, Journeys Out of the Body (Doubleday, 1971). First-person testimony from the man who sold Hemi-Sync.", "", "Library or paid"],
+        ["L", "Vice, 'Found: Page 25 of the CIA's Gateway Report', the complete article", "https://www.vice.com/en/article/found-page-25-of-the-cias-gateway-report-on-astral-projection/", "Free"]],
+      comp: [["P", "Project MKULTRA, the CIA's Program of Research in Behavioral Modification, US Senate joint hearing, Aug. 3, 1977", "https://www.intelligence.senate.gov/sites/default/files/hearings/95mkultra.pdf", "Free"]], more: [],
+      practice: "Four 20-minute binaural-beat relaxation sessions. Log honestly.",
+      qs: ["What does the Gateway report not conclude?", "MKUltra really happened. How does a real scandal make unreal claims easier to believe?"], essay: "800 words: source-check Cipheron's astral projection posts against the 1983 report, claim by claim.",
+      posts: [post("The Secrets of Astral Projection (From CIA Archives)", "3fbaf94c5f8d811692cec5b23f27d169"), post("The Secrets of Astral Projection (From CIA Archives) Part 2", "3fbaf94c5f8d8105bec6c7327551ca11")] },
+    18: { t: "Hypnosis and dreams", f: "What can suggestion and dreaming really do to the mind?",
+      core: [["S", "Stephen LaBerge, Lucid Dreaming (Tarcher, 1985). A Stanford psychophysiologist who later founded the Lucidity Institute.", "", "Library or paid"],
+        ["S", "Oakley and Halligan, 'Hypnotic Suggestion: Opportunities for Cognitive Neuroscience', Nature Reviews Neuroscience (2013), the complete paper", "https://orca.cardiff.ac.uk/id/eprint/52438/", "Free"]],
+      comp: [["S", "Jung et al., Man and His Symbols (1964), if you skipped it in Week 13", "https://ia800403.us.archive.org/13/items/B-001-004-443-ALL/Carl%20Gustav%20Jung%20-%20Man%20and%20his%20Symbols%20%2819xx%29.pdf", "Library, or archive scan"]],
+      more: [["P", "Charles Tebbetts, Self-Hypnosis. A practical self-hypnosis method to set against Oakley and Halligan's review.", "https://ia803209.us.archive.org/24/items/charles-tebbetts.-self-hypnosis.-ocr/CharlesTebbetts.SelfHypnosis.OCR.pdf", SC],
+        ["P", "Milton Erickson, My Voice Will Go With You (teaching tales compiled by Sidney Rosen). Indirect suggestion in stories.", "https://dn721602.ca.archive.org/0/items/milton-h.-erickson-my-voice-will-go-with-you/Milton%20H.%20Erickson%20-%20My%20Voice%20Will%20Go%20With%20You.pdf", SC]],
+      practice: "A dream journal every morning, plus LaBerge's reality checks 10 times a day.",
+      qs: ["What does Oakley and Halligan's review say hypnosis is not?", "LaBerge proved lucidity with eye signals in the lab. How does that compare with 'CIA files' claims?"], essay: "700 words: write up one dream, then annotate what Jung, LaBerge and Cipheron would each say it means.",
+      posts: [post("THE SECRETS OF HYPNOSIS (FROM CIA FILES)", "3fbaf94c5f8d818ca1acdc264a877997"), post("The Secret Power of Lucid Dreaming (From CIA files)", "3fbaf94c5f8d81c6986eca0f71add6bd"), post("DREAM-HACKING: How to Turn Sleep Into Your Unfair Advantage", "3fcaf94c5f8d81429585da7de29e32be"), post("The Secret Power of Dreams", "3fbaf94c5f8d8156abc8e462e6735389")] },
+    19: { t: "Stillness, breath and flow", f: "What do meditation, breath control and flow do, measurably?",
+      core: [["P", "Patanjali, The Yoga Sutras (Johnston translation)", GB + "2526", "Free"],
+        ["S", "Zaccaro et al., 'How Breath-Control Can Change Your Life' (2018), the complete paper", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6137615", "Free"],
+        ["S", "Arne Dietrich, 'The Transient Hypofrontality Hypothesis' (2003), the complete paper. Mixed evidence.", "https://pages.ucsd.edu/~jpineda/COGS175/readings/Dietrich.pdf", "Free"],
+        ["V", "Mihaly Csikszentmihalyi, 'Flow, the secret to happiness' (TED, 2004), the full talk", "https://www.ted.com/talks/mihaly_csikszentmihalyi_flow_the_secret_to_happiness", "Free"]],
+      comp: [["S", "P. D. Ouspensky, In Search of the Miraculous (Harcourt, 1949), on Gurdjieff's 'Fourth Way'. Long.", "", "Library or paid"]],
+      more: [["P", "William Walker Atkinson, Science of Breath. The 1900s breath-control manual to compare with Zaccaro.", "https://dn760105.eu.archive.org/0/items/william-walker-atkinson-science-of-breath/William%20Walker%20Atkinson%20-%20Science%20of%20Breath.pdf", SC],
+        ["P", "Takuan Soho, The Unfettered Mind. A swordsman's Zen on a mind that does not stick; a companion to the flow reading.", "https://www.yama-dojo.ca/resources/Zen%20-%20Takuan%20Soho%20-%20The%20Unfettered%20Mind.pdf", "Free"],
+        ["P", "Bernarr Macfadden, Vitality Supreme. Body and vitality in the same mind-power tradition.", "https://ia801906.us.archive.org/18/items/vitalitysupreme00macf/vitalitysupreme00macf.pdf", SC]],
+      practice: "About 2 h: slow breathing at about 6 breaths a minute, 10 minutes twice a day, plus three 60 to 90 minute flow blocks.",
+      qs: ["Which effects in Zaccaro are physiological, and which are self-reported?", "What would count as evidence against transient hypofrontality?"], essay: "700 words: write your own stillness-and-flow protocol, citing only what the evidence supports.",
+      posts: [post("THE ART OF STILLNESS: How to ACTUALLY Meditate (for beginners)", "3fcaf94c5f8d819d86e8eb38eb29b1ad"), post("The Neuroscience of Flow State", "3fbaf94c5f8d815a9c09c692420f9838"), post("THE POLYMATH: How to Turn Multiple Interests Into One Body of Knowledge", "3fcaf94c5f8d8133b315eba8f1bdf422"), post("THE MASTERY OF LEARNING: How to Absorb Knowledge Like a Superhuman", "3fcaf94c5f8d8133b64dcc8f7e272b4e"), post("Butterflies in Formation", "3fbaf94c5f8d8156bf80fde6174c9103")] },
+    20: { t: "Review: the quantum question", f: "When mind-power writers invoke 'quantum' or 'the matrix', is it physics?", review: true,
+      core: [["S", "Victor J. Stenger, The Unconscious Quantum: Metaphysics in Modern Physics and Cosmology (Prometheus, 1995). A physicist and avowed sceptic.", "", "Library or paid"]],
+      comp: [], more: [], practice: "", qs: [], essay: "1,500-word synthesis: 'Which altered-state practice survived both my log and the evidence, and which was just a story?'",
+      posts: [post("The Quantum Field: Infinite Space Where All Possibilities Already Exist", "3fbaf94c5f8d819ba113e0a59cef5012"), post("Reality is a Controlled Hallucination", "3fbaf94c5f8d81929003dffff70e41de"), post("This Doctor Proved That we Live in a Matrix", "3fbaf94c5f8d8139a882e5259071af59")] },
+    21: { t: "Will to power and the conqueror's mind", f: "What did Nietzsche mean by 'will to power', and what did Alexander actually do?",
+      core: [["P", "Friedrich Nietzsche, Beyond Good and Evil (Zimmern translation)", GB + "4363", "Free"],
+        ["P", "Plutarch, Life of Alexander, the complete Life (Stewart and Long translation, in Plutarch's Lives Vol. 3). Long.", "https://gutenberg.org/ebooks/14140", "Free"]],
+      comp: [["P", "Niccolò Machiavelli, The Prince (short)", GB + "1232", "Free"],
+        ["S", "Andrew Roberts, Napoleon: A Life (Viking, 2014). Very long.", "", "Library or paid"]], more: [],
+      practice: "A 'mentor of the past' ritual. After each Plutarch session, write one decision you would make differently.",
+      qs: ["Is Nietzsche's will to power about dominating others or about self-overcoming? Quote him.", "Where does Cipheron's Alexander differ from Plutarch's?"], essay: "800 words: is studying conquerors a sound practice for an ordinary life, or cosplay?",
+      posts: [post("Let The Will to Power Take Over", "3fbaf94c5f8d81d6a501e7c7e92cd76e"), post("THE MIND OF ALEXANDER", "3fcaf94c5f8d810c8a0dd49dfac62b52"), post("THE MIND OF NAPOLEON", "3fbaf94c5f8d81d788a1eee091afca13"), post("PROJECT CONQUEST: The Complete Conqueror Operating Manual", "3fbaf94c5f8d813f8efac86da93226a8"), post("THE HOUR OF THE WOLF (CIPHERON x G2Ø)", "3fcaf94c5f8d81a4b33fe5d6e40972db"), post("How ‘EGO’ Leads to Greatness", "3fbaf94c5f8d81d1875af20394e46676")] },
+    22: { t: "Binding the crowd: magic, propaganda and persuasion", f: "How are people bound to an image, one at a time and by the thousand?",
+      core: [["P", "Gustave Le Bon, The Crowd: A Study of the Popular Mind (1895)", GB + "445", "Free"],
+        ["P", "Edward L. Bernays, Propaganda (1928)", "https://gutenberg.org/ebooks/78634", "Free"]],
+      comp: [["S", "Ioan P. Couliano, Eros and Magic in the Renaissance (University of Chicago Press, 1987). The scholarly source behind Cipheron's 'Mind-Binding' post (Bruno's De vinculis). Strongly recommended.", "", "Library or paid"],
+        ["S", "Robert Cialdini, Influence, New and Expanded (Harper Business, 2021)", "", "Library or paid"],
+        ["P", "Ovid, Ars Amatoria (Riley translation), for the seduction post", "https://gutenberg.org/ebooks/47677", "Free"]],
+      more: [["P", "Austin Osman Spare, The Book of Pleasure. Sigils and belief as the working method; read it as one practitioner's account of will, not as evidence.", "https://dn720004.ca.archive.org/0/items/isbn_9781984994844/isbn_9781984994844.pdf", SC]],
+      practice: "An influence audit. For 3 days, log every persuasion attempt aimed at you and label its principle.",
+      qs: ["Bruno says it is easier to bind many than one. Why do Le Bon and Bernays agree?", "How do you defend yourself against a 'binder'?"], essay: "800 words: dissect one viral post or ad using Le Bon and Bernays.",
+      posts: [post("The Art of Mind-Binding: How to Plant Your Will in the Minds of Others", "3fcaf94c5f8d81d5b8d0f9bc95255ce3"), post("THE DARK ART OF SEDUCTION (ft. cleopatra & casanova)", "3fcaf94c5f8d81f096edcf658f62297d")] },
+    23: { t: "Religion, secret societies and control", f: "Is religion a 'system of control', and how should you think clearly about secret orders?",
+      core: [["P", "Sigmund Freud, The Future of an Illusion (1927; English 1928). Short.", GB + "76774", "Free"],
+        ["P", "Fama Fraternitatis (1614), the complete Rosicrucian manifesto, in Thomas Vaughan's 1652 translation. Mixed evidence.", "https://ota.bodleian.ox.ac.uk/repository/xmlui/handle/20.500.12024/A85092?show=full", "Free"],
+        ["S", "Frances Yates, The Rosicrucian Enlightenment (Routledge and Kegan Paul, 1972)", "", "Library or paid"],
+        ["L", "Richard Hofstadter, 'The Paranoid Style in American Politics', Harper's (1964), the complete essay", "https://harpers.org/2014/01/richard-hofstadters-the-paranoid-style-in-american-politics-1964", "Free or paid"]],
+      comp: [["P", "Albert Pike, Morals and Dogma (1871). Very long; a reference to read through over time.", "https://neonvagabond.xyz/mirrors/sacred-texts/mas/md/md00.htm", "Free"],
+        ["P", "Manly P. Hall, The Secret Teachings of All Ages (1928). Very long.", "", "Library or paid"],
+        ["P", "Max Weber, 'Politics as a Vocation' (1919), on charisma", "https://ia904700.us.archive.org/10/items/weber_max_1864_1920_politics_as_a_vocation/weber_max_1864_1920_politics_as_a_vocation.pdf", "Free"]], more: [],
+      practice: "About 1 h: a 'paranoid style' check. Take one secret-society claim and list what would prove it, what would disprove it, and who benefits if you believe it.",
+      qs: ["What do the Rosicrucian manifestos actually say, and what does Yates think they were for?", "Which of Hofstadter's marks appear in 'taught only to the chosen ones' posts?"], essay: "800 words: for or against 'Religion became a system of control.' The Notion page also names Pagels (Week 2), but Pagels is not in the Week 2 list; add her or drop her.",
+      posts: [post("How Religion Became a System of Control", "3fcaf94c5f8d81d1bbdae4a03b873149"), post("Secret Societies: Power, Control and The New World Order", "3fbaf94c5f8d810f94f9cfb9b1591da5"), post("Secret Rosicrucian Technique to Access The Mind of God", "3fbaf94c5f8d816c9d63f2a6891ef27a"), post("33rd Degree Knowledge: This Was Taught Only to the Chosen Ones", "3fbaf94c5f8d814d9382ca23c2f28f12"), post("How Freemasons Used the 'G Force' to Manifest Any Reality", "3fbaf94c5f8d81bba9ffd5c15b42b9a2"), post("33rd Degree: How a MASTER Freemason Thinks", "3fcaf94c5f8d81639994c0d999f193f6")] },
+    24: { t: "Final project", f: "What actually works when you try to change your life and influence by changing your mind?", fin: true,
+      core: [], comp: [], more: [], practice: "", qs: [], essay: "About 10 h. (1) Final essay, 2,500 to 3,000 words: 'What actually works when you try to change your life and influence by changing your mind?' using the books from all six units plus your Practice Log. (2) Your 30-day personal protocol: the practices that survived, each with its source and an evidence tag (on the record, mixed, unverified). (3) Optional: a publish-ready version.",
+      postsTitle: "Posts not tied to a week", postsHint: "Greatness, grit and mind-of-a-genius posts from the Notion appendix. Free reading alongside the final project.",
+      posts: [post("What Makes a Man Great?", "3fbaf94c5f8d81b094dadf8475eae003"), post("Are You Willing to Pay the Price of Greatness?", "3fbaf94c5f8d81eabe5cc961399774c7"), post("IN PURSUIT OF GREATNESS", "3fbaf94c5f8d81568e9ce7af852d8bc2"), post("THE HUNGRY MAN WILL ALWAYS WIN", "3fbaf94c5f8d81ca8ed9e93c601e45ea"), post("WOKE UP FEELING LIKE A GOD", "3fcaf94c5f8d81fdb0b9c12aea25bca7"), post("THE MIND OF TESLA", "3fcaf94c5f8d81d781b1cdfcf908bcc8"), post("The Mind of Leonardo da Vinci", "3fcaf94c5f8d81248fcfe6dfad37c292"), post("Conquer Your Fear.", "3fbaf94c5f8d81eba149e0b52934735e"), post("How to Conquer Your Fear Once And For All", "3fbaf94c5f8d81c69c11c4c8e808d8ed"), post("The Art of Losing", "3fbaf94c5f8d81a19c0fe790fad894dc"), post("YOU HAVE TO WALK INTO THE FIRE", "3fcaf94c5f8d81e0a9c8ee19c9e0a52e")] }
+  };
+  /* Titles worded exactly as on the Notion course page. */
+  var NT = { 1: "The Emerald Tablet & the Kybalion", 2: "Daimon & Destiny", 3: "Unit 1 Review: The Hermetica in History", 4: "Not in the Notion page", 5: "Emerson, Quimby & the Birth of Positive Thinking", 6: "Mental Science: Troward, Behrend & Trine", 7: "Thought as Seed: Allen & Occult America", 8: "Unit 2 Review: The Critic's Case", 9: "Atkinson I: Thought Vibration", 10: "Atkinson II: Mental Influence & Mesmerism", 11: "The Prosperity Masters: Wattles, Haanel & Shinn", 12: "Unit 3 Review & Synthesis", 13: "The Unconscious", 14: "Coué, Marcus Aurelius & the Science of Repetition", 15: "Napoleon Hill & Claude Bristol", 16: "Maltz, Goddard & Unit 4 Review", 17: "The Gateway Report", 18: "Hypnosis & Dreams", 19: "Stillness, Breath & Flow", 20: "Unit 5 Review: The Quantum Question", 21: "Will to Power & the Conqueror's Mind", 22: "Binding the Crowd: Magic, Propaganda & Persuasion", 23: "Religion, Secret Societies & Control", 24: "Final Project" };
+  var NU = ["Ancient Roots: Hermes, Gnosis & the Daimon", "The American Mind-Cure", "William Walker Atkinson & the New Thought Masters", "Autosuggestion, Imagination & the Subconscious", "Altered States: Trance, Dreams, Breath & Flow", "Will, Power & Influence"];
+  for (var tn in NT) W[tn].t = NT[tn];
+  NU.forEach(function (x, i) { UNITS[i].n = x; });
+  [3, 21, 23].forEach(function (n) { W[n].long = true; });
+  var ESSAY = ["Not started", "Submitted", "Revised"];
+  var TYPE = { P: "Primary", S: "Scholarship", A: "Audio", V: "Video", L: "Article" };
+  var SEG = ["Weeks", "log", "lib", "how"];
+
+  function unitOf(n) { for (var i = 0; i < UNITS.length; i++) if (UNITS[i].w.indexOf(n) >= 0) return i; return 0; }
+  /* Item order (indices are what progress is saved against): core, companions, practice, essay or final, Forbidden Archive extras, Cipher posts. */
+  function itemsOf(n) {
+    var w = W[n], out = [];
+    w.core.forEach(function (x) { out.push({ k: "core", x: x }); });
+    w.comp.forEach(function (x) { out.push({ k: "comp", x: x }); });
+    if (w.practice) out.push({ k: "practice", text: w.practice });
+    if (w.essay && !w.fin) out.push({ k: "essay", text: w.essay });
+    if (w.fin) out.push({ k: "final", text: w.essay });
+    w.more.forEach(function (x) { out.push({ k: "comp", x: x, sosa: x[3] === SC }); });
+    w.posts.forEach(function (p) { out.push({ k: "post", p: p }); });
+    return out;
+  }
+  function required(it) { return it.k === "core" || it.k === "practice" || it.k === "essay" || it.k === "final"; }
+  var S = norm(null), ref = null, writing = false, again = false, timer = null;
+  /* Version 1 saved progress had one 'Cipher archive' checkbox between practice and essay. Move the essay checkbox to its new place. */
+  function remap(n, d) {
+    var w = W[n], base = w.core.length + w.comp.length + (w.practice ? 1 : 0), a = w.arch || 0, out = [], i;
+    for (i = 0; i < base; i++) out.push(!!d[i]);
+    if (w.essay) out.push(!!d[base + a]);
+    return out;
+  }
+  var OLDARCH = { 1: 1, 2: 1, 5: 1, 6: 1, 7: 1, 8: 1, 9: 1, 10: 1, 11: 1, 12: 1, 13: 1, 14: 1, 15: 1, 16: 1, 17: 1, 18: 1, 19: 1, 20: 1, 21: 1, 22: 1, 23: 1 };
+  for (var oa in OLDARCH) W[oa].arch = 1;
+  function norm(o) {
+    o = o || {};
+    var s = { v: 2, start: typeof o.start === "string" ? o.start : "2026-11-09", w: {}, log: Array.isArray(o.log) ? o.log.slice(0, 500) : [] };
+    for (var n = 1; n <= 24; n++) {
+      var r = (o.w && o.w[n]) || {}, c = itemsOf(n).length, d = [], src = r.d || [];
+      if (o.v !== 2 && r.d) src = remap(n, r.d);
+      for (var i = 0; i < c; i++) d.push(!!src[i]);
+      s.w[n] = { d: d, q: typeof r.q === "number" ? r.q : null, e: ESSAY.indexOf(r.e) >= 0 ? r.e : "Not started", c: !!r.c, n: typeof r.n === "string" ? r.n : "" };
+    }
+    return s;
+  }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function $(id) { return document.getElementById(id); }
+  function startDate() { var p = S.start.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function wkStart(n) { var d = startDate(); d.setDate(d.getDate() + (n - 1) * 7); return d; }
+  function fmt(d) { return d.toLocaleDateString(undefined, { month: "short", day: "numeric" }); }
+  function curWeek() { var days = Math.floor((Date.now() - startDate().getTime()) / 86400000); return days < 0 ? 0 : Math.min(24, Math.floor(days / 7) + 1); }
+  function prog(n) { var its = itemsOf(n), g = 0, t = 0; its.forEach(function (it, i) { if (required(it)) { t++; if (S.w[n].d[i]) g++; } }); return [g, t]; }
+  function postProg(n) { var its = itemsOf(n), g = 0, t = 0; its.forEach(function (it, i) { if (it.k === "post") { t++; if (S.w[n].d[i]) g++; } }); return [g, t]; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} clearTimeout(timer); timer = setTimeout(push, 700); }
+  function push() {
+    if (!ref) return;
+    if (writing) { again = true; return; }
+    writing = true;
+    ref.set({ state: JSON.stringify(S) }).then(function () { say("Saved"); }, function () { say("Saved here only"); }).then(function () { writing = false; if (again) { again = false; push(); } });
+  }
+  var sayT;
+  function say(t) { $("saved").textContent = t; clearTimeout(sayT); sayT = setTimeout(function () { $("saved").textContent = ""; }, 1800); }
+
+  /* The control bar: one string per week. A string hangs slack and low; finishing the week pulls the bead up and the string taut. */
+  var COLS = 24;
+  function drawTape() {
+    var cur = curWeek(), per = COLS, rows = 24 / per, SP = 40, H = 214, h = "";
+    for (var r = 0; r < rows; r++) {
+      var W2 = per * SP + 16, g = "";
+      g += '<rect x="2" y="6" width="' + (W2 - 4) + '" height="10" rx="5" fill="var(--bar)"/>';
+      for (var u = 0; u < per / 4; u++) {
+        var wk0 = r * per + u * 4 + 1, ui = unitOf(wk0), x0 = 8 + u * 4 * SP + 3;
+        g += '<rect x="' + x0 + '" y="8" width="' + (4 * SP - 6) + '" height="6" rx="3" style="fill: var(' + UNITS[ui].c + ')"/>';
+        g += '<text class="ut" x="' + (8 + u * 4 * SP + 2 * SP) + '" y="' + (H - 4) + '" style="fill: var(' + UNITS[ui].c + ')">' + esc(UNITS[ui].s) + "</text>";
+      }
+      for (var i = 0; i < per; i++) {
+        var n = r * per + i + 1, p = prog(n), pc = S.w[n].c ? 1 : (p[1] ? p[0] / p[1] : 0);
+        var x = 8 + i * SP + SP / 2, y = 44 + (1 - pc) * 118, sag = pc >= 1 ? 0 : (i % 2 ? 1 : -1) * (3 + (1 - pc) * 7);
+        var c = "var(" + UNITS[unitOf(n)].c + ")";
+        g += '<path class="str" d="M' + x + ",16 Q" + (x + sag) + "," + ((16 + y) / 2).toFixed(1) + " " + x + "," + y.toFixed(1) + '"/>';
+        g += '<g class="bead' + (S.w[n].c ? " done" : "") + (n === cur ? " now" : "") + '" data-w="' + n + '" tabindex="0" role="button" style="--c:' + c + '" aria-label="Week ' + n + ": " + esc(W[n].t) + (S.w[n].c ? ", complete" : ", " + Math.round(pc * 100) + " percent") + '">';
+        g += '<circle class="b" cx="' + x + '" cy="' + y.toFixed(1) + '" r="13"/>' + (n === cur ? '<circle class="ring" cx="' + x + '" cy="' + y.toFixed(1) + '" r="18"/>' : "") + '<text x="' + x + '" y="' + (y + 4).toFixed(1) + '">' + n + "</text></g>";
+      }
+      h += '<svg viewBox="0 0 ' + W2 + " " + H + '" role="group" aria-label="Weeks ' + (r * per + 1) + " to " + (r * per + per) + '">' + g + "</svg>";
+    }
+    $("tape").innerHTML = h;
+  }
+  function setCols() { var c = window.innerWidth < 640 ? 8 : 24; if (c !== COLS) { COLS = c; drawTape(); } }
+  window.addEventListener("resize", setCols);
+  function drawStats() {
+    var done = 0, q = [], logMin = 0;
+    for (var n = 1; n <= 24; n++) { if (S.w[n].c) done++; if (S.w[n].q != null) q.push(S.w[n].q); }
+    S.log.forEach(function (l) { logMin += +l.min || 0; });
+    var cur = curWeek(), nx = 0;
+    for (var k = 1; k <= 24; k++) if (!S.w[k].c) { nx = k; break; }
+    var avg = q.length ? Math.round(q.reduce(function (a, b) { return a + b; }, 0) / q.length) + "%" : "none yet";
+    $("bar").innerHTML = '<span><b>' + done + ' of 24</b>weeks complete</span><span><b>' + S.log.length + '</b>practice entries</span><span><b>' + Math.round(logMin / 60 * 10) / 10 + ' h</b>practised</span><span><b>' + avg + '</b>average quiz</span>' +
+      (nx ? '<button class="go" id="next" type="button" data-w="' + nx + '">' + (cur && cur === nx ? "Open this week: " : "Open next week: ") + nx + "</button>" : '<button class="go" type="button" disabled>All weeks complete</button>') +
+      '<label class="start">Week 1 starts <input type="date" id="startdate" value="' + esc(S.start) + '"></label>';
+  }
+  function itemHtml(n, it, i) {
+    var id = "w" + n + "i" + i, d = S.w[n].d[i], h = "";
+    if (it.x) {
+      var x = it.x, access = x[3] || "", cls = /^Free/.test(access) ? "free" : "paid";
+      h = '<span class="tag">' + TYPE[x[0]] + '</span><span class="tag ' + cls + '">' + esc(access) + "</span>" + (it.sosa ? '<span class="tag sosa">Forbidden Archive</span>' : "") + (it.k === "comp" ? '<span class="tag opt">Optional</span>' : "") + '<span class="tx">' + (x[2] ? '<a href="' + esc(x[2]) + '" target="_blank" rel="noopener">' + esc(x[1]) + "</a>" : esc(x[1])) + "</span>";
+    } else if (it.k === "post") h = '<span class="tx"><a class="nt" href="' + esc(it.p[1]) + '" target="_blank" rel="noopener">' + esc(it.p[0]) + "</a></span>";
+    else if (it.k === "practice") h = '<span class="tag">Practice</span><span class="tx">' + esc(it.text) + "</span>";
+    else if (it.k === "essay") h = '<span class="tag">Write</span><span class="tx">' + esc(it.text) + "</span>";
+    else h = '<span class="tag">Final project</span><span class="tx">' + esc(it.text) + "</span>";
+    return '<div class="it"><input type="checkbox" id="' + id + '" data-w="' + n + '" data-i="' + i + '"' + (d ? " checked" : "") + '><label for="' + id + '">' + h + "</label></div>";
+  }
+  function weekHtml(n) {
+    var w = W[n], its = itemsOf(n), st = S.w[n], h = "", pp = postProg(n);
+    var gs = [["Read, watch and listen", ["core"], ""], ["Optional companions", ["comp"], ""], ["Practice (about 1.5 h a week; log it in the Practice log tab)", ["practice"], ""], ["Write", ["essay", "final"], ""],
+      [w.postsTitle || "Cipher's posts, " + pp[0] + " of " + pp[1] + " read", ["post"], w.postsHint || "Read these after the books, then ask what he kept, changed or exaggerated. Each link opens in your Notion."]];
+    h += '<p class="focus">' + esc(w.f) + "</p>";
+    gs.forEach(function (g) {
+      var rows = "";
+      its.forEach(function (it, i) { if (g[1].indexOf(it.k) >= 0) rows += itemHtml(n, it, i); });
+      if (rows) h += '<div class="grp"><h3>' + esc(g[0]) + "</h3>" + (g[2] ? '<p class="hint">' + esc(g[2]) + "</p>" : "") + rows + "</div>";
+    });
+    if (w.gap) h += '<p class="note">Nothing is assigned to this week in the Notion course page. Tell me what you want in it and I will add it.</p>';
+    if (w.qs.length) h += '<div class="grp"><h3>Guiding questions</h3><ol class="q">' + w.qs.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ol></div>";
+    h += '<div class="log-in"><label>Quiz score (%)<input type="number" min="0" max="100" data-f="q" data-w="' + n + '" value="' + (st.q == null ? "" : st.q) + '"></label>';
+    h += '<label>Essay<select data-f="e" data-w="' + n + '">' + ESSAY.map(function (e) { return "<option" + (e === st.e ? " selected" : "") + ">" + e + "</option>"; }).join("") + "</select></label>";
+    h += '<label class="wide">Notes<textarea data-f="n" data-w="' + n + '">' + esc(st.n) + "</textarea></label>";
+    h += '<label class="wide" style="display:flex;gap:8px;align-items:center;color:var(--ink)"><input type="checkbox" data-f="c" data-w="' + n + '"' + (st.c ? " checked" : "") + ' style="width:auto"> Mark this week complete</label></div>';
+    return h;
+  }
+  function drawWeeks(open) {
+    var h = "", cur = curWeek();
+    UNITS.forEach(function (u, ui) {
+      var dn = 0; u.w.forEach(function (n) { if (S.w[n].c) dn++; });
+      h += '<div class="unit-h" style="--c: var(' + u.c + ')"><h2>Unit ' + (ui + 1) + ": " + esc(u.n) + "</h2><span>" + dn + " of " + u.w.length + " weeks</span></div>";
+      u.w.forEach(function (n) {
+        var p = prog(n);
+        h += '<details class="week' + (S.w[n].c ? " complete" : "") + '" id="wk' + n + '" style="--c: var(' + u.c + ')"' + (open && open.indexOf("wk" + n) >= 0 ? " open" : "") + "><summary><span class=\"wn\">" + n + "</span><span class=\"wt\">" + esc(W[n].t) + "<small>" + fmt(wkStart(n)) + (n === cur ? " (this week)" : "") + (W[n].review ? " (review week)" : "") + (W[n].long ? " (long week, may need two)" : "") + "</small></span><span class=\"wc\">" + (S.w[n].c ? "Complete" : (p[1] ? p[0] + " of " + p[1] : "")) + "</span></summary><div class=\"body\">" + weekHtml(n) + "</div></details>";
+      });
+    });
+    $("weeks").innerHTML = h;
+  }
+  function openIds() { return [].map.call(document.querySelectorAll("details.week[open]"), function (x) { return x.id; }); }
+  function redraw() { var o = openIds(); drawTape(); drawStats(); drawWeeks(o); drawLog(); }
+  function openWeek(n) { showTab("weeks"); var d = $("wk" + n); if (d) { d.open = true; d.scrollIntoView({ behavior: "auto", block: "start" }); d.querySelector("summary").focus({ preventScroll: true }); } }
+
+  function today() { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+  function drawLog() {
+    var h = '<p class="lead">Each week has a practice. Log it here: the date, what you did, how long, what you noticed and an effect rating from 1 to 10. Your Week 24 protocol should keep only what the log and the evidence support.</p>';
+    h += '<div class="lf"><label>Date<input type="date" id="l-date" value="' + today() + '"></label><label>Practice<input type="text" id="l-prac" placeholder="Coué, Atkinson gaze, slow breathing"></label><label>Minutes<input type="number" id="l-min" min="0" value="10"></label><label>Effect (1 to 10)<input type="number" id="l-rate" min="1" max="10" value="5"></label><label class="wide">What you noticed<textarea id="l-note"></textarea></label><button class="btn" id="l-add" type="button">Add entry</button></div>';
+    if (!S.log.length) h += '<p class="lead">No entries yet. Log your first practice above.</p>';
+    else {
+      h += '<div class="tbl"><table><thead><tr><th>Date</th><th>Practice</th><th>Min</th><th>Effect</th><th>Noticed</th><th></th></tr></thead><tbody>';
+      S.log.forEach(function (l, i) { h += "<tr><td>" + esc(l.date) + "</td><td>" + esc(l.practice) + "</td><td>" + esc(l.min) + "</td><td>" + esc(l.rate) + "</td><td>" + esc(l.note) + '</td><td><button class="x" data-del="' + i + '" aria-label="Delete entry">x</button></td></tr>'; });
+      h += "</tbody></table></div>";
+    }
+    $("log").innerHTML = h;
+  }
+  function drawLib() {
+    var rows = "", seen = {};
+    for (var n = 1; n <= 24; n++) {
+      W[n].core.concat(W[n].comp, W[n].more).forEach(function (x) {
+        var key = x[1].slice(0, 60); if (seen[key]) return; seen[key] = 1;
+        var role = W[n].core.indexOf(x) >= 0 ? "Core" : (W[n].more.indexOf(x) >= 0 && x[3] === SC ? "Optional, Forbidden Archive" : "Optional");
+        rows += "<tr><td>" + n + "</td><td>" + (x[2] ? '<a href="' + esc(x[2]) + '" target="_blank" rel="noopener">' + esc(x[1]) + "</a>" : esc(x[1])) + "</td><td>" + TYPE[x[0]] + "</td><td>" + esc(x[3] || "") + "</td><td>" + role + "</td></tr>";
+      });
+    }
+    $("lib").innerHTML = '<p class="lead">Everything assigned, in week order. Core items are read in full; there are no chapter assignments. Items without a link need a library or purchased copy. Cipher\'s posts are listed inside each week.</p><div class="tbl"><table><thead><tr><th>Week</th><th>Source</th><th>Type</th><th>Access</th><th>Role</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+  }
+  function drawHow() {
+    $("how").innerHTML = '<div class="panel"><h3>The question</h3><p>Can you train your mind to change your life and your influence on others, and which parts of the mind-power tradition hold up when you test them on yourself and against the evidence?</p></div><div class="panel"><h3>The weekly shape</h3><p>About 10 hours: about 7 reading the core, about 1.5 on the practice (logged daily), and about 1.5 on the essay and quiz. Weeks marked long may need two weeks for the books. A week counts toward its progress when the core, practice and essay boxes are checked. Companions and Cipher\'s posts are optional.</p></div><div class="panel"><h3>Reading Cipher\'s posts</h3><p>Each week lists his posts with links to your Notion archive. Read them after the books, then ask what he kept, changed or exaggerated.</p></div><div class="panel"><h3>The Forbidden Archive books</h3><p>Thirteen extra books from the SOSA Self Hypnosis Blueprint article sit in the weeks where they fit, as optional companions. Maltz, Jung and Troward were already in the course; their Archive links are added to those entries.</p></div><div class="panel"><h3>Where this leaves you</h3><p>Week 24 asks for a final essay and a 30-day personal protocol of the practices that survived, each with its source and an evidence tag.</p></div>';
+  }
+  function showTab(t) {
+    var keys = ["weeks", "log", "lib", "how"];
+    keys.forEach(function (k) { $(k).hidden = k !== t; $("t-" + k).setAttribute("aria-selected", k === t ? "true" : "false"); });
+  }
+  ["weeks", "log", "lib", "how"].forEach(function (k) { $("t-" + k).addEventListener("click", function () { showTab(k); }); });
+  document.addEventListener("keydown", function (e) { if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("bead")) { e.preventDefault(); openWeek(+e.target.dataset.w); } });
+
+  document.addEventListener("change", function (e) {
+    var t = e.target, n = t.dataset.w;
+    if (t.id === "startdate") { if (t.value) { S.start = t.value; save(); redraw(); } return; }
+    if (t.dataset.i != null) {
+      S.w[n].d[+t.dataset.i] = t.checked; save(); drawTape();
+      var d = t.closest("details"); d.querySelector(".wc").textContent = S.w[n].c ? "Complete" : prog(n)[0] + " of " + prog(n)[1];
+      var hd = d.querySelector(".grp:last-of-type h3"); if (hd && /posts, /.test(hd.textContent)) hd.textContent = "Cipher's posts, " + postProg(n)[0] + " of " + postProg(n)[1] + " read";
+    }
+    else if (t.dataset.f === "q") { var v = parseFloat(t.value); S.w[n].q = isNaN(v) ? null : Math.max(0, Math.min(100, v)); save(); drawStats(); }
+    else if (t.dataset.f === "e") { S.w[n].e = t.value; save(); }
+    else if (t.dataset.f === "c") { S.w[n].c = t.checked; save(); redraw(); var dd = $("wk" + n); if (dd) dd.open = true; }
+  });
+  document.addEventListener("input", function (e) { var t = e.target; if (t.dataset.f === "n") { S.w[t.dataset.w].n = t.value; save(); } });
+  document.addEventListener("click", function (e) {
+    var g = e.target.closest(".bead"); if (g) { openWeek(+g.dataset.w); return; }
+    if (e.target.id === "next") { openWeek(+e.target.dataset.w); return; }
+    if (e.target.id === "l-add") {
+      var pr = $("l-prac").value.trim(); if (!pr) { say("Add the practice name first"); return; }
+      S.log.unshift({ date: $("l-date").value || today(), practice: pr, min: +$("l-min").value || 0, rate: +$("l-rate").value || 0, note: $("l-note").value.trim() });
+      save(); drawLog(); drawStats(); return;
+    }
+    if (e.target.dataset.del != null) { S.log.splice(+e.target.dataset.del, 1); save(); drawLog(); drawStats(); }
+  });
+  var rs = $("reset"), armed = false;
+  rs.addEventListener("click", function () {
+    if (!armed) { armed = true; rs.classList.add("armed"); rs.textContent = "Click again to erase all progress"; setTimeout(function () { armed = false; rs.classList.remove("armed"); rs.textContent = "Reset all progress"; }, 4000); return; }
+    S = norm(null); save(); redraw(); armed = false; rs.classList.remove("armed"); rs.textContent = "Reset all progress";
+  });
+
+  function boot() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = norm(JSON.parse(raw)); } catch (e) {}
+    COLS = window.innerWidth < 640 ? 8 : 24; redraw(); drawLib(); drawHow(); showTab("weeks");
+    if (window.claude && window.claude.use) {
+      window.claude.use("db").then(function (db) {
+        if (!db) return;
+        ref = db.doc("progress/mindwillinfluence");
+        ref.onSnapshot(function (snap) {
+          if (writing) return;
+          if (snap.exists) {
+            try {
+              var inc = norm(JSON.parse(snap.data().state));
+              if (JSON.stringify(inc) !== JSON.stringify(S)) { S = inc; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} redraw(); say("Synced"); }
+            } catch (e) {}
+          } else { push(); }
+        }, function () {});
+      }, function () {});
+    }
+  }
+  boot();
+})();
+</script>
+
+
+</body></html>

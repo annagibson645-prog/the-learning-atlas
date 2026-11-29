@@ -1,0 +1,431 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Opening Eye</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0615; --bg2:#1a0f33; --ink:#e9e4f7; --muted:#a79fc6; --gold:#e0b862; --gold-dim:#8a7140;
+  --teal:#66c2b6; --line:rgba(224,184,98,.28); --veil:rgba(12,8,26,.82); --chip:rgba(224,184,98,.12);
+  --star:#f4efff; --star-off:rgba(190,180,230,.22); --focus:#9fe6dc; --glow:rgba(224,184,98,.55);
+  --disp:'IM Fell English',Georgia,serif; --body:'Spectral',Georgia,serif;
+}
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:400 1.08rem/1.65 var(--body);background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg) 62%) fixed;min-height:100vh}
+a{color:var(--gold)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.s{fill:var(--star-off);transition:fill .6s,r .6s}
+.s.on{fill:var(--star);filter:drop-shadow(0 0 4px var(--glow))}
+.wrap{position:relative;z-index:1;max-width:900px;margin:0 auto;padding:0 16px}
+
+header{text-align:center;padding:clamp(26px,6vw,64px) 0 18px}
+.eye{--e:0;overflow:visible;display:block;width:min(560px,86vw);height:auto;margin:0 auto}
+.eye .lid{transform-origin:150px 100px;transform:scaleY(calc(.05 + var(--e)*.95));transition:transform 2.2s cubic-bezier(.2,.7,.2,1)}
+.eye .halo{opacity:calc(.15 + var(--e)*.85);transition:opacity 2.2s}
+.eye .almond{fill:none;stroke:var(--gold);stroke-width:2.2;vector-effect:non-scaling-stroke}
+.eye .ray{stroke:var(--gold);stroke-width:1;opacity:.7;vector-effect:non-scaling-stroke}
+.site{margin:6px 0 0;font:italic 1rem var(--body);color:var(--muted)}
+.course-q{font:400 clamp(1.8rem,5vw,3.1rem)/1.15 var(--disp);font-style:italic;margin:10px auto 0;max-width:24ch;text-wrap:balance}
+.under{margin:22px auto 0;max-width:46ch;color:var(--muted);font-size:1rem}
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 26px;margin:16px 0 0;padding:0;list-style:none;color:var(--ink);font-size:1rem}
+.stats b{color:var(--gold);font-weight:600}
+
+main{padding:10px 0 90px}
+.unit{margin-top:40px}
+.unit-h{display:flex;align-items:center;gap:16px;text-align:center}
+.unit-h::before,.unit-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line))}
+.unit-h::after{transform:scaleX(-1)}
+.unit-h h2{font:400 1.45rem/1.2 var(--disp);margin:0;font-style:italic;color:var(--gold)}
+.unit-sub{margin:4px 0 10px;text-align:center;color:var(--muted);font-size:.98rem}
+
+.wk{background:var(--veil);border:1px solid var(--line);border-radius:3px;margin-top:12px;backdrop-filter:blur(3px)}
+.wk>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.6rem minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:18px 18px}
+.wk>summary::-webkit-details-marker{display:none}
+.wk>summary:focus-visible{outline-offset:-3px}
+.num{font:400 1.9rem/1 var(--disp);color:var(--gold-dim);text-align:center;padding-top:.15rem;transition:color .4s,text-shadow .4s}
+.wk.done .num{color:var(--gold);text-shadow:0 0 14px var(--glow)}
+.wt{font:400 1.6rem/1.2 var(--disp);margin:0;font-style:italic}
+.wq{margin:5px 0 0;color:var(--muted);font-size:1rem;line-height:1.5}
+.wm{margin:4px 0 0;color:var(--gold-dim);font-size:.92rem}
+.cnt{color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:.3rem}
+.cnt::after{content:"";display:inline-block;width:.5em;height:.5em;border-right:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);transform:rotate(45deg);margin-left:.7em;vertical-align:.16em;transition:transform .2s}
+.wk[open]>summary .cnt::after{transform:rotate(-135deg);vertical-align:-.1em}
+.wk.done .cnt{color:var(--gold)}
+@media (hover:hover){.wk>summary:hover .wt{text-decoration:underline;text-decoration-color:var(--gold-dim);text-underline-offset:4px}}
+
+.body{padding:2px 18px 26px 18px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:8px 38px;border-top:1px solid var(--line)}
+.body h3{font:italic 400 1.2rem/1.3 var(--disp);color:var(--gold);margin:22px 0 6px}
+.chk{list-style:none;padding:0;margin:0}
+.chk li{display:flex;gap:14px;padding:11px 0;border-top:1px solid rgba(224,184,98,.12)}
+.chk li:first-child{border-top:0}
+.chk input{appearance:none;-webkit-appearance:none;flex:none;width:15px;height:15px;margin:8px 5px 0 4px;border:1.5px solid var(--gold);transform:rotate(45deg);background:transparent;cursor:pointer;transition:background .25s,box-shadow .25s}
+.chk input:checked{background:var(--gold);box-shadow:0 0 10px var(--glow)}
+.chk label{cursor:pointer}
+.tag{display:inline-block;font:600 .78rem/1.5 var(--body);padding:0 9px;border:1px solid var(--line);border-radius:999px;color:var(--gold);margin-right:8px;vertical-align:1px;background:var(--chip)}
+.it-note,.it-meta{display:block;color:var(--muted);font-size:.93rem;line-height:1.5;margin-top:3px}
+.it-meta a{margin-left:10px}
+.gq{margin:0;padding-left:1.2em}.gq li{margin:6px 0}
+.side p{margin:0}
+.log{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:10px}
+.log label{font-size:.9rem;color:var(--muted);display:block}
+.log input,.log select{width:100%;margin-top:3px;font:inherit;font-size:1rem;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:3px;padding:7px 8px}
+.log select option{color:#111}
+.note-foot{margin:46px auto 0;text-align:center;color:var(--muted);font-size:.95rem;max-width:56ch}
+@media (max-width:760px){
+  .wk>summary{grid-template-columns:2.6rem minmax(0,1fr);padding:16px 12px}
+  .cnt{grid-column:2;padding-top:0}
+  .num{font-size:1.5rem}
+  .body{display:block;padding:2px 12px 22px}
+  .body .side{margin-top:10px}
+}
+@media (max-width:420px){.log{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.eye .lid,.eye .halo,.s,.num{transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="sky" aria-hidden="true" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice"><circle cx="0" cy="170" r="0.9" fill="var(--star-off)"/><circle cx="414" cy="495" r="0.9" fill="var(--star-off)"/><circle cx="828" cy="819" r="0.9" fill="var(--star-off)"/><circle cx="243" cy="144" r="0.9" fill="var(--star-off)"/><circle cx="657" cy="469" r="0.9" fill="var(--star-off)"/><circle cx="71" cy="794" r="0.9" fill="var(--star-off)"/><circle cx="485" cy="118" r="0.9" fill="var(--star-off)"/><circle cx="899" cy="443" r="0.9" fill="var(--star-off)"/><circle cx="314" cy="768" r="0.9" fill="var(--star-off)"/><circle cx="728" cy="92" r="0.9" fill="var(--star-off)"/><circle cx="142" cy="417" r="0.9" fill="var(--star-off)"/><circle cx="556" cy="742" r="0.9" fill="var(--star-off)"/><circle cx="971" cy="67" r="0.9" fill="var(--star-off)"/><circle cx="385" cy="391" r="0.9" fill="var(--star-off)"/><circle cx="799" cy="716" r="0.9" fill="var(--star-off)"/><circle cx="213" cy="41" r="0.9" fill="var(--star-off)"/><circle cx="627" cy="365" r="0.9" fill="var(--star-off)"/><circle cx="42" cy="690" r="0.9" fill="var(--star-off)"/><circle cx="456" cy="15" r="0.9" fill="var(--star-off)"/><circle cx="870" cy="340" r="0.9" fill="var(--star-off)"/><circle cx="284" cy="664" r="0.9" fill="var(--star-off)"/><circle cx="698" cy="989" r="0.9" fill="var(--star-off)"/><circle cx="113" cy="314" r="0.9" fill="var(--star-off)"/><circle cx="527" cy="639" r="0.9" fill="var(--star-off)"/><circle cx="941" cy="963" r="0.9" fill="var(--star-off)"/><circle cx="355" cy="288" r="0.9" fill="var(--star-off)"/><circle cx="770" cy="613" r="0.9" fill="var(--star-off)"/><circle cx="184" cy="937" r="0.9" fill="var(--star-off)"/><circle cx="598" cy="262" r="0.9" fill="var(--star-off)"/><circle cx="12" cy="587" r="0.9" fill="var(--star-off)"/><circle cx="426" cy="912" r="0.9" fill="var(--star-off)"/><circle cx="841" cy="236" r="0.9" fill="var(--star-off)"/><circle cx="255" cy="561" r="0.9" fill="var(--star-off)"/><circle cx="669" cy="886" r="0.9" fill="var(--star-off)"/><circle cx="83" cy="210" r="0.9" fill="var(--star-off)"/><circle cx="497" cy="535" r="0.9" fill="var(--star-off)"/><circle cx="912" cy="860" r="0.9" fill="var(--star-off)"/><circle cx="326" cy="185" r="0.9" fill="var(--star-off)"/><circle cx="740" cy="509" r="0.9" fill="var(--star-off)"/><circle cx="154" cy="834" r="0.9" fill="var(--star-off)"/><circle cx="569" cy="159" r="0.9" fill="var(--star-off)"/><circle cx="983" cy="483" r="0.9" fill="var(--star-off)"/><circle cx="397" cy="808" r="0.9" fill="var(--star-off)"/><circle cx="811" cy="133" r="0.9" fill="var(--star-off)"/><circle cx="225" cy="458" r="0.9" fill="var(--star-off)"/><circle cx="640" cy="782" r="0.9" fill="var(--star-off)"/><circle cx="54" cy="107" r="0.9" fill="var(--star-off)"/><circle cx="468" cy="432" r="0.9" fill="var(--star-off)"/><circle cx="882" cy="756" r="0.9" fill="var(--star-off)"/><circle cx="296" cy="81" r="0.9" fill="var(--star-off)"/><circle cx="711" cy="406" r="0.9" fill="var(--star-off)"/><circle cx="125" cy="731" r="0.9" fill="var(--star-off)"/><circle cx="539" cy="55" r="0.9" fill="var(--star-off)"/><circle cx="953" cy="380" r="0.9" fill="var(--star-off)"/><circle cx="368" cy="705" r="0.9" fill="var(--star-off)"/><circle cx="782" cy="29" r="0.9" fill="var(--star-off)"/><circle cx="196" cy="354" r="0.9" fill="var(--star-off)"/><circle cx="610" cy="679" r="0.9" fill="var(--star-off)"/><circle cx="24" cy="4" r="0.9" fill="var(--star-off)"/><circle cx="439" cy="328" r="0.9" fill="var(--star-off)"/><circle cx="853" cy="653" r="0.9" fill="var(--star-off)"/><circle cx="267" cy="978" r="0.9" fill="var(--star-off)"/><circle cx="681" cy="303" r="0.9" fill="var(--star-off)"/><circle cx="95" cy="627" r="0.9" fill="var(--star-off)"/><circle cx="510" cy="952" r="0.9" fill="var(--star-off)"/><circle cx="924" cy="277" r="0.9" fill="var(--star-off)"/><circle cx="338" cy="601" r="0.9" fill="var(--star-off)"/><circle cx="752" cy="926" r="0.9" fill="var(--star-off)"/><circle cx="167" cy="251" r="0.9" fill="var(--star-off)"/><circle cx="581" cy="576" r="0.9" fill="var(--star-off)"/><circle cx="995" cy="900" r="0.9" fill="var(--star-off)"/><circle cx="409" cy="225" r="0.9" fill="var(--star-off)"/><circle cx="823" cy="550" r="0.9" fill="var(--star-off)"/><circle cx="238" cy="874" r="0.9" fill="var(--star-off)"/><circle cx="652" cy="199" r="0.9" fill="var(--star-off)"/><circle cx="66" cy="524" r="0.9" fill="var(--star-off)"/><circle cx="480" cy="849" r="0.9" fill="var(--star-off)"/><circle cx="894" cy="173" r="0.9" fill="var(--star-off)"/><circle cx="309" cy="498" r="0.9" fill="var(--star-off)"/><circle cx="723" cy="823" r="0.9" fill="var(--star-off)"/><circle cx="137" cy="147" r="0.9" fill="var(--star-off)"/><circle cx="551" cy="472" r="0.9" fill="var(--star-off)"/><circle cx="966" cy="797" r="0.9" fill="var(--star-off)"/><circle cx="380" cy="122" r="0.9" fill="var(--star-off)"/><circle cx="794" cy="446" r="0.9" fill="var(--star-off)"/><circle cx="208" cy="771" r="0.9" fill="var(--star-off)"/><circle cx="622" cy="96" r="0.9" fill="var(--star-off)"/><circle cx="37" cy="420" r="0.9" fill="var(--star-off)"/><circle cx="451" cy="745" r="0.9" fill="var(--star-off)"/><circle cx="865" cy="70" r="0.9" fill="var(--star-off)"/><circle class="s" cx="20" cy="318" r="1.6"/><circle class="s" cx="613" cy="82" r="2.5"/><circle class="s" cx="247" cy="807" r="3.4"/><circle class="s" cx="840" cy="572" r="2.1"/><circle class="s" cx="473" cy="336" r="3.0"/><circle class="s" cx="107" cy="101" r="1.6"/><circle class="s" cx="700" cy="826" r="2.5"/><circle class="s" cx="333" cy="590" r="3.4"/><circle class="s" cx="927" cy="355" r="2.1"/><circle class="s" cx="560" cy="120" r="3.0"/><circle class="s" cx="193" cy="844" r="1.6"/><circle class="s" cx="786" cy="609" r="2.5"/><circle class="s" cx="420" cy="374" r="3.4"/><circle class="s" cx="53" cy="138" r="2.1"/><circle class="s" cx="646" cy="863" r="3.0"/><circle class="s" cx="280" cy="628" r="1.6"/><circle class="s" cx="873" cy="393" r="2.5"/><circle class="s" cx="506" cy="157" r="3.4"/><circle class="s" cx="140" cy="882" r="2.1"/><circle class="s" cx="733" cy="647" r="3.0"/><circle class="s" cx="366" cy="411" r="1.6"/><circle class="s" cx="960" cy="176" r="2.5"/><circle class="s" cx="593" cy="901" r="3.4"/><circle class="s" cx="226" cy="665" r="2.1"/><circle class="s" cx="820" cy="430" r="3.0"/><circle class="s" cx="453" cy="195" r="1.6"/><circle class="s" cx="86" cy="919" r="2.5"/><circle class="s" cx="679" cy="684" r="3.4"/><circle class="s" cx="313" cy="449" r="2.1"/><circle class="s" cx="906" cy="213" r="3.0"/><circle class="s" cx="539" cy="938" r="1.6"/><circle class="s" cx="173" cy="703" r="2.5"/><circle class="s" cx="766" cy="467" r="3.4"/><circle class="s" cx="399" cy="232" r="2.1"/><circle class="s" cx="33" cy="957" r="3.0"/><circle class="s" cx="626" cy="721" r="1.6"/><circle class="s" cx="259" cy="486" r="2.5"/><circle class="s" cx="853" cy="251" r="3.4"/><circle class="s" cx="486" cy="976" r="2.1"/><circle class="s" cx="119" cy="740" r="3.0"/><circle class="s" cx="713" cy="505" r="1.6"/><circle class="s" cx="346" cy="270" r="2.5"/><circle class="s" cx="939" cy="34" r="3.4"/><circle class="s" cx="572" cy="759" r="2.1"/><circle class="s" cx="206" cy="524" r="3.0"/><circle class="s" cx="799" cy="288" r="1.6"/><circle class="s" cx="432" cy="53" r="2.5"/><circle class="s" cx="66" cy="778" r="3.4"/><circle class="s" cx="659" cy="542" r="2.1"/><circle class="s" cx="292" cy="307" r="3.0"/><circle class="s" cx="886" cy="72" r="1.6"/><circle class="s" cx="519" cy="796" r="2.5"/><circle class="s" cx="152" cy="561" r="3.4"/><circle class="s" cx="746" cy="326" r="2.1"/><circle class="s" cx="379" cy="90" r="3.0"/><circle class="s" cx="972" cy="815" r="1.6"/><circle class="s" cx="606" cy="580" r="2.5"/><circle class="s" cx="239" cy="345" r="3.4"/><circle class="s" cx="832" cy="109" r="2.1"/><circle class="s" cx="465" cy="834" r="3.0"/><circle class="s" cx="99" cy="599" r="1.6"/><circle class="s" cx="692" cy="363" r="2.5"/><circle class="s" cx="325" cy="128" r="3.4"/><circle class="s" cx="919" cy="853" r="2.1"/><circle class="s" cx="552" cy="617" r="3.0"/><circle class="s" cx="185" cy="382" r="1.6"/></svg>
+<div class="wrap">
+<header>
+  <svg class="eye" id="eye" viewBox="0 0 300 200" role="img" aria-label="An eye that opens as you progress through the course">
+    <defs>
+      <clipPath id="clipAlmond"><path d="M14,100 Q150,-8 286,100 Q150,208 14,100Z"/></clipPath>
+      <radialGradient id="iris" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0a0615"/><stop offset=".28" stop-color="#0a0615"/><stop offset=".34" stop-color="#2c7f7a"/><stop offset=".7" stop-color="#3a58a6"/><stop offset="1" stop-color="#7b52c4"/></radialGradient>
+      <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#e0b862" stop-opacity=".32"/><stop offset="1" stop-color="#e0b862" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle class="halo" cx="150" cy="100" r="150" fill="url(#halo)"/>
+    <g class="lid">
+      <g clip-path="url(#clipAlmond)">
+        <rect x="0" y="0" width="300" height="200" fill="rgba(238,232,250,.07)"/>
+        <circle cx="150" cy="100" r="58" fill="url(#iris)"/>
+        <g class="rays"><line class="ray" x1="186.0" y1="100.0" x2="207.0" y2="100.0"/><line class="ray" x1="184.8" y1="109.3" x2="205.1" y2="114.8"/><line class="ray" x1="181.2" y1="118.0" x2="199.4" y2="128.5"/><line class="ray" x1="175.5" y1="125.5" x2="190.3" y2="140.3"/><line class="ray" x1="168.0" y1="131.2" x2="178.5" y2="149.4"/><line class="ray" x1="159.3" y1="134.8" x2="164.8" y2="155.1"/><line class="ray" x1="150.0" y1="136.0" x2="150.0" y2="157.0"/><line class="ray" x1="140.7" y1="134.8" x2="135.2" y2="155.1"/><line class="ray" x1="132.0" y1="131.2" x2="121.5" y2="149.4"/><line class="ray" x1="124.5" y1="125.5" x2="109.7" y2="140.3"/><line class="ray" x1="118.8" y1="118.0" x2="100.6" y2="128.5"/><line class="ray" x1="115.2" y1="109.3" x2="94.9" y2="114.8"/><line class="ray" x1="114.0" y1="100.0" x2="93.0" y2="100.0"/><line class="ray" x1="115.2" y1="90.7" x2="94.9" y2="85.2"/><line class="ray" x1="118.8" y1="82.0" x2="100.6" y2="71.5"/><line class="ray" x1="124.5" y1="74.5" x2="109.7" y2="59.7"/><line class="ray" x1="132.0" y1="68.8" x2="121.5" y2="50.6"/><line class="ray" x1="140.7" y1="65.2" x2="135.2" y2="44.9"/><line class="ray" x1="150.0" y1="64.0" x2="150.0" y2="43.0"/><line class="ray" x1="159.3" y1="65.2" x2="164.8" y2="44.9"/><line class="ray" x1="168.0" y1="68.8" x2="178.5" y2="50.6"/><line class="ray" x1="175.5" y1="74.5" x2="190.3" y2="59.7"/><line class="ray" x1="181.2" y1="82.0" x2="199.4" y2="71.5"/><line class="ray" x1="184.8" y1="90.7" x2="205.1" y2="85.2"/></g>
+        <circle cx="150" cy="100" r="58" fill="none" stroke="#e0b862" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
+        <circle cx="140" cy="88" r="6" fill="#fff" opacity=".55"/>
+      </g>
+      <path class="almond" d="M14,100 Q150,-8 286,100 Q150,208 14,100Z"/>
+    </g>
+  </svg>
+  <p class="site">History of seership, thirteen weeks from Nov 23</p>
+  <h1 class="course-q">What counted as seeing, who was allowed to do it, and who decided whether the seer was telling the truth?</h1>
+  <p class="under">Twelve books, fifteen videos and ten scholarly articles or dissertations. The eye opens and a star lights for every item you finish.</p>
+  <ul class="stats" aria-live="polite">
+    <li><b id="s-items">0</b> of 66 items</li>
+    <li><b id="s-weeks">0</b> of 13 weeks</li>
+    <li><b id="s-min">0</b> hours logged</li>
+  </ul>
+</header>
+<main>
+<section class="unit"><div class="unit-h"><h2>What a seer is</h2></div><p class="unit-sub">Unit I: Siberia, Babylon, Israel</p>
+<details class="wk" data-n="1" id="week-1"><summary>
+<span class="num" aria-hidden="true">I</span>
+<div><h3 class="wt"><span class="sr" style="position:absolute;left:-9999px">Week 1: </span>The shaman as a Western idea</h3><p class="wq">Is &#x27;shaman&#x27; a native category or a word Westerners built, and does &#x27;seer&#x27; fit better?</p><p class="wm">Week 1, Siberia, Nov 23 to Nov 29</p></div>
+<span class="cnt"><span class="cnt-t">0 of 5</span></span></summary>
+<div class="body"><div class="work">
+<h3>Read</h3><ul class="chk">
+<li><input type="checkbox" id="c-1-b" data-k="1:b"><div><label for="c-1-b"><span class="tag">Book</span>Ronald Hutton, Shamans: Siberian Spirituality and the Western Imagination (Hambledon and London, 2001)</label><span class="it-note">Neutral historian. Two parts: how the West came to &#x27;know&#x27; shamans, then what is known. He disputes Eliade on possession. Neil Price (week 8) questions his Scandinavian pages. Link is a Wikipedia summary; borrow or buy the book.</span><span class="it-meta">About 7 h <a href="https://en.wikipedia.org/wiki/Shamans_(Hutton_book)" target="_blank" rel="noopener">Open source</a></span></div></li>
+<li><input type="checkbox" id="c-1-a" data-k="1:a"><div><label for="c-1-a"><span class="tag">Article</span>Francis Joy, &#x27;What Influence Do the Old Sámi Noaidi Drums from Lapland Play in the Construction of New Shaman Drums by Sámi Persons Today?&#x27;, Folklore: Electronic Journal of Folklore 56 (2014), pp. 117-188</label><span class="it-note">Peer-reviewed, free PDF. Uses the noaidi (Sámi diviner and ritual master) as a case of a seer&#x27;s tools being revived.</span><span class="it-meta">About 3 h <a href="https://www.folklore.ee/Folklore/vol56/joy.pdf" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Watch</h3><ul class="chk">
+<li><input type="checkbox" id="c-1-v1" data-k="1:v1"><div><label for="c-1-v1"><span class="tag">Documentary</span>In Pursuit of the Siberian Shaman (preview, 9:25), Documentary Educational Resources</label><span class="it-note">Only a preview was found. Watch it as footage to analyze, made by a documentary distributor, not as an authority.</span><span class="it-meta">About 10 min <a href="https://www.youtube.com/watch?v=Kd4ylTSUQjQ" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Write and check</h3><ul class="chk">
+<li><input type="checkbox" id="c-1-q" data-k="1:q"><div><label for="c-1-q"><span class="tag">Quiz</span>Quiz for week 1 (ask Claude: quiz)</label><span class="it-note">5 to 8 questions on this week&#x27;s sources.</span><span class="it-meta">About 20 min</span></div></li>
+<li><input type="checkbox" id="c-1-e" data-k="1:e"><div><label for="c-1-e"><span class="tag">Essay</span>Essay (about 700 words): is &#x27;shaman&#x27; a useful word for seers?</label><span class="it-meta">About 2 h</span></div></li>
+</ul>
+</div><div class="side"><h3>Questions to hold while you read</h3><ol class="gq"><li>How did Europeans form an image of the shaman before they knew what Siberian specialists actually did?</li><li>What do modern Sámi drum-makers take from the old noaidi drums, and what do they invent?</li></ol>
+<h3>Essay prompt</h3><p>Is &#x27;shaman&#x27; a useful word for seers across cultures, or a Western invention? Argue from Hutton and Joy.</p>
+<h3>Your log</h3><div class="log"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-l="quiz"></label><label>Essay<select data-l="essay"><option>Not started</option><option>Submitted</option><option>Revised</option></select></label><label>Minutes logged<input type="number" min="0" inputmode="numeric" data-l="min"></label></div></div></div></details>
+<details class="wk" data-n="2" id="week-2"><summary>
+<span class="num" aria-hidden="true">II</span>
+<div><h3 class="wt"><span class="sr" style="position:absolute;left:-9999px">Week 2: </span>Reading the sky and the liver</h3><p class="wq">How did Mesopotamian scribes turn reading signs into a learned science?</p><p class="wm">Week 2, Babylon, Nov 30 to Dec 6</p></div>
+<span class="cnt"><span class="cnt-t">0 of 4</span></span></summary>
+<div class="body"><div class="work">
+<h3>Read</h3><ul class="chk">
+<li><input type="checkbox" id="c-2-b" data-k="2:b"><div><label for="c-2-b"><span class="tag">Book</span>Francesca Rochberg, The Heavenly Writing: Divination, Horoscopy, and Astronomy in Mesopotamian Culture (Cambridge University Press, 2004; paperback 2007)</label><span class="it-note">Neutral scholar (UC Riverside). About 360 pages and dense. Chapters run from celestial divination to horoscopes to the scribes who did it.</span><span class="it-meta">About 12 h <a href="https://www.cambridge.org/core/product/481E4E18C78D40097BC8368BC2C859AD" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Watch</h3><ul class="chk">
+<li><input type="checkbox" id="c-2-v1" data-k="2:v1"><div><label for="c-2-v1"><span class="tag">Lecture</span>Deciphering the Secrets of Mesopotamian Divination, Dr. Irving Finkel (51:17), Archaeology Now</label><span class="it-note">A cuneiform specialist talking on a popular archaeology channel. Good on liver omens and how tablets were used; check big claims against Rochberg.</span><span class="it-meta">About 51 min <a href="https://www.youtube.com/watch?v=aZ5sLAevrSc" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Write and check</h3><ul class="chk">
+<li><input type="checkbox" id="c-2-q" data-k="2:q"><div><label for="c-2-q"><span class="tag">Quiz</span>Quiz for week 2 (ask Claude: quiz)</label><span class="it-note">5 to 8 questions on this week&#x27;s sources.</span><span class="it-meta">About 20 min</span></div></li>
+<li><input type="checkbox" id="c-2-e" data-k="2:e"><div><label for="c-2-e"><span class="tag">Essay</span>Essay (about 700 words): scholar or seer?</label><span class="it-meta">About 2 h</span></div></li>
+</ul>
+</div><div class="side"><h3>Questions to hold while you read</h3><ol class="gq"><li>What is the logic of an &#x27;if ... then&#x27; omen, and where does the diviner&#x27;s skill sit: in seeing the sign or in knowing the tradition?</li><li>Why does Rochberg refuse to call this either science or superstition?</li></ol>
+<h3>Essay prompt</h3><p>Was the Mesopotamian diviner closer to a scholar than to a seer? Argue from Rochberg&#x27;s account of how omens were written and compiled.</p>
+<h3>Your log</h3><div class="log"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-l="quiz"></label><label>Essay<select data-l="essay"><option>Not started</option><option>Submitted</option><option>Revised</option></select></label><label>Minutes logged<input type="number" min="0" inputmode="numeric" data-l="min"></label></div></div></div></details>
+<details class="wk" data-n="3" id="week-3"><summary>
+<span class="num" aria-hidden="true">III</span>
+<div><h3 class="wt"><span class="sr" style="position:absolute;left:-9999px">Week 3: </span>The true prophet and the false one</h3><p class="wq">Who counted as a true prophet in Israel, and who decided?</p><p class="wm">Week 3, Jerusalem, Dec 7 to Dec 13</p></div>
+<span class="cnt"><span class="cnt-t">0 of 4</span></span></summary>
+<div class="body"><div class="work">
+<h3>Read</h3><ul class="chk">
+<li><input type="checkbox" id="c-3-b" data-k="3:b"><div><label for="c-3-b"><span class="tag">Book</span>Joseph Blenkinsopp, A History of Prophecy in Israel (revised and enlarged edition, Westminster John Knox, 1996)</label><span class="it-note">Critical, social-historical account by a Notre Dame biblical scholar. The link is a review; no publisher page was found.</span><span class="it-meta">About 9 h <a href="https://www.thegospelcoalition.org/themelios/review/a-history-of-prophecy-in-israel/" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Watch</h3><ul class="chk">
+<li><input type="checkbox" id="c-3-v1" data-k="3:v1"><div><label for="c-3-v1"><span class="tag">Lecture</span>Lecture 15, Hebrew Prophecy: The Non-Literary Prophets (49:51), Christine Hayes, Yale (Open Yale Courses)</label><span class="it-note">University lecture covering ecstatic prophecy and prophetic guilds. Neutral academic framing.</span><span class="it-meta">About 50 min <a href="https://www.youtube.com/watch?v=zBXCuyF_laE" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Write and check</h3><ul class="chk">
+<li><input type="checkbox" id="c-3-q" data-k="3:q"><div><label for="c-3-q"><span class="tag">Quiz</span>Quiz for week 3 (ask Claude: quiz)</label><span class="it-note">5 to 8 questions on this week&#x27;s sources.</span><span class="it-meta">About 20 min</span></div></li>
+<li><input type="checkbox" id="c-3-e" data-k="3:e"><div><label for="c-3-e"><span class="tag">Essay</span>Unit I synthesis essay (about 1,200 words)</label><span class="it-meta">About 3 h</span></div></li>
+</ul>
+</div><div class="side"><h3>Questions to hold while you read</h3><ol class="gq"><li>How did ecstatic prophets, court prophets and writing prophets differ in role and in who paid them?</li><li>Is a prophet judged by accuracy, by morality, or by institution?</li></ol>
+<h3>Essay prompt</h3><p>Unit I synthesis (about 1,200 words): across Siberia, Babylon and Israel, what separates a seer from an expert, and who in each society had the power to say so?</p>
+<h3>Your log</h3><div class="log"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-l="quiz"></label><label>Essay<select data-l="essay"><option>Not started</option><option>Submitted</option><option>Revised</option></select></label><label>Minutes logged<input type="number" min="0" inputmode="numeric" data-l="min"></label></div></div></div></details>
+</section>
+<section class="unit"><div class="unit-h"><h2>Oracles of Greece and Rome</h2></div><p class="unit-sub">Unit II: Delphi, the Sibyl, the state</p>
+<details class="wk" data-n="4" id="week-4"><summary>
+<span class="num" aria-hidden="true">IV</span>
+<div><h3 class="wt"><span class="sr" style="position:absolute;left:-9999px">Week 4: </span>The seer and the Pythia</h3><p class="wq">Was the Greek seer a priest, an expert, or someone inspired?</p><p class="wm">Week 4, Delphi, Dec 14 to Dec 20</p></div>
+<span class="cnt"><span class="cnt-t">0 of 6</span></span></summary>
+<div class="body"><div class="work">
+<h3>Read</h3><ul class="chk">
+<li><input type="checkbox" id="c-4-b" data-k="4:b"><div><label for="c-4-b"><span class="tag">Book</span>Michael A. Flower, The Seer in Ancient Greece (University of California Press, 2008)</label><span class="it-note">Neutral classicist. Chapters cover who counted as a seer, seers in war, the art of consultation, and female seers.</span><span class="it-meta">About 9 h <a href="https://collaborate.princeton.edu/en/publications/the-seer-in-ancient-greece-2/" target="_blank" rel="noopener">Open source</a></span></div></li>
+<li><input type="checkbox" id="c-4-a1" data-k="4:a1"><div><label for="c-4-a1"><span class="tag">Article</span>Lisa Maurizio, &#x27;Anthropology and Spirit Possession: A Reconsideration of the Pythia&#x27;s Role at Delphi&#x27;, Journal of Hellenic Studies 115 (1995), pp. 69-86</label><span class="it-note">Argues no ancient source has anyone but the Pythia giving the response. Later scholars call it foundational, and some reject its conclusions.</span><span class="it-meta">About 1.5 h <a href="https://doi.org/10.2307/631644" target="_blank" rel="noopener">Open source</a></span></div></li>
+<li><input type="checkbox" id="c-4-a2" data-k="4:a2"><div><label for="c-4-a2"><span class="tag">Article</span>Spiller, Hale and De Boer, &#x27;The Delphic Oracle: A Multidisciplinary Defense of the Gaseous Vent Theory&#x27;, Journal of Toxicology: Clinical Toxicology 40(2) (2002), pp. 189-196</label><span class="it-note">Mixed. Authors claim ethylene from a natural vent caused the trance; critics say the measured levels were too low. Read it as a claim to test.</span><span class="it-meta">About 1 h <a href="https://doi.org/10.1081/CLT-120004410" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Watch</h3><ul class="chk">
+<li><input type="checkbox" id="c-4-v1" data-k="4:v1"><div><label for="c-4-v1"><span class="tag">Documentary</span>Delphi: The Bellybutton of the Ancient World (BBC) (57:39), re-upload by Culture Vulture Rises</label><span class="it-note">A BBC documentary shared by a fan channel; the original credits were not checked here. Documentary, so note what story it chooses to tell.</span><span class="it-meta">About 58 min <a href="https://www.youtube.com/watch?v=MGNY8LEPYRk" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Write and check</h3><ul class="chk">
+<li><input type="checkbox" id="c-4-q" data-k="4:q"><div><label for="c-4-q"><span class="tag">Quiz</span>Quiz for week 4 (ask Claude: quiz)</label><span class="it-note">5 to 8 questions on this week&#x27;s sources.</span><span class="it-meta">About 20 min</span></div></li>
+<li><input type="checkbox" id="c-4-e" data-k="4:e"><div><label for="c-4-e"><span class="tag">Essay</span>Essay (about 700 words)</label><span class="it-meta">About 2 h</span></div></li>
+</ul>
+</div><div class="side"><h3>Questions to hold while you read</h3><ol class="gq"><li>What did a mantis do on campaign, and why would a general hire one?</li><li>Did the Pythia speak for herself, or did priests rewrite her words? Does the ethylene theory settle her trance?</li></ol>
+<h3>Essay prompt</h3><p>Did the Greeks treat the seer as an inspired outsider or a skilled professional? Use Flower and Maurizio.</p>
+<h3>Your log</h3><div class="log"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-l="quiz"></label><label>Essay<select data-l="essay"><option>Not started</option><option>Submitted</option><option>Revised</option></select></label><label>Minutes logged<input type="number" min="0" inputmode="numeric" data-l="min"></label></div></div></div></details>
+<details class="wk" data-n="5" id="week-5"><summary>
+<span class="num" aria-hidden="true">V</span>
+<div><h3 class="wt"><span class="sr" style="position:absolute;left:-9999px">Week 5: </span>Delphi, the Sibyl and the state</h3><p class="wq">How did Delphi and the Sibylline Books turn prophecy into state policy?</p><p class="wm">Week 5, Rome, Dec 21 to Dec 27</p></div>
+<span class="cnt"><span class="cnt-t">0 of 5</span></span></summary>
+<div class="body"><div class="work">
+<h3>Read</h3><ul class="chk">
+<li><input type="checkbox" id="c-5-b" data-k="5:b"><div><label for="c-5-b"><span class="tag">Book</span>Michael Scott, Delphi: A History of the Center of the Ancient World (Princeton University Press, 2014)</label><span class="it-note">Narrative history by a Warwick classicist. Reviews are mixed on tone; Peter Green (LRB) praised the excavation chapters. A long week.</span><span class="it-meta">About 13 h <a href="https://www.degruyterbrill.com/document/doi/10.1515/9781400851324" target="_blank" rel="noopener">Open source</a></span></div></li>
+<li><input type="checkbox" id="c-5-a" data-k="5:a"><div><label for="c-5-a"><span class="tag">Article</span>Susan Satterfield, &#x27;The Sibylline Books in the Early Roman Empire&#x27;, Journal of Ancient History 11(1) (2023)</label><span class="it-note">Peer-reviewed. How the Sibylline Books were used and handled under the early Empire.</span><span class="it-meta">About 1.5 h <a href="https://doi.org/10.1515/jah-2021-0016" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Watch</h3><ul class="chk">
+<li><input type="checkbox" id="c-5-v1" data-k="5:v1"><div><label for="c-5-v1"><span class="tag">Video</span>What Were Rome&#x27;s Sibylline Books? (15:48), Tribunate</label><span class="it-note">Popular history channel. Use as a primer and check the story against Satterfield.</span><span class="it-meta">About 16 min <a href="https://www.youtube.com/watch?v=vgbQsnuN1PQ" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Write and check</h3><ul class="chk">
+<li><input type="checkbox" id="c-5-q" data-k="5:q"><div><label for="c-5-q"><span class="tag">Quiz</span>Quiz for week 5 (ask Claude: quiz)</label><span class="it-note">5 to 8 questions on this week&#x27;s sources.</span><span class="it-meta">About 20 min</span></div></li>
+<li><input type="checkbox" id="c-5-e" data-k="5:e"><div><label for="c-5-e"><span class="tag">Essay</span>Unit II synthesis essay (about 1,200 words)</label><span class="it-meta">About 3 h</span></div></li>
+</ul>
+</div><div class="side"><h3>Questions to hold while you read</h3><ol class="gq"><li>What did a city or a king get from an oracle that it could not get from a private seer?</li><li>Why did Rome keep the Sibylline Books under official control?</li></ol>
+<h3>Essay prompt</h3><p>Unit II synthesis (about 1,200 words): how did a Greek or Roman state decide which prophecies to trust, and what did oracles give the powerful that ordinary seers could not?</p>
+<h3>Your log</h3><div class="log"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-l="quiz"></label><label>Essay<select data-l="essay"><option>Not started</option><option>Submitted</option><option>Revised</option></select></label><label>Minutes logged<input type="number" min="0" inputmode="numeric" data-l="min"></label></div></div></div></details>
+</section>
+<section class="unit"><div class="unit-h"><h2>Dreams and visions in Islam and Christendom</h2></div><p class="unit-sub">Unit III: Telling true from false</p>
+<details class="wk" data-n="6" id="week-6"><summary>
+<span class="num" aria-hidden="true">VI</span>
+<div><h3 class="wt"><span class="sr" style="position:absolute;left:-9999px">Week 6: </span>True dreams in early Islam</h3><p class="wq">How did early Muslims tell a true dream from a false one?</p><p class="wm">Week 6, Hejaz, Dec 28 to Jan 3</p></div>
+<span class="cnt"><span class="cnt-t">0 of 5</span></span></summary>
+<div class="body"><div class="work">
+<h3>Read</h3><ul class="chk">
+<li><input type="checkbox" id="c-6-b" data-k="6:b"><div><label for="c-6-b"><span class="tag">Book</span>John C. Lamoreaux, The Early Muslim Tradition of Dream Interpretation (SUNY Press, 2002)</label><span class="it-note">Scholarly survey to about the eleventh century. Five chapters: Qur&#x27;an, prophetic traditions, Hellenistic and Christian influence, Ibn Sina.</span><span class="it-meta">About 8 h <a href="https://sunypress.edu/Books/T/The-Early-Muslim-Tradition-of-Dream-Interpretation2" target="_blank" rel="noopener">Open source</a></span></div></li>
+<li><input type="checkbox" id="c-6-a" data-k="6:a"><div><label for="c-6-a"><span class="tag">Article</span>Eyad Abuali, &#x27;Dreams and Visions as Diagnosis in Medieval Sufism: The Emergence of Kubrawi Oneirology&#x27;, Journal of Sufi Studies 8(1) (2019), pp. 1-29</label><span class="it-note">Peer-reviewed. Traces diagnostic dream interpretation among the first Kubrawi thinkers. Brill may be paywalled; a library copy works.</span><span class="it-meta">About 1.5 h <a href="https://doi.org/10.1163/22105956-12341313" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Watch</h3><ul class="chk">
+<li><input type="checkbox" id="c-6-v1" data-k="6:v1"><div><label for="c-6-v1"><span class="tag">Lecture</span>Henry Corbin and the Mundus Imaginalis with Tom Cheetham (1:07:07), New Thinking Allowed</label><span class="it-note">Interview with an interpreter sympathetic to Corbin&#x27;s idea of an imaginal world. Take it as one lens, not the scholarly consensus.</span><span class="it-meta">About 1.1 h <a href="https://www.youtube.com/watch?v=-nikjTcMn6s" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Write and check</h3><ul class="chk">
+<li><input type="checkbox" id="c-6-q" data-k="6:q"><div><label for="c-6-q"><span class="tag">Quiz</span>Quiz for week 6 (ask Claude: quiz)</label><span class="it-note">5 to 8 questions on this week&#x27;s sources.</span><span class="it-meta">About 20 min</span></div></li>
+<li><input type="checkbox" id="c-6-e" data-k="6:e"><div><label for="c-6-e"><span class="tag">Essay</span>Essay (about 700 words)</label><span class="it-meta">About 2 h</span></div></li>
+</ul>
+</div><div class="side"><h3>Questions to hold while you read</h3><ol class="gq"><li>What made a dream a form of guidance, and who was trusted to interpret it?</li><li>How did Greek and Christian ideas enter the Muslim dream manuals?</li></ol>
+<h3>Essay prompt</h3><p>In early Islamic dream literature, who gets to say a dream is true? Compare with the Hebrew prophet test from week 3.</p>
+<h3>Your log</h3><div class="log"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-l="quiz"></label><label>Essay<select data-l="essay"><option>Not started</option><option>Submitted</option><option>Revised</option></select></label><label>Minutes logged<input type="number" min="0" inputmode="numeric" data-l="min"></label></div></div></div></details>
+<details class="wk" data-n="7" id="week-7"><summary>
+<span class="num" aria-hidden="true">VII</span>
+<div><h3 class="wt"><span class="sr" style="position:absolute;left:-9999px">Week 7: </span>Divine or demonic</h3><p class="wq">How did medieval Christians tell a divine vision from a demonic one?</p><p class="wm">Week 7, Rhineland, Jan 4 to Jan 10</p></div>
+<span class="cnt"><span class="cnt-t">0 of 5</span></span></summary>
+<div class="body"><div class="work">
+<h3>Read</h3><ul class="chk">
+<li><input type="checkbox" id="c-7-b" data-k="7:b"><div><label for="c-7-b"><span class="tag">Book</span>Nancy Caciola, Discerning Spirits: Divine and Demonic Possession in the Middle Ages (Cornell University Press, 2003)</label><span class="it-note">Neutral historian. Western Europe 1200 to 1500; women&#x27;s possessions were often read as both holy and demonic.</span><span class="it-meta">About 11 h <a href="https://jstor.org/stable/10.7591/j.ctvrf8bcv" target="_blank" rel="noopener">Open source</a></span></div></li>
+<li><input type="checkbox" id="c-7-a" data-k="7:a"><div><label for="c-7-a"><span class="tag">Article</span>Katherine Foxhall, &#x27;Making Modern Migraine Medieval: Men of Science, Hildegard of Bingen and the Life of a Retrospective Diagnosis&#x27;, Medical History 58(3) (2014), pp. 354-374</label><span class="it-note">Peer-reviewed. Argues the migraine diagnosis spread because it served arguments, not because it is true. No free link found; search the title in a library database.</span><span class="it-meta">About 1.5 h</span></div></li>
+</ul>
+<h3>Watch</h3><ul class="chk">
+<li><input type="checkbox" id="c-7-v1" data-k="7:v1"><div><label for="c-7-v1"><span class="tag">Video</span>Hildegard of Bingen, A Medieval Celebrity (26:14), Studium Historiae</label><span class="it-note">The channel&#x27;s credentials were not checked. Use it as a primer and test it against Foxhall.</span><span class="it-meta">About 26 min <a href="https://www.youtube.com/watch?v=FQtFE8G_mEc" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Write and check</h3><ul class="chk">
+<li><input type="checkbox" id="c-7-q" data-k="7:q"><div><label for="c-7-q"><span class="tag">Quiz</span>Quiz for week 7 (ask Claude: quiz)</label><span class="it-note">5 to 8 questions on this week&#x27;s sources.</span><span class="it-meta">About 20 min</span></div></li>
+<li><input type="checkbox" id="c-7-e" data-k="7:e"><div><label for="c-7-e"><span class="tag">Essay</span>Unit III synthesis essay (about 1,200 words)</label><span class="it-meta">About 3 h</span></div></li>
+</ul>
+</div><div class="side"><h3>Questions to hold while you read</h3><ol class="gq"><li>Why did observers read the possessed body (breath, heart, bowels) to judge a spirit?</li><li>Does a retrospective diagnosis (such as migraine for Hildegard) explain a vision or replace it?</li></ol>
+<h3>Essay prompt</h3><p>Unit III synthesis (about 1,200 words): across Islam and Christendom, what tests separated true from false, and whose bodies and status shaped the verdict?</p>
+<h3>Your log</h3><div class="log"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-l="quiz"></label><label>Essay<select data-l="essay"><option>Not started</option><option>Submitted</option><option>Revised</option></select></label><label>Minutes logged<input type="number" min="0" inputmode="numeric" data-l="min"></label></div></div></div></details>
+</section>
+<section class="unit"><div class="unit-h"><h2>The far North and the high plateau</h2></div><p class="unit-sub">Unit IV: Völva, noaidi, Nechung</p>
+<details class="wk" data-n="8" id="week-8"><summary>
+<span class="num" aria-hidden="true">VIII</span>
+<div><h3 class="wt"><span class="sr" style="position:absolute;left:-9999px">Week 8: </span>The völva and the noaidi</h3><p class="wq">What did a Norse seeress and a Sámi noaidi do, and who wrote it down?</p><p class="wm">Week 8, Scandinavia and Sápmi, Jan 11 to Jan 17</p></div>
+<span class="cnt"><span class="cnt-t">0 of 6</span></span></summary>
+<div class="body"><div class="work">
+<h3>Read</h3><ul class="chk">
+<li><input type="checkbox" id="c-8-b" data-k="8:b"><div><label for="c-8-b"><span class="tag">Book</span>Neil Price, The Viking Way: Religion and War in Late Iron Age Scandinavia (2nd edition, Oxbow; sources give 2012, 2017 or 2019)</label><span class="it-note">Archaeologist. Chapter 3 is seiðr; chapter 4 links it to Sámi noaidevuohta. The longest book here, so plan extra time. The edition date was not settled across sources; check your copy.</span><span class="it-meta">About 16 h <a href="https://abdn.ac.uk/geosciences/departments/archaeology/research/research-projects/the-viking-way" target="_blank" rel="noopener">Open source</a></span></div></li>
+<li><input type="checkbox" id="c-8-a" data-k="8:a"><div><label for="c-8-a"><span class="tag">Dissertation</span>Eric Daniel Goettl, &#x27;Noaidi - The One Who Sees: Bringing to Light the Religious Experience Among the 17th-18th Century Sámi&#x27; (MA thesis, Arizona State University, 2014)</label><span class="it-note">Master&#x27;s thesis, free PDF. Includes a section on the Sámi drum as a source document. Length not checked; budget three hours.</span><span class="it-meta">About 3 h <a href="https://keep.lib.asu.edu/system/files/c7/114072/Goettl_asu_0010N_13924.pdf" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Watch</h3><ul class="chk">
+<li><input type="checkbox" id="c-8-v1" data-k="8:v1"><div><label for="c-8-v1"><span class="tag">Lecture</span>The Vǫlva (Norse Seeress) and Seiðr (17:07), Jackson Crawford</label><span class="it-note">Old Norse translator and scholar on a personal channel. Compare his sources with Price&#x27;s.</span><span class="it-meta">About 17 min <a href="https://www.youtube.com/watch?v=pPPWde7SVk0" target="_blank" rel="noopener">Open source</a></span></div></li>
+<li><input type="checkbox" id="c-8-v2" data-k="8:v2"><div><label for="c-8-v2"><span class="tag">Video</span>Sami Neo-Shamanism in Norway (25:01), Arith Härger</label><span class="it-note">A practitioner&#x27;s voice, not a neutral source. Analyze what the modern revival claims about the past.</span><span class="it-meta">About 25 min <a href="https://www.youtube.com/watch?v=UPBFXAvn5Lo" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Write and check</h3><ul class="chk">
+<li><input type="checkbox" id="c-8-q" data-k="8:q"><div><label for="c-8-q"><span class="tag">Quiz</span>Quiz for week 8 (ask Claude: quiz)</label><span class="it-note">5 to 8 questions on this week&#x27;s sources.</span><span class="it-meta">About 20 min</span></div></li>
+<li><input type="checkbox" id="c-8-e" data-k="8:e"><div><label for="c-8-e"><span class="tag">Essay</span>Essay (about 700 words)</label><span class="it-meta">About 2 h</span></div></li>
+</ul>
+</div><div class="side"><h3>Questions to hold while you read</h3><ol class="gq"><li>What is Price&#x27;s &#x27;double world&#x27;, and how does it change how seiðr is read?</li><li>The drum is the noaidi&#x27;s main surviving source. What can a confiscated drum, held by missionaries and museums, still tell us?</li></ol>
+<h3>Essay prompt</h3><p>What did a völva or noaidi do that a Greek mantis or a Hebrew prophet did not? Where does the evidence come from, and who wrote it down?</p>
+<h3>Your log</h3><div class="log"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-l="quiz"></label><label>Essay<select data-l="essay"><option>Not started</option><option>Submitted</option><option>Revised</option></select></label><label>Minutes logged<input type="number" min="0" inputmode="numeric" data-l="min"></label></div></div></div></details>
+<details class="wk" data-n="9" id="week-9"><summary>
+<span class="num" aria-hidden="true">IX</span>
+<div><h3 class="wt"><span class="sr" style="position:absolute;left:-9999px">Week 9: </span>The state oracle of Tibet</h3><p class="wq">How do institutions turn trance into counsel, and what happens to a seer when the state keeps him?</p><p class="wm">Week 9, Dharamsala, Jan 18 to Jan 24</p></div>
+<span class="cnt"><span class="cnt-t">0 of 6</span></span></summary>
+<div class="body"><div class="work">
+<h3>Read</h3><ul class="chk">
+<li><input type="checkbox" id="c-9-b" data-k="9:b"><div><label for="c-9-b"><span class="tag">Book</span>Christopher Bell, The Dalai Lama and the Nechung Oracle (Oxford University Press, 2021)</label><span class="it-note">First monograph on the god Pehar&#x27;s cult, by a Stetson University religious studies scholar. The link is a review. It grew from his 2013 dissertation, but that was not confirmed.</span><span class="it-meta">About 10 h <a href="https://yeshe.org/?p=1209" target="_blank" rel="noopener">Open source</a></span></div></li>
+<li><input type="checkbox" id="c-9-a" data-k="9:a"><div><label for="c-9-a"><span class="tag">Article</span>Homayun Sidky, &#x27;The State Oracle of Tibet, Spirit Possession, and Shamanism&#x27;, Numen 58 (2011), pp. 71-99</label><span class="it-note">Peer-reviewed. Five years of ethnography in Dharamsala, with interviews with the Nechung medium.</span><span class="it-meta">About 1.5 h <a href="https://relbib.de/Record/1537534009" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Watch</h3><ul class="chk">
+<li><input type="checkbox" id="c-9-v1" data-k="9:v1"><div><label for="c-9-v1"><span class="tag">Documentary</span>The Oracle: Keeper of Wisdom, film by David Cherniack (53:40), uploaded by Sol Illuminated</label><span class="it-note">Documentary made with the community&#x27;s cooperation, uploaded by a third party. Official trailer is on the maker&#x27;s channel. A film to analyze, not an authority.</span><span class="it-meta">About 54 min <a href="https://www.youtube.com/watch?v=WQPpNZbqMIo" target="_blank" rel="noopener">Open source</a></span></div></li>
+<li><input type="checkbox" id="c-9-v2" data-k="9:v2"><div><label for="c-9-v2"><span class="tag">Video</span>Becoming the Nechung Medium (6:38), Ven. Thupten Ngodup, Study Buddhism</label><span class="it-note">The medium speaking for himself, on a Buddhist teaching channel. Turn captions on. A primary voice.</span><span class="it-meta">About 7 min <a href="https://www.youtube.com/watch?v=s1WfP1b6L-k" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Write and check</h3><ul class="chk">
+<li><input type="checkbox" id="c-9-q" data-k="9:q"><div><label for="c-9-q"><span class="tag">Quiz</span>Quiz for week 9 (ask Claude: quiz)</label><span class="it-note">5 to 8 questions on this week&#x27;s sources.</span><span class="it-meta">About 20 min</span></div></li>
+<li><input type="checkbox" id="c-9-e" data-k="9:e"><div><label for="c-9-e"><span class="tag">Essay</span>Unit IV synthesis essay (about 1,200 words)</label><span class="it-meta">About 3 h</span></div></li>
+</ul>
+</div><div class="side"><h3>Questions to hold while you read</h3><ol class="gq"><li>What is Nechung (Pehar), and why does the Dalai Lama consult him?</li><li>Sidky asks whether the Nechung medium counts as a shaman. How does Hutton&#x27;s critique of that word (week 1) bear on the question?</li></ol>
+<h3>Essay prompt</h3><p>Unit IV synthesis (about 1,200 words): from Scandinavia to the Himalaya, how do seers&#x27; tools and institutions shape what they can see, and who controls the record?</p>
+<h3>Your log</h3><div class="log"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-l="quiz"></label><label>Essay<select data-l="essay"><option>Not started</option><option>Submitted</option><option>Revised</option></select></label><label>Minutes logged<input type="number" min="0" inputmode="numeric" data-l="min"></label></div></div></div></details>
+</section>
+<section class="unit"><div class="unit-h"><h2>Angels, second sight and the modern seer</h2></div><p class="unit-sub">Unit V: Dee, the Highlands, the séance</p>
+<details class="wk" data-n="10" id="week-10"><summary>
+<span class="num" aria-hidden="true">X</span>
+<div><h3 class="wt"><span class="sr" style="position:absolute;left:-9999px">Week 10: </span>Dee and his angels</h3><p class="wq">Did Dee think he was a prophet, or a natural philosopher gathering data?</p><p class="wm">Week 10, London, Jan 25 to Jan 31</p></div>
+<span class="cnt"><span class="cnt-t">0 of 4</span></span></summary>
+<div class="body"><div class="work">
+<h3>Read</h3><ul class="chk">
+<li><input type="checkbox" id="c-10-b" data-k="10:b"><div><label for="c-10-b"><span class="tag">Book</span>Deborah E. Harkness, John Dee&#x27;s Conversations with Angels: Cabala, Alchemy, and the End of Nature (Cambridge University Press, 1999; paperback 2006)</label><span class="it-note">Scholarly. Argues the angel conversations are tools for Dee&#x27;s natural philosophy. The Cambridge link opens the introduction.</span><span class="it-meta">About 8 h <a href="https://www.cambridge.org/core/books/john-dees-conversations-with-angels/introduction/83C4FC57CCED7A2038074841E1EF850C" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Watch</h3><ul class="chk">
+<li><input type="checkbox" id="c-10-v1" data-k="10:v1"><div><label for="c-10-v1"><span class="tag">Video</span>What is Enochian Magic? The Tools and Rituals that John Dee used to Speak with Angels (49:04), ESOTERICA</label><span class="it-note">A channel on Western esotericism; the host&#x27;s credentials were not checked here. Test its claims against Harkness.</span><span class="it-meta">About 49 min <a href="https://www.youtube.com/watch?v=6mRDp37eC_o" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Write and check</h3><ul class="chk">
+<li><input type="checkbox" id="c-10-q" data-k="10:q"><div><label for="c-10-q"><span class="tag">Quiz</span>Quiz for week 10 (ask Claude: quiz)</label><span class="it-note">5 to 8 questions on this week&#x27;s sources.</span><span class="it-meta">About 20 min</span></div></li>
+<li><input type="checkbox" id="c-10-e" data-k="10:e"><div><label for="c-10-e"><span class="tag">Essay</span>Essay (about 700 words)</label><span class="it-meta">About 2 h</span></div></li>
+</ul>
+</div><div class="side"><h3>Questions to hold while you read</h3><ol class="gq"><li>What problem was Dee trying to solve by talking to angels?</li><li>Dee used a scryer to see for him. What changes when the seer is hired and the master does the interpreting?</li></ol>
+<h3>Essay prompt</h3><p>Argue whether John Dee&#x27;s angel conversations were prophecy, natural philosophy, or both. Use Harkness.</p>
+<h3>Your log</h3><div class="log"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-l="quiz"></label><label>Essay<select data-l="essay"><option>Not started</option><option>Submitted</option><option>Revised</option></select></label><label>Minutes logged<input type="number" min="0" inputmode="numeric" data-l="min"></label></div></div></div></details>
+<details class="wk" data-n="11" id="week-11"><summary>
+<span class="num" aria-hidden="true">XI</span>
+<div><h3 class="wt"><span class="sr" style="position:absolute;left:-9999px">Week 11: </span>Second sight, observed and made legend</h3><p class="wq">How did Highland second sight become a scientific question, and then a legend?</p><p class="wm">Week 11, The Highlands, Feb 1 to Feb 7</p></div>
+<span class="cnt"><span class="cnt-t">0 of 5</span></span></summary>
+<div class="body"><div class="work">
+<h3>Read</h3><ul class="chk">
+<li><input type="checkbox" id="c-11-b" data-k="11:b"><div><label for="c-11-b"><span class="tag">Book</span>Michael Hunter (ed.), The Occult Laboratory: Magic, Science and Second Sight in Late Seventeenth-Century Scotland (Boydell Press, 2001)</label><span class="it-note">Edition with Robert Kirk&#x27;s The Secret Commonwealth, letters and questionnaires on second sight, and Hunter&#x27;s introduction. A folklore reviewer disputes calling Kirk&#x27;s text mainly about second sight.</span><span class="it-meta">About 7 h <a href="https://boydellandbrewer.com/9781846150104" target="_blank" rel="noopener">Open source</a></span></div></li>
+<li><input type="checkbox" id="c-11-a" data-k="11:a"><div><label for="c-11-a"><span class="tag">Dissertation</span>Alexander Mackenzie Sutherland, &#x27;The Brahan Seer: the making of a legend, c1570-2001&#x27; (PhD thesis, University of Aberdeen, 2005)</label><span class="it-note">Doctoral thesis, later a 2009 Peter Lang book. The link is a catalogue record; full text may need EThOS or a library. Length not checked; budget four hours.</span><span class="it-meta">About 4 h <a href="https://openaccess.library.uitm.edu.my/Record/ndltd-bl.uk-oai-ethos.bl.uk-425043" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Watch</h3><ul class="chk">
+<li><input type="checkbox" id="c-11-v1" data-k="11:v1"><div><label for="c-11-v1"><span class="tag">Lecture</span>Scottish Highland Second Sight (1:10:14), Domhnall Uilleam Stiùbhart, Harvard Celtic Studies seminar</label><span class="it-note">University seminar talk by a scholar of Gaelic Scotland.</span><span class="it-meta">About 1.2 h <a href="https://www.youtube.com/watch?v=tHjRJA6vMfc" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Write and check</h3><ul class="chk">
+<li><input type="checkbox" id="c-11-q" data-k="11:q"><div><label for="c-11-q"><span class="tag">Quiz</span>Quiz for week 11 (ask Claude: quiz)</label><span class="it-note">5 to 8 questions on this week&#x27;s sources.</span><span class="it-meta">About 20 min</span></div></li>
+<li><input type="checkbox" id="c-11-e" data-k="11:e"><div><label for="c-11-e"><span class="tag">Essay</span>Essay (about 700 words)</label><span class="it-meta">About 2 h</span></div></li>
+</ul>
+</div><div class="side"><h3>Questions to hold while you read</h3><ol class="gq"><li>Why did Boyle and his circle treat the Highlands as a &#x27;laboratory&#x27; of strange phenomena?</li><li>Who made the Brahan Seer, and what did they need him to be?</li></ol>
+<h3>Essay prompt</h3><p>Who turned a Highland seer into a legend, and what did each teller need the seer to be? Use Hunter and Sutherland.</p>
+<h3>Your log</h3><div class="log"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-l="quiz"></label><label>Essay<select data-l="essay"><option>Not started</option><option>Submitted</option><option>Revised</option></select></label><label>Minutes logged<input type="number" min="0" inputmode="numeric" data-l="min"></label></div></div></div></details>
+<details class="wk" data-n="12" id="week-12"><summary>
+<span class="num" aria-hidden="true">XII</span>
+<div><h3 class="wt"><span class="sr" style="position:absolute;left:-9999px">Week 12: </span>Fits, trances and Swedenborg</h3><p class="wq">When &#x27;God&#x27; or &#x27;the devil&#x27; could no longer be the default answer, how did Anglo-American culture explain a trance?</p><p class="wm">Week 12, Hydesville, Feb 8 to Feb 14</p></div>
+<span class="cnt"><span class="cnt-t">0 of 6</span></span></summary>
+<div class="body"><div class="work">
+<h3>Read</h3><ul class="chk">
+<li><input type="checkbox" id="c-12-b" data-k="12:b"><div><label for="c-12-b"><span class="tag">Book</span>Ann Taves, Fits, Trances, and Visions: Experiencing Religion and Explaining Experience from Wesley to James (Princeton University Press, 1999)</label><span class="it-note">Award-winning study (2000 AAP prize). About 448 pages; the other long week with week 8.</span><span class="it-meta">About 14 h <a href="https://press.princeton.edu/node/56104" target="_blank" rel="noopener">Open source</a></span></div></li>
+<li><input type="checkbox" id="c-12-a" data-k="12:a"><div><label for="c-12-a"><span class="tag">Article</span>Ayon Maharaj, &#x27;Kant on the Epistemology of Indirect Mystical Experience&#x27;, Sophia 56(2) (2017), pp. 311-336</label><span class="it-note">Peer-reviewed. Reads Kant&#x27;s Dreams of a Spirit-Seer as a defence of the possibility that Swedenborg&#x27;s visions were real.</span><span class="it-meta">About 1.5 h <a href="https://doi.org/10.1007/s11841-016-0528-y" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Watch</h3><ul class="chk">
+<li><input type="checkbox" id="c-12-v1" data-k="12:v1"><div><label for="c-12-v1"><span class="tag">Documentary</span>Heaven, Hell and Other Places: a documentary about Emanuel Swedenborg (33:05), Swedenborg House</label><span class="it-note">Made by the Swedenborg Society, so a sympathetic, insider film. Analyze how it presents him.</span><span class="it-meta">About 33 min <a href="https://www.youtube.com/watch?v=4UR-ik9JQT0" target="_blank" rel="noopener">Open source</a></span></div></li>
+<li><input type="checkbox" id="c-12-v2" data-k="12:v2"><div><label for="c-12-v2"><span class="tag">Lecture</span>The Fox Sisters and the Rise of Modern Spiritualism (1:17:57), Perinton Historical Society</label><span class="it-note">Local historical society talk; the presenter&#x27;s credentials were not checked. Check dates against Taves.</span><span class="it-meta">About 1.3 h <a href="https://www.youtube.com/watch?v=UW3ybsDQQN8" target="_blank" rel="noopener">Open source</a></span></div></li>
+</ul>
+<h3>Write and check</h3><ul class="chk">
+<li><input type="checkbox" id="c-12-q" data-k="12:q"><div><label for="c-12-q"><span class="tag">Quiz</span>Quiz for week 12 (ask Claude: quiz)</label><span class="it-note">5 to 8 questions on this week&#x27;s sources.</span><span class="it-meta">About 20 min</span></div></li>
+<li><input type="checkbox" id="c-12-e" data-k="12:e"><div><label for="c-12-e"><span class="tag">Essay</span>Essay (about 700 words)</label><span class="it-meta">About 2 h</span></div></li>
+</ul>
+</div><div class="side"><h3>Questions to hold while you read</h3><ol class="gq"><li>What are the natural, supernatural and &#x27;both at once&#x27; readings of a vision, and who held each?</li><li>How did Kant read Swedenborg, and what does that show about the line between seer and madman?</li></ol>
+<h3>Essay prompt</h3><p>Taves&#x27;s &#x27;natural and religious at once&#x27; view: argue where it fits Swedenborg and the Fox sisters, and where it fails.</p>
+<h3>Your log</h3><div class="log"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-l="quiz"></label><label>Essay<select data-l="essay"><option>Not started</option><option>Submitted</option><option>Revised</option></select></label><label>Minutes logged<input type="number" min="0" inputmode="numeric" data-l="min"></label></div></div></div></details>
+</section>
+<section class="unit"><div class="unit-h"><h2>Your answer</h2></div><p class="unit-sub">Unit VI: The final project</p>
+<details class="wk" data-n="13" id="week-13"><summary>
+<span class="num" aria-hidden="true">XIII</span>
+<div><h3 class="wt"><span class="sr" style="position:absolute;left:-9999px">Week 13: </span>The final project</h3><p class="wq">What counted as seeing, who was allowed to do it, and who decided whether the seer was telling the truth?</p><p class="wm">Week 13, Your atlas, Feb 15 to Feb 21</p></div>
+<span class="cnt"><span class="cnt-t">0 of 5</span></span></summary>
+<div class="body"><div class="work">
+<h3>Write and check</h3><ul class="chk">
+<li><input type="checkbox" id="c-13-p1" data-k="13:p1"><div><label for="c-13-p1"><span class="tag">Write</span>Choose your thesis and list your five or more sources</label><span class="it-note">Aim for at least three units.</span><span class="it-meta">About 1 h</span></div></li>
+<li><input type="checkbox" id="c-13-p2" data-k="13:p2"><div><label for="c-13-p2"><span class="tag">Write</span>One-page outline</label><span class="it-meta">About 1 h</span></div></li>
+<li><input type="checkbox" id="c-13-p3" data-k="13:p3"><div><label for="c-13-p3"><span class="tag">Write</span>First draft (about 2,500 words)</label><span class="it-meta">About 6 h</span></div></li>
+<li><input type="checkbox" id="c-13-p4" data-k="13:p4"><div><label for="c-13-p4"><span class="tag">Write</span>Send to Claude for feedback (command: submit), then revise</label><span class="it-meta">About 3 h</span></div></li>
+<li><input type="checkbox" id="c-13-p5" data-k="13:p5"><div><label for="c-13-p5"><span class="tag">Write</span>Final version and certificate (command: finish)</label><span class="it-meta">About 1 h</span></div></li>
+</ul>
+</div><div class="side"><h3>Questions to hold while you read</h3><ol class="gq"><li>Which three weeks give the strongest evidence for your answer, and which week most complicates it?</li><li>What would change your answer: a new kind of source, or a new kind of seer?</li></ol>
+<h3>Essay prompt</h3><p>Final project (about 2,500 words): answer the course question using at least five sources from at least three units.</p>
+<h3>Your log</h3><div class="log"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-l="quiz"></label><label>Essay<select data-l="essay"><option>Not started</option><option>Submitted</option><option>Revised</option></select></label><label>Minutes logged<input type="number" min="0" inputmode="numeric" data-l="min"></label></div></div></div></details>
+</section>
+  <p class="note-foot">Weeks 5, 8 and 12 run closer to 20 hours; plan about 15 otherwise. Ticks and notes stay in this browser only.</p>
+</main>
+</div>
+<script id="counts" type="application/json">{"1": 5, "2": 4, "3": 4, "4": 6, "5": 5, "6": 5, "7": 5, "8": 6, "9": 6, "10": 4, "11": 5, "12": 6, "13": 5}</script>
+<script>
+(function(){
+  var C = JSON.parse(document.getElementById('counts').textContent);
+  var KEY = 'seership-atlas-v1', S = {c:{}, l:{}};
+  try { var raw = localStorage.getItem(KEY); if (raw) S = JSON.parse(raw) || S; } catch(e){}
+  S.c = S.c || {}; S.l = S.l || {};
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input[data-k]'));
+  var stars = document.querySelectorAll('#sky .s');
+  boxes.forEach(function(b){ b.checked = !!S.c[b.dataset.k]; });
+  document.querySelectorAll('[data-l]').forEach(function(f){
+    var n = f.closest('details').dataset.n, v = (S.l[n] || {})[f.dataset.l];
+    if (v) f.value = v;
+  });
+  var eye = document.getElementById('eye');
+  function refresh(){
+    var items = 0, weeks = 0, mins = 0;
+    Object.keys(C).forEach(function(n){
+      var tot = C[n], d = 0;
+      document.querySelectorAll('details[data-n="'+n+'"] input[data-k]').forEach(function(b){ if (b.checked) d++; });
+      items += d;
+      var full = d >= tot; if (full) weeks++;
+      var det = document.querySelector('details[data-n="'+n+'"]');
+      det.classList.toggle('done', full);
+      det.querySelector('.cnt-t').textContent = full ? 'Finished' : d + ' of ' + tot;
+      mins += parseFloat((S.l[n] || {}).min) || 0;
+    });
+    boxes.forEach(function(b, i){ if (stars[i]) stars[i].classList.toggle('on', b.checked); });
+    document.getElementById('s-items').textContent = items;
+    document.getElementById('s-weeks').textContent = weeks;
+    document.getElementById('s-min').textContent = Math.round(mins/6)/10;
+    eye.style.setProperty('--e', (items / boxes.length).toFixed(3));
+  }
+  document.addEventListener('change', function(e){
+    var t = e.target, det = t.closest && t.closest('details');
+    if (!det) return;
+    if (t.dataset.k) { if (t.checked) S.c[t.dataset.k] = 1; else delete S.c[t.dataset.k]; }
+    else if (t.dataset.l) { var n = det.dataset.n; S.l[n] = S.l[n] || {}; S.l[n][t.dataset.l] = t.value; }
+    save(); refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
+
+</body></html>

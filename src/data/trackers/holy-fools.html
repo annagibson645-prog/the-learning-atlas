@@ -1,0 +1,350 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Holy Fools</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Design plan.
+   Colour: cool light grey ground, ink black text, white cards, one signal vermilion for everything that is done or active.
+   A full dark variant uses graphite and a warmer vermilion.
+   Type: Bricolage Grotesque, tight and heavy, for titles; Manrope for reading.
+   Layout: a left-aligned title with the numbers beside it, a clean grid of twelve week tiles (each with a thin progress bar),
+   and one wide panel that opens under the grid for the week you choose. Nothing is open until you choose. */
+:root {
+  --bg: #F2F3F6;
+  --card: #FFFFFF;
+  --ink: #101218;
+  --muted: #5A6072;
+  --line: #E0E3EA;
+  --accent: #FF4D2E;
+  --accent-ink: #C42F14;
+  --on-accent: #FFFFFF;
+  --soft: #FFEDE8;
+  --shadow: 0 1px 2px rgba(16,18,24,.05), 0 8px 24px -12px rgba(16,18,24,.18);
+  --display: 'Bricolage Grotesque', 'Helvetica Neue', Arial, sans-serif;
+  --sans: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C0D11; --card: #15171E; --ink: #F3F4F8; --muted: #9CA2B4; --line: #262A36;
+    --accent: #FF6A4D; --accent-ink: #FF8C75; --on-accent: #1B0B06; --soft: #2A1712;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.7); color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C0D11; --card: #15171E; --ink: #F3F4F8; --muted: #9CA2B4; --line: #262A36;
+  --accent: #FF6A4D; --accent-ink: #FF8C75; --on-accent: #1B0B06; --soft: #2A1712;
+  --shadow: 0 1px 2px rgba(0,0,0,.4), 0 12px 30px -14px rgba(0,0,0,.7); color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17.5px; line-height: 1.6;
+  padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px));
+  padding-block: 0 96px; -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1100px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent-ink); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--accent); color: var(--on-accent); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.top { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 28px 64px; align-items: end; padding: clamp(40px, 8vw, 96px) 0 40px; }
+.top h1 { font-size: clamp(60px, 11.5vw, 150px); line-height: .86; font-weight: 800; letter-spacing: -0.045em; }
+.top .tag { font-family: var(--display); font-weight: 500; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.02em; color: var(--accent-ink); margin-top: 18px; }
+.top .question { font-size: 19px; line-height: 1.5; color: var(--muted); max-width: 40ch; margin-top: 18px; }
+.nums { display: grid; grid-template-columns: 1fr 1fr; gap: 22px 28px; padding-bottom: 6px; }
+.num b { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 4.2vw, 52px); line-height: 1; letter-spacing: -0.03em; display: block; font-variant-numeric: tabular-nums; }
+.num span { font-size: 14.5px; color: var(--muted); }
+.facts { font-size: 14.5px; color: var(--muted); padding: 0 0 18px; border-bottom: 1px solid var(--line); }
+.savenote { font-size: 14px; color: var(--accent-ink); margin-top: 10px; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+.tile {
+  position: relative; text-align: left; background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 18px 18px 20px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-height: 176px;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.tile[aria-current="true"] { border-color: var(--ink); box-shadow: var(--shadow); }
+.tile .n { font-family: var(--display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: -0.04em; color: var(--muted); }
+.tile.done .n { color: var(--accent-ink); }
+.tile .t { font-family: var(--display); font-weight: 700; font-size: 19px; line-height: 1.15; letter-spacing: -0.015em; margin-top: auto; }
+.tile .u { font-size: 13.5px; color: var(--muted); line-height: 1.3; }
+.tile .pg { font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tile.done .pg { color: var(--accent-ink); font-weight: 700; }
+.tile .rail { position: absolute; left: 18px; right: 18px; bottom: 0; height: 3px; background: var(--line); border-radius: 3px 3px 0 0; overflow: hidden; }
+.tile .rail i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s ease; }
+
+.detail { margin-top: 26px; scroll-margin-top: 16px; }
+.empty { border: 1px dashed var(--line); border-radius: 16px; padding: 38px 28px; color: var(--muted); text-align: center; }
+.empty b { font-family: var(--display); font-weight: 700; font-size: 26px; letter-spacing: -0.02em; display: block; color: var(--ink); margin-bottom: 4px; }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); padding: clamp(22px, 4vw, 44px); }
+.phead { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+.crumb { font-size: 14.5px; color: var(--muted); }
+.close { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 16px; font-size: 14.5px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.close:hover { border-color: var(--ink); }
+.panel h2 { font-size: clamp(36px, 5.4vw, 60px); line-height: 1; font-weight: 800; letter-spacing: -0.035em; margin-top: 10px; }
+.panel .focus { font-size: clamp(18px, 2vw, 21px); line-height: 1.5; color: var(--muted); max-width: 48ch; margin-top: 14px; }
+.bar { height: 6px; background: var(--line); border-radius: 6px; margin-top: 22px; max-width: 460px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); width: 0; border-radius: 6px; transition: width .25s ease; }
+.barlabel { font-size: 14px; color: var(--muted); margin-top: 8px; font-variant-numeric: tabular-nums; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 0 56px; margin-top: 18px; align-items: start; }
+.grp { margin-top: 28px; }
+.grp h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 4px; }
+.item { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.boxwrap { position: relative; width: 24px; height: 24px; margin-top: 2px; }
+.item input { position: absolute; inset: 0; opacity: 0; width: 24px; height: 24px; margin: 0; cursor: pointer; }
+.item .check { display: block; width: 24px; height: 24px; border: 2px solid var(--muted); border-radius: 7px; position: relative; transition: background .15s ease, border-color .15s ease; }
+.item input:checked + .check { background: var(--accent); border-color: var(--accent); }
+.item input:checked + .check::after { content: ""; position: absolute; left: 7px; top: 2px; width: 6px; height: 12px; border: solid var(--on-accent); border-width: 0 2.5px 2.5px 0; transform: rotate(40deg); }
+.item input:focus-visible + .check { outline: 3px solid var(--accent); outline-offset: 3px; }
+.item .t { display: block; font-size: 17.5px; line-height: 1.35; font-weight: 700; }
+.item .m { display: block; font-size: 14.5px; color: var(--muted); line-height: 1.4; margin-top: 3px; }
+.item .nn { display: block; font-size: 15.5px; margin-top: 6px; color: var(--muted); }
+.item input:checked ~ .itemtext .t { opacity: .55; }
+.opt { font-size: 12.5px; font-weight: 600; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; margin-left: 8px; color: var(--muted); white-space: nowrap; }
+.side .card { background: var(--bg); border-radius: 14px; padding: 20px 22px; margin-top: 28px; }
+.side .card:first-child { margin-top: 28px; }
+.card h3 { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+.card ol { padding-left: 1.2em; margin: 6px 0 0; }
+.card li { margin-bottom: 8px; }
+.card .sub2 { font-size: 14.5px; color: var(--muted); }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+.fields label { display: grid; gap: 5px; font-size: 14.5px; color: var(--muted); font-weight: 600; }
+.fields .wide { grid-column: 1 / -1; }
+.fields input, .fields select, .fields textarea { font: inherit; font-size: 16.5px; font-weight: 500; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; }
+.fields textarea { min-height: 120px; resize: vertical; }
+.fields input:focus, .fields select:focus, .fields textarea:focus { border-color: var(--accent); outline: none; }
+
+.more { margin-top: 56px; }
+details.fold { border-top: 1px solid var(--line); padding: 16px 0 8px; }
+details.fold summary { cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; padding-bottom: 8px; }
+details.fold > :not(summary) { max-width: 68ch; color: var(--muted); }
+details.fold ul { padding-left: 1.2em; margin: 6px 0 12px; }
+details.fold li { margin-bottom: 8px; }
+
+@media (prefers-reduced-motion: reduce) { .tile, .tile .rail i, .bar i, .item .check { transition: none; } .tile:hover { transform: none; } }
+@media (max-width: 980px) {
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  body { font-size: 17px; }
+  .top { grid-template-columns: minmax(0, 1fr); padding-bottom: 26px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tile { min-height: 150px; padding: 14px 14px 18px; }
+  .tile .n { font-size: 32px; }
+  .tile .t { font-size: 17px; }
+  .tile .rail { left: 14px; right: 14px; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<main class="wrap">
+  <header class="top">
+    <div>
+      <h1>Holy Fools</h1>
+      <p class="tag">and crazy wisdom</p>
+      <p class="question" id="question"></p>
+    </div>
+    <div class="nums" id="stats"></div>
+  </header>
+  <p class="facts" id="facts"></p>
+  <p class="savenote" id="savenote" hidden></p>
+
+  <section class="tiles" id="tiles" aria-label="The twelve weeks"></section>
+  <section class="detail" id="detail" aria-live="polite"></section>
+  <div class="more" id="more"></div>
+</main>
+
+<script id="data" type="application/json">{"title": "Holy Fools", "question": "Why do so many traditions honour people who look mad, shameless or foolish, and what do those figures show about holiness, power and truth?", "outcomes": ["Trace Christian folly for Christ from Byzantium and Russia to Francis and Philip Neri, and say what the sources show and what later devotion added.", "Compare the Islamic majdhub, qalandar and madman traditions with the Christian holy fool, without treating them as one category.", "Explain the Tibetan and Indian 'mad saint' traditions (Drukpa Kunley, Milarepa, the Naths and avadhutas) and how their lives were written and read.", "Read the Zen fools (Ikkyu, Ryokan), the Daoist fool of the Zhuangzi, the Hasidic tales and the sacred clown as different answers to the same question.", "Judge the modern idea of 'crazy wisdom' critically, and write an account of the holy fool that you could publish, with every claim sourced."], "respect": "", "units": [{"id": 1, "name": "Christian folly", "blurb": "Byzantium, Russia, Francis and Philip Neri."}, {"id": 2, "name": "Dervishes and madmen", "blurb": "The qalandars, the majdhub and the madman in Islamic society."}, {"id": 3, "name": "Tibet and India", "blurb": "The Tibetan mad saints, Milarepa, and the Nath yogis."}, {"id": 4, "name": "Zen's great fools", "blurb": "Ikkyu, Ryokan and the clown outside the monastery."}, {"id": 5, "name": "Stage, tale and philosophy", "blurb": "Zhuangzi, the Hasidic fool and the wise fool on the stage."}], "weeks": [{"n": 1, "unit": 1, "short": "Byzantium", "title": "The fool for Christ: Byzantium and Russia", "focus": "Who were the Byzantine and Russian holy fools, and how do historians separate their lives from their legends?", "items": [{"id": "w1-b", "kind": "book", "title": "Holy Fools in Byzantium and Beyond", "by": "Sergey A. Ivanov, translated by Simon Franklin", "meta": "Oxford University Press, 2006", "url": "https://academic.oup.com/book/32966", "hrs": 10.0, "note": "A scholarly history of Byzantine and Russian holy foolishness with comparative discussion. Strong on texts and history; its wider explanations are interpretations. Confirmed via Open Library (the OUP page blocks automated checks). Page count not checked."}, {"id": "w1-v1", "kind": "video", "title": "3 Orthodox Saints Every Christian Should Know (The Holy Fools)", "by": "Rusnak", "meta": "24:44", "url": "https://www.youtube.com/watch?v=GA7JoYOHDSU", "hrs": 0.4, "note": "A devotional overview (2025) of Simeon of Emesa, Basil of Moscow and Andrew of Constantinople. Check its historical claims against Ivanov.", "optional": false}, {"id": "w1-v2", "kind": "video", "title": "The Holy Fool (St. Basil the Blessed)", "by": "Christian History Almanac, 1517", "meta": "about 16 min per your list; the page shows only a transcript", "url": "https://www.1517.org/podcast-overview/2023-08-02", "hrs": 0.27, "note": "A short podcast episode (2 August 2023) on Basil. A Christian-history introduction, not a substitute for the scholarship.", "optional": false}, {"id": "w1-a1", "kind": "article", "title": "A Holy Fool or a Delirious Lunatic: Madness as a Virtue in Russian Literature", "by": "Maija Könönen", "meta": "Wiener Slawistischer Almanach 70, 2012", "url": "https://wsa.ub.lmu.de/wsa-rb/article/download/302/34/49", "hrs": 1.0, "note": "Open PDF. Literary analysis that separates literary fools from historical practice.", "optional": false}, {"id": "w1-a2", "kind": "article", "title": "Holy Foolishness and Gender Transgression in Russian Hagiography from the Middle Ages to Modernity", "by": "Nick Mayhew", "meta": "In Medieval Rus' and Early Modern Russia: Texts and Contexts, Routledge, 2023", "url": "https://eprints.gla.ac.uk/290308/", "hrs": 1.0, "note": "A scholarly chapter with an open repository copy. Its claims are limited to Russian hagiography.", "optional": false}, {"id": "w1-a3", "kind": "article", "title": "The Russian Paradigm of Jurodstvo and its Genesis in Novgorod", "by": "Svitlana Kobets", "meta": "Russian Literature 48(4), November 2000", "url": "https://doi.org/10.1016/s0304-3479(00)80027-7", "hrs": 1.0, "note": "A scholarly argument about the Russian tradition's origins. Treat its claims about origins as a thesis.", "optional": false}, {"id": "w1-q", "kind": "quiz", "title": "Quiz for week 1", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 1' to Claude. Record your score in the Your record box."}, {"id": "w1-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What do the Byzantine and Russian lives say a fool for Christ does, and what do they say it is for?", "Which parts of the saints' lives could a historian check, and which are hagiographic pattern?", "How does the literary fool differ from the saints whose lives we have?"], "essay": {"words": 800, "main": "Argue what holy foolishness was meant to do in Byzantium and Russia, using Ivanov and one article.", "alt": ["Craft: summarise one saint's life in 200 words and mark each claim as 'checkable' or 'pattern'.", "Personal myth: when have you seen someone act foolishly to say something true?"]}, "hrs": 15.5}, {"n": 2, "unit": 1, "short": "Perfect fools", "title": "Perfect fools: a theology of folly", "focus": "How do Catholic and Orthodox writers understand folly for Christ's sake, and how do newer scholars read it as performance?", "items": [{"id": "w2-b", "kind": "book", "title": "Perfect Fools: Folly for Christ's Sake in Catholic and Orthodox Spirituality", "by": "John Saward", "meta": "Oxford University Press, 1980", "url": "https://academic.oup.com/book/7587", "hrs": 7.0, "note": "Dated and theological. Read it as a Christian interpretation, not neutral social history. Confirmed via Open Library. Page count not checked."}, {"id": "w2-v1", "kind": "video", "title": "Mary Kloska on Russian Spirituality: Poustinia, Strannik, Urodivoy and Staretz", "by": "WCAT TV", "meta": "1:23:09", "url": "https://www.youtube.com/watch?v=J1h9ilGZytw", "hrs": 1.4, "note": "A Catholic missionary's talk (2020). A devotional interpretation, not independent history.", "optional": false}, {"id": "w2-a1", "kind": "article", "title": "Perfect Fools: Sanctity, Madness, and the Theory of Ambiguous Performance", "by": "Todd Madigan", "meta": "Religions 16(3), 2025", "url": "https://www.mdpi.com/2077-1444/16/3/284", "hrs": 1.0, "note": "Open access. A recent framing of holy folly as performance and audience ambiguity.", "optional": false}, {"id": "w2-a2", "kind": "article", "title": "The Prophetic without Power and Disruption without Direction: The Witness of Holy Fools", "by": "Jesse Perillo", "meta": "Journal of the Society of Christian Ethics 36(1), 2016", "url": "https://doi.org/10.1353/sce.2016.0012", "hrs": 1.0, "note": "A theological-ethical reading. Useful for social critique, not a history of every tradition.", "optional": false}, {"id": "w2-q", "kind": "quiz", "title": "Quiz for week 2", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 2' to Claude. Record your score in the Your record box."}, {"id": "w2-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Saward say makes folly 'perfect', and who is his audience?", "How does Madigan's performance theory change how you read the same saints?", "What is lost when holy folly is read only as ethics or only as theatre?"], "essay": {"words": 800, "main": "Argue whether holy folly is better understood as sanctity, social critique or performance.", "alt": ["Craft: explain 'ambiguous performance' in 150 words with one example.", "Personal myth: whom do you trust more because they seem not to care how they look?"]}, "hrs": 12.2}, {"n": 3, "unit": 1, "short": "Francis, Neri", "title": "Francis, Neri and the Catholic fool", "focus": "How did Bonaventure shape the memory of Francis, and how did Philip Neri's humour become a rule of life?", "items": [{"id": "w3-b", "kind": "book", "title": "Bonaventure: The Soul's Journey into God; The Tree of Life; The Life of St. Francis", "by": "Bonaventure, translated by Ewert Cousins", "meta": "Paulist Press, 1978", "url": "https://www.paulistpress.com/bookproduct/2121-2-bonaventure/", "hrs": 9.0, "note": "A medieval primary hagiography for Francis. A devotional source, useful for how Francis was represented and not a transparent biography. Page count not checked."}, {"id": "w3-v1", "kind": "video", "title": "St. Philip Neri, Catholic Saints", "by": "The Catholic Saints Podcast (Formed)", "meta": "24 min", "url": "https://watch.formed.org/the-catholic-saints-podcast/videos/st-philip-neri-catholic-saints", "hrs": 0.4, "note": "A devotional Catholic account of Neri. It is the tradition's own portrayal, not an independent biography.", "optional": false}, {"id": "w3-q", "kind": "quiz", "title": "Quiz for week 3", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 3' to Claude. Record your score in the Your record box."}, {"id": "w3-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Unit 1 essay. Using weeks 1 to 3, compare how Orthodox, Catholic and Franciscan traditions present the holy fool, and what each source wants its reader to feel."}, "guiding": ["How does Bonaventure make Francis a saint and not only a fool?", "What do Neri's jokes and humiliations aim to do for the people around him?", "How does the Catholic fool differ from the Russian urodivy in the earlier weeks?"], "essay": {"words": 800, "main": "Argue how Bonaventure's life of Francis uses foolishness, and what it leaves out.", "alt": ["Craft: retell one episode from Bonaventure in 200 words and note one change you made.", "Personal myth: what would you give up if you took Francis's example literally?"]}, "hrs": 11.7}, {"n": 4, "unit": 2, "short": "Qalandars", "title": "God's unruly friends: the qalandars", "focus": "Who were the qalandars and other dervish groups, and why does 'holy fool' fit them only loosely?", "items": [{"id": "w4-b", "kind": "book", "title": "God's Unruly Friends: Dervish Groups in the Islamic Later Middle Period, 1200-1550", "by": "Ahmet T. Karamustafa", "meta": "University of Utah Press, 1994; later Oneworld edition", "url": "https://books.google.com/books/about/God_s_Unruly_Friends.html?id=o0XYAAAAMAAJ", "hrs": 4.5, "note": "A scholarly history of antinomian dervish groups. Strong on context; the qalandar groups were diverse and should not all be called holy fools. A short book. Page count not checked."}, {"id": "w4-v1", "kind": "video", "title": "The Counter-Culture, Lawless Muslim Mystics Who Drank Wine? The Qalandariyya", "by": "Let's Talk Religion", "meta": "29:06", "url": "https://www.youtube.com/watch?v=w8obzpAj2_A", "hrs": 0.5, "note": "A popular scholarly explainer (2024). Cross-check its broad claims against Karamustafa.", "optional": false}, {"id": "w4-a1", "kind": "article", "title": "Short Back and Sides: Were the Qalandars of Late Safavid Iran Domesticated?", "by": "Lloyd Ridgeon", "meta": "Journal of Sufi Studies 6(1), 2017", "url": "https://eprints.gla.ac.uk/141954/", "hrs": 1.0, "note": "Open repository copy. A focused study that complicates simple accounts of qalandar antinomianism.", "optional": false}, {"id": "w4-a2", "kind": "article", "title": "The Concept of jadhb and the Image of majdhub in Sufi Teachings and Life in the Period between the Fourth/Tenth and the Tenth/Sixteenth Centuries", "by": "Arin Salamah-Qudsi", "meta": "Journal of the Royal Asiatic Society 28(2), 2017", "url": "https://doi.org/10.1017/s1356186317000530", "hrs": 1.0, "note": "A strong historical comparison of Sufi and non-Sufi portrayals of the 'attracted' madman.", "optional": false}, {"id": "w4-q", "kind": "quiz", "title": "Quiz for week 4", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 4' to Claude. Record your score in the Your record box."}, {"id": "w4-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did qalandars do that made them 'unruly', and what did they claim for it?", "How do the two articles each qualify the picture of qalandar rebellion?", "Which parts of the Christian holy fool tradition have no counterpart here?"], "essay": {"words": 800, "main": "Argue whether the qalandar is best called a holy fool, using Karamustafa and one article.", "alt": ["Craft: define 'antinomian' in 100 words and give one example from the week.", "Personal myth: which rule have you broken on purpose, and what did it show you?"]}, "hrs": 8.8}, {"n": 5, "unit": 2, "short": "The madman", "title": "The madman in Islamic society", "focus": "How did medieval Islamic society understand madness, and where does the 'holy' madman fit?", "items": [{"id": "w5-b", "kind": "book", "title": "Majnun: The Madman in Medieval Islamic Society", "by": "Michael W. Dols", "meta": "Oxford University Press, 1992", "url": "https://nes.princeton.edu/publications/majnun-madman-medieval-islamic-society", "hrs": 12.0, "note": "A historical study of madness and society in medieval Islam. Scholarly, but its categories should not be used to diagnose historical people by modern standards. Confirmed via Open Library. Page count not checked."}, {"id": "w5-q", "kind": "quiz", "title": "Quiz for week 5", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 5' to Claude. Record your score in the Your record box."}, {"id": "w5-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Unit 2 essay. Using weeks 4 and 5, compare the dervish rebel with the madman in Islamic society, and say what 'holy' adds or hides."}, "guiding": ["What did medieval writers mean by majnun, and who looked after the mad?", "How does Dols separate illness, inspiration and social role?", "What would be wrong with calling every majnun a holy fool?"], "essay": {"words": 800, "main": "Argue how far medieval Islamic society treated the madman as sacred and how far as sick.", "alt": ["Craft: describe a medieval hospital for the mad in 200 words using only the book.", "Personal myth: what 'madness' in your family or community was explained as something else?"]}, "hrs": 14.3}, {"n": 6, "unit": 3, "short": "Tibet's madmen", "title": "The holy madmen of Tibet", "focus": "Who were Drukpa Kunley and the Madman of U, and how do historians read their lives and later legends?", "items": [{"id": "w6-b", "kind": "book", "title": "The Holy Madmen of Tibet", "by": "David M. DiValerio", "meta": "Oxford University Press, 2015, 299 pp (per a review)", "url": "https://academic.oup.com/book/10125", "hrs": 9.0, "note": "A research-based account of Tibetan 'madmen'. Strong for separating textual lives, historical context and legend. Confirmed via Open Library."}, {"id": "w6-v1", "kind": "video", "title": "SSIUK Lectures: Drukpa Kunley, the Mad Saint", "by": "Shang Shung Institute UK (Liz Monson)", "meta": "1:29:50", "url": "https://www.youtube.com/watch?v=CaSM-lsrD0E", "hrs": 1.5, "note": "A lecture (2022) from a practitioner-scholar's perspective. Pair it with DiValerio's historical study.", "optional": false}, {"id": "w6-v2", "kind": "video", "title": "Lama Liz Monson on Understanding Crazy Wisdom in Vajrayana Buddhism, Noble Mind Ep. 49", "by": "Noble Mind Podcast", "meta": "51:11", "url": "https://www.youtube.com/watch?v=sEWOtznK1a8", "hrs": 0.85, "note": "A tradition-informed conversation (2022). 'Crazy wisdom' is a modern English label and not a universal category.", "optional": false}, {"id": "w6-a", "kind": "article", "title": "Review of The Holy Madmen of Tibet and The Life of the Madman of U", "by": "Stefan Larsson", "meta": "History of Religions 58(2), November 2018", "url": "https://doi.org/10.1086/699264", "hrs": 0.75, "note": "A review essay and critical guide to the scholarship, not a standalone historical study.", "optional": false}, {"id": "w6-q", "kind": "quiz", "title": "Quiz for week 6", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 6' to Claude. Record your score in the Your record box."}, {"id": "w6-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How do the texts about Drukpa Kunley and the Madman of U differ from what is known historically?", "What does the phrase 'crazy wisdom' add, and what does it hide?", "What is Larsson's main reservation about DiValerio's approach?"], "essay": {"words": 800, "main": "Argue what DiValerio shows about the gap between a mad saint's life and its writing.", "alt": ["Craft: explain 'crazy wisdom' in 150 words and say who coined it.", "Personal myth: whose reputation for 'wisdom' do you trust and why?"]}, "hrs": 13.9}, {"n": 7, "unit": 3, "short": "Milarepa", "title": "Milarepa: a sacred biography", "focus": "How does Tibet's most famous sacred biography make a murderer into a saint, and how should it be read?", "items": [{"id": "w7-b", "kind": "book", "title": "The Life of Milarepa", "by": "Tsangnyon Heruka, translated by Lobsang P. Lhalungpa", "meta": "Penguin, 1992 edition", "url": "https://www.penguinrandomhouse.com/books/330126/the-life-of-milarepa-by-anonymous-translated-with-an-introduction-by-lobsang-p-lhalungpa/", "hrs": 6.0, "note": "A foundational Tibetan sacred biography shaped by hagiography and teaching, not modern biography. It replaces the Milarepa songs on your list. Page count not checked."}, {"id": "w7-v1", "kind": "video", "title": "The Mountain Yogi: Lama Govinda and Milarepa", "by": "aizhetian (a rare documentary upload)", "meta": "57:51", "url": "https://www.youtube.com/watch?v=n9o-PhNn3zI", "hrs": 0.97, "note": "A documentary about Lama Govinda's Milarepa pilgrimage, uploaded by an individual channel. It is a participant's view of the tradition.", "optional": false}, {"id": "w7-v2", "kind": "video", "title": "Ep16: English Dzogchen Masters, Ngakpa Chogyam and Khandro Dechen", "by": "Guru Viking Interviews", "meta": "about 2 h 41 min (last timestamp on the page)", "url": "https://guruviking.squarespace.com/podcast/ep16-ngapka-chogyam-and-khandro-dechen-guru-viking-interviews", "hrs": 2.7, "note": "A long practitioner interview that touches on the mahasiddhas, crazy-wisdom traditions and abuse concerns. Practitioner perspectives, not independent history. Optional, because of its length.", "optional": true}, {"id": "w7-q", "kind": "quiz", "title": "Quiz for week 7", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 7' to Claude. Record your score in the Your record box."}, {"id": "w7-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Milarepa do in the story that the tradition counts as the proof of his sanctity?", "How would a historian use a sacred biography when so little else survives?", "Is Milarepa a holy fool, or does he belong in a different category?"], "essay": {"words": 800, "main": "Argue what The Life of Milarepa is for, and how a modern reader can use it as a source.", "alt": ["Craft: summarise the story's turning point in 150 words and name what the tradition draws from it.", "Personal myth: what in your past would need to be redeemed for you to call yourself free?"]}, "hrs": 8.8}, {"n": 8, "unit": 3, "short": "Naths", "title": "Nath yogis and the avadhuta", "focus": "Who were the Nath yogis and the avadhutas, and how did Indian traditions turn antinomian ascetics into institutions?", "items": [{"id": "w8-b", "kind": "book", "title": "Yogi Heroes and Poets: Histories and Legends of the Naths", "by": "Edited by David N. Lorenzen and Adrian Munoz", "meta": "SUNY Press, 2011", "url": "https://books.google.com/books?id=dz8sTDVneLIC", "hrs": 8.0, "note": "A scholarly collection on Nath yogis' histories and legends. Chapters vary in approach. Page count not checked."}, {"id": "w8-v1", "kind": "video", "title": "Avadhuta Gita Retreat, Session 1", "by": "Vedanta Society of New York (Swami Sarvapriyananda)", "meta": "50:33", "url": "https://www.youtube.com/watch?v=ChGMbrpplS0", "hrs": 0.85, "note": "A living teacher's reading of a primary text (2026). Theological teaching rather than historical analysis.", "optional": false}, {"id": "w8-v2", "kind": "video", "title": "Reflections on Nath Yogis and Tantra Sadhana, with a focus on Matsyendranath", "by": "The Sanskrit Channel (Rajarshi Nandy)", "meta": "53:46", "url": "https://www.youtube.com/watch?v=zbLTgok9qWo", "hrs": 0.9, "note": "A practitioner's lecture. It replaces the Sahapedia clip on your list, whose English audio could not be confirmed.", "optional": false}, {"id": "w8-a", "kind": "article", "title": "An Avadhuta: Examining the Emergence and Institutionalisation of an Antinomian Ascetic", "by": "Sravani Kanamarlapudi", "meta": "Journal of Hindu Studies 16(3), 2023", "url": "https://doi.org/10.1093/jhs/hiad017", "hrs": 1.0, "note": "A scholarly study. The journal page confirms the metadata; the full text may need library access.", "optional": false}, {"id": "w8-q", "kind": "quiz", "title": "Quiz for week 8", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 8' to Claude. Record your score in the Your record box."}, {"id": "w8-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Unit 3 essay. Using weeks 6 to 8, compare how Tibetan and Indian traditions write the life of a mad or antinomian saint, and what each tradition's sources want."}, "guiding": ["What is an avadhuta, and how does the Avadhuta Gita describe one?", "How do the Nath legends differ from the historical record of the Naths?", "What does Kanamarlapudi mean by 'institutionalisation'?"], "essay": {"words": 800, "main": "Argue how an antinomian ascetic becomes an institution, using Lorenzen and Munoz and Kanamarlapudi.", "alt": ["Craft: summarise the Avadhuta Gita's teaching in 150 words without quoting.", "Personal myth: what rule-breaking practice of yours has become a habit?"]}, "hrs": 13.1}, {"n": 9, "unit": 4, "short": "Ikkyu", "title": "Ikkyu, the Zen rebel", "focus": "Who was Ikkyu, and how do popular and scholarly accounts differ on his wine, women and poetry?", "items": [{"id": "w9-b", "kind": "book", "title": "Zen-man Ikkyu", "by": "James H. Sanford", "meta": "Scholars Press, 1981", "url": "https://books.google.com/books/about/Zen_man_Ikky%C5%AB.html?id=mbYKAAAAYAAJ", "hrs": 8.0, "note": "A scholarly life-and-times study. Older scholarship, so read it beside the review essay below. It replaces Ikkyu's poems on your list. Page count not checked."}, {"id": "w9-v1", "kind": "video", "title": "Ikkyu Sojun: Zen Buddhist Party Animal (with Daniele Bolelli)", "by": "Badass of the Week (podcast)", "meta": "55:43", "url": "https://podcasts.apple.com/us/podcast/ikkyu-sojun-zen-buddhist-party-animal-with-special/id1681668905?i=1000626779957", "hrs": 0.93, "note": "An entertaining biography. The 'party animal' framing is popular shorthand.", "optional": false}, {"id": "w9-v2", "kind": "video", "title": "Ikkyu talk (Shinzan Roshi and Zen Master Ikkyu)", "by": "Zenways", "meta": "52:03", "url": "https://www.youtube.com/watch?v=pKGfuPLDuSE", "hrs": 0.87, "note": "A Zen teacher introduces Ikkyu and compares teachings (2015). A tradition-led perspective.", "optional": false}, {"id": "w9-a", "kind": "article", "title": "Zen and the Art of Dealing with Zen and the (Literary) Arts (review essay)", "by": "William R. LaFleur", "meta": "Journal of Japanese Studies, 1985", "url": "https://doi.org/10.2307/132234", "hrs": 1.0, "note": "A review essay that covers Sanford's Zen-man Ikkyu and other Zen books. It replaces Dahlen's article on your list, which I could not confirm. The Crossref record lists several reviewed titles together.", "optional": false}, {"id": "w9-q", "kind": "quiz", "title": "Quiz for week 9", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 9' to Claude. Record your score in the Your record box."}, {"id": "w9-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What do the sources say Ikkyu did that shocked his contemporaries?", "How much of Ikkyu's reputation comes from his poetry, and how much from his biography?", "What do the podcast and the Zen teacher each want from Ikkyu's story?"], "essay": {"words": 800, "main": "Argue whether Ikkyu is a rebel against Zen or a fulfilment of it.", "alt": ["Craft: write three lines of your own that imitate Ikkyu's tone, then explain what you borrowed.", "Personal myth: what institution have you loved and still wanted to mock?"]}, "hrs": 12.6}, {"n": 10, "unit": 4, "short": "Ryokan", "title": "The great fool and the sacred clown", "focus": "What does Ryokan's 'great fool' ask of the reader, and how does a sacred clown outside Buddhism compare?", "items": [{"id": "w10-b", "kind": "book", "title": "Great Fool: Zen Master Ryokan: Poems, Letters, and Other Writings", "by": "Ryokan, translated by Ryuichi Abe and Peter Haskel", "meta": "University of Hawai'i Press, 1996", "url": "https://uhpress.hawaii.edu/title/great-fool-zen-master-ryokan-poems-letters-and-other-writings/", "hrs": 4.5, "note": "Primary writings for Ryokan's self-presentation and reputation. Devotional and literary texts, not an independent biography. Page count not checked."}, {"id": "w10-v1", "kind": "video", "title": "Jacob Johns (Hopi and O'otham Nations): The Sacred Role of Clowns in Hopi Tradition", "by": "Clown Spirit (YouTube channel)", "meta": "12:23", "url": "https://www.youtube.com/watch?v=hOLqhR7KsEk", "hrs": 0.21, "note": "A speaker's situated account (2025). Pair it with published scholarship and do not generalise across Native nations.", "optional": false}, {"id": "w10-a", "kind": "article", "title": "The Hopi Clown Ceremony (Tsukulalwa)", "by": "Louis A. Hieb", "meta": "American Indian Culture and Research Journal 32(4), 2008", "url": "https://escholarship.org/uc/item/0bc4q2rg", "hrs": 1.0, "note": "Open access. Published scholarship focused on Hopi material; keep it within that cultural context.", "optional": false}, {"id": "w10-q", "kind": "quiz", "title": "Quiz for week 10", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 10' to Claude. Record your score in the Your record box."}, {"id": "w10-s", "kind": "essay", "title": "Unit synthesis essay (about 1500 words)", "by": "", "meta": "", "url": "", "hrs": 2.5, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1500, "prompt": "Unit 4 essay. Using weeks 9 and 10, write about how Zen's fools and the Hopi clown make foolishness serve a community, and what each assumes about the audience."}, "guiding": ["What does Ryokan mean by calling himself a great fool?", "How do Ryokan's letters differ from the legends of Ikkyu?", "What does the Hopi clown do for the ceremony that a monk-poet cannot?"], "essay": {"words": 800, "main": "Argue what Ryokan's foolishness teaches that Ikkyu's does not.", "alt": ["Craft: write a 100-word letter in Ryokan's voice and mark what you invented.", "Personal myth: where would you drop ambition if you dared?"]}, "hrs": 8.5}, {"n": 11, "unit": 5, "short": "Zhuangzi", "title": "Zhuangzi and the wise fool on stage", "focus": "How does the Zhuangzi use folly and uselessness, and how does the wise fool speak truth in the theatre and in culture?", "items": [{"id": "w11-b", "kind": "book", "title": "Zhuangzi: Basic Writings", "by": "Zhuangzi, translated by Burton Watson", "meta": "Columbia University Press, 2003", "url": "https://cup.columbia.edu/book/zhuangzi-basic-writings/9780231129596/", "hrs": 4.0, "note": "Primary text for Daoist wandering and perspective. The stories are philosophical literature, not evidence of a historical holy-fool institution."}, {"id": "w11-v1", "kind": "video", "title": "Ep. 341: Guest Karyn Lai on Daoism in the Zhuangzi", "by": "The Partially Examined Life", "meta": "58:08", "url": "https://partiallyexaminedlife.com/2024/05/12/ep341-karyn-lai-zhuangzi/", "hrs": 0.97, "note": "A philosophical interview (2024) on the Zhuangzi's treatment of folly and perspective.", "optional": false}, {"id": "w11-a1", "kind": "article", "title": "Playing the Fool: The Pragmatic Status of Shakespeare's Clowns", "by": "Roberta Mullini", "meta": "New Theatre Quarterly 1(1), February 1985", "url": "https://doi.org/10.1017/s0266464x00001457", "hrs": 1.0, "note": "Older but focused theatre scholarship.", "optional": false}, {"id": "w11-a2", "kind": "article", "title": "Folly and Improvised Rhyme in King Lear", "by": "Molly Clark", "meta": "The Review of English Studies 72(306), 2021", "url": "https://doi.org/10.1093/res/hgab042", "hrs": 1.0, "note": "A literary analysis of the fool's performance and language. Not a general history of court fools.", "optional": false}, {"id": "w11-a3", "kind": "article", "title": "Holy Fools, Secular Saints, and Illiterate Saviors in American Literature and Popular Culture", "by": "Dana Heller", "meta": "CLCWeb: Comparative Literature and Culture 5(3), 2003", "url": "https://docs.lib.purdue.edu/clcweb/vol5/iss3/4/", "hrs": 1.0, "note": "An open cultural-literary analysis of the holy-fool figure in American works. Interpretive, not historical evidence.", "optional": false}, {"id": "w11-q", "kind": "quiz", "title": "Quiz for week 11", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 11' to Claude. Record your score in the Your record box."}, {"id": "w11-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Zhuangzi's idea of the 'useless' tree say about worldly success?", "How does King Lear's fool tell the truth that no one else can?", "What does the secular holy fool of modern fiction borrow from the religious one?"], "essay": {"words": 800, "main": "Argue how the wise fool tells the truth differently in the Zhuangzi and on the stage.", "alt": ["Craft: retell a Zhuangzi parable in 150 words as a modern story.", "Personal myth: what truth have you been able to say only as a joke?"]}, "hrs": 9.8}, {"n": 12, "unit": 5, "short": "Hasidic tales", "title": "Tales of the Hasidim", "final": true, "heavy": true, "focus": "What do Hasidic tales say about the pious fool, and what does a modern retelling add to the sources?", "items": [{"id": "w12-b", "kind": "book", "title": "Tales of the Hasidim", "by": "Martin Buber, translated by Olga Marx", "meta": "Schocken Books", "url": "https://www.penguinrandomhouse.com/books/20607/tales-of-the-hasidim-by-martin-buber/9780805209952/", "hrs": 14.0, "note": "Literary retellings of Hasidic tales, including foolishness and wisdom. Dated and interpretive: valuable as a modern literary presentation, not a documentary collection. The long combined edition, so week 12 is heavy. Page count not checked."}, {"id": "w12-a", "kind": "article", "title": "The Pious Fool: A Sometimes-Hermetic Jewish Humor Trope", "by": "Linda Weiser Friedman and Hershey H. Friedman", "meta": "International Studies in Humour 7(1), 2018", "url": "https://www.doc.gold.ac.uk/ephraim/Humor-E-Journals/IntStudiesHumour/Vol2018-1/Articles/Friedmans%2Cpious-fool-as-a-Jewish-humour-trope.pdf", "hrs": 1.0, "note": "Open PDF. Useful for the hasid shoteh trope and Jewish humour; not a survey of Hasidic holy fools as a whole.", "optional": false}, {"id": "w12-q", "kind": "quiz", "title": "Quiz for week 12", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 12' to Claude. Record your score in the Your record box."}, {"id": "w12-e", "kind": "essay", "title": "Final project (about 2,500 words)", "by": "", "meta": "", "url": "", "hrs": 4.0, "note": "Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Which of the tales show a fool who is wiser than the learned, and how is that shown?", "What does Buber change when he retells a tale?", "What is the strongest claim in your own answer, and what would overturn it?"], "essay": {"words": 2500, "main": "Final project. Answer the course question in 2,000 to 2,500 words, drawing on sources from at least four of the five units.", "alt": ["Craft: write a one-page version for a general reader.", "Personal myth: what has this course changed about whom you take seriously?"]}, "hrs": 19.3}], "unconfirmed": ["Page counts were read only for DiValerio (299, from a review). All other book times are estimates. Week 12 (Buber) is the heaviest; weeks 1, 5 and 3 are also long.", "Ivanov, Saward, Dols, DiValerio (OUP) and Karamustafa, Sanford (Google Books records) were confirmed through Open Library or a catalogue record; the OUP pages block automated checks.", "Milarepa: the Penguin page confirms the 1992 Lhalungpa translation; Open Library lists the first edition as 1977.", "The Christian History Almanac (1517) episode page shows a transcript and no runtime. The 16-minute figure is from your list and was not confirmed. The ACZC Cuomo podcast and the Sahapedia clip were dropped for the same reason (no confirmed runtime or English audio).", "Guru Viking: the page lists timestamps to 2:41:12, so it runs at least that long. Optional.", "The Hopi clown video is posted by the channel 'Clown Spirit', not by Jacob Johns himself.", "Dahlen's Orientalia Suecana article could not be found in any catalogue, so it was dropped and the LaFleur review essay was added in its place. LaFleur's Crossref record lists several reviewed titles together.", "Several videos are devotional or practitioner perspectives and the notes say so. None was watched.", "Some articles may need library access (Kanamarlapudi, Salamah-Qudsi, Perillo, Larsson, Mullini, Clark, Kobets, LaFleur). Madigan, Könönen, Mayhew, Ridgeon, Hieb, Heller and Friedman have open copies.", "Corrections to your list: the Qalandariyya video is 29:06 and Badass of the Week is 55:43 (not 54); the Zenways link is a YouTube video of 52:03; the Hopi clown video is from the channel Clown Spirit; Mayhew's chapter is in Routledge's Medieval Rus' and Early Modern Russia (2023).", "Nothing has been read or watched. Every link, title, author, year and runtime was checked against the live page, a DOI record, Open Library or YouTube metadata."], "avgHours": "12"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'holyfools-v1';
+  var S = blank();
+  var sel = null;
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    return b;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  function wk(n) { return D.weeks.filter(function (w) { return w.n === n; })[0]; }
+  function unit(id) { return D.units.filter(function (x) { return x.id === id; })[0]; }
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function totals() {
+    var d = 0, n = 0, wkd = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wkd++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    return { d: d, n: n, wk: wkd, mins: mins, avg: qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null, p: n ? d / n : 0 };
+  }
+
+  /* ---------- tiles ---------- */
+  function buildTiles() {
+    var h = '';
+    D.weeks.forEach(function (w) {
+      h += '<button class="tile" id="tile' + w.n + '" data-week="' + w.n + '" aria-current="false" aria-label="Week ' + w.n + ', ' + esc(w.title) + '">' +
+        '<span class="n">' + w.n + '</span><span class="t">' + esc(w.title) + '</span><span class="u">' + esc(unit(w.unit).name) + '</span>' +
+        '<span class="pg" id="pg' + w.n + '"></span><span class="rail"><i id="rl' + w.n + '"></i></span></button>';
+    });
+    $('tiles').innerHTML = h;
+  }
+  function updateTile(n) {
+    var w = wk(n), p = wp(w);
+    $('tile' + n).classList.toggle('done', p.p >= 1);
+    $('pg' + n).textContent = p.p >= 1 ? 'Done' : p.d + ' of ' + p.n;
+    $('rl' + n).style.width = Math.round(p.p * 100) + '%';
+  }
+  function markSel() { D.weeks.forEach(function (w) { $('tile' + w.n).setAttribute('aria-current', String(sel === w.n)); }); }
+
+  function renderTop() {
+    $('question').textContent = D.question;
+    var nb = 0, nv = 0, na = 0;
+    D.weeks.forEach(function (w) { w.items.forEach(function (i) { if (i.kind === 'book') nb++; if (i.kind === 'video') nv++; if (i.kind === 'article') na++; }); });
+    $('facts').textContent = D.weeks.length + ' weeks, ' + nb + ' books, ' + nv + ' videos and ' + na + ' articles. About ' + D.avgHours + ' hours a week on average.';
+    buildTiles(); D.weeks.forEach(function (w) { updateTile(w.n); }); updateTop();
+  }
+  function updateTop() {
+    var t = totals();
+    $('stats').innerHTML =
+      '<div class="num"><b>' + t.d + '<span style="font-size:.5em;color:var(--muted)">/' + t.n + '</span></b><span>items done</span></div>' +
+      '<div class="num"><b>' + t.wk + '<span style="font-size:.5em;color:var(--muted)">/' + D.weeks.length + '</span></b><span>weeks finished</span></div>' +
+      '<div class="num"><b>' + (Math.round(t.mins / 6) / 10) + '</b><span>hours logged</span></div>' +
+      '<div class="num"><b>' + (t.avg === null ? '–' : t.avg + '%') + '</b><span>average quiz score</span></div>';
+  }
+
+  /* ---------- the open week ---------- */
+  function itemHTML(i) {
+    var meta = [i.by, i.meta].filter(Boolean).join(' · ');
+    var hrs = i.hrs ? (meta ? ' · ' : '') + 'about ' + (i.hrs < 1 ? Math.max(1, Math.round(i.hrs * 60)) + ' min' : i.hrs + ' h') : '';
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="item"><span class="boxwrap"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="check"></span></span>' +
+      '<span class="itemtext"><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      ((meta || hrs) ? '<span class="m">' + esc(meta) + esc(hrs) + '</span>' : '') +
+      (i.note ? '<span class="nn">' + esc(i.note) + '</span>' : '') + '</span></label>';
+  }
+  function group(title, items) { return items.length ? '<div class="grp"><h3>' + title + '</h3>' + items.map(itemHTML).join('') + '</div>' : ''; }
+  function renderDetail() {
+    if (sel === null) {
+      $('detail').innerHTML = '<div class="empty"><b>Choose a week</b>Nothing is open yet. Pick a tile above to see its reading, videos, articles and questions.</div>';
+      return;
+    }
+    var w = wk(sel), u = unit(w.unit), p = wp(w);
+    var books = w.items.filter(function (i) { return i.kind === 'book'; });
+    var vids = w.items.filter(function (i) { return i.kind === 'video'; });
+    var arts = w.items.filter(function (i) { return i.kind === 'article'; });
+    var work = w.items.filter(function (i) { return i.kind === 'quiz' || i.kind === 'essay'; });
+    var h = '<div class="panel"><div class="phead"><p class="crumb">' + esc(u.name) + ' · about ' + w.hrs + ' hours' + (w.heavy ? ' · a heavy week' : '') + '</p><button class="close" id="closeWeek">Close week</button></div>' +
+      '<h2>' + esc(w.title) + '</h2><p class="focus">' + esc(w.focus) + '</p>' +
+      '<div class="bar"><i id="wbar" style="width:' + Math.round(p.p * 100) + '%"></i></div><p class="barlabel" id="wlabel">' + p.d + ' of ' + p.n + ' items done</p>' +
+      '<div class="cols"><div class="main">' + group('The book', books) + group('Videos', vids) + group('Articles', arts) + group('Quiz and writing', work) + '</div><aside class="side">';
+    h += '<div class="card"><h3>Questions to hold</h3><ol>' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></div>';
+    if (w.synth) {
+      h += '<div class="card"><h3>Unit synthesis essay</h3><p><b>About ' + w.synth.words + ' words. This replaces the weekly essay.</b> ' + esc(w.synth.prompt) + '</p>' +
+        '<p class="sub2" style="margin-top:10px">Or answer one of these at the same length:</p><p style="margin-top:6px">' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p style="margin-top:8px">' + esc(a) + '</p>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="card"><h3>' + (w.final ? 'Final project' : 'Essay prompts') + '</h3><p><b>' + (w.final ? 'About ' : 'Main, about ') + w.essay.words + ' words.</b> ' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p style="margin-top:8px">' + esc(a) + '</p>'; }).join('') + '</div>';
+    }
+    h += '<div class="card"><h3>Your record</h3><div class="fields">' +
+      '<label for="qs">Quiz score, percent<input id="qs" data-f="q" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es">Essay status<select id="es" data-f="e">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ms">Minutes spent<input id="ms" data-f="m" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label class="wide" for="ns">Notes<textarea id="ns" data-f="t">' + esc(S.t[w.n] || '') + '</textarea></label></div></div></aside></div></div>';
+    $('detail').innerHTML = h;
+  }
+  function pick(n) {
+    sel = n; markSel(); renderDetail();
+    var d = $('detail'); if (d.scrollIntoView) d.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+  function closeWeek() { var n = sel; sel = null; markSel(); renderDetail(); var t = n && $('tile' + n); if (t) t.focus({ preventScroll: true }); }
+  function renderMore() {
+    var m = '';
+    m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>How to run the course</summary><p>One whole book a week. Tap a tile to open its week, tick each item as you finish it, and log your quiz score, essay status and minutes. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Optional items do not count toward finishing a week. Weeks 3, 5, 8 and 10 end a unit and carry a synthesis essay in place of the weekly essay; week 12 is the final project.</p></details>';
+    m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    $('more').innerHTML = m;
+  }
+  function fullRender() { renderTop(); renderDetail(); }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target.closest('.tile') : null;
+    if (t) { pick(Number(t.getAttribute('data-week'))); return; }
+    if (e.target.id === 'closeWeek') closeWeek();
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id');
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      var w = wk(sel), p = wp(w);
+      $('wbar').style.width = Math.round(p.p * 100) + '%'; $('wlabel').textContent = p.d + ' of ' + p.n + ' items done';
+      updateTile(sel); updateTop(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e' && sel) { S.e[sel] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t.getAttribute && t.getAttribute('data-f');
+    if (!f || f === 'e' || sel === null) return;
+    if (f === 'q') { if (t.value === '') delete S.q[sel]; else S.q[sel] = Math.max(0, Math.min(100, Number(t.value))); updateTop(); }
+    else if (f === 'm') { if (t.value === '') delete S.m[sel]; else S.m[sel] = Math.max(0, Number(t.value)); updateTop(); }
+    else if (f === 't') { if (t.value === '') delete S.t[sel]; else S.t[sel] = t.value; }
+    queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    fullRender(); renderMore();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        D.weeks.forEach(function (w) { updateTile(w.n); }); updateTop();
+        if (sel && !($('detail').contains(document.activeElement))) renderDetail();
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+
+</body></html>

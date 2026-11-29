@@ -1,0 +1,304 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>West Africa Before Colonialism</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap">
+<style>
+/* Layout: one calm column. Twelve rows, one per week, each with a thin earth-coloured edge. Every row starts closed;
+   opening one shows the week beneath it. No animation. */
+:root{
+  --bg:#14110E;--panel:#14110E;--ink:#F1E8D8;--mist:#BFB29B;--faint:#8E8372;
+  --accent:#E0A458;--accent-hi:#E8B26A;
+  --line:rgba(241,232,216,.12);--line2:rgba(241,232,216,.3);--scrim:rgba(8,6,4,.7);--field:rgba(255,255,255,.05);
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--sans:"Public Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#F6F0E3;--panel:#F6F0E3;--ink:#241A10;--mist:#5E4D38;--faint:#85735B;
+  --accent:#9A4A12;--accent-hi:#8A3E0A;
+  --line:rgba(36,26,16,.14);--line2:rgba(36,26,16,.34);--scrim:rgba(36,26,16,.4);--field:rgba(36,26,16,.05);color-scheme:light;}}
+:root[data-theme="light"]{
+  --bg:#F6F0E3;--panel:#F6F0E3;--ink:#241A10;--mist:#5E4D38;--faint:#85735B;
+  --accent:#9A4A12;--accent-hi:#8A3E0A;
+  --line:rgba(36,26,16,.14);--line2:rgba(36,26,16,.34);--scrim:rgba(36,26,16,.4);--field:rgba(36,26,16,.05);color-scheme:light;}
+/* ---- shared by every course app: week panel, items, forms. Theme comes from tokens set by each app. ---- */
+*{box-sizing:border-box}
+html,body{margin:0}
+a{color:var(--accent-hi);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent-hi);outline-offset:3px}
+button{font:inherit;color:inherit}
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40}
+.scrim[hidden]{display:none}
+.sheet{position:fixed;top:0;bottom:0;right:0;width:min(640px,100%);z-index:50;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-left:1px solid var(--line2)}
+.sheet[hidden]{display:none}
+.sh-in{padding:calc(env(safe-area-inset-top,0px) + 20px) max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 56px) 26px}
+.sh-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--faint);font-size:14px}
+.close{background:transparent;border:1px solid var(--line2);border-radius:999px;padding:8px 20px;cursor:pointer;font-size:14px;color:var(--ink)}
+.close:hover{border-color:var(--accent-hi)}
+.sheet .kick{margin:24px 0 0;color:var(--accent-hi);font-size:15px}
+.sheet h2{margin:2px 0 12px;font-family:var(--display);font-weight:600;font-size:clamp(32px,7vw,44px);line-height:1.05;color:var(--ink);text-wrap:balance}
+.sheet .fq{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:20px;line-height:1.4}
+.sheet .meta{margin:0;color:var(--mist);font-size:14px}
+.sheet h3{margin:34px 0 8px;font-family:var(--display);font-style:italic;font-weight:500;font-size:22px;color:var(--accent-hi);display:flex;align-items:center;gap:14px}
+.sheet h3::after{content:"";flex:1;height:1px;background:var(--line2)}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:6px 5px 0 5px;border:1.5px solid var(--line2);border-radius:1px;transform:rotate(45deg);background:transparent;display:block;cursor:pointer}
+input[type=checkbox]:hover{border-color:var(--accent-hi)}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.item .nm{font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+.item .nm a{color:var(--ink);text-decoration:none}
+.item .nm a:hover{color:var(--accent-hi);text-decoration:underline}
+.item.done .nm a{color:var(--faint);text-decoration:line-through}
+.item>div{min-width:0}
+.item .sub{color:var(--faint);font-size:13.5px;margin-top:2px}
+.kind{display:inline-block;font-size:12.5px;font-weight:500;color:var(--accent-hi);margin-right:8px}
+.opt{font-size:12.5px;color:var(--mist);margin-left:8px}
+.gq{margin:0;padding-left:20px;display:grid;gap:10px;font-family:var(--display);font-size:19px;line-height:1.4}
+.cb{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;align-items:center}
+.fld{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px;color:var(--mist);font-size:14.5px}
+.fld input[type=number]{width:88px;background:transparent;border:1px solid var(--line2);border-radius:8px;color:var(--ink);padding:7px 10px;font:inherit}
+textarea{width:100%;min-height:96px;background:var(--field);border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:12px 14px;font:inherit;resize:vertical}
+.prompt{margin:10px 0 0;font-family:var(--display);font-size:19px;line-height:1.45}
+.alt{margin:8px 0 0;color:var(--mist);font-size:15px}
+.hint{color:var(--faint);font-size:13.5px;margin:8px 0 0}
+.themebtn{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:6px 16px;font-size:14px;cursor:pointer;color:var(--ink)}
+.themebtn:hover{border-color:var(--accent-hi)}
+details.how{margin-top:64px;border-top:1px solid var(--line);padding-top:20px}
+details.how summary{cursor:pointer;color:var(--mist);font-size:15px}
+details.how div{margin-top:14px;color:var(--mist);font-size:15.5px;max-width:70ch}
+details.how h4{margin:20px 0 4px;color:var(--accent-hi);font-family:var(--display);font-style:italic;font-weight:500;font-size:21px}
+details.how ul{margin:6px 0 0;padding-left:20px}
+details.how li{margin:5px 0}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17.5px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-bottom:80px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin-inline:auto;padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(38px,8vw,64px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.q{margin:18px 0 0;max-width:46ch;color:var(--mist)}
+.stats{margin:22px 0 40px;color:var(--mist);font-size:15px}
+.stats b{color:var(--ink);font-weight:700}
+.row{border-top:1px solid var(--line)}
+.row:last-of-type{border-bottom:1px solid var(--line)}
+.bandhd{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;width:100%;text-align:left;background:transparent;border:0;border-left:4px solid var(--c);padding:18px 4px 18px 16px;cursor:pointer;color:inherit;font:inherit}
+.bandhd:hover .tt{color:var(--accent-hi)}
+.bandhd .no{font-family:var(--display);font-weight:500;font-size:20px;color:var(--faint)}
+.bandhd .tt{font-family:var(--display);font-weight:700;font-size:clamp(20px,3vw,25px);line-height:1.15;letter-spacing:-.015em}
+.bandhd .dt{display:block;margin-top:2px;font-size:14.5px;color:var(--mist);font-weight:400}
+.bandhd .pc{font-size:14px;color:var(--mist);white-space:nowrap}
+.bandhd .fill{grid-column:2 / -1;height:2px;background:var(--line);margin-top:10px}
+.bandhd .fill i{display:block;height:100%;width:0;background:var(--c)}
+.row.on .bandhd .tt{color:var(--accent-hi)}
+.dig{margin:0;padding:4px 0 40px 20px;border-left:4px solid var(--c)}
+.dig[hidden]{display:none}
+.dig>*{max-width:64ch}
+.dig .kick{margin:10px 0 0;color:var(--mist);font-size:14.5px}
+.dig h2{margin:2px 0 10px;font-family:var(--display);font-weight:700;font-size:clamp(26px,4.4vw,36px);line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+.dig .fq{margin:0 0 10px;font-size:19px;line-height:1.45}
+.dig .meta{margin:0;color:var(--mist);font-size:14.5px}
+.dig h3{margin:32px 0 8px;font-family:var(--display);font-weight:700;font-size:19px;color:var(--ink)}
+.dig .gq,.dig .prompt{font-family:var(--sans);font-size:17.5px}
+.dig .kind{color:var(--accent-hi)}
+details.how{margin-top:56px;border-top:1px solid var(--line)}
+details.how summary{color:var(--mist)}
+@media (max-width:560px){
+  .bandhd{grid-template-columns:34px minmax(0,1fr);padding:16px 0 16px 12px}
+  .bandhd .pc{grid-column:2;white-space:normal}
+  .dig{padding-left:14px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<button class="themebtn" id="themebtn" type="button">Light</button>
+<main class="wrap">
+  <h1>West Africa Before Colonialism</h1>
+  <p class="q" id="cq"></p>
+  <p class="stats" id="stats"></p>
+  <div id="cut"></div>
+  <details class="how">
+    <summary>What you will be able to do, how it was built, and what is not confirmed</summary>
+    <div>
+      <h4>By the end you will be able to</h4>
+      <ul id="outcomes"></ul>
+      <h4>How it was built</h4>
+      <p><span id="nb"></span> required books and <span id="nv"></span> videos, about <span id="hrs"></span> of reading and watching in all. Anna’s book list sets the plan: eleven books are required, one a week, and the scholarly ones are optional unless a week needs them. Most weeks are 8 to 10 hours plus a 15 minute quiz and a 45 minute essay. Week 4 is light (the Sunjata epic is short) and Week 12 is left for the final project.</p>
+      <p>If you only want a four-book path, read Fauvelle (Week 1), Conrad’s <em>Sunjata</em> (Week 4), Hammer (Week 8) and Phillips (Week 9), with the videos around them.</p>
+      <h4>Not confirmed</h4>
+      <ul>
+        <li>All eleven required books were checked against library and publisher records. Page counts vary by edition: Fauvelle 264 to 288, Casely-Hayford 340 to 352, Conrad 140 of text and 192 in all, Hammer 263 to 288, Walvin 256 to 272, Parker 320 to 336. Reading hours are estimates.</li>
+        <li>Optional: Ahlman’s <em>Ghana: A Political and Social History</em> (Bloomsbury, about 272 pages) and John Parker’s <em>In My Time of Dying</em> (Princeton, 2021) were found in only one record each, so check them before buying. The 2026 Asante book by Phillips is new, so few reviews exist.</li>
+        <li>Wise’s <em>Timbuktu Chronicles</em> is a primary source with dense notes, and Kane, Green, Shumway and Bennett are written for scholars. The weeks are sized so you can skim them.</li>
+        <li>History Dose has no West Africa videos, so none are included. The videos come from the BBC (Zeinab Badawi’s series), Extra History, the Library of Congress, Gresham College, the US National Archives, Fall of Civilizations and other channels. Two documentaries (Lost Kingdoms of Africa and The Lost Libraries of Timbuktu) are re-uploads on personal channels and could be removed.</li>
+        <li>English was judged from YouTube language tags and captions, not by listening to every video. Extra History part 5 carries a wrong language tag but is in English.</li>
+        <li>Benin and Yoruba appear in Week 11, and the Swahili coast and the Congo are left out to keep the course on West Africa.</li>
+      </ul>
+      <p>Ticks, quiz scores, minutes and notes are saved in this browser only.</p>
+    </div>
+  </details>
+</main>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" hidden></aside>
+
+<script>
+(function(){
+"use strict";
+var COURSE={"key": "westafrica-v1", "title": "West Africa Before Colonialism", "question": "How did Ghana, Mali and Songhai grow rich and learned, how did Asante and the Atlantic trade change the coast, and what can African, Arab and European sources really tell us?", "outcomes": ["Explain how gold, salt and the trans-Saharan caravans built Ghana, Mali and Songhai.", "Tell the story of Sunjata, Mansa Musa and Askia Muhammad, and say what is epic and what is documented.", "Describe Timbuktu as a city of scholars, and the manuscripts, chronicles and rescues that keep it known.", "Explain how Asante and the Atlantic slave trade changed the Gold Coast, and what Africans did within and against it.", "Judge a source on West Africa (Arab traveler, African chronicle, oral epic, European account, museum) by who wrote it and why."]};
+var UNITS=[{"name": "Rethinking the map", "weeks": [1, 2, 3]}, {"name": "Empire and trade", "weeks": [4, 5]}, {"name": "Timbuktu", "weeks": [6, 7, 8]}, {"name": "Gold Coast and Atlantic", "weeks": [9, 10]}, {"name": "Putting it together", "weeks": [11, 12]}];
+var W=[{"n": 1, "title": "Another Middle Ages", "q": "What did medieval Africa look like to the people who lived in it and to the travelers who wrote about it?", "date": "c. 700 to 1500", "items": [["fauvelle", 420, "François-Xavier Fauvelle", "The Golden Rhinoceros: Histories of the African Middle Ages", "short chapters on medieval Africa", 0, "b", "Princeton University Press, 2018 · 264 pages"], ["tcF-e6RhLzU", 45, "BBC News Africa", "Islam in Africa - History Of Africa with Zeinab Badawi [Episode 9]", "documentary", 0, "v", ""], ["jvnU0v6hcUo", 10, "CrashCourse", "Mansa Musa and Islam in Africa: Crash Course World History", "explainer", 0, "v", ""], ["4K11c5PpGxw", 59, "AmericanLibraryParis", "ALP Evenings with an Author: François-Xavier Fauvelle", "author talk", 0, "v", ""]], "gq": ["Which chapter changed what you thought the African Middle Ages were?", "How does Fauvelle work when a source is one traveler’s line or one object?", "Whose voice is missing from almost every source he uses?"], "essay": "In about 600 words choose one Fauvelle chapter and say what we can know from it and what we cannot.", "alts": ["Argument: Is “the African Middle Ages” a useful name or a borrowed one?", "Craft: How does Fauvelle make a single object carry a chapter?"], "final": false}, {"n": 2, "title": "Kingdoms the maps forgot", "q": "Which West African kingdoms were great, and how do we know about them?", "date": "c. 300 to 1100", "items": [["casely", 480, "Gus Casely-Hayford", "The Lost Kingdoms of Africa", "popular history", 0, "b", "Bantam Press, 2012 · 340 pages"], ["QW_kaUuUg8Y", 49, "Sully Man", "Lost Kingdoms of Africa 4 of 4 West Africa", "documentary", 0, "v", ""], ["xuKV_Fd4vfs", 24, "Soma's Academy", "The Ghana Empire (Wagadu) - Africa's Land of Gold", "explainer", 0, "v", ""]], "gq": ["Which kingdom in the book is best documented, and which rests on thinner evidence?", "What does Casely-Hayford gain by traveling to the places, and what might he miss?", "What does the story of Ghana (Wagadu) rest on?"], "essay": "In about 600 words explain how the kingdom you found most interesting is known, and what its sources leave out.", "alts": ["Argument: What does “lost” mean in the title?", "Personal myth: What did your schooling teach you about Africa before 1500?"], "final": false}, {"n": 3, "title": "Art and empire on the Sahel", "q": "What does the art and architecture of the Sahel show about the empires that made it?", "date": "c. 1000 to 1600", "items": [["sahel", 390, "Alisa LaGamma", "Sahel: Art and Empires on the Shores of the Sahara", "exhibition catalogue", 0, "b", "Yale University Press (Metropolitan Museum), 2020 · 304 pages"], ["shEU4PQUxxA", 45, "BBC News Africa", "Desert Empires - History Of Africa with Zeinab Badawi [Episode 10]", "documentary", 0, "v", ""], ["Fr93DDpH-cY", 39, "History Camp", "Why Was Mansa Musa The Richest Man Ever?", "lecture", 0, "v", ""], ["autEpQhj-Ec", 14, "The Hidden Blueprint", "Great Mosque of Djenné: The Building Rebuilt by Hand Every Year", "explainer", 0, "v", ""], ["mj72g6b63Lc", 13, "Captivating History", "Songhai Empire: The Fall of Africas Greatest Empire", "explainer", 1, "v", ""]], "gq": ["Which object or building in the book carries the most history?", "What does the Great Mosque of Djenné show about a building as a living practice?", "How do you read an empire from its art when no one wrote it down?"], "essay": "In about 600 words pick one object or building from Sahel and read it as a source on the empire that made it.", "alts": ["Argument: Does art or text tell us more about the Sahel empires?", "Craft: How does a museum catalogue build an argument with pictures?"], "final": false}, {"n": 4, "title": "The lion of Mali", "q": "What is the Sunjata epic, and what does a griot’s story tell us that a chronicle can’t?", "date": "c. 1235 to 1255", "items": [["conrad", 210, "David C. Conrad", "Sunjata: A New Prose Version", "oral epic (about 140 pages of text)", 0, "b", "Hackett, 2016 · 192 pages"], ["IuK2PGUdehI", 60, "Library of Congress", "The Oral History of the Mali Empire", "lecture", 0, "v", ""], ["yOS78ul1_rA", 20, "The Centre for Sound Communities", "The Sunjata Story - Glimpse of a Mande Epic", "lecture", 0, "v", ""], ["UkayShPilkw", 9, "Extra History", "The Empire of Mali - The Twang of a Bow - Extra History - Part 1", "explainer", 0, "v", ""], ["YPytwp5ll9g", 10, "Extra History", "The Empire of Mali - An Empire of Trade and Faith - Extra History - Part 2", "explainer", 0, "v", ""], ["4-Un2xx6Pzo", 8, "Extra History", "The Empire of Mali - Mansa Musa - Extra History - Part 3", "explainer", 0, "v", ""], ["lkTF0TGBDNc", 9, "Extra History", "The Empire of Mali - The Cracks Begin to Show - Extra History - Part 4", "explainer", 0, "v", ""], ["Mi79VdOCXGc", 11, "Extra History", "The Empire of Mali - The Final Bloody Act - Extra History - Part 5", "explainer", 0, "v", ""]], "gq": ["What does Sunjata need to overcome, and what does the epic say about kingship?", "Who tells the story and who owns it?", "Where do the epic and the historians’ Mali part ways?"], "essay": "In about 600 words compare what the epic and one history video each say about how Mali began.", "alts": ["Argument: Can an oral epic count as evidence?", "Craft: What makes a prose version of a performed story work or fail?"], "final": false}, {"n": 5, "title": "Gold, salt and the caravans", "q": "How did the trans-Saharan trade work, and who got rich from it?", "date": "c. 800 to 1500", "items": [["caravans", 390, "Kathleen Bickford Berzock", "Caravans of Gold, Fragments in Time: Art, Culture, and Exchange across Medieval Saharan Africa", "exhibition catalogue", 0, "b", "Princeton University Press, 2019 · 312 pages"], ["4EBW8B4fDDA", 44, "SLICE", "Mali’s Legendary Salt Odyssey : The Last Great Salt Caravan of the Sahara", "documentary", 0, "v", ""], ["lNDQ6JIq_RI", 42, "TRACKS - Travel Documentaries", "Mali To Algeria: In Search Of Salt Through The Desert", "documentary", 0, "v", ""], ["DrjexdoGniU", 36, "The Long Ago Hour", "The Rise and Fall of the Songhai Empire: Gold, Books and Guns", "explainer", 1, "v", ""]], "gq": ["What traveled across the desert besides gold and salt?", "Which towns grew up where the caravans stopped?", "What does the evidence for the trade rest on: texts, finds or both?"], "essay": "In about 600 words describe one caravan journey from start to market, using the book and one film.", "alts": ["Argument: Was the Sahara a barrier or a road?", "Craft: How does a catalogue use small finds to tell a large story?"], "final": false}, {"n": 6, "title": "The city of books", "q": "Why did Timbuktu become famous, and how much of the fame is true?", "date": "c. 1325 to 1600", "items": [["english", 480, "Charlie English", "The Book Smugglers of Timbuktu", "narrative history (US title: The Storied City)", 0, "b", "William Collins, 2017 · 416 pages"], ["lQiqyyRfL2Y", 62, "Gresham College", "The Manuscripts and Intellectual Legacy of Timbuktu", "lecture", 0, "v", ""], ["s8TYei9c-XU", 10, "Overly Sarcastic Productions", "History Summarized: Timbuktu", "explainer", 0, "v", ""], ["5TFbEks_zFc", 15, "Journeyman Pictures", "Treasures Of Timbuktu - Mali", "documentary", 0, "v", ""]], "gq": ["Which Europeans went looking for Timbuktu, and what did they expect?", "What was Timbuktu at its height, according to the evidence English uses?", "How does English weave three stories together?"], "essay": "In about 600 words judge the Timbuktu of legend against the Timbuktu of the sources.", "alts": ["Argument: Did Europe discover Timbuktu or only meet it late?", "Craft: How does English braid the old quest with the recent rescue?"], "final": false}, {"n": 7, "title": "The chronicle of Timbuktu", "q": "What does a chronicle written in Timbuktu say about Songhai, and how should we read it?", "date": "1464 to 1599", "items": [["chronicles", 510, "Christopher Wise (ed. and trans.)", "The Timbuktu Chronicles, 1493–1599: Al-Hajj Mahmud Kati’s Tarikh al-Fattash", "primary source (dense; skim the notes)", 0, "b", "Africa World Press, 2011 · 320 pages"], ["GfUT6LhBBYs", 136, "Fall of Civilizations", "7. The Songhai Empire - Africa's Age of Gold", "podcast", 0, "v", ""], ["nZ9wS--BIbY", 53, "Christopher Wise", "The Epic of Askia Mohammed, Part One", "lecture", 1, "v", ""], ["kane", 480, "Ousmane Oumar Kane", "Beyond Timbuktu: An Intellectual History of Muslim West Africa", "scholarly history (optional)", 1, "b", "Harvard University Press, 2016 · 296 pages"], ["green", 540, "Toby Green", "The Rise of the Trans-Atlantic Slave Trade in Western Africa, 1300–1589", "scholarly history (optional)", 1, "b", "Cambridge University Press, 2011 · 360 pages"]], "gq": ["Who wrote the chronicle, who was it for, and what did the writer leave out?", "How does the chronicle treat Askia Muhammad?", "What does a Songhai-era source add that an outside traveler can’t?"], "essay": "In about 600 words read one passage of the chronicle closely and say what it shows and what it wants.", "alts": ["Argument: Is a court chronicle history or propaganda?", "Craft: How do the translators’ notes help or hinder a modern reader?"], "final": false}, {"n": 8, "title": "The librarians", "q": "How did Timbuktu’s manuscripts survive, and who decides what a city’s past is worth?", "date": "1591 to 2013", "items": [["hammer", 330, "Joshua Hammer", "The Bad-Ass Librarians of Timbuktu", "narrative nonfiction", 0, "b", "Simon and Schuster, 2016 · 278 pages"], ["E_DBmVMgfqM", 69, "US National Archives", "The Bad-Ass Librarians of Timbuktu: And Their Race to Save the World's Most Precious Manuscripts", "lecture", 0, "v", ""], ["0OOizS357h0", 52, "Sun Zu", "BBC The Lost Libraries of Timbuktu", "documentary", 0, "v", ""], ["MQNmwkL9AsE", 22, "Courtney Luckhardt", "Skip Gates in Timbuktu", "documentary", 0, "v", ""]], "gq": ["What did the librarians risk, and what did each decision cost?", "How were the manuscripts hidden, moved and paid for?", "What does the story tell you about who keeps history?"], "essay": "In about 600 words say what the 2012 rescue shows about how a past is kept.", "alts": ["Argument: Should manuscripts stay in Timbuktu or be moved for safety?", "Craft: How does Hammer keep a rescue story from becoming a hero story?"], "final": false}, {"n": 9, "title": "The kingdom of gold", "q": "How did the Asante build a gold kingdom, and what happened to its treasure?", "date": "1600s to 1900", "items": [["phillips", 480, "Barnaby Phillips", "The African Kingdom of Gold: Britain and the Asante Treasure", "narrative history", 0, "b", "Oneworld, 2026 · 416 pages"], ["_KKnpSnXRxo", 45, "BBC News Africa", "The Golden Stool - History Of Africa with Zeinab Badawi [Episode 14]", "documentary", 0, "v", ""], ["Ud5DVoNJXeI", 58, "Mansfield College, University of Oxford", "Mansfield Public Talk with Barnaby Phillips: The African Kingdom of Gold", "author talk", 0, "v", ""], ["pgWesX2ikP4", 18, "Historia Africana", "History of The Ashanti Empire of Ghana", "explainer", 0, "v", ""], ["z3PXnEpVWwk", 47, "NationalArmyMuseumUK", "The African Kingdom of Gold", "author talk", 1, "v", ""], ["shumway", 360, "Rebecca Shumway", "The Fante and the Transatlantic Slave Trade", "scholarly history (optional)", 1, "b", "University of Rochester Press, 2011 · 244 pages"]], "gq": ["What did gold mean in Asante life, and what did the Golden Stool stand for?", "How did Britain come to hold the treasure, and who has asked for it back?", "What does a recent book add to the older story?"], "essay": "In about 600 words say who should hold the Asante gold and why, using Phillips.", "alts": ["Argument: Is a museum object ever just an object?", "Craft: How does Phillips follow a treasure through two centuries?"], "final": false}, {"n": 10, "title": "The Atlantic trade", "q": "What did the Atlantic slave trade do to West Africa, and what did people do about it?", "date": "1440s to 1807", "items": [["walvin", 390, "James Walvin", "Crossings: Africa, the Americas and the Atlantic Slave Trade", "short history", 0, "b", "Reaktion Books, 2013 · 272 pages"], ["ajI8lkYdmAk", 45, "BBC News Africa", "Slavery and Suffering - History Of Africa with Zeinab Badawi [Episode 16]", "documentary", 0, "v", ""], ["kyIUs8hJpy0", 45, "BBC News Africa", "Slavery and Salvation - History Of Africa with Zeinab Badawi [Episode 17]", "documentary", 0, "v", ""], ["xTyXXraAEqk", 37, "History Classified", "How 132 People Were Thrown Overboard for Insurance Money - The Zong Massacre", "documentary", 0, "v", ""], ["zong", 300, "James Walvin", "The Zong: A Massacre, the Law and the End of Slavery", "narrative history (optional)", 1, "b", "Yale University Press, 2011 · 248 pages"], ["smallthings", 360, "James Walvin", "Slavery in Small Things", "history through objects (optional)", 1, "b", "Wiley-Blackwell, 2016 · 288 pages"]], "gq": ["Which West African peoples and states took part in the trade, and how?", "What did the trade do to the places the captives were taken from?", "What does Walvin choose to show, and what does he leave to other books?"], "essay": "In about 600 words explain one effect of the Atlantic trade on a West African society, using Walvin and one film.", "alts": ["Argument: How much responsibility did African states bear?", "Personal myth: What story about the slave trade were you given, and where did it stop?"], "final": false}, {"n": 11, "title": "Great kingdoms, in pictures", "q": "Which other West African kingdoms matter, and what has been taken from them?", "date": "1100 to 1900", "items": [["parker", 480, "John Parker (ed.)", "Great Kingdoms of Africa", "illustrated survey", 0, "b", "Thames and Hudson, 2023 · 336 pages"], ["83tbMJGjndw", 45, "BBC News Africa", "City States and Civilisations - History Of Africa with Zeinab Badawi [Episode 11]", "documentary", 0, "v", ""], ["YJIkhMi_6PU", 28, "OpenLearn from The Open University", "Art, Loot and Empire: The Benin Bronzes", "lecture", 0, "v", ""], ["3RXlVr_15JY", 42, "DW Documentary", "Africa's looted art", "documentary", 0, "v", ""], ["otele", 420, "Olivette Otele", "African Europeans: An Untold History", "popular history (optional)", 1, "b", "Basic Books, 2020 · 300 pages"], ["bennett", 390, "Herman L. Bennett", "African Kings and Black Slaves: Sovereignty and Dispossession in the Early Modern Atlantic", "scholarly history (optional)", 1, "b", "University of Pennsylvania Press, 2018 · 240 pages"], ["parker2", 600, "John Parker", "In My Time of Dying", "scholarly history (optional; details to confirm)", 1, "b", "Princeton University Press, 2021 · 416 pages"], ["U1hLglKw--U", 87, "History Journo", "The Benin Empire – Masters of Bronze and War", "documentary", 1, "v", ""]], "gq": ["Which kingdoms in the book were not in the first ten weeks, and what makes each distinct?", "What happened to the Benin bronzes, and what do the parties say should happen now?", "What did the survey make you want to read next?"], "essay": "In about 600 words choose one kingdom from Parker and say what you would still want to know about it.", "alts": ["Argument: Who should own the art taken from Benin?", "Craft: How does an edited survey keep many voices on one line?"], "final": false}, {"n": 12, "title": "Putting it together", "q": "What was West Africa before colonialism, and what do you now believe about it? Answer in your own words.", "date": "Today", "items": [["1hn4sfxw4wA", 40, "Historia Africana", "The Rise and Fall of Imperial West Africa (Ancient Ghana, Mali and Songhai)", "lecture", 0, "v", ""], ["Ud9IrSbRCjg", 38, "HistoryNG", "History of The Kingdom of Benin: From Origin to Igodomigodo to Edo Empire", "documentary", 1, "v", ""], ["DrjexdoGniU", 36, "The Long Ago Hour", "The Rise and Fall of the Songhai Empire: Gold, Books and Guns", "documentary", 1, "v", ""], ["ahlman", 360, "Jeffrey S. Ahlman", "Ghana: A Political and Social History", "history (optional; details to confirm)", 1, "b", "Bloomsbury (details unconfirmed), 2024 · 272 pages"]], "gq": ["Which of your beliefs about West Africa changed most?", "Which sources did you trust most, and why?", "What would you read next?"], "essay": "Final project, about 2,500 words: answer the course question using at least one source from every unit. Mark each claim as documented, argued or legend.", "alts": ["Format option: a ten-minute talk script with the same evidence marking.", "Format option: a one-page map with five turning points and a source for each."], "final": true}];
+
+/* ---- shared engine. The app script defines renderPage(). Nothing here animates or depends on an animation finishing. ---- */
+var TAGS={documentary:"documentary",lecture:"lecture",explainer:"explainer",interview:"interview",film:"film",primary:"primary source"};
+W.forEach(function(w){
+  w.req=w.items.filter(function(i){return !i[5];});
+  w.min=w.req.reduce(function(a,i){return a+i[1];},0);
+  w.total=w.req.length+2;
+});
+var TOTAL=W.reduce(function(a,w){return a+w.total;},0);
+var TOTALMIN=W.reduce(function(a,w){return a+w.min;},0);
+var NBOOK=0,NVID=0;W.forEach(function(w){w.req.forEach(function(i){if(i[6]==="b")NBOOK++;else NVID++;});});
+var ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+var S={c:{},q:{},qs:{},e:{},m:{},n:{}};
+try{var raw=localStorage.getItem(COURSE.key);if(raw){var p0=JSON.parse(raw);if(p0&&typeof p0==="object"){for(var k0 in S){if(p0[k0]&&typeof p0[k0]==="object")S[k0]=p0[k0];}}}}catch(e){}
+function save(){try{localStorage.setItem(COURSE.key,JSON.stringify(S));}catch(e){}}
+function itemKey(w,i){return w.n+":"+i[0];}
+function weekDone(w){var d=0;w.req.forEach(function(i){if(S.c[itemKey(w,i)])d++;});if(S.q[w.n])d++;if(S.e[w.n])d++;return d;}
+function allDone(){return W.reduce(function(a,w){return a+weekDone(w);},0);}
+function minDone(){var m=0;W.forEach(function(w){w.req.forEach(function(i){if(S.c[itemKey(w,i)])m+=i[1];});});return m;}
+function fmt(min){var h=Math.floor(min/60),m=Math.round(min%60);return h?(h+"h "+(m<10?"0":"")+m+"m"):(m+"m");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function unitOf(n){for(var i=0;i<UNITS.length;i++){if(UNITS[i].weeks.indexOf(n)>-1)return UNITS[i].name;}return "";}
+function stats(){
+  var qs=[],k;for(k in S.qs){var v=parseFloat(S.qs[k]);if(!isNaN(v)&&S.q[k])qs.push(v);}
+  var logged=0;for(k in S.m){var mm=parseFloat(S.m[k]);if(!isNaN(mm))logged+=mm;}
+  return {done:allDone(),pct:Math.round(allDone()/TOTAL*100),weeks:W.filter(function(w){return weekDone(w)===w.total;}).length,
+    avg:qs.length?Math.round(qs.reduce(function(a,b){return a+b;},0)/qs.length)+"%":"none yet",logged:Math.round(logged),mdone:minDone()};
+}
+
+/* theme */
+var root=document.documentElement,themeBtn=document.getElementById("themebtn");
+function isLight(){var t=root.getAttribute("data-theme");if(t==="light")return true;if(t==="dark")return false;try{return window.matchMedia("(prefers-color-scheme: light)").matches;}catch(e){return false;}}
+function syncBtn(){if(themeBtn)themeBtn.textContent=isLight()?"Dark":"Light";}
+try{var th=localStorage.getItem(COURSE.key+"-theme");if(th==="light"||th==="dark")root.setAttribute("data-theme",th);}catch(e){}
+syncBtn();
+if(themeBtn)themeBtn.addEventListener("click",function(){var nx=isLight()?"dark":"light";root.setAttribute("data-theme",nx);try{localStorage.setItem(COURSE.key+"-theme",nx);}catch(e){}syncBtn();if(window.onTheme)onTheme();});
+try{window.matchMedia("(prefers-color-scheme: light)").addEventListener("change",syncBtn);}catch(e){}
+
+/* panel: shows and hides instantly */
+var sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim"),openN=0,lastEl=null;
+function itemHTML(w,i){
+  var on=!!S.c[itemKey(w,i)],isB=i[6]==="b";
+  var href=isB?"https://openlibrary.org/search?q="+encodeURIComponent(i[3]+" "+i[2]):"https://www.youtube.com/watch?v="+i[0];
+  var sub=isB?esc(i[2])+" · "+esc(i[7])+" · about "+fmt(i[1])+" of reading":esc(i[2])+" · "+i[1]+" min · "+esc(TAGS[i[4]]||i[4]);
+  return '<li class="item'+(on?' done':'')+'"><input type="checkbox" data-item="'+esc(itemKey(w,i))+'" aria-label="Done: '+esc(i[3])+'"'+(on?' checked':'')+'>'+
+   '<div><div class="nm"><span class="kind">'+(isB?'Read':'Watch')+'</span><a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(i[3])+'</a>'+(i[5]?'<span class="opt">optional</span>':'')+'</div><div class="sub">'+sub+'</div></div></li>';
+}
+function weekParts(w){
+  var n=w.n,req=w.req,opt=w.items.filter(function(i){return i[5];});
+  return {
+   top:'<p class="kick">Week '+ROMAN[n-1]+(w.date?' · '+esc(w.date):'')+'</p><h2 id="sheet-title">'+esc(w.title)+'</h2><p class="fq">'+esc(w.q)+'</p>'+
+    '<p class="meta">'+req.length+' items, about '+fmt(w.min)+' · quiz 15 min · '+(w.final?'final project about 4 hours':'essay about 45 min')+'</p>',
+   read:'<h3>Read and watch</h3><ul class="items">'+req.map(function(i){return itemHTML(w,i);}).join("")+'</ul>'+(opt.length?'<h3>Optional</h3><ul class="items">'+opt.map(function(i){return itemHTML(w,i);}).join("")+'</ul>':''),
+   think:'<h3>Think while you read</h3><ol class="gq">'+w.gq.map(function(q){return '<li>'+esc(q)+'</li>';}).join("")+'</ol>',
+   quiz:'<h3>Quiz</h3><label class="cb"><input type="checkbox" id="quiz-done"'+(S.q[n]?' checked':'')+'><span>Quiz taken</span></label>'+
+    '<div class="fld"><label for="quiz-score">Score (percent)</label><input type="number" id="quiz-score" min="0" max="100" inputmode="numeric" value="'+esc(S.qs[n]==null?"":S.qs[n])+'"></div>'+
+    '<p class="hint">Tell Claude "quiz week '+n+'" and it will write eight questions from this week.</p>',
+   essay:'<h3>'+(w.final?'Final project':'Essay')+'</h3><label class="cb"><input type="checkbox" id="essay-done"'+(S.e[n]?' checked':'')+'><span>'+(w.final?'Final project submitted for feedback':'Essay submitted for feedback')+'</span></label>'+
+    '<p class="prompt">'+esc(w.essay)+'</p>'+w.alts.map(function(a){return '<p class="alt">'+esc(a)+'</p>';}).join("")+'<p class="hint">Paste your draft to Claude and say "submit week '+n+'".</p>',
+   notes:'<h3>Time and notes</h3><div class="fld" style="margin-top:0"><label for="mins">Minutes logged this week</label><input type="number" id="mins" min="0" inputmode="numeric" value="'+esc(S.m[n]==null?"":S.m[n])+'"></div>'+
+    '<p class="hint" style="margin:16px 0 8px">One thing I will write, make or do:</p><textarea id="note" aria-label="Notes for week '+n+'">'+esc(S.n[n]||"")+'</textarea>'
+  };
+}
+function weekHTML(w){
+  var p=weekParts(w);
+  return '<div class="sh-in"><div class="sh-top"><span>'+esc(unitOf(w.n))+'</span><button class="close" id="close" type="button">Close</button></div>'+p.top+p.read+p.think+p.quiz+p.essay+p.notes+'</div>';
+}
+function openWeek(n,from){
+  var w=W[n-1];openN=n;lastEl=from||null;
+  sheet.innerHTML=weekHTML(w);sheet.hidden=false;scrim.hidden=false;sheet.scrollTop=0;
+  try{document.getElementById("close").focus({preventScroll:true});}catch(e){}
+}
+function closeSheet(){
+  if(!openN)return;var n=openN;openN=0;sheet.hidden=true;scrim.hidden=true;
+  var t=document.querySelector('[data-w="'+n+'"]');if(t){try{t.focus({preventScroll:true});}catch(e){}}
+}
+scrim.addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&openN)closeSheet();});
+sheet.addEventListener("click",function(e){if(e.target.id==="close")closeSheet();});
+function bindWeek(el){
+el.addEventListener("change",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.dataset&&t.dataset.item){if(t.checked)S.c[t.dataset.item]=1;else delete S.c[t.dataset.item];var li=t.closest(".item");if(li)li.classList.toggle("done",t.checked);}
+  else if(t.id==="quiz-done"){if(t.checked)S.q[n]=1;else delete S.q[n];}
+  else if(t.id==="essay-done"){if(t.checked)S.e[n]=1;else delete S.e[n];}
+  else return;
+  save();refresh();
+});
+el.addEventListener("input",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.id==="quiz-score"){var v=t.value===""?null:Math.max(0,Math.min(100,parseFloat(t.value)));if(v==null||isNaN(v))delete S.qs[n];else S.qs[n]=v;}
+  else if(t.id==="mins"){if(t.value==="")delete S.m[n];else S.m[n]=Math.max(0,parseFloat(t.value)||0);}
+  else if(t.id==="note"){if(t.value==="")delete S.n[n];else S.n[n]=t.value;}
+  else return;
+  save();if(window.renderStats)renderStats();
+});
+}
+bindWeek(sheet);
+function refresh(){renderPage();}
+
+var cut=document.getElementById("cut");
+document.getElementById("cq").textContent=COURSE.question;
+document.getElementById("outcomes").innerHTML=COURSE.outcomes.map(function(o){return "<li>"+esc(o)+"</li>";}).join("");
+document.getElementById("nb").textContent=NBOOK;document.getElementById("nv").textContent=NVID;document.getElementById("hrs").textContent=fmt(TOTALMIN);
+var EARTH=["#D8A24A","#B5532A","#E9D3A6","#5A6FB0","#C98A3A","#CFC3A8","#9A3F25","#D4B07A","#7C7482","#B87A3E","#E2C18B","#3E5290"];
+cut.innerHTML=W.map(function(w){
+  return '<section class="row" id="b'+w.n+'" style="--c:'+EARTH[w.n-1]+'"><button class="bandhd" type="button" data-w="'+w.n+'" aria-expanded="false" aria-controls="d'+w.n+'">'+
+   '<span class="no">'+(w.n<10?"0":"")+w.n+'</span><span><span class="tt">'+esc(w.title)+'</span><span class="dt">'+esc(w.date)+'</span></span><span class="pc"></span><span class="fill"><i></i></span></button>'+
+   '<div class="dig" id="d'+w.n+'" hidden></div></section>';
+}).join("");
+function renderStats(){
+  var s=stats();
+  document.getElementById("stats").innerHTML='<b>'+s.pct+'%</b> done · <b>'+s.weeks+' of 12</b> weeks · <b>'+fmt(s.mdone)+'</b> of '+fmt(TOTALMIN)+' · quiz average <b>'+esc(s.avg)+'</b>';
+  W.forEach(function(w){
+    var d=weekDone(w),f=Math.round(d/w.total*100),b=document.getElementById("b"+w.n);
+    b.querySelector(".fill i").style.width=f+"%";
+    b.querySelector(".pc").textContent=d+" of "+w.total+" · "+fmt(w.min);
+    b.querySelector(".bandhd").setAttribute("aria-label","Week "+w.n+": "+w.title+", "+d+" of "+w.total+" done");
+  });
+}
+window.renderStats=renderStats;
+window.renderPage=renderStats;
+function closeAll(){
+  if(!openN)return;
+  var b=document.getElementById("b"+openN),d=document.getElementById("d"+openN);
+  d.hidden=true;d.innerHTML="";b.classList.remove("on");b.querySelector(".bandhd").setAttribute("aria-expanded","false");openN=0;
+}
+function openLayer(n){
+  if(openN===n){closeAll();return;}
+  closeAll();
+  var w=W[n-1],p=weekParts(w),d=document.getElementById("d"+n),b=document.getElementById("b"+n);
+  d.innerHTML=p.top+p.read+p.think+p.quiz+p.essay+p.notes+'<p style="margin-top:30px"><button class="close" type="button" data-close="1">Close week</button></p>';
+  d.hidden=false;b.classList.add("on");b.querySelector(".bandhd").setAttribute("aria-expanded","true");openN=n;
+  var top=b.getBoundingClientRect().top+window.pageYOffset-56;window.scrollTo(0,Math.max(0,top));
+}
+cut.addEventListener("click",function(e){
+  var h=e.target.closest(".bandhd");
+  if(h){openLayer(parseInt(h.dataset.w,10));return;}
+  if(e.target.closest("[data-close]")){var n=openN;closeAll();var t=document.getElementById("b"+n);if(t){window.scrollTo(0,Math.max(0,t.getBoundingClientRect().top+window.pageYOffset-60));}}
+});
+bindWeek(cut);
+openN=0;
+renderStats();
+})();
+</script>
+</body>
+</html>
+
+</body></html>

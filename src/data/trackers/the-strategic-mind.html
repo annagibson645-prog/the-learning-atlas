@@ -1,0 +1,282 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Strategic Mind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#1d1b22; --sheet:#25232b; --tile:#2a2731; --tile2:#2e2a35; --ink:#e2dccd; --soft:#b4ad9e; --faint:#857f74; --rule:#3a3641;
+  --gold:#c4a978; --gold-wash:rgba(196,169,120,.16); --violet:#a597bf; --focus:#c4a978;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+*{transition:none!important;animation:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.65 "Alegreya",Georgia,serif;-webkit-font-smoothing:antialiased}
+a{color:var(--gold)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1060px;margin:0 auto;padding:48px 24px 80px}
+
+/* ---------- head ---------- */
+header{display:grid;grid-template-columns:1fr auto;gap:8px 32px;align-items:end;margin-bottom:32px}
+.mark{grid-column:1/3;font-size:64px;line-height:1;color:var(--gold);opacity:.85;margin-bottom:6px}
+h1{font:400 54px/1.05 "Marcellus",Georgia,serif;margin:0;letter-spacing:.01em}
+.sub{grid-column:1;margin:8px 0 0;color:var(--soft);font-size:20px;max-width:34em}
+.tally{grid-column:2;grid-row:2/4;text-align:right;font-family:"Alegreya Sans",sans-serif;color:var(--soft);font-size:15px;line-height:1.5}
+.tally b{display:block;font:400 38px/1 "Marcellus",serif;color:var(--ink)}
+
+/* ---------- the board: twelve calm tiles ---------- */
+.board{display:grid;grid-template-columns:auto repeat(4,1fr);gap:10px}
+.rank{display:flex;align-items:center;justify-content:flex-end;padding-right:6px;color:var(--faint);font:15px/1.25 "Alegreya Sans",sans-serif;max-width:110px;text-align:right}
+.sq{position:relative;min-height:128px;border:1px solid var(--rule);border-radius:6px;margin:0;padding:14px 16px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;background:var(--tile)}
+.sq.u2{background:var(--tile2)}
+.sq .fill{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--gold-wash)}
+.sq .pz{position:absolute;right:12px;top:6px;font-size:46px;line-height:1;color:var(--gold);opacity:.55}
+.sq .n{position:relative;font:400 30px/1 "Marcellus",serif}
+.sq .nm{position:relative;font:500 16px/1.2 "Alegreya Sans",sans-serif}
+.sq .pc{position:relative;font:13px/1.2 "Alegreya Sans",sans-serif;color:var(--soft)}
+.sq.done{border-color:var(--gold)}
+.sq.done .pc{color:var(--gold)}
+.sq.on{border-color:var(--gold)}
+.sq:hover .nm{text-decoration:underline;text-underline-offset:3px}
+
+.question{margin:44px 0 10px;font-size:25px;line-height:1.4;max-width:36em;font-style:italic;color:var(--ink)}
+.how{color:var(--soft);max-width:40em;margin:0 0 8px}
+
+/* ---------- the game record ---------- */
+.unit{margin:64px 0 18px;display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--gold);padding-bottom:10px}
+.unit h2{margin:0;font:400 28px "Marcellus",serif;color:var(--gold)}
+.unit p{margin:0;color:var(--soft);font-size:17px}
+.move{display:grid;grid-template-columns:72px 1fr 1fr;gap:0 32px;padding:28px 0 30px;border-bottom:1px solid var(--rule);scroll-margin-top:16px}
+.mno{font:400 40px/1 "Marcellus",serif;color:var(--violet)}
+.mno small{display:block;margin-top:10px;font:14px/1.3 "Alegreya Sans",sans-serif;color:var(--faint)}
+.left h3{margin:0 0 4px;font:400 26px/1.2 "Marcellus",serif}
+.book{margin:0 0 14px;font-size:18px}
+.book a{font-style:italic}
+.focus{margin:0 0 16px}
+.try{margin:0 0 16px;padding:12px 16px;background:var(--sheet);border-left:2px solid var(--gold);border-radius:0 4px 4px 0}
+.try b,.ess b{font-family:"Alegreya Sans",sans-serif;font-weight:700;font-size:15px;color:var(--gold);display:block}
+.ess{margin:0;font-size:17px;color:var(--soft)}
+.ess ul{margin:6px 0 0;padding-left:20px}
+.guide{margin:14px 0 0;font-size:17px;color:var(--soft)}
+.guide summary{cursor:pointer;font:700 15px "Alegreya Sans",sans-serif;color:var(--soft)}
+.guide ul{margin:6px 0 0;padding-left:20px}
+
+.right .meter{display:flex;justify-content:space-between;align-items:baseline;font:15px "Alegreya Sans",sans-serif;color:var(--soft);margin-bottom:8px}
+.right .meter b{color:var(--ink);font-size:17px}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--rule)}
+.items li:first-child{border-top:0}
+.items input{width:19px;height:19px;margin:4px 0 0;accent-color:var(--gold);cursor:pointer}
+.it-t{font-size:17px;line-height:1.45}
+.it-t a{color:var(--ink);text-decoration-color:var(--faint);text-underline-offset:3px}
+.it-t a:hover{color:var(--gold)}
+.it-m{font:14px/1.5 "Alegreya Sans",sans-serif;color:var(--soft);margin-top:2px}
+.kind{font:700 13px "Alegreya Sans",sans-serif;color:var(--violet);margin-right:6px}
+.opt{font:italic 14px "Alegreya",serif;color:var(--faint);margin-left:4px}
+li.ck .it-t,li.ck .it-t a{color:var(--faint)}
+.rec{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.rec label{font:14px "Alegreya Sans",sans-serif;color:var(--soft);display:flex;flex-direction:column;gap:3px}
+.rec input,.rec select{font:16px "Alegreya Sans",sans-serif;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:4px;padding:6px 8px;width:100%}
+
+.more{margin-top:64px;display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.more h2{font:400 24px "Marcellus",serif;color:var(--gold);margin:0 0 10px}
+.more ul{margin:0;padding-left:20px;color:var(--soft);font-size:17px}
+.more li{margin-bottom:6px}
+#savenote{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--sheet);color:var(--ink);border:1px solid var(--rule);font:15px "Alegreya Sans",sans-serif;padding:8px 14px;border-radius:4px;max-width:90vw}
+
+@media (max-width:820px){
+  h1{font-size:42px}
+  header{grid-template-columns:1fr}
+  .tally{grid-column:1;grid-row:auto;text-align:left;display:flex;gap:24px;align-items:baseline}
+  .tally b{display:inline;font-size:28px;margin-right:4px}
+  .move{grid-template-columns:1fr;gap:16px}
+  .mno{display:flex;align-items:baseline;gap:12px}
+  .mno small{margin:0}
+  .more{grid-template-columns:1fr}
+  .unit{flex-direction:column;gap:4px}
+  .board{grid-template-columns:repeat(4,1fr)}
+  .rank{grid-column:1/-1;justify-content:flex-start;max-width:none;text-align:left;padding:6px 0 0}
+}
+@media (max-width:560px){
+  .wrap{padding:28px 16px 64px}
+  .board{grid-template-columns:repeat(2,1fr)}
+  .sq{min-height:104px}
+  .rec{grid-template-columns:1fr 1fr}
+  .question{font-size:21px}
+  .mark{font-size:48px}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="mark" aria-hidden="true">&#9822;&#xFE0E;</div>
+    <h1>The Strategic Mind</h1>
+    <p class="sub">How chess and Go masters think, for someone who doesn’t play. Twelve weeks, one book a week.</p>
+    <div class="tally"><div><b id="t-done">0</b>of 12 weeks finished</div><div><b id="t-hrs"></b>hours a week, on average</div></div>
+  </header>
+
+  <nav class="board" id="board" aria-label="Weeks"></nav>
+
+  <p class="question" id="question"></p>
+  <p class="how">Each week is one move in the game record below: the reading and thinking on the left, everything to watch, read and tick on the right. Tap a square to jump to its week. Items marked optional don’t count toward finishing a week.</p>
+
+  <main id="record"></main>
+
+  <section class="more">
+    <div><h2>By the end you will be able to</h2><ul id="outcomes"></ul></div>
+    <div><h2>Notes on the sources</h2><ul id="notes"></ul></div>
+  </section>
+</div>
+<div id="savenote" hidden></div>
+
+<script id="data" type="application/json">{"title": "The Strategic Mind", "question": "What actually happens in the heads of chess and Go masters, and which of those habits can someone who never plays carry into work and life?", "outcomes": ["Explain how chess masters see a position: chunking, pattern memory, calculation and intuition, and what the research says about each.", "Describe the psychology of competition: fear, overconfidence, fatigue and the trap of a good idea that blocks a better one.", "Explain the Go way of thinking: influence against territory, initiative (sente), balance and patience.", "Compare chess-style and Go-style strategy, and use both lenses on a real contest in business, war or life.", "Say what AlphaGo and the chess engines changed about human strategic thinking, and what they did not."], "units": [{"id": 1, "name": "The chess mind", "blurb": "How masters see, calculate and feel: Kasparov, Gobet, Gulko and Krogius."}, {"id": 2, "name": "The Go mind", "blurb": "Shape, balance and patience: Shotwell, Cho Chikun, Kawabata and Kageyama."}, {"id": 3, "name": "The two minds meet", "blurb": "Go and chess thinking taken into business, war, life and the age of AI."}], "weeks": [{"n": 1, "unit": 1, "short": "Kasparov", "board": "chess", "title": "How life imitates chess", "focus": "What does a world champion think a strategist does that a tactician does not, and can a non-player learn it?", "practice": "Before three real decisions this week, write one line each: what is my goal, what is the best reply to my move, and what will I do then?", "items": [{"id": "w1-b", "kind": "book", "title": "How Life Imitates Chess", "by": "Garry Kasparov", "meta": "Bloomsbury, 2007, about 240 pp", "url": "https://openlibrary.org/search?q=How+Life+Imitates+Chess+Kasparov", "hrs": 5.5, "note": "Kasparov's own guide to strategy, calculation and intuition, written for people who don't play. Confirmed via Open Library.", "optional": false}, {"id": "w1-p", "kind": "podcast", "title": "Garry Kasparov: Chess, Deep Blue, AI, and Putin (Lex Fridman Podcast #46)", "by": "Lex Fridman", "meta": "55:24", "url": "https://www.youtube.com/watch?v=8RVa0THWUWw", "hrs": 0.92, "note": "Kasparov on how he thinks at the board and away from it.", "optional": false}, {"id": "w1-v", "kind": "video", "title": "Giving checkmate is always fun", "by": "Judit Polgar, TED Archive", "meta": "14:53", "url": "https://www.youtube.com/watch?v=z-ttu7dyBCU", "hrs": 0.25, "note": "The strongest woman player ever on how she was raised to think.", "optional": false}, {"id": "w1-a", "kind": "article", "title": "The Grandmaster Experiment", "by": "Carlin Flora", "meta": "Psychology Today, July 2005", "url": "https://www.psychologytoday.com/us/articles/200507/the-grandmaster-experiment", "hrs": 0.3, "note": "László Polgár's bet that genius is made, and his three daughters who proved it.", "optional": false}, {"id": "w1-q", "kind": "quiz", "title": "Quiz for week 1", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 1' to Claude. Record your score in Your record."}, {"id": "w1-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Kasparov mean by strategy, and how is it different from planning?", "Where does he say intuition comes from?", "Which of his habits would cost you the least to start this month?"], "essay": {"words": 800, "main": "Pick one idea from Kasparov that transfers beyond the board, and test it against a decision you made this year.", "alt": ["Was Polgár's experiment proof that talent is made? Argue it from the article and the TED talk.", "Describe your own decision style in Kasparov's terms: attacker, defender, calculator or intuitive player."]}, "hrs": 8.8}, {"n": 2, "unit": 1, "short": "Gobet", "board": "chess", "title": "How masters see the board", "focus": "Why can a grandmaster remember a whole position after five seconds, but not a random one?", "practice": "Open a chess position photo for five seconds, look away and rebuild it on lichess.org's board editor. Then do the same with a page of your own work: what chunks did you notice?", "items": [{"id": "w2-b", "kind": "book", "title": "The Psychology of Chess", "by": "Fernand Gobet", "meta": "Routledge, 2018, about 150 pp", "url": "https://doi.org/10.4324/9781315441887", "hrs": 3.5, "note": "A chess psychologist and International Master on memory, expertise, talent and intuition. Short and readable. Confirmed via Crossref (Routledge 2018).", "optional": false}, {"id": "w2-v1", "kind": "video", "title": "What makes Magnus Carlsen unbeatable? The psychology behind chess (Part 1)", "by": "Fernand Gobet, The Royal Institution", "meta": "28:00", "url": "https://www.youtube.com/watch?v=2pd6xtEAaJE", "hrs": 0.47, "note": "The author's own lecture on the book's ideas.", "optional": false}, {"id": "w2-v2", "kind": "video", "title": "What makes Magnus Carlsen so good? The psychology behind chess (Part 2)", "by": "Fernand Gobet, The Royal Institution", "meta": "30:07", "url": "https://www.youtube.com/watch?v=pYx3jGpXHds", "hrs": 0.5, "note": "The second half of the lecture.", "optional": false}, {"id": "w2-v3", "kind": "video", "title": "Inside Magnus Carlsen's mind: How he visualizes the chess board", "by": "Lex Clips", "meta": "4:04", "url": "https://www.youtube.com/watch?v=RTX1J25gZ2o", "hrs": 0.07, "note": "Carlsen in his own words.", "optional": false}, {"id": "w2-a1", "kind": "article", "title": "Perception in chess", "by": "William G. Chase and Herbert A. Simon", "meta": "Cognitive Psychology, 1973", "url": "https://doi.org/10.1016/0010-0285(73)90004-2", "hrs": 1.0, "note": "The founding study of chunking: masters see patterns, not pieces. Confirmed via Crossref.", "optional": false}, {"id": "w2-a2", "kind": "article", "title": "The relationship between cognitive ability and chess skill: a comprehensive meta-analysis", "by": "Burgoyne and others", "meta": "Intelligence, 2016", "url": "https://doi.org/10.1016/j.intell.2016.08.002", "hrs": 0.8, "note": "Does raw intelligence predict chess skill? Less than you might think. Confirmed via Crossref.", "optional": true}, {"id": "w2-q", "kind": "quiz", "title": "Quiz for week 2", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 2' to Claude. Record your score in Your record."}, {"id": "w2-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What is a chunk, and how many does a grandmaster carry?", "Why does the master's memory advantage vanish on random positions?", "What are the chunks of your own field?"], "essay": {"words": 800, "main": "Explain chunking to a friend who has never played chess, and then show where it already works in a skill you have.", "alt": ["Is talent or practice the bigger part of chess skill? Weigh Gobet against the Polgár story.", "Write up your five-second experiment from this week's practice."]}, "hrs": 7.3}, {"n": 3, "unit": 1, "short": "Gulko", "board": "chess", "title": "Calculation and intuition", "focus": "When should a strong player trust the first move that comes to mind, and when should they calculate?", "practice": "Solve one real problem out loud while recording yourself. Play it back and mark the moments you jumped to a conclusion and the moments you checked.", "items": [{"id": "w3-b", "kind": "book", "title": "Analyzing the Chess Mind", "by": "Boris Gulko and Joel R. Sneed", "meta": "Quality Chess, 2023, about 224 pp", "url": "https://openlibrary.org/search?q=Analyzing+the+Chess+Mind+Gulko", "hrs": 5.5, "note": "A grandmaster and a psychology professor on intuition, calculation, emotion and decision-making. It has chess diagrams; read the prose and skim the moves. Confirmed via Open Library.", "optional": false}, {"id": "w3-v", "kind": "video", "title": "Mastering Positional Chess", "by": "Daniel Naroditsky", "meta": "43:25", "url": "https://www.youtube.com/watch?v=NKBbyDDzzmw", "hrs": 0.72, "note": "A grandmaster talks through how he weighs a quiet position, out loud. Watch for the thinking, not the moves.", "optional": false}, {"id": "w3-a", "kind": "article", "title": "The role of intuition and deliberative thinking in experts' superior tactical decision-making", "by": "Moxley, Ericsson, Charness and Krampe", "meta": "Cognition, 2012", "url": "https://doi.org/10.1016/j.cognition.2012.03.005", "hrs": 0.8, "note": "Experts' first instinct is good, but thinking it through still makes it better. Confirmed via Crossref.", "optional": false}, {"id": "w3-q", "kind": "quiz", "title": "Quiz for week 3", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 3' to Claude. Record your score in Your record."}, {"id": "w3-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What do Gulko and Sneed mean by intuition?", "In the Moxley study, how much did deliberation improve the experts' first choice?", "Where in your life do you calculate when you should trust, or trust when you should calculate?"], "essay": {"words": 800, "main": "Using Gulko and Sneed and the Moxley study, argue when intuition should be trusted.", "alt": ["Write up the recording from this week's practice as a case study of your own thinking.", "What could a manager learn from how a grandmaster decides under a clock?"]}, "hrs": 8.8}, {"n": 4, "unit": 1, "short": "Krogius", "board": "chess", "title": "The player behind the pieces", "focus": "How do fear, overconfidence, tiredness and the opponent's character change the moves a master makes?", "practice": "After any tense moment this week, write down what you felt and what you did. At the end of the week, look for your pattern: do you rush, freeze or overreach?", "items": [{"id": "w4-b", "kind": "book", "title": "Psychology in Chess", "by": "Nikolai Krogius", "meta": "RHM Press, 1976, about 243 pp", "url": "https://openlibrary.org/search?q=Psychology+in+Chess+Krogius", "hrs": 5.5, "note": "A grandmaster with a doctorate in psychology (and Spassky's second) on self-control, errors, tiredness and reading the opponent. Confirmed via Open Library.", "optional": false}, {"id": "w4-p", "kind": "podcast", "title": "Josh Waitzkin Interview (Tim Ferriss Show)", "by": "Tim Ferriss", "meta": "1:15:46", "url": "https://www.youtube.com/watch?v=LYaMtGuCgm8", "hrs": 1.26, "note": "The chess prodigy behind Searching for Bobby Fischer on performance, pressure and learning.", "optional": false}, {"id": "w4-a1", "kind": "article", "title": "Why good thoughts block better ones: the mechanism of the pernicious Einstellung (set) effect", "by": "Bilalić, McLeod and Gobet", "meta": "Cognition, 2008", "url": "https://doi.org/10.1016/j.cognition.2008.05.005", "hrs": 0.8, "note": "Eye-tracking shows strong players stop seeing the best move once a familiar one appears. Confirmed via Crossref.", "optional": false}, {"id": "w4-a2", "kind": "article", "title": "Conditions for intuitive expertise: a failure to disagree", "by": "Daniel Kahneman and Gary Klein", "meta": "American Psychologist, 2009", "url": "https://doi.org/10.1037/a0016755", "hrs": 1.0, "note": "A sceptic and a believer agree when gut feeling can be trusted. Confirmed via Crossref.", "optional": false}, {"id": "w4-q", "kind": "quiz", "title": "Quiz for week 4", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 4' to Claude. Record your score in Your record."}, {"id": "w4-s", "kind": "essay", "title": "Unit essay (about 1500 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Which of Krogius's typical errors do you recognise in yourself?", "How does the Einstellung effect show up outside chess?", "What two conditions do Kahneman and Klein say intuition needs?"], "synth": {"words": 1500, "prompt": "Unit essay: describe the chess mind as a whole (seeing, calculating, feeling) and choose the three habits from it you most want to keep."}, "essay": {"words": 800, "main": "Pick one of Krogius's psychological errors and show how a strong player could guard against it in daily life.", "alt": ["Using Bilalić and Kahneman and Klein, explain when experience helps and when it blinds.", "Write up your week of tense moments as Krogius would write up a game."]}, "hrs": 10.9}, {"n": 5, "unit": 2, "short": "Shotwell", "board": "go", "title": "A different game", "focus": "What makes Go a different kind of contest from chess, and why do people say it trains a different kind of mind?", "practice": "Learn the rules and play two 9×9 games against the computer on online-go.com. Losing is fine. Notice what you were trying to do.", "items": [{"id": "w5-b", "kind": "book", "title": "Go! More Than a Game", "by": "Peter Shotwell", "meta": "Tuttle, 2003 (revised 2011), about 200 pp", "url": "https://openlibrary.org/search?q=Go+More+Than+a+Game+Shotwell", "hrs": 4.5, "note": "The rules, the history and the ideas of Go for complete beginners, with its links to Chinese strategy. Confirmed via Open Library.", "optional": false}, {"id": "w5-v1", "kind": "video", "title": "Weiqi Wonders: Conversations about the Game of Go in China", "by": "Marc L. Moskowitz", "meta": "50:29", "url": "https://www.youtube.com/watch?v=-Z3K9bkBWK8", "hrs": 0.84, "note": "An anthropologist's film on what Go means to players in China. Some speech is in Chinese with English subtitles.", "optional": false}, {"id": "w5-v2", "kind": "video", "title": "The Philosophy of Chess vs Go", "by": "Syda", "meta": "7:39", "url": "https://www.youtube.com/watch?v=pSbOSsHV_ss", "hrs": 0.13, "note": "A short side-by-side of the two games' ideas.", "optional": false}, {"id": "w5-a", "kind": "article", "title": "The Mystery of Go, the Ancient Game That Computers Still Can't Win", "by": "Alan Levinovitz", "meta": "Wired, May 2014", "url": "https://www.wired.com/2014/05/the-world-of-computer-go/", "hrs": 0.5, "note": "Written two years before AlphaGo: why Go seemed to need intuition no machine had.", "optional": false}, {"id": "w5-q", "kind": "quiz", "title": "Quiz for week 5", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 5' to Claude. Record your score in Your record."}, {"id": "w5-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Shotwell say Go rewards that chess does not?", "What surprised you in your first games?", "Why did Levinovitz think Go was safe from computers in 2014?"], "essay": {"words": 800, "main": "Compare the goal of chess (checkmate) with the goal of Go (more territory) and say how each goal shapes the player's thinking.", "alt": ["Write up your first two Go games: what you tried, and what went wrong.", "Why has Go held such a place in Chinese, Japanese and Korean culture?"]}, "hrs": 7.8}, {"n": 6, "unit": 2, "short": "Cho Chikun", "board": "go", "title": "Shape, initiative and influence", "focus": "What do Go players mean by sente, influence and good shape, and what do these ideas look like away from the board?", "practice": "Each day, mark one task as sente (it makes the next move for you) or gote (it ends your turn). Try to start each day with a sente task.", "items": [{"id": "w6-b", "kind": "book", "title": "Go: A Complete Introduction to the Game", "by": "Cho Chikun", "meta": "Kiseido, 1997, about 138 pp", "url": "https://openlibrary.org/search?q=Go+A+Complete+Introduction+to+the+Game+Cho+Chikun", "hrs": 3.5, "note": "A great champion's short introduction, from the rules to the first ideas of strategy. Confirmed via Open Library.", "optional": false}, {"id": "w6-v1", "kind": "video", "title": "Sente and Gote Explained: Who Plays Next in Go?", "by": "Go Figure", "meta": "7:11", "url": "https://www.youtube.com/watch?v=g7Zjjf7qgb8", "hrs": 0.12, "note": "The idea of initiative, in plain words.", "optional": false}, {"id": "w6-v2", "kind": "video", "title": "Territory and Influence: Kinetic and Potential Energies in Go Game", "by": "Go Magic", "meta": "13:43", "url": "https://www.youtube.com/watch?v=ARc7BxpOoYk", "hrs": 0.23, "note": "Taking now against building for later.", "optional": false}, {"id": "w6-a1", "kind": "article", "title": "How the Computer Beat the Go Master", "by": "Christof Koch", "meta": "Scientific American, March 2016", "url": "https://www.scientificamerican.com/article/how-the-computer-beat-the-go-master/", "hrs": 0.3, "note": "A neuroscientist on why Go needed something like intuition.", "optional": false}, {"id": "w6-a2", "kind": "article", "title": "Skilled perception in Go: deducing memory structures from inter-response times", "by": "Judith S. Reitman", "meta": "Cognitive Psychology, 1976", "url": "https://doi.org/10.1016/0010-0285(76)90011-6", "hrs": 0.8, "note": "Chase and Simon's chunking test, repeated with Go players. Confirmed via the DOI.", "optional": true}, {"id": "w6-q", "kind": "quiz", "title": "Quiz for week 6", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 6' to Claude. Record your score in Your record."}, {"id": "w6-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What is the difference between territory and influence?", "Why is keeping sente so valuable?", "What is good shape in a plan, a team or a week?"], "essay": {"words": 800, "main": "Explain sente and gote with three examples from your own work or life.", "alt": ["Territory or influence: which do you usually choose, and what does it cost you?", "Compare Reitman's Go players with Chase and Simon's chess players."]}, "hrs": 6.0}, {"n": 7, "unit": 2, "short": "Kawabata", "board": "go", "title": "The last game of the Master", "focus": "What did the old way of Go, slow, ceremonial and almost sacred, understand about strategy that the modern way lost?", "practice": "Give one decision the whole week. Write down your first answer on day 1 and do not act until day 7. Did it change?", "items": [{"id": "w7-b", "kind": "book", "title": "The Master of Go", "by": "Yasunari Kawabata, translated by Edward G. Seidensticker", "meta": "Knopf, 1972 (Vintage paperback), about 190 pp", "url": "https://openlibrary.org/search?q=The+Master+of+Go+Kawabata", "hrs": 4.5, "note": "A Nobel winner's novel of a real 1938 game that lasted six months: the old master against a young challenger. Confirmed via Open Library.", "optional": false}, {"id": "w7-v", "kind": "video", "title": "Kajiwara's Go Philosophy: The 'Nothing Style'", "by": "Go Magic", "meta": "14:32", "url": "https://www.youtube.com/watch?v=4CrooZWbEX8", "hrs": 0.24, "note": "A Japanese professional's thinking: play the move that does nothing, until it does everything.", "optional": false}, {"id": "w7-q", "kind": "quiz", "title": "Quiz for week 7", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 7' to Claude. Record your score in Your record."}, {"id": "w7-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does the Master lose when the game's rules change around him?", "Is Otake, the challenger, a villain or simply modern?", "What did your week-long decision teach you about patience?"], "essay": {"words": 800, "main": "Kawabata saw the 1938 game as the end of an age. Argue what was lost, and whether it mattered.", "alt": ["Write about slowness as a strategy, using the novel and your own week-long decision.", "Compare the Master's style with Kasparov's."]}, "hrs": 6.5}, {"n": 8, "unit": 2, "short": "Kageyama", "board": "go", "title": "Fundamentals", "focus": "Why do the strongest players insist on the basics, and what does a strong amateur keep getting wrong?", "practice": "Write down the three basics of something you do. For one week, practise only the weakest of the three.", "items": [{"id": "w8-b", "kind": "book", "title": "Lessons in the Fundamentals of Go", "by": "Toshiro Kageyama", "meta": "Ishi Press, 1978 (Kiseido reprint), about 268 pp", "url": "https://openlibrary.org/search?q=Lessons+in+the+Fundamentals+of+Go+Kageyama", "hrs": 6.0, "note": "A professional's funny, blunt book about attitude and basics, loved by players for its mindset as much as its moves. Confirmed via Open Library.", "optional": false}, {"id": "w8-v", "kind": "video", "title": "The Golden Opening Principle (Basics of Go Strategy: Lesson 1)", "by": "Go Magic", "meta": "9:01", "url": "https://www.youtube.com/watch?v=0P0On35QxaI", "hrs": 0.15, "note": "Corners, then sides, then centre: the first fundamental.", "optional": false}, {"id": "w8-q", "kind": "quiz", "title": "Quiz for week 8", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 8' to Claude. Record your score in Your record."}, {"id": "w8-s", "kind": "essay", "title": "Unit essay (about 1500 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Kageyama say amateurs do instead of practising basics?", "Why does he compare Go to sport and to craft?", "What was your weakest basic, and what did a week on it change?"], "synth": {"words": 1500, "prompt": "Unit essay: describe the Go mind (shape, balance, initiative, patience, fundamentals) and set it against the chess mind of Unit 1."}, "essay": {"words": 800, "main": "Kageyama says the fundamentals are what strong players never stop studying. Test this against a skill you have.", "alt": ["Compare Cho Chikun's and Kageyama's ways of teaching beginners.", "Write up your week of practising one weak basic."]}, "hrs": 8.4}, {"n": 9, "unit": 3, "short": "Anderson", "board": "both", "title": "Go thinking at work", "focus": "Can Go's ideas (influence, balance, light moves, giving up a little to gain more) be used in business and everyday life?", "practice": "Draw one of your projects as a Go board: where is your territory, where is your influence, and where are you thin?", "items": [{"id": "w9-b", "kind": "book", "title": "The Way of Go: 8 Ancient Strategy Secrets for Success in Business and Life", "by": "Troy Anderson", "meta": "Free Press, 2004, about 256 pp", "url": "https://openlibrary.org/search?q=The+Way+of+Go+Troy+Anderson", "hrs": 5.5, "note": "A strong Go player and business consultant turns eight Go principles into lessons for work. Swapped in for 'The Tao of Go', which could not be found. Confirmed via Open Library.", "optional": false}, {"id": "w9-b2", "kind": "book", "title": "The Weiqi Art of War", "by": "Peter Hainzl", "meta": "Independently published, 2020", "url": "https://openlibrary.org/search?q=Hainzl+weiqi", "hrs": 4.0, "note": "From your list. Open Library has only a self-published 2020 listing under a Chinese title, so check it is in English before buying.", "optional": true}, {"id": "w9-v", "kind": "video", "title": "How the ancient game of Go is a guide to modern life", "by": "Silvia Lozeva, TEDxPerth", "meta": "12:28", "url": "https://www.youtube.com/watch?v=wQuh9YI8rn0", "hrs": 0.21, "note": "A researcher on Go as a way of seeing negotiation and conflict.", "optional": false}, {"id": "w9-a", "kind": "article", "title": "Man beats machine at Go in human victory over AI", "by": "Ars Technica, February 2023", "meta": "Ars Technica", "url": "https://arstechnica.com/information-technology/2023/02/man-beats-machine-at-go-in-human-victory-over-ai/", "hrs": 0.3, "note": "An amateur beat a top Go AI by finding its blind spot, a lesson in reading your opponent.", "optional": false}, {"id": "w9-q", "kind": "quiz", "title": "Quiz for week 9", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 9' to Claude. Record your score in Your record."}, {"id": "w9-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Which of Anderson's eight principles is most useful to you?", "Where does the business version flatten the game?", "What did drawing your project as a board show you?"], "essay": {"words": 800, "main": "Take one principle from The Way of Go and apply it to a real situation at work.", "alt": ["Is Go a better model for business than chess? Argue it.", "What does the 2023 amateur win teach about finding an opponent's blind spot?"]}, "hrs": 7.8}, {"n": 10, "unit": 3, "short": "Boorman", "board": "both", "title": "Go as a way of war", "focus": "Was Mao's revolution fought like a game of Go, and what does that tell us about the difference between Western and Chinese strategy?", "practice": "Choose a long contest you are in (a career move, a rivalry, a goal). Write a plan to win it by surrounding and outlasting, not by direct attack.", "items": [{"id": "w10-b", "kind": "book", "title": "The Protracted Game: A Wei-Ch'i Interpretation of Maoist Revolutionary Strategy", "by": "Scott A. Boorman", "meta": "Oxford University Press, 1969, about 242 pp", "url": "https://openlibrary.org/search?q=The+Protracted+Game+Boorman", "hrs": 5.5, "note": "The classic study that read Mao's war as a game of Go: encirclement, many fronts, patience. Confirmed via Open Library.", "optional": false}, {"id": "w10-a", "kind": "article", "title": "Learning from the Stones: A Go Approach to Mastering China's Strategic Concept, Shi", "by": "David Lai", "meta": "Strategic Studies Institute, US Army War College, 2004", "url": "https://press.armywarcollege.edu/monographs/771/", "hrs": 1.5, "note": "A short monograph on Go and the Chinese idea of shi (the strategic configuration of power). Free PDF.", "optional": false}, {"id": "w10-q", "kind": "quiz", "title": "Quiz for week 10", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 10' to Claude. Record your score in Your record."}, {"id": "w10-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Boorman find in Mao's war that looks like Go?", "What is shi, in Lai's account?", "Where does the Go analogy break down?"], "essay": {"words": 800, "main": "Using Boorman and Lai, compare a chess-style and a Go-style way of fighting the same war.", "alt": ["Explain shi to someone who has never heard of it, with an example from today.", "Write up your surround-and-outlast plan and say what it would cost."]}, "hrs": 8.8}, {"n": 11, "unit": 3, "short": "Rowson", "board": "both", "title": "The game of life", "focus": "What does a grandmaster who became a philosopher think the board teaches about how to live?", "practice": "Look back on one big choice in your life as if it were a move. What did you see, what did you miss, and what was the position afterwards?", "items": [{"id": "w11-b", "kind": "book", "title": "The Moves That Matter: A Chess Grandmaster on the Game of Life", "by": "Jonathan Rowson", "meta": "Bloomsbury, 2019, about 352 pp", "url": "https://openlibrary.org/search?q=The+Moves+That+Matter+Rowson", "hrs": 7.5, "note": "A grandmaster and philosopher on what chess teaches about learning, competing, love and death. Swapped in for The Art of Learning, which is already in your Apprenticeship course. Confirmed via Open Library.", "optional": false}, {"id": "w11-p", "kind": "podcast", "title": "EP127 Jonathan Rowson on The Moves That Matter", "by": "The Jim Rutt Show", "meta": "1:34:01", "url": "https://www.youtube.com/watch?v=xoN_Chej6tM", "hrs": 1.57, "note": "A long conversation with the author about the book.", "optional": false}, {"id": "w11-a", "kind": "article", "title": "AlphaGo, Lee Sedol, and the Reassuring Future of Humans and Machines", "by": "Patrick House", "meta": "The New Yorker, March 2016", "url": "https://www.newyorker.com/tech/annals-of-technology/alphago-lee-sedol-and-the-reassuring-future-of-humans-and-machines", "hrs": 0.3, "note": "Why the human side of the game still matters after defeat.", "optional": false}, {"id": "w11-q", "kind": "quiz", "title": "Quiz for week 11", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 11' to Claude. Record your score in Your record."}, {"id": "w11-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Rowson mean by a move that matters?", "How does he connect competing with growing as a person?", "What did looking back at your big choice as a move show you?"], "essay": {"words": 800, "main": "Rowson says chess is a way of seeing life. Argue for or against, using one chapter and one choice of your own.", "alt": ["Compare Rowson's wisdom with Kasparov's in week 1.", "Write up your past choice as an annotated move."]}, "hrs": 11.2}, {"n": 12, "unit": 3, "short": "Kasparov again", "board": "both", "title": "Minds and machines", "focus": "After Deep Blue and AlphaGo, what is left of human strategic thinking, and how have the best players learned from machines?", "practice": "Ask an AI for an unusual idea on a real problem. Judge it as Lee Sedol judged Move 37: strange, or strong?", "items": [{"id": "w12-b", "kind": "book", "title": "Deep Thinking: Where Machine Intelligence Ends and Human Creativity Begins", "by": "Garry Kasparov with Mig Greengard", "meta": "PublicAffairs, 2017, about 304 pp", "url": "https://openlibrary.org/search?q=Deep+Thinking+Kasparov", "hrs": 6.5, "note": "Kasparov's own account of losing to Deep Blue and what it taught him about people and machines. Confirmed via Open Library.", "optional": false}, {"id": "w12-v1", "kind": "video", "title": "AlphaGo - The Movie (full documentary)", "by": "Google DeepMind", "meta": "1:30:28", "url": "https://www.youtube.com/watch?v=WXuK6gekU1Y", "hrs": 1.5, "note": "The 2016 match against Lee Sedol, including Move 37 and Move 78.", "optional": false}, {"id": "w12-v2", "kind": "video", "title": "World's top Go player Shin Jin-seo on why human imperfection matters", "by": "Arirang News", "meta": "3:11", "url": "https://www.youtube.com/watch?v=RKRuRtGEz7A", "hrs": 0.05, "note": "Today's best player, who trained with AI, on what humans still bring.", "optional": false}, {"id": "w12-v3", "kind": "video", "title": "AlphaGo to Zero: Revisiting AlphaGo vs Lee Sedol, Game 2, with Michael Redmond 9p", "by": "American Go Association", "meta": "1:58:19", "url": "https://www.youtube.com/watch?v=Cx24eXsX5xk", "hrs": 1.97, "note": "A professional goes back over the game with Move 37, slowly.", "optional": true}, {"id": "w12-v4", "kind": "video", "title": "The Thinking Game (full documentary)", "by": "Google DeepMind", "meta": "1:24:07", "url": "https://www.youtube.com/watch?v=d95J8yzvjbQ", "hrs": 1.4, "note": "The story of DeepMind and Demis Hassabis, a former chess prodigy.", "optional": true}, {"id": "w12-a1", "kind": "article", "title": "In Two Moves, AlphaGo and Lee Sedol Redefined the Future", "by": "Cade Metz", "meta": "Wired, March 2016", "url": "https://www.wired.com/2016/03/two-moves-alphago-lee-sedol-redefined-future/", "hrs": 0.3, "note": "Move 37 and Move 78, as they happened.", "optional": false}, {"id": "w12-a2", "kind": "article", "title": "Superhuman artificial intelligence can improve human decision-making by increasing novelty", "by": "Minkyu Shin, Jin Kim, Bas van Opheusden and Thomas L. Griffiths", "meta": "PNAS, 2023", "url": "https://doi.org/10.1073/pnas.2214840120", "hrs": 0.8, "note": "After AlphaGo, human Go players started playing more original and better moves. Confirmed via Crossref.", "optional": false}, {"id": "w12-a3", "kind": "article", "title": "Mastering the game of Go with deep neural networks and tree search", "by": "David Silver and others", "meta": "Nature, 2016", "url": "https://doi.org/10.1038/nature16961", "hrs": 1.0, "note": "The AlphaGo paper itself. Technical; read the introduction and the discussion.", "optional": true}, {"id": "w12-q", "kind": "quiz", "title": "Quiz for week 12", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 12' to Claude. Record your score in Your record."}, {"id": "w12-e", "kind": "essay", "title": "Final project (about 2,500 words)", "by": "", "meta": "", "url": "", "hrs": 4.0, "note": "Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did Kasparov learn from losing to Deep Blue?", "Why was Move 37 shocking, and why was Move 78 beautiful?", "Did the AI you asked give you a Move 37?"], "final": true, "essay": {"words": 2500, "main": "Final project: describe your own strategic mind after twelve weeks. Use one idea from chess, one from Go and one from the machines, with real examples from your life.", "alt": ["Write a guide to strategic thinking for someone who will never play chess or Go, built from this course.", "Argue whether AI has made human strategists better or worse, using Kasparov, the AlphaGo film and the Shin study."]}, "hrs": 13.4}], "unconfirmed": ["The Tao of Go by Robert C. O'Brien, from your list, could not be found anywhere; it was probably made up. Troy Anderson's The Way of Go took its place.", "The Weiqi Art of War by Peter Hainzl exists only as a 2020 self-published listing with a Chinese title in Open Library. It is optional in week 9; check the language before buying.", "The Art of Learning is already week 11 of your Apprenticeship course, so Rowson's The Moves That Matter took its place.", "Think Like a Grandmaster (Kotov) and Think Like a Super-GM (Adams and Hurtado) were dropped at your request for Krogius and Kageyama.", "The Psychology of Chess here is Fernand Gobet's (Routledge 2018). There is an older book with the same title by Hartston and Wason (1983).", "Page counts are from Open Library and vary by edition. Gulko and Sneed has chess diagrams; skim the moves.", "Weiqi Wonders has some Chinese speech with English subtitles. The PNAS article blocks automatic checks; its details were confirmed via Crossref."], "avgHours": "9"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'strategic-mind-tracker-v1';
+  var S = { c: {}, q: {}, e: {}, m: {}, t: {} };
+  function merge(o) { o = o || {}; return { c: o.c || {}, q: o.q || {}, e: o.e || {}, m: o.m || {}, t: o.t || {} }; }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var KIND = { book: 'Book', video: 'Video', podcast: 'Podcast', article: 'Article', quiz: 'Quiz', essay: 'Essay' };
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function pct(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function mainBook(w) { return w.items.filter(function (i) { return i.kind === 'book' && !i.optional; })[0]; }
+
+  function drawBoard() {
+    var h = '';
+    D.units.forEach(function (u) {
+      h += '<div class="rank">' + esc(u.name) + '</div>';
+      D.weeks.filter(function (w) { return w.unit === u.id; }).forEach(function (w, k) {
+        var PZ = ['&#9818;','&#9822;','&#9821;','&#9820;','&#9819;','&#9823;','&#9822;','&#9821;','&#9820;','&#9819;','&#9822;','&#9818;'];
+        h += '<button class="sq u' + u.id + '" data-jump="' + w.n + '" aria-label="Week ' + w.n + ': ' + esc(w.title) + '">' +
+          '<span class="pz" aria-hidden="true">' + PZ[w.n - 1] + '&#xFE0E;</span>' +
+          '<span class="fill" id="f' + w.n + '"></span><span class="n">' + w.n + '</span>' +
+          '<span><span class="nm">' + esc(w.short) + '</span><br><span class="pc" id="pc' + w.n + '"></span></span></button>';
+      });
+    });
+    $('board').innerHTML = h;
+  }
+  function updateBoard() {
+    var done = 0;
+    D.weeks.forEach(function (w) {
+      var p = pct(w); if (p.d === p.n) done++;
+      $('f' + w.n).style.height = Math.round(p.p * 100) + '%';
+      $('pc' + w.n).textContent = p.d === p.n ? 'Finished' : p.d + ' of ' + p.n;
+      $('f' + w.n).parentNode.classList.toggle('done', p.d === p.n);
+      var m = $('meter' + w.n); if (m) m.innerHTML = '<span>' + w.hrs + ' hours this week</span><span><b>' + p.d + '</b> of ' + p.n + ' done</span>';
+    });
+    $('t-done').textContent = done;
+  }
+
+  function itemHTML(i) {
+    var t = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener">' + esc(i.title) + '</a>' : esc(i.title);
+    var meta = [i.by, i.meta].filter(Boolean).join(', ');
+    var h = i.hrs < 1 ? 'about ' + Math.max(5, Math.round(i.hrs * 60 / 5) * 5) + ' min' : 'about ' + i.hrs + ' h';
+    return '<li class="' + (S.c[i.id] ? 'ck' : '') + '"><input type="checkbox" data-id="' + i.id + '"' + (S.c[i.id] ? ' checked' : '') + ' aria-label="' + esc(i.title) + '">' +
+      '<div><div class="it-t"><span class="kind">' + KIND[i.kind] + '</span>' + t + (i.optional ? '<span class="opt">optional</span>' : '') + '</div>' +
+      '<div class="it-m">' + esc(meta ? meta + '. ' : '') + h + '.' + (i.note && i.kind !== 'quiz' && i.kind !== 'essay' ? ' ' + esc(i.note) : (i.note ? ' ' + esc(i.note) : '')) + '</div></div></li>';
+  }
+  function essayHTML(w) {
+    if (w.synth) return '<div class="ess"><b>Unit essay, about ' + w.synth.words + ' words</b>' + esc(w.synth.prompt) +
+      '<ul><li>Or, at the same length: ' + esc(w.essay.main) + '</li>' + w.essay.alt.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
+    return '<div class="ess"><b>' + (w.final ? 'Final project' : 'Essay') + ', about ' + w.essay.words.toLocaleString('en') + ' words</b>' + esc(w.essay.main) +
+      '<ul>' + w.essay.alt.map(function (a) { return '<li>Or: ' + esc(a) + '</li>'; }).join('') + '</ul></div>';
+  }
+  function moveHTML(w) {
+    var b = mainBook(w);
+    return '<article class="move" id="w' + w.n + '">' +
+      '<div class="mno">' + w.n + '.<small>Week ' + w.n + '</small></div>' +
+      '<div class="left"><h3>' + esc(w.title) + '</h3>' +
+      '<p class="book"><a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.title) + '</a>, ' + esc(b.by) + '</p>' +
+      '<p class="focus">' + esc(w.focus) + '</p>' +
+      '<div class="try"><b>Try this</b>' + esc(w.practice) + '</div>' + essayHTML(w) +
+      '<details class="guide"><summary>Questions to read with</summary><ul>' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ul></details></div>' +
+      '<div class="right"><div class="meter" id="meter' + w.n + '"></div><ul class="items">' + w.items.map(itemHTML).join('') + '</ul>' +
+      '<div class="rec">' +
+      '<label>Quiz score (%)<input type="number" min="0" max="100" inputmode="numeric" data-f="q" data-w="' + w.n + '" value="' + esc(S.q[w.n]) + '"></label>' +
+      '<label>Essay<select data-f="e" data-w="' + w.n + '">' + ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + (S.e[w.n] === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label>Finished on<input type="date" data-f="t" data-w="' + w.n + '" value="' + esc(S.t[w.n]) + '"></label>' +
+      '</div></div></article>';
+  }
+  function renderRecord() {
+    var h = '';
+    D.units.forEach(function (u) {
+      h += '<div class="unit"><h2>' + esc(u.name) + '</h2><p>' + esc(u.blurb) + '</p></div>';
+      D.weeks.filter(function (w) { return w.unit === u.id; }).forEach(function (w) { h += moveHTML(w); });
+    });
+    $('record').innerHTML = h; updateBoard();
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-jump]');
+    if (!b) return;
+    var n = b.getAttribute('data-jump'), m = $('w' + n);
+    document.querySelectorAll('.sq.on').forEach(function (x) { x.classList.remove('on'); });
+    b.classList.add('on');
+    m.scrollIntoView({ block: 'start' });
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id');
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      t.closest('li').classList.toggle('ck', t.checked);
+      updateBoard(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e') { S.e[t.getAttribute('data-w')] = t.value; queueSave(); }
+    else if (t.getAttribute && t.getAttribute('data-f') === 't') { var n = t.getAttribute('data-w'); if (t.value) S.t[n] = t.value; else delete S.t[n]; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t.getAttribute || t.getAttribute('data-f') !== 'q') return;
+    var n = t.getAttribute('data-w');
+    if (t.value === '') delete S.q[n]; else S.q[n] = Math.max(0, Math.min(100, Number(t.value)));
+    queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    $('question').textContent = D.question;
+    $('t-hrs').textContent = D.avgHours;
+    $('outcomes').innerHTML = D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('');
+    $('notes').innerHTML = D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('');
+    drawBoard(); renderRecord();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        var a = document.activeElement;
+        if (a && $('record').contains(a) && a.matches('input:not([type=checkbox]),select')) { updateBoard(); return; }
+        renderRecord();
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+
+</body></html>

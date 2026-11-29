@@ -1,0 +1,327 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>A History of Assassination</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,500;0,700;1,500&family=Public+Sans:wght@300;400;500&display=swap">
+<style>
+/* Layout: a title block, then one long blade laid out as a timeline. Twelve cases sit along it in the order they happened.
+   The blade fills crimson from the hilt as boxes are ticked. On a phone the blade runs down the page instead of across. */
+:root{
+  --bg:#0E0A0B;--panel:#150F10;--ink:#EDE5D6;--mist:#B6ADA2;--faint:#847B74;
+  --accent:#B3202F;--accent-hi:#E4616B;--steel:#AEB7C3;
+  --line:rgba(237,229,214,.12);--line2:rgba(237,229,214,.27);--scrim:rgba(5,3,3,.72);--field:rgba(255,255,255,.03);
+  --display:"Bodoni Moda","Didot","Bodoni MT",Georgia,serif;--sans:"Public Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#EEF0F3;--panel:#FFFFFF;--ink:#1B1517;--mist:#5B5256;--faint:#80777C;
+  --accent:#A3192A;--accent-hi:#A3192A;--steel:#4F5B6B;
+  --line:rgba(27,21,23,.13);--line2:rgba(27,21,23,.30);--scrim:rgba(30,24,28,.5);--field:rgba(27,21,23,.04);color-scheme:light;}}
+:root[data-theme="light"]{
+  --bg:#EEF0F3;--panel:#FFFFFF;--ink:#1B1517;--mist:#5B5256;--faint:#80777C;
+  --accent:#A3192A;--accent-hi:#A3192A;--steel:#4F5B6B;
+  --line:rgba(27,21,23,.13);--line2:rgba(27,21,23,.30);--scrim:rgba(30,24,28,.5);--field:rgba(27,21,23,.04);color-scheme:light;}
+/* ---- shared by every course app: week panel, items, forms. Theme comes from tokens set by each app. ---- */
+*{box-sizing:border-box}
+html,body{margin:0}
+a{color:var(--accent-hi);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent-hi);outline-offset:3px}
+button{font:inherit;color:inherit}
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40}
+.scrim[hidden]{display:none}
+.sheet{position:fixed;top:0;bottom:0;right:0;width:min(640px,100%);z-index:50;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-left:1px solid var(--line2)}
+.sheet[hidden]{display:none}
+.sh-in{padding:calc(env(safe-area-inset-top,0px) + 20px) max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 56px) 26px}
+.sh-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--faint);font-size:14px}
+.close{background:transparent;border:1px solid var(--line2);border-radius:999px;padding:8px 20px;cursor:pointer;font-size:14px;color:var(--ink)}
+.close:hover{border-color:var(--accent-hi)}
+.sheet .kick{margin:24px 0 0;color:var(--accent-hi);font-size:15px}
+.sheet h2{margin:2px 0 12px;font-family:var(--display);font-weight:600;font-size:clamp(32px,7vw,44px);line-height:1.05;color:var(--ink);text-wrap:balance}
+.sheet .fq{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:20px;line-height:1.4}
+.sheet .meta{margin:0;color:var(--mist);font-size:14px}
+.sheet h3{margin:34px 0 8px;font-family:var(--display);font-style:italic;font-weight:500;font-size:22px;color:var(--accent-hi);display:flex;align-items:center;gap:14px}
+.sheet h3::after{content:"";flex:1;height:1px;background:var(--line2)}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:6px 5px 0 5px;border:1.5px solid var(--line2);border-radius:1px;transform:rotate(45deg);background:transparent;display:block;cursor:pointer}
+input[type=checkbox]:hover{border-color:var(--accent-hi)}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.item .nm{font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+.item .nm a{color:var(--ink);text-decoration:none}
+.item .nm a:hover{color:var(--accent-hi);text-decoration:underline}
+.item.done .nm a{color:var(--faint);text-decoration:line-through}
+.item>div{min-width:0}
+.item .sub{color:var(--faint);font-size:13.5px;margin-top:2px}
+.kind{display:inline-block;font-size:12.5px;font-weight:500;color:var(--accent-hi);margin-right:8px}
+.opt{font-size:12.5px;color:var(--mist);margin-left:8px}
+.gq{margin:0;padding-left:20px;display:grid;gap:10px;font-family:var(--display);font-size:19px;line-height:1.4}
+.cb{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;align-items:center}
+.fld{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px;color:var(--mist);font-size:14.5px}
+.fld input[type=number]{width:88px;background:transparent;border:1px solid var(--line2);border-radius:8px;color:var(--ink);padding:7px 10px;font:inherit}
+textarea{width:100%;min-height:96px;background:var(--field);border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:12px 14px;font:inherit;resize:vertical}
+.prompt{margin:10px 0 0;font-family:var(--display);font-size:19px;line-height:1.45}
+.alt{margin:8px 0 0;color:var(--mist);font-size:15px}
+.hint{color:var(--faint);font-size:13.5px;margin:8px 0 0}
+.themebtn{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:6px 16px;font-size:14px;cursor:pointer;color:var(--ink)}
+.themebtn:hover{border-color:var(--accent-hi)}
+details.how{margin-top:64px;border-top:1px solid var(--line);padding-top:20px}
+details.how summary{cursor:pointer;color:var(--mist);font-size:15px}
+details.how div{margin-top:14px;color:var(--mist);font-size:15.5px;max-width:70ch}
+details.how h4{margin:20px 0 4px;color:var(--accent-hi);font-family:var(--display);font-style:italic;font-weight:500;font-size:21px}
+details.how ul{margin:6px 0 0;padding-left:20px}
+details.how li{margin:5px 0}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 72px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:1120px;margin-inline:auto}
+.hero{padding-block:calc(env(safe-area-inset-top,0px) + 76px) 8px}
+.kicker{margin:0 0 18px;color:var(--accent-hi);font-size:15px;font-weight:500}
+.hero h1{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(38px,9.2vw,134px);line-height:.92;letter-spacing:-.02em}
+.hero h1 em{display:block;font-style:italic;font-weight:500;font-size:.46em;line-height:1.1;margin-top:.12em;color:var(--steel);letter-spacing:0}
+.hero .q{margin:28px 0 0;max-width:30ch;font-family:var(--display);font-style:italic;font-size:clamp(21px,3vw,28px);line-height:1.35;text-wrap:balance}
+.rule{height:3px;width:min(280px,60%);background:linear-gradient(90deg,var(--accent),transparent);margin:30px 0 0}
+.stats{display:flex;flex-wrap:wrap;margin-top:34px;border-block:1px solid var(--line)}
+.stat{flex:1 1 150px;padding:20px 18px 20px 0}
+.stat+.stat{padding-left:18px;border-left:1px solid var(--line)}
+.stat b{display:block;font-family:var(--display);font-weight:500;font-size:30px;line-height:1.1}
+.stat span{color:var(--mist);font-size:14px}
+.tl-head{margin-top:56px;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.tl-head h2{margin:0;font-family:var(--display);font-weight:700;font-size:clamp(28px,4vw,38px)}
+.tl-head p{margin:0;color:var(--mist);font-size:15px}
+
+/* the blade (desktop: across) */
+.track{margin-top:20px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:12px;border-block:1px solid var(--line)}
+.stops{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:252px;height:610px;padding:0 56px 0 104px;width:max-content}
+.spine{position:absolute;left:0;top:299px;height:6px;width:100%;background:var(--line2)}
+.spine .fill{position:absolute;left:0;top:0;bottom:0;width:var(--p,0%);background:var(--accent)}
+.spine .tip{position:absolute;right:0;top:-9px;width:0;height:0;border-top:12px solid transparent;border-bottom:12px solid transparent;border-left:56px solid var(--line2)}
+.hilt{position:absolute;left:30px;top:272px;width:14px;height:60px;background:var(--steel)}
+.hilt::after{content:"";position:absolute;left:14px;top:22px;width:22px;height:16px;background:var(--line2)}
+.stop{position:relative;display:grid;grid-template-rows:260px 90px 260px;padding:0;margin:0;border:0;background:none;text-align:left;cursor:pointer;color:inherit}
+.mark{grid-row:2;align-self:center;justify-self:start;position:relative;display:block;margin-left:14px}
+.mark i{display:block;width:18px;height:18px;transform:rotate(45deg);border:2px solid var(--accent-hi);background:linear-gradient(to top,var(--accent) var(--f,0%),var(--bg) var(--f,0%))}
+.mark b{position:absolute;left:-2px;top:28px;white-space:nowrap;font-family:var(--display);font-style:italic;font-weight:500;font-size:18px;color:var(--accent-hi)}
+.stop .card{display:block;width:216px;padding:16px 16px 14px;border:1px solid var(--line2);background:var(--panel);margin-left:6px}
+.stop:hover .card{border-color:var(--accent-hi)}
+.stop:nth-child(odd) .card{grid-row:1;align-self:end;margin-bottom:6px}
+.stop:nth-child(even) .card{grid-row:3;align-self:start;margin-top:6px}
+.stop:nth-child(even) .mark b{top:-40px}
+.stop::before{content:"";position:absolute;left:23px;width:1px;background:var(--line2)}
+.stop:nth-child(odd)::before{top:266px;height:30px}
+.stop:nth-child(even)::before{top:306px;height:44px}
+.card .u{display:block;color:var(--faint);font-size:12.5px;margin-bottom:6px}
+.card .t{display:block;font-family:var(--display);font-weight:700;font-size:23px;line-height:1.12;margin-bottom:8px}
+.card .bk{display:block;color:var(--mist);font-size:13.5px;line-height:1.4}
+.card .ft{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);color:var(--mist);font-size:13px}
+.card .ft b{font-family:var(--display);font-weight:500;font-size:19px;color:var(--ink)}
+.card .bar{display:block;height:3px;background:var(--line);margin-top:8px}
+.card .bar i{display:block;height:100%;background:var(--accent);width:0}
+
+.datewrap{display:none}
+/* phones: the blade runs down the page */
+@media (max-width:759px){
+  .hero{padding-block:calc(env(safe-area-inset-top,0px) + 56px) 4px}
+  .stat{flex:1 1 45%;padding:16px 10px 16px 0}
+  .stat+.stat{padding-left:0;border-left:0}
+  .stat:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
+  .tl-head p{display:none}
+  .track{overflow:visible;border:0;padding:0;margin-top:14px}
+  .stops{display:block;height:auto;width:auto;padding:6px 0 6px 40px}
+  .spine{left:15px;top:0;bottom:0;width:6px;height:auto}
+  .spine .fill{width:100%;height:var(--p,0%);bottom:auto}
+  .spine .tip{display:none}
+  .hilt{display:none}
+  .stop{display:block;width:100%;padding:0 0 22px;margin:0}
+  .stop::before{display:none}
+  .mark{position:absolute;left:-34px;top:6px;margin:0}
+  .mark b,.stop:nth-child(even) .mark b{display:none}
+  .stop .card,.stop:nth-child(odd) .card,.stop:nth-child(even) .card{display:block;width:100%;margin:0;align-self:auto}
+  .mark{left:-33px}
+  .mark i{width:16px;height:16px}
+  .datewrap{display:block;font-family:var(--display);font-style:italic;font-weight:500;font-size:18px;color:var(--accent-hi);margin-bottom:6px}
+}
+</style>
+
+<button class="themebtn" id="themebtn" type="button" aria-label="Switch between light and dark">Light</button>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="kicker">A twelve-week course, about ten hours a week</p>
+    <h1>Assassination<em>A history, from Caesar to today</em></h1>
+    <p class="q" id="q"></p>
+    <div class="rule"></div>
+  </header>
+  <div class="stats" id="stats"></div>
+
+  <div class="tl-head"><h2>The blade</h2><p>Twelve cases, in the order they happened. Scroll along it and tap a case to open its week.</p></div>
+  <div class="track" id="track" tabindex="0" aria-label="Timeline of the twelve weeks">
+    <div class="stops" id="stops"><div class="spine"><i class="fill"></i><i class="tip"></i></div><span class="hilt"></span></div>
+  </div>
+
+  <details class="how">
+    <summary>What you will be able to do, how it was built, and what is not confirmed</summary>
+    <div>
+      <h4>By the end you will be able to</h4>
+      <ul id="outcomes"></ul>
+      <h4>How it was built</h4>
+      <p><span id="nb"></span> books and <span id="nv"></span> videos, about <span id="hrs"></span> of reading and watching in all. Every book was checked for author, title, publisher and year, and every video for its channel, length and language. The books are readable histories, a novel and investigative journalism, chosen so you can get through one a week. Each week is about 8 to 9 hours of reading and watching plus a 15 minute quiz and a 45 minute essay. Week 12 is lighter to leave room for the final project.</p>
+      <h4>Not confirmed</h4>
+      <ul>
+        <li>English was judged from titles and YouTube language tags, not by listening. One video has no language tag, and one carries a blank tag.</li>
+        <li>Many of the documentaries come from YouTube narration channels, not broadcasters. Treat them as popular retellings and check them against the books.</li>
+        <li>Porter's and Burleigh's survey books both include chapters on the Kennedy killing. They are marked skippable, and none of the videos is about it.</li>
+        <li>Ford's <em>Political Murder</em> is a scholarly survey and Volodarsky's <em>Stalin's Agent</em> is long and dense. Both are optional companions, not required reading.</li>
+        <li>The Thomas Becket documentary is an optional extra in Week 3, and the ninja and Thug documentaries are optional extras in Week 2. Those are not weeks.</li>
+        <li>Porter's chapter list was not checked case by case, so confirm which killings it covers when you read it.</li>
+      </ul>
+      <p>Ticks, quiz scores, minutes and notes are saved in this browser only.</p>
+    </div>
+  </details>
+</main>
+
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" hidden></aside>
+
+<script>
+(function(){
+"use strict";
+var COURSE={"key": "assassins-v1", "title": "A History of Assassination", "question": "Why have people killed rulers across history, and when has an assassination ever changed anything?", "outcomes": ["Tell apart tyrannicide, court plots, lone-gunman killings, resistance plots and state killing, using real cases.", "Explain how a political killing is planned, carried out and covered up.", "Say which assassinations changed history and which only seemed they should have.", "Trace how dagger, gunpowder, pistol, bomb and drone changed the act, and how the press and the telegraph changed what it meant.", "Judge a source on assassination (participant, state, historian, filmmaker) by what it wants."]};
+var UNITS=[{"name": "Old courts", "weeks": [1, 2, 3]}, {"name": "Plots and presidents", "weeks": [4, 5, 6]}, {"name": "Triggers and resisters", "weeks": [7, 8, 9]}, {"name": "The state as assassin", "weeks": [10, 11]}, {"name": "Putting it together", "weeks": [12]}];
+var W=[{"n": 1, "title": "The Ides", "q": "When is killing a ruler an act of justice, and what did Caesar's killers actually achieve?", "date": "44 BC", "items": [["porter", 270, "Lindsay Porter", "Assassination: A History of Political Murder (skip the Kennedy chapter)", "popular survey", 0, "b", "Overlook Press, 2010 · 191 pages"], ["7AtQw9dobKE", 72, "Getty Museum", "The Ides of March: The Context and Consequences of Caesar’s Death", "lecture", 0, "v", ""], ["UCreYhyK1G0", 30, "Professor Colin Elliott", "Why Did They Kill Julius Caesar?| Roman History Lecture", "lecture", 0, "v", ""], ["OBfw08YendY", 36, "Odyssey - Ancient History Documentaries", "Killing God: The Assassination of Julius Caesar", "documentary", 0, "v", ""], ["SOgDbXBDRNo", 48, "Timeline - World History Documentaries", "The Story Of Julius Caesar's Murder", "documentary", 0, "v", ""], ["strauss", 360, "Barry Strauss", "The Death of Caesar: The Story of History’s Most Famous Assassination", "narrative history", 1, "b", "Simon and Schuster, 2015 · 323 pages"], ["ford", 720, "Franklin L. Ford", "Political Murder: From Tyrannicide to Terrorism", "scholarly survey (long; optional companion for the whole course)", 1, "b", "Harvard University Press, 1985 · 448 pages"]], "gq": ["What question does Porter ask of each killing, and where does he give an answer?", "What did Caesar's killers say they were saving, and who did his death actually help?", "How well can we rebuild a killing two thousand years ago from partisan sources?"], "essay": "In about 600 words judge whether the killing of Caesar was a political success or failure, using Porter and one video.", "alts": ["Argument: Is tyrannicide ever justified, or only ever tried?", "Craft: How does Porter make seven different killings comparable?"], "final": false}, {"n": 2, "title": "Where the word comes from", "q": "Who were the Assassins of Alamut, and why does their name still mean a killer for hire?", "date": "1090 to 1256", "items": [["burman", 330, "Edward Burman", "The Assassins", "popular history", 0, "b", "Crucible, 1987 · 208 pages"], ["OUVY3CFQAGY", 24, "Biographics", "Hasan Sabbah: Legend of the Assassins", "documentary", 0, "v", ""], ["z844a6LgM6M", 41, "Moments in Time", "Order of Assassins: Myth vs. Reality — The True Story of Alamut", "documentary", 0, "v", ""], ["p2_GruwC3UE", 25, "Let's Talk Religion", "The REAL History of Assassin's Creed?", "explainer", 0, "v", ""], ["S0HaKrq0VWU", 42, "How They Lived", "Did the Assassins Actually Use Drugs? The Truth Behind the Myth", "documentary", 0, "v", ""], ["MU3FOUiguQs", 20, "The Shogunate", "The Ninja: From Reality to Myth", "lecture", 1, "v", ""], ["Z79vD8IGMtE", 52, "Historical Blindness", "The Myth of the Thuggee Cult", "documentary", 1, "v", ""]], "gq": ["What did Hassan-i Sabbah want, and how did a few killings serve it?", "Where do the stories about hashish and a secret garden come from?", "The optional videos cover the ninja and the Thugs, two other famous 'assassin' groups. How much of their story is legend?"], "essay": "In about 600 words explain what the Assassins were for, and mark the claims you cannot check.", "alts": ["Argument: Were the Assassins terrorists, a state, or a religious order?", "Personal myth: What group have you been told a frightening story about?"], "final": false}, {"n": 3, "title": "April blood", "q": "How does a plot to kill a ruler get planned, and why does it fail?", "date": "1478", "items": [["martines", 360, "Lauro Martines", "April Blood: Florence and the Plot against the Medici", "narrative history", 0, "b", "Oxford University Press, 2003 · 302 pages"], ["3a80aHHIqZ0", 12, "Extra History", "The Pazzi Conspiracy 1: The Pope’s Plot", "explainer", 0, "v", ""], ["iZ7ZwxcfMmM", 9, "Extra History", "The Pazzi Conspiracy 2: Blood in the Cathedral", "explainer", 0, "v", ""], ["EGmv70-WQyo", 10, "Extra History", "The Pazzi Conspiracy 3: Street Justice", "explainer", 0, "v", ""], ["jdalc3_W3T8", 53, "Get.factual", "The Medici Conspiracy: Murder at the Heart of the Renaissance", "documentary", 0, "v", ""], ["vXJkcqIEHhc", 40, "UNTHRONED", "The Life and Death of Thomas Becket: A Story of Friendship, Power, and Betrayal", "documentary", 1, "v", ""]], "gq": ["Why was the cathedral chosen, and what went wrong at the signal?", "Who in the plot was a believer, and who was an investor?", "What did the Medici do with the killing afterwards?"], "essay": "In about 600 words write a post-mortem of the Pazzi plot: three decisions that doomed it.", "alts": ["Argument: Does a plot against one man ever need the Pope?", "Craft: How does Martines use the cathedral as a stage?"], "final": false}, {"n": 4, "title": "Gunpowder, treason and plot", "q": "Is a plot to blow up a king and a parliament an assassination, and what did the government do with the plot afterwards?", "date": "1605", "items": [["fraser", 420, "Antonia Fraser", "The Gunpowder Plot: Terror and Faith in 1605", "narrative history", 0, "b", "Weidenfeld and Nicolson, 1996 · 382 pages"], ["hWZIbnkkI9U", 18, "Biographics", "Guy Fawkes and the Conspiracy of the Gunpowder Plot", "documentary", 0, "v", ""], ["BfQ6S71AEc8", 71, "Banijay History", "History's Biggest \"What If\" Detonated", "documentary", 0, "v", ""], ["NUbaD6ku-qw", 43, "The Legends of History", "Guy Fawkes: The Gunpowder Plot", "explainer", 0, "v", ""]], "gq": ["Who were the plotters, and what did they want?", "How did the government find out, and how did it use the plot?", "What does it mean that the story is still told every November?"], "essay": "In about 600 words explain who benefited from the Gunpowder Plot and how.", "alts": ["Argument: Was the plot a real threat, a trap, or both?", "Craft: How does Fraser handle religious belief on both sides?"], "final": false}, {"n": 5, "title": "Twelve days", "q": "What does the hunt for Lincoln's killer show about the machinery behind a political murder?", "date": "1865", "items": [["swanson", 510, "James L. Swanson", "Manhunt: The 12-Day Chase for Lincoln's Killer", "narrative history", 0, "b", "HarperCollins, 2006 · 464 pages"], ["hlUJ6F_COLU", 67, "US National Archives", "The Lincoln Lectures — The Lincoln Assassination Conspirators: Their Confinement and Execution ...", "lecture", 0, "v", ""], ["9A9DNbCPVUA", 90, "HISTORY", "America’s Largest Manhunt", "documentary", 1, "v", ""]], "gq": ["Who beyond Booth was in the plot, and what happened to them?", "How did a modern manhunt form out of telegraph, press and army?", "What is the difference between Booth's plan and what the conspirators actually did?"], "essay": "In about 600 words explain what the manhunt shows about how a state answers an assassination.", "alts": ["Argument: Did the killing of Lincoln help the South or hurt it?", "Craft: How does Swanson build suspense from a known ending?"], "final": false}, {"n": 6, "title": "The doctor and the assassin", "q": "What does the death of President Garfield show about assassination, medicine and the press?", "date": "1881", "items": [["millard", 420, "Candice Millard", "Destiny of the Republic: A Tale of Madness, Medicine and the Murder of a President", "narrative history", 0, "b", "Doubleday, 2011 · 366 pages"], ["W1dW0fjuYyQ", 100, "American Experience", "20260303|President Garfield's Assassination: The True Story Behind the Tragedy", "documentary", 0, "v", ""], ["m3oXoRmyRdQ", 33, "HISTORY", "Who Shot James Garfield? And Why Is He a Forgotten President?", "documentary", 0, "v", ""], ["mc4hPsTj0n0", 35, "Gilded Age Scandals", "James Garfield Assassination: Charles Guiteau, the Shooting & the Tragic Death", "explainer", 1, "v", ""]], "gq": ["What made Charles Guiteau believe he deserved credit?", "Why did the medicine, not the bullet, decide the outcome?", "What changed in how the United States chose and protected its officials?"], "essay": "In about 600 words say what the Garfield case adds to the Lincoln case.", "alts": ["Argument: Was Guiteau mad, or political?", "Craft: How does Millard weave several lives into one story?"], "final": false}, {"n": 7, "title": "The trigger", "q": "Can one shot start a world war, or was Sarajevo only the match?", "date": "1914", "items": [["butcher", 360, "Tim Butcher", "The Trigger: Hunting the Assassin Who Brought the World to War", "narrative history", 0, "b", "Chatto and Windus, 2014 · 326 pages"], ["R3fDb26viG0", 52, "SLICE History", "Sarajevo 1914: The Assassination That Sparked World War One I SLICE HISTORY", "documentary", 0, "v", ""], ["ZN65qRVOfCg", 50, "SLICE Who?", "Franz Ferdinand: The Death That Started World War I", "documentary", 0, "v", ""], ["q64EA3qJUgo", 17, "History Stuff", "Assassination of Archduke Franz Ferdinand", "explainer", 0, "v", ""]], "gq": ["Who was Gavrilo Princip, and who armed him?", "Which later decisions, not the shot, made it a world war?", "How does Butcher's journey through the Balkans change how you read the killing?"], "essay": "In about 600 words argue whether the assassination caused the First World War or only released it.", "alts": ["Argument: Was Princip a terrorist, a freedom fighter, or a tool?", "Craft: What does travel writing add to a history of a killing?"], "final": false}, {"n": 8, "title": "Valkyrie", "q": "Is killing a dictator a different act from killing a king, and what happens when the plot fails?", "date": "1944", "items": [["boeselager", 270, "Philipp von Boeselager", "Valkyrie: The Story of the Plot to Kill Hitler, by Its Last Member", "memoir", 0, "b", "Alfred A. Knopf, 2009 · 211 pages"], ["CzRriKcrX7M", 27, "DECLASSIFIED HISTORY", "Operation Valkyrie: The Plot to Kill Hitler", "explainer", 0, "v", ""], ["Ld-FdwpO2Yc", 42, "Battlefields of History", "The Plot to Kill Hitler - Inside the July 20 Valkyrie Assassination Attempt", "documentary", 0, "v", ""], ["EG17D1IdCgE", 54, "War Stories with Mark Felton", "Kill Hitler - The July Bomb Plot (Complete Series)", "documentary", 0, "v", ""], ["ROGfnWCdM9Q", 91, "THE History Channel", "Valkyrie: The Plot to Kill Hitler", "documentary", 0, "v", ""]], "gq": ["Why did the plotters wait so long, and what finally changed their minds?", "Is a resistance plot against a dictator the same kind of act as a plot against a king?", "How does a memoir by the last survivor shape what you see?"], "essay": "In about 600 words judge whether the July 1944 plot was a moral act, a political act, or both.", "alts": ["Argument: Does failure change the moral meaning of a plot?", "Craft: How does a short memoir carry a big event?"], "final": false}, {"n": 9, "title": "A colonial killing", "q": "How do great powers kill a leader and hide their hands?", "date": "1961", "items": [["dewitte", 360, "Ludo De Witte", "The Assassination of Lumumba", "investigative history", 0, "b", "Verso, 2001 · 224 pages"], ["xE6bfzRPGzE", 72, "AllThingsAfro", "The Black Man Who Terrified The CIA", "documentary", 0, "v", ""], ["5rnpWxZKtps", 49, "Bisi", "The Final 24 hours of Patrice Lumumba", "documentary", 0, "v", ""], ["40418EQ6Sdc", 11, "Modern Africa", "Patrice Lumumba: The Tragic Assassination of DR Congo’s First Prime Minister", "explainer", 0, "v", ""], ["9Y9O1v-09FE", 118, "History After Dark", "Patrice Lumumba: The Most Dangerous Man in Africa", "documentary", 1, "v", ""]], "gq": ["Which governments and which individuals does De Witte hold responsible, and on what documents?", "How did the story of the death change as the archives opened?", "Which of this week's videos give the Congolese side, and which the Western one?"], "essay": "In about 600 words judge De Witte's case: what he proves, what he infers, and what he leaves open.", "alts": ["Argument: Is a killing by proxy still an assassination by the state?", "Craft: How does De Witte write about the body?"], "final": false}, {"n": 10, "title": "Rise and kill first, part one", "q": "How does a state build a program for killing its enemies?", "date": "1948 to the 1990s", "items": [["bergman1", 420, "Ronen Bergman", "Rise and Kill First: The Secret History of Israel's Targeted Assassinations (first half)", "investigative history", 0, "b", "Random House, 2018 · 392 pages"], ["1ppeV8AcVEE", 47, "CODENAME FILES", "OPERATION WRATH OF GOD: How Mossad HUNTED the Munich Terrorists for 7 Years", "documentary", 0, "v", ""], ["yIebp0YKHus", 18, "ABC News In-depth", "Operation Wrath of God: Israel's 'kill list'", "explainer", 0, "v", ""], ["volodarsky", 900, "Boris Volodarsky", "Stalin’s Agent: The Life and Death of Alexander Orlov", "spy history (long and dense; optional, on Soviet state killing)", 1, "b", "Oxford University Press, 2015 · 789 pages"]], "gq": ["What legal and moral tests did Israeli leaders set for a killing, and who set them?", "How did early operations teach the services what to avoid?", "What did the first cases cost in innocent lives?"], "essay": "In about 600 words describe the decision process for one targeted killing in the book, step by step.", "alts": ["Argument: When a state kills, what should count as proof?", "Craft: How does Bergman use interviews to carry the narrative?"], "final": false}, {"n": 11, "title": "Rise and kill first, part two", "q": "What does targeted killing do to the state that uses it?", "date": "1990s to the 2010s", "items": [["bergman2", 420, "Ronen Bergman", "Rise and Kill First (second half)", "investigative history", 0, "b", "Random House, 2018 · 392 pages"], ["v2CqgN6YJQc", 56, "ENDEVR", "Mossad: Hitmen of the State?", "documentary", 0, "v", ""], ["l4niY2RbOKA", 46, "Balance of Power", "The Secret History of Mossad Assassinations", "documentary", 0, "v", ""]], "gq": ["What does the book count as success, and what does it count as failure?", "Where does the author's access limit his view?", "How does the pattern of targeted killing change from the 1970s to the 2000s?"], "essay": "In about 600 words judge whether the book shows targeted killing working, and by whose measure.", "alts": ["Argument: Does the program protect the state or corrupt it?", "Personal myth: When have you taken a hard decision for others and lived with it?"], "final": false}, {"n": 12, "title": "The killer's case", "q": "Why have people killed rulers across history, and when has an assassination ever changed anything? Answer in your own words.", "date": "Today", "items": [["zRcXvahZuaA", 54, "Real Crime", "Assassinating Alexander Litvinenko (Full Documentary)", "documentary", 0, "v", ""], ["1FqcFaJEnh8", 45, "CBC News", "The Polonium plot: Feature documentary", "documentary", 0, "v", ""], ["jdDK-RzAFWk", 23, "ABC News In-depth", "When Gandhi’s pacifism failed him", "documentary", 0, "v", ""], ["YNeezSZ4UPo", 16, "The History Guy: History Deserves to Be Remembered", "The Many Assassinations of Alexander II", "explainer", 0, "v", ""], ["burleigh", 540, "Michael Burleigh", "Day of the Assassins: A History of Political Murder (skip the Kennedy passages)", "popular survey", 1, "b", "Picador, 2021 · 432 pages"], ["ford", 720, "Franklin L. Ford", "Political Murder: From Tyrannicide to Terrorism", "scholarly survey (long; optional)", 1, "b", "Harvard University Press, 1985 · 448 pages"]], "gq": ["Look back across the cases: which killings changed anything, and what do they have in common?", "Which sources did you trust too quickly?", "What is the best way to study a killing you cannot verify?"], "essay": "Final project, about 2,500 words: answer the course question using at least one case from each unit. Mark each claim as documented, inferred or legend.", "alts": ["Format option: a ten-minute talk script with the same evidence marking.", "Format option: a casebook of five killings, one page each, with a source note."], "final": true}];
+
+/* ---- shared engine. The app script defines renderPage(). Nothing here animates or depends on an animation finishing. ---- */
+var TAGS={documentary:"documentary",lecture:"lecture",explainer:"explainer",interview:"interview",film:"film",primary:"primary source"};
+W.forEach(function(w){
+  w.req=w.items.filter(function(i){return !i[5];});
+  w.min=w.req.reduce(function(a,i){return a+i[1];},0);
+  w.total=w.req.length+2;
+});
+var TOTAL=W.reduce(function(a,w){return a+w.total;},0);
+var TOTALMIN=W.reduce(function(a,w){return a+w.min;},0);
+var NBOOK=0,NVID=0;W.forEach(function(w){w.req.forEach(function(i){if(i[6]==="b")NBOOK++;else NVID++;});});
+var ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+var S={c:{},q:{},qs:{},e:{},m:{},n:{}};
+try{var raw=localStorage.getItem(COURSE.key);if(raw){var p0=JSON.parse(raw);if(p0&&typeof p0==="object"){for(var k0 in S){if(p0[k0]&&typeof p0[k0]==="object")S[k0]=p0[k0];}}}}catch(e){}
+function save(){try{localStorage.setItem(COURSE.key,JSON.stringify(S));}catch(e){}}
+function itemKey(w,i){return w.n+":"+i[0];}
+function weekDone(w){var d=0;w.req.forEach(function(i){if(S.c[itemKey(w,i)])d++;});if(S.q[w.n])d++;if(S.e[w.n])d++;return d;}
+function allDone(){return W.reduce(function(a,w){return a+weekDone(w);},0);}
+function minDone(){var m=0;W.forEach(function(w){w.req.forEach(function(i){if(S.c[itemKey(w,i)])m+=i[1];});});return m;}
+function fmt(min){var h=Math.floor(min/60),m=Math.round(min%60);return h?(h+"h "+(m<10?"0":"")+m+"m"):(m+"m");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function unitOf(n){for(var i=0;i<UNITS.length;i++){if(UNITS[i].weeks.indexOf(n)>-1)return UNITS[i].name;}return "";}
+function stats(){
+  var qs=[],k;for(k in S.qs){var v=parseFloat(S.qs[k]);if(!isNaN(v)&&S.q[k])qs.push(v);}
+  var logged=0;for(k in S.m){var mm=parseFloat(S.m[k]);if(!isNaN(mm))logged+=mm;}
+  return {done:allDone(),pct:Math.round(allDone()/TOTAL*100),weeks:W.filter(function(w){return weekDone(w)===w.total;}).length,
+    avg:qs.length?Math.round(qs.reduce(function(a,b){return a+b;},0)/qs.length)+"%":"none yet",logged:Math.round(logged),mdone:minDone()};
+}
+
+/* theme */
+var root=document.documentElement,themeBtn=document.getElementById("themebtn");
+function isLight(){var t=root.getAttribute("data-theme");if(t==="light")return true;if(t==="dark")return false;try{return window.matchMedia("(prefers-color-scheme: light)").matches;}catch(e){return false;}}
+function syncBtn(){if(themeBtn)themeBtn.textContent=isLight()?"Dark":"Light";}
+try{var th=localStorage.getItem(COURSE.key+"-theme");if(th==="light"||th==="dark")root.setAttribute("data-theme",th);}catch(e){}
+syncBtn();
+if(themeBtn)themeBtn.addEventListener("click",function(){var nx=isLight()?"dark":"light";root.setAttribute("data-theme",nx);try{localStorage.setItem(COURSE.key+"-theme",nx);}catch(e){}syncBtn();if(window.onTheme)onTheme();});
+try{window.matchMedia("(prefers-color-scheme: light)").addEventListener("change",syncBtn);}catch(e){}
+
+/* panel: shows and hides instantly */
+var sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim"),openN=0,lastEl=null;
+function itemHTML(w,i){
+  var on=!!S.c[itemKey(w,i)],isB=i[6]==="b";
+  var href=isB?"https://openlibrary.org/search?q="+encodeURIComponent(i[3]+" "+i[2]):"https://www.youtube.com/watch?v="+i[0];
+  var sub=isB?esc(i[2])+" · "+esc(i[7])+" · about "+fmt(i[1])+" of reading":esc(i[2])+" · "+i[1]+" min · "+esc(TAGS[i[4]]||i[4]);
+  return '<li class="item'+(on?' done':'')+'"><input type="checkbox" data-item="'+esc(itemKey(w,i))+'" aria-label="Done: '+esc(i[3])+'"'+(on?' checked':'')+'>'+
+   '<div><div class="nm"><span class="kind">'+(isB?'Read':'Watch')+'</span><a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(i[3])+'</a>'+(i[5]?'<span class="opt">optional</span>':'')+'</div><div class="sub">'+sub+'</div></div></li>';
+}
+function weekHTML(w){
+  var n=w.n,req=w.req,opt=w.items.filter(function(i){return i[5];});
+  return '<div class="sh-in"><div class="sh-top"><span>'+esc(unitOf(n))+'</span><button class="close" id="close" type="button">Close</button></div>'+
+   '<p class="kick">Week '+ROMAN[n-1]+(w.date?' · '+esc(w.date):'')+'</p>'+
+   '<h2 id="sheet-title">'+esc(w.title)+'</h2><p class="fq">'+esc(w.q)+'</p>'+
+   '<p class="meta">'+req.length+' items, about '+fmt(w.min)+' · quiz 15 min · '+(w.final?'final project about 4 hours':'essay about 45 min')+'</p>'+
+   '<h3>Read and watch</h3><ul class="items">'+req.map(function(i){return itemHTML(w,i);}).join("")+'</ul>'+
+   (opt.length?'<h3>Optional</h3><ul class="items">'+opt.map(function(i){return itemHTML(w,i);}).join("")+'</ul>':'')+
+   '<h3>Think while you read</h3><ol class="gq">'+w.gq.map(function(q){return '<li>'+esc(q)+'</li>';}).join("")+'</ol>'+
+   '<h3>Quiz</h3><label class="cb"><input type="checkbox" id="quiz-done"'+(S.q[n]?' checked':'')+'><span>Quiz taken</span></label>'+
+   '<div class="fld"><label for="quiz-score">Score (percent)</label><input type="number" id="quiz-score" min="0" max="100" inputmode="numeric" value="'+esc(S.qs[n]==null?"":S.qs[n])+'"></div>'+
+   '<p class="hint">Tell Claude "quiz week '+n+'" and it will write eight questions from this week.</p>'+
+   '<h3>'+(w.final?'Final project':'Essay')+'</h3><label class="cb"><input type="checkbox" id="essay-done"'+(S.e[n]?' checked':'')+'><span>'+(w.final?'Final project submitted for feedback':'Essay submitted for feedback')+'</span></label>'+
+   '<p class="prompt">'+esc(w.essay)+'</p>'+w.alts.map(function(a){return '<p class="alt">'+esc(a)+'</p>';}).join("")+
+   '<p class="hint">Paste your draft to Claude and say "submit week '+n+'".</p>'+
+   '<h3>Time and notes</h3><div class="fld" style="margin-top:0"><label for="mins">Minutes logged this week</label><input type="number" id="mins" min="0" inputmode="numeric" value="'+esc(S.m[n]==null?"":S.m[n])+'"></div>'+
+   '<p class="hint" style="margin:16px 0 8px">One thing I will write, make or do:</p><textarea id="note" aria-label="Notes for week '+n+'">'+esc(S.n[n]||"")+'</textarea></div>';
+}
+function openWeek(n,from){
+  var w=W[n-1];openN=n;lastEl=from||null;
+  sheet.innerHTML=weekHTML(w);sheet.hidden=false;scrim.hidden=false;sheet.scrollTop=0;
+  try{document.getElementById("close").focus({preventScroll:true});}catch(e){}
+}
+function closeSheet(){
+  if(!openN)return;var n=openN;openN=0;sheet.hidden=true;scrim.hidden=true;
+  var t=document.querySelector('[data-w="'+n+'"]');if(t){try{t.focus({preventScroll:true});}catch(e){}}
+}
+scrim.addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&openN)closeSheet();});
+sheet.addEventListener("click",function(e){if(e.target.id==="close")closeSheet();});
+sheet.addEventListener("change",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.dataset&&t.dataset.item){if(t.checked)S.c[t.dataset.item]=1;else delete S.c[t.dataset.item];var li=t.closest(".item");if(li)li.classList.toggle("done",t.checked);}
+  else if(t.id==="quiz-done"){if(t.checked)S.q[n]=1;else delete S.q[n];}
+  else if(t.id==="essay-done"){if(t.checked)S.e[n]=1;else delete S.e[n];}
+  else return;
+  save();refresh();
+});
+sheet.addEventListener("input",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.id==="quiz-score"){var v=t.value===""?null:Math.max(0,Math.min(100,parseFloat(t.value)));if(v==null||isNaN(v))delete S.qs[n];else S.qs[n]=v;}
+  else if(t.id==="mins"){if(t.value==="")delete S.m[n];else S.m[n]=Math.max(0,parseFloat(t.value)||0);}
+  else if(t.id==="note"){if(t.value==="")delete S.n[n];else S.n[n]=t.value;}
+  else return;
+  save();if(window.renderStats)renderStats();
+});
+function refresh(){renderPage();}
+
+document.getElementById("q").textContent=COURSE.question;
+document.getElementById("outcomes").innerHTML=COURSE.outcomes.map(function(o){return "<li>"+esc(o)+"</li>";}).join("");
+document.getElementById("nb").textContent=NBOOK;document.getElementById("nv").textContent=NVID;document.getElementById("hrs").textContent=fmt(TOTALMIN);
+var stopsEl=document.getElementById("stops");
+function renderStats(){
+  var s=stats();
+  document.getElementById("stats").innerHTML=
+   '<div class="stat"><b>'+s.done+' of '+TOTAL+'</b><span>boxes ticked</span></div>'+
+   '<div class="stat"><b>'+s.weeks+' of 12</b><span>weeks finished</span></div>'+
+   '<div class="stat"><b>'+fmt(s.mdone)+'</b><span>of '+fmt(TOTALMIN)+' read and watched</span></div>'+
+   '<div class="stat"><b>'+fmt(s.logged)+'</b><span>time logged</span></div>'+
+   '<div class="stat"><b>'+s.avg+'</b><span>quiz average</span></div>';
+}
+function bookLine(w){
+  var b=w.items.filter(function(i){return i[6]==="b"&&!i[5];})[0];
+  if(!b)return "Final project and the case files";
+  var sn=b[2].split(" ").pop();
+  return sn+" · "+b[7].split("·")[1].trim();
+}
+function renderPage(){
+  renderStats();
+  var s=stats(),html='<div class="spine"><i class="fill" style="--p:'+s.pct+'%"></i><i class="tip"></i></div><span class="hilt"></span>';
+  W.forEach(function(w){
+    var d=weekDone(w),f=Math.round(d/w.total*100);
+    var first=UNITS.filter(function(u){return u.weeks[0]===w.n;})[0];
+    html+='<button class="stop" data-w="'+w.n+'" aria-label="Open week '+w.n+': '+esc(w.title)+', '+esc(w.date)+', '+d+' of '+w.total+' done">'+
+      '<span class="mark"><i style="--f:'+f+'%"></i><b>'+esc(w.date)+'</b></span>'+
+      '<span class="card"><span class="datewrap">'+esc(w.date)+'</span>'+(first?'<span class="u">'+esc(first.name)+'</span>':'<span class="u">Week '+ROMAN[w.n-1]+'</span>')+
+      '<span class="t">'+esc(w.title)+'</span><span class="bk">'+esc(bookLine(w))+'</span>'+
+      '<span class="ft"><span>'+fmt(w.min)+'</span><b>'+d+'/'+w.total+'</b></span><span class="bar"><i style="width:'+f+'%"></i></span></span></button>';
+  });
+  stopsEl.innerHTML=html;
+}
+stopsEl.addEventListener("click",function(e){var b=e.target.closest(".stop");if(b)openWeek(parseInt(b.dataset.w,10),b);});
+refresh();
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,464 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Axial Age</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Familjen+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8EAE5; --paper-2:#DADDD6; --card:#F3F4F0;
+  --ink:#1B2025; --ink-2:#565D64; --line:rgba(27,32,37,.2);
+  --china:#2E7D6B; --india:#CF861A; --persia:#2C57A0; --israel:#8D2B40; --greece:#66782B;
+  --frame:#1B2025;
+  --serif:'Newsreader',Georgia,serif; --sans:'Familjen Grotesk',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#14181C; --paper-2:#1C2227; --card:#1A1F24; --ink:#E6E8E3; --ink-2:#A3AAB1; --line:rgba(230,232,227,.22);
+    --china:#58B79F; --india:#E8A845; --persia:#7DA2E6; --israel:#D9738A; --greece:#A6BC5C; --frame:#E6E8E3;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#14181C; --paper-2:#1C2227; --card:#1A1F24; --ink:#E6E8E3; --ink-2:#A3AAB1; --line:rgba(230,232,227,.22);
+  --china:#58B79F; --india:#E8A845; --persia:#7DA2E6; --israel:#D9738A; --greece:#A6BC5C; --frame:#E6E8E3;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.6}
+a{color:var(--persia);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,.node:focus-visible{outline:3px solid var(--india);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.layout{display:grid;gap:28px;padding:24px 0 80px}
+@media(min-width:980px){.layout{grid-template-columns:360px 1fr;gap:56px;align-items:start;padding-top:36px}.aside{position:sticky;top:20px}}
+
+.aside h1{font-size:2.8rem;line-height:1;margin:0 0 4px;font-weight:600;letter-spacing:-.015em}
+.aside .sub{margin:0 0 14px;color:var(--ink-2);font-style:italic}
+.axis{width:100%;max-width:340px;display:block;margin:0 auto 6px}
+.axis .base{stroke:var(--line);stroke-width:3;stroke-linecap:round}
+.axis .fill{stroke-width:5;stroke-linecap:round}
+.axis .axisbase{stroke:var(--line);stroke-width:4;stroke-linecap:round}
+.axis .axisfill{stroke:var(--frame);stroke-width:4;stroke-linecap:round}
+.axis .lab{font-family:var(--sans);font-size:11px;fill:var(--ink-2);font-weight:500}
+.axis .node{cursor:pointer}
+.axis .node circle{fill:var(--paper);stroke-width:2.5}
+.axis .node text{font-family:var(--sans);font-size:11px;font-weight:600;text-anchor:middle;dominant-baseline:central;fill:var(--ink);pointer-events:none}
+.axis .node.done text{fill:var(--paper)}
+.axis .node:hover circle{stroke-width:4}
+.cap{font-family:var(--sans);font-size:.78rem;color:var(--ink-2);text-align:center;margin:0 0 14px}
+.next{font-weight:600;font-size:1.1rem;margin:0}
+.nextnote{font-family:var(--sans);font-size:.85rem;color:var(--ink-2);margin:2px 0 12px}
+.stats{display:flex;gap:20px;flex-wrap:wrap;margin:0 0 14px;font-family:var(--sans)}
+.stat span{display:block;font-size:.75rem;color:var(--ink-2)}
+.stat strong{font-size:1.5rem;font-weight:600}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button.t{font-family:var(--sans);font-size:.85rem;padding:8px 12px;background:transparent;border:1px solid var(--ink);color:var(--ink);cursor:pointer;border-radius:2px}
+button.t:hover{background:var(--ink);color:var(--paper)}
+
+.question{font-size:1.8rem;line-height:1.25;margin:0 0 12px;font-weight:500;max-width:30ch}
+.lede{max-width:66ch}
+.outcomes{max-width:66ch;padding-left:1.2em}
+.note-box{border-left:4px solid var(--india);padding:4px 0 4px 14px;margin:14px 0 18px;font-size:.97rem;max-width:66ch}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--sans);font-size:.85rem;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:6px}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.primary{background:var(--ink)}.dot.scholar{background:var(--persia)}.dot.debate{background:var(--israel)}.dot.popular{background:transparent;border:2px solid var(--india)}
+.unit{margin:30px 0 6px;padding-top:10px;border-top:2px solid var(--ink)}
+.unit h2{font-size:1.35rem;margin:0;font-weight:600}
+.unit p{margin:0;font-family:var(--sans);font-size:.85rem;color:var(--ink-2)}
+details.week{border-bottom:1px solid var(--line);border-left:6px solid var(--ink-2)}
+details.week[data-civ="china"]{border-left-color:var(--china)}
+details.week[data-civ="india"]{border-left-color:var(--india)}
+details.week[data-civ="persia"]{border-left-color:var(--persia)}
+details.week[data-civ="israel"]{border-left-color:var(--israel)}
+details.week[data-civ="greece"]{border-left-color:var(--greece)}
+details.week summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:baseline;padding:12px 12px}
+details.week summary::-webkit-details-marker{display:none}
+details.week summary:hover{background:var(--paper-2)}
+.wn{font-family:var(--sans);font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.wt{font-weight:600;font-size:1.1rem;line-height:1.3}
+.wt small{display:inline-block;margin-left:10px;font-family:var(--sans);font-weight:500;font-size:.74rem;color:var(--ink-2);text-transform:uppercase;letter-spacing:.05em}
+.wc{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);white-space:nowrap}
+.wc.full{color:var(--china);font-weight:600}
+.wbar{grid-column:1/-1;height:3px;background:var(--line)}
+.wbar i{display:block;height:100%;background:var(--ink);width:0}
+.wbar i.full{background:var(--china)}
+.wbody{padding:4px 16px 18px 20px}
+.focus{font-style:italic;margin:0 0 8px}
+.wbody h3{font-family:var(--sans);font-size:1rem;margin:18px 0 6px;font-weight:600}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:9px 0;border-bottom:1px dotted var(--line)}
+.item input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--china);cursor:pointer}
+.item label{cursor:pointer;display:block}
+.item .ti{font-weight:600}
+.item.checked .ti{text-decoration:line-through;text-decoration-color:var(--ink-2);color:var(--ink-2)}
+.meta{display:block;font-family:var(--sans);font-size:.82rem;color:var(--ink-2);margin-top:1px}
+.meta .tag{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+.opt{font-family:var(--sans);font-size:.75rem;border:1px solid var(--ink-2);padding:0 5px;border-radius:2px;margin-left:6px;color:var(--ink-2)}
+.note{display:block;font-size:.95rem;margin-top:3px}
+.gq{margin:0;padding-left:1.2em}.gq li{margin:3px 0}
+.track{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px;padding:12px;background:var(--card);border:1px solid var(--line)}
+.track label{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);display:grid;gap:3px}
+.track input,.track select{font:inherit;font-family:var(--sans);font-size:.95rem;padding:6px 8px;background:var(--paper);color:var(--ink);border:1px solid var(--ink-2);border-radius:2px;width:100%}
+.ask{font-family:var(--sans);font-size:.85rem;color:var(--ink-2);margin:8px 0 0}
+.ask code{font-family:inherit;background:var(--card);padding:0 4px}
+.sources{margin-top:44px;padding-top:16px;border-top:2px solid var(--ink);max-width:66ch}
+.sources h2{font-size:1.3rem;margin:0 0 6px}
+.sources p,.sources li{font-size:.96rem}
+footer{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);margin:26px 0 0;max-width:66ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="layout">
+
+<aside class="aside">
+  <h1>The Axial Age</h1>
+  <p class="sub">Five civilizations, one question, sixteen weeks</p>
+  <svg class="axis" id="axis" viewBox="0 0 340 320" role="img" aria-label="Five spokes for China, India, Persia, Israel and Greece cross a vertical axis; both fill as you finish weeks"></svg>
+  <p class="cap">Each spoke is one civilization. The axis is the whole course.</p>
+  <p class="next" id="next"></p>
+  <p class="nextnote" id="nextnote"></p>
+  <div class="stats">
+    <div class="stat"><span>Complete</span><strong id="sPct">0%</strong></div>
+    <div class="stat"><span>Tasks done</span><strong id="sDone">0</strong></div>
+    <div class="stat"><span>Hours logged</span><strong id="sHrs">0</strong></div>
+  </div>
+  <div class="tools">
+    <button class="t" id="expand">Open all weeks</button>
+    <button class="t" id="theme">Switch light or dark</button>
+    <button class="t" id="reset">Reset progress</button>
+  </div>
+</aside>
+
+<main>
+  <p class="question">Was there an Axial Age, when sages and prophets in separate civilizations began asking the same new questions, and does the idea hold up?</p>
+  <p class="lede">Karl Jaspers argued that between roughly 800 and 200 BCE, thinkers in China, India, Persia, Israel and Greece broke from older ways of seeing the world. You read the idea, then the voices it names, in translation, then the scholars who have tested it. Ten hours a week is the plan; the long weeks say so.</p>
+  <ul class="outcomes">
+    <li>State Jaspers's thesis and its strongest forms, and say what each later scholar changed.</li>
+    <li>Read one major text from each of the five civilizations and describe what is new in it, if anything.</li>
+    <li>Judge the evidence for and against an Axial Age, including the 2019 study that was later retracted.</li>
+    <li>Write your own verdict on whether "Axial Age" is a useful tool or a myth.</li>
+  </ul>
+  <p class="note-box">The Axial Age is a thesis, not a settled fact. Several of the voices here are ancient scriptures that living communities hold sacred. The course reads them as historical sources, as a student of history would, and does not weigh their truth claims.</p>
+  <div class="key" aria-label="Evidence key">
+    <span><i class="dot primary"></i>Ancient text in translation</span>
+    <span><i class="dot scholar"></i>Scholarship</span>
+    <span><i class="dot debate"></i>Critique or test of the thesis</span>
+    <span><i class="dot popular"></i>Talk or explainer, check its framing</span>
+  </div>
+  <div id="weeks"></div>
+
+  <section class="sources">
+    <h2>What was checked</h2>
+    <p>Every article's authors, journal, year and pages, and the title and channel of every video, were confirmed in this session against Crossref and YouTube records. Book details were confirmed from catalogue and review listings for Armstrong, Bellah, Bellah and Joas, Slingerland's Analects, Watson's Zhuangzi, Olivelle and Heschel.</p>
+    <ul>
+      <li>Not confirmed here: the translator and publisher of Jaspers; and the editions of Bodhi, Boyce, Kahn, Insler, and Plato's Five Dialogues. Each is noted on its item.</li>
+      <li>Not found in a catalogue here: the two 1975 Daedalus pieces by Schwartz and Momigliano. They are listed from memory; check them on JSTOR.</li>
+      <li>The 2019 Nature paper by Whitehouse and colleagues was retracted in 2021. It is not on the list as a source. Weeks 15 and 16 cover the dispute and the later papers.</li>
+      <li>No video was watched, and no book or article was read. Titles, authors and channels are confirmed; content descriptions come from titles and abstracts.</li>
+      <li>English sources only. The German study of the Axial Age by Jan Assmann was left out for that reason.</li>
+      <li>Items marked "extra, not on your list" are optional and not counted toward progress.</li>
+    </ul>
+  </section>
+  <footer>Progress is saved in this browser only. Ask Claude for <code>quiz week N</code>, <code>essay</code> or <code>submit</code> when you are ready.</footer>
+</main>
+
+</div>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const YT = id => 'https://www.youtube.com/watch?v=' + id;
+const doi = d => 'https://doi.org/' + d;
+const wc = q => 'https://search.worldcat.org/search?q=' + encodeURIComponent(q);
+const gs = q => 'https://scholar.google.com/scholar?q=' + encodeURIComponent(q);
+const mk = type => (id,title,by,note,link,ev,x) => Object.assign({id,type,title,by,note,link,ev:ev||'scholar'},x||{});
+const B = mk('book'), V = mk('video'), A = mk('article');
+const OPT = {optional:true,extra:true};
+
+const WEEKS = [
+ {unit:0,civ:null,title:'The pivot of history',focus:'Where did the idea of an Axial Age come from, and what exactly did Jaspers claim?',
+  gq:['What problem was Jaspers trying to solve when he wrote this book in 1949?','Which of his claims are about facts, and which are about meaning?'],
+  items:[
+   B('b1','The Origin and Goal of History','Karl Jaspers, English edition 1953 (translator and publisher not confirmed here)','Read the whole book, but stay longest on the chapter that names the Axial Period.',wc('Jaspers The Origin and Goal of History'),'primary'),
+   A('a1','Inventing the Axial Age: The Origins and Uses of a Historical Concept','John D. Boy and John Torpey, Theory and Society 42.3 (2013) 241–259','How the idea was made, and what Jaspers left out.',doi('10.1007/s11186-013-9193-0'),'debate'),
+   A('a2','Between Facts and Myth: Karl Jaspers and the Actuality of the Axial Age','Andrew Smith, International Journal of Philosophy and Theology 76.4 (2015) 315–334','Whether the Axial Age is a historical finding or a myth.',doi('10.1080/21692327.2015.1136794'),'debate'),
+   V('v1','Ep. 2: Awakening from the Meaning Crisis: Flow, Metaphor, and the Axial Revolution','John Vervaeke','A psychologist’s lecture that takes the thesis for granted. Useful as the strongest popular case for it.',YT('aF9HeXg65AE'),'popular')
+  ]},
+ {unit:0,civ:null,title:'The Great Transformation, part one',focus:'How does Armstrong tell the story of the rise of the sages and prophets?',
+  gq:['What does Armstrong say links these thinkers across civilizations?','How does her story depend on violence and social change?'],
+  heavy:'Armstrong runs about 470 pages and takes two weeks. Read the first half this week.',
+  items:[
+   B('b2a','The Great Transformation: The Beginning of Our Religious Traditions, first half','Karen Armstrong, Knopf (2006)','A popular synthesis of the thesis for a general reader.',wc('Armstrong The Great Transformation Beginning of Our Religious Traditions'),'scholar'),
+   A('a3','The Axial Age: The Emergence of Transcendental Visions and the Rise of Clerics','S.N. Eisenstadt, European Journal of Sociology 23.2 (1982) 294–314','The sociologist’s version: transcendence and the intellectual class.',doi('10.1017/s0003975600003908')),
+   V('v2','Karen Armstrong','Aga Khan University, Special Lecture Series','Armstrong in her own voice. Not specifically on the Axial Age; check how she frames religion.',YT('_f-of-PWIQQ'),'popular')
+  ]},
+ {unit:0,civ:null,title:'The Great Transformation, part two',focus:'What conclusions does Armstrong draw, and who else shaped the debate?',
+  review:'Unit review essay (longer): your own statement of the Axial thesis in 600 words, in plain terms, with one objection.',
+  gq:['Does her ending claim more than her evidence shows?','What is the "second Axial Age" she proposes, and is it a prediction or a hope?'],
+  items:[
+   B('b2b','The Great Transformation, second half','Karen Armstrong, Knopf (2006)','Finish the book.',wc('Armstrong The Great Transformation'),'scholar'),
+   A('a4','The Axial Age and the Problems of the Twentieth Century: Du Bois, Jaspers, and Universal History','John D. Boy, The American Sociologist 46.2 (2015) 234–247','How the idea fits the world after two wars, and who else had it first.',doi('10.1007/s12108-015-9254-0'),'debate'),
+   A('a5','The “Axial Period”: What Was It and What Does It Signify?','Antony Black, The Review of Politics 70.1 (2008) 23–39','A political theorist asks what the label does.',doi('10.1017/s0034670508000168'),'debate'),
+   V('v3','Armstrong: Second Axial Age','Westar Institute','A 2001 talk on her proposal that we need a new Axial Age.',YT('uKi7bB4XgxI'),'popular'),
+   V('v4','Johann P. Arnason at the Holberg Prize Symposium 2006','Holberg Prize','A leading scholar of the Axial thesis on global history.',YT('794GvoI93PA'))
+  ]},
+ {unit:1,civ:'china',title:'China: Confucius and the Analects',focus:'What is new in Confucius, and what is not?',
+  gq:['Is Confucius asking about transcendence, or about how to live among people?','What does "ritual" mean for him?'],
+  items:[
+   B('b3','Analects: With Selections from Traditional Commentaries','Confucius, translated by Edward Slingerland, Hackett (2003)','A translation with the classic commentaries beside the text.',wc('Slingerland Analects Hackett'),'primary'),
+   A('a6','The Age of Transcendence','Benjamin Schwartz, Daedalus 104.2 (1975) 1–7','The 1975 issue that set the terms. Listed from memory; check it on JSTOR.',gs('Schwartz The Age of Transcendence Daedalus 1975'),'debate'),
+   V('v5','Professor Michael Puett on Zhuangzi in Relation to Confucius','China X','A Harvard scholar on how the two thinkers answer each other.',YT('4wOtPOo_vlM')),
+   B('x1','The Path: What Chinese Philosophers Can Teach Us About the Good Life','Michael Puett and Christine Gross-Loh (details not confirmed here)','Puett’s book from his Harvard course.',wc('Puett Gross-Loh The Path Chinese Philosophers'),'scholar',OPT)
+  ]},
+ {unit:1,civ:'china',title:'China: the Zhuangzi',focus:'How does the Zhuangzi answer Confucius, and is it "axial"?',
+  gq:['What does the author gain by laughing at the sage?','Where does this text seem to look beyond the human world?'],
+  items:[
+   B('b4','The Complete Works of Zhuangzi','Translated by Burton Watson, Columbia University Press (2013; first published 1968)','The standard English translation.',wc('Burton Watson Complete Works of Zhuangzi Columbia'),'primary'),
+   V('v6','Ritual, Sincerity, and Human Flourishing: What We Can Learn from Chinese Religions','BC Clough School of Theology and Ministry, continuing education','A lecture, probably by Puett; the listing does not name the speaker.',YT('w55QJ650r2I'))
+  ]},
+ {unit:1,civ:'india',title:'India: the early Upanishads',focus:'How did a ritual tradition turn inward, and was it a break or a slow change?',
+  gq:['What does the teacher offer instead of sacrifice?','What does it mean to know the self?'],
+  items:[
+   B('b5','The Early Upanishads: Annotated Text and Translation','Patrick Olivelle, Oxford University Press (1998)','A scholar’s translation with the Sanskrit text and notes.',wc('Olivelle The Early Upanisads Oxford 1998'),'primary'),
+   V('v7','Reflections on India’s Ancient Past with Prof. Patrick Olivelle','Caucus Interactions, Hindu College','Olivelle on the world these texts come from.',YT('D0S6lWewKuk')),
+   V('v8','L2.4: The Religious Background: the Shramana Movement','Peter Kernaghan','A course lecture on wandering ascetics. Check the speaker’s credentials.',YT('46OyClEB0Zc'),'popular'),
+   B('x2','Greater Magadha: Studies in the Culture of Early India','Johannes Bronkhorst, Brill (details not confirmed here)','Argues the new ideas came from the east, not from Vedic ritual.',wc('Bronkhorst Greater Magadha Brill'),'scholar',OPT)
+  ]},
+ {unit:1,civ:'india',title:'India: the Buddha’s own words',focus:'What do the oldest discourses say, and how much can history recover?',
+  gq:['What is the problem the Buddha sets out to solve?','Which claims are about practice, and which about the world?'],
+  items:[
+   B('b6','In the Buddha’s Words: An Anthology of Discourses from the Pali Canon','Edited by Bhikkhu Bodhi, Wisdom Publications (2005; details not confirmed here)','A thematic anthology of early texts.',wc('Bhikkhu Bodhi In the Buddha’s Words Wisdom'),'primary'),
+   V('v9','What the Buddha Thought','Richard Francis Gombrich, University of Hyderabad (2013)','An Oxford scholar on the Buddha’s ideas.',YT('p76MXKrrfmg')),
+   B('x3','What the Buddha Thought','Richard Gombrich, Equinox (details not confirmed here)','The book behind the lecture.',wc('Gombrich What the Buddha Thought Equinox'),'scholar',OPT)
+  ]},
+ {unit:1,civ:'persia',title:'Persia: Zarathustra and his hymns',focus:'What can we know about Zarathustra, and where does the dating problem leave the thesis?',
+  gq:['How early might the Gathas be, and why does it matter for Jaspers?','What does the choice between good and evil add?'],
+  items:[
+   B('b7','Zoroastrians: Their Religious Beliefs and Practices','Mary Boyce, Routledge (1979; details not confirmed here)','The standard English introduction.',wc('Mary Boyce Zoroastrians Their Religious Beliefs and Practices'),'scholar'),
+   V('v10','Martin Schwartz: On the Gathas of Zoroaster','so Sophere','A talk by a Berkeley Iranist on the oldest hymns.',YT('TvlanpHeoB0')),
+   B('x4','The Gāthās of Zarathustra','Stanley Insler, Brill (1975; details not confirmed here)','A technical translation. Read the introduction and a few hymns.',wc('Insler The Gathas of Zarathustra Brill'),'primary',OPT),
+   V('x5','Who Was Zarathushtra and What Are the Gathas? Ep 1','FEZANA, Zoroastrian community series','A community-teaching video; an insider view, not an academic one.',YT('xuBF2ravrDk'),'popular',OPT)
+  ]},
+ {unit:1,civ:'israel',title:'Israel: the prophets, part one',focus:'What is distinctive in the prophets’ message, and what is its social setting?',
+  gq:['How does Heschel say prophets experience God?','What links the prophets’ anger to their time?'],
+  heavy:'Heschel’s The Prophets runs about 500 pages and takes two weeks. Read the first half now.',
+  items:[
+   B('b8a','The Prophets, first half','Abraham Joshua Heschel, Jewish Publication Society (1962)','A believing scholar’s account. It is partly a theology, so read it as a primary view.',wc('Heschel The Prophets Jewish Publication Society 1962'),'scholar'),
+   V('v11','Lecture 13: The Deuteronomistic History: Prophets and Kings (1 and 2 Samuel)','Christine Hayes, Yale, Introduction to the Old Testament','The historical setting of early prophecy.',YT('9yETqNk0eMc'))
+  ]},
+ {unit:1,civ:'israel',title:'Israel: the prophets, part two',focus:'How do the literary prophets change the idea of God, justice and history?',
+  gq:['What do Amos and his successors demand that earlier religion did not?','Is this a break with the past, or a reform of it?'],
+  items:[
+   B('b8b','The Prophets, second half','Abraham Joshua Heschel, Jewish Publication Society (1962)','Finish the book.',wc('Heschel The Prophets'),'scholar'),
+   V('v12','Lecture 16: Literary Prophecy: Amos','Christine Hayes, Yale, Introduction to the Old Testament','A close reading of the first literary prophet.',YT('YJd0Swp7d9Y'))
+  ]},
+ {unit:1,civ:'greece',title:'Greece: Heraclitus and the first philosophers',focus:'Did Greek thought change in the sixth century BCE, and how?',
+  gq:['What does Heraclitus mean by the logos?','How is this "axial" in Jaspers’s sense, if it is?'],
+  items:[
+   B('b9','The Art and Thought of Heraclitus','Charles H. Kahn, Cambridge University Press (1979; details not confirmed here)','The fragments with commentary.',wc('Kahn The Art and Thought of Heraclitus Cambridge'),'primary'),
+   V('v13','Introduction to Heraclitus','Academy of Ideas','A short popular overview. Check against Kahn.',YT('M9CLktqAj9U'),'popular')
+  ]},
+ {unit:1,civ:'greece',title:'Greece: Socrates and Plato',focus:'What did Socrates change about how people ask questions?',
+  review:'Unit review essay (longer): choose two of the five civilizations and say what is truly new in each, and what is not.',
+  gq:['What does Socrates think he is doing in the Apology?','Does the trial look like a break between old and new?'],
+  items:[
+   B('b10','Five Dialogues','Plato, translated by G.M.A. Grube, revised by John Cooper, Hackett (details not confirmed here)','The Euthyphro, Apology, Crito, Meno and Phaedo.',wc('Plato Five Dialogues Grube Cooper Hackett'),'primary'),
+   V('v14','2. Socratic Citizenship: Plato’s Apology','YaleCourses, Steven Smith, Introduction to Political Philosophy','A Yale lecture on the trial.',YT('oFglU_ED4h0')),
+   A('a7','The Fault of the Greeks','Arnaldo Momigliano, Daedalus 104.2 (1975) 9–19','A historian’s warning from the same 1975 issue. Listed from memory; check it on JSTOR.',gs('Momigliano The Fault of the Greeks Daedalus 1975'),'debate')
+  ]},
+ {unit:2,civ:null,title:'Bellah, part one: from ritual to the Axial',focus:'How does Bellah rebuild the thesis from the evolution of religion?',
+  gq:['What does Bellah mean by "theoretic culture" and "second-order thinking"?','Where does he follow Jaspers, and where does he leave him?'],
+  heavy:'Religion in Human Evolution runs about 780 pages and takes two weeks. Read the first half now.',
+  items:[
+   B('b11a','Religion in Human Evolution: From the Paleolithic to the Axial Age, first half','Robert N. Bellah, Belknap Press of Harvard University Press (2011)','A sociologist’s major rethinking of the thesis.',wc('Bellah Religion in Human Evolution Harvard 2011'),'scholar'),
+   A('a8','What Is Axial About the Axial Age?','Robert N. Bellah, European Journal of Sociology 46.1 (2005) 69–89','Bellah’s own short answer.',doi('10.1017/s0003975605000032'))
+  ]},
+ {unit:2,civ:null,title:'Bellah, part two: the five cases',focus:'What does Bellah say about Israel, Greece, China and India, and does it persuade?',
+  gq:['Which of his four case studies is most convincing?','Does Persia belong in the story, and why does he leave it out?'],
+  items:[
+   B('b11b','Religion in Human Evolution, second half','Robert N. Bellah, Belknap Press of Harvard University Press (2011)','Finish the book.',wc('Bellah Religion in Human Evolution'),'scholar'),
+   A('a9','Increased Affluence Explains the Emergence of Ascetic Wisdoms and Moralizing Religions','Nicolas Baumard, Alexandre Hyafil, Ian Morris and Pascal Boyer, Current Biology 25.1 (2015) 10–15','A data-driven cause: prosperity.',doi('10.1016/j.cub.2014.10.063'),'debate'),
+   A('a10','The Cultural Evolution of Prosocial Religions','Ara Norenzayan et al., Behavioral and Brain Sciences 39 (2016), e1','A cognitive-science account of why such religions spread.',doi('10.1017/s0140525x14001356'),'debate')
+  ]},
+ {unit:2,civ:null,title:'The debate and the data',focus:'What does the best recent evidence say about an Axial Age?',
+  review:'Unit review essay (longer): which of the three versions (Jaspers, Bellah, the data critics) do you find most convincing, and what would change your mind?',
+  gq:['Why was the 2019 Nature paper retracted, and what did the 2022 follow-up change?','If the data show the traits are older, does the Axial Age idea still help?'],
+  items:[
+   B('b12','The Axial Age and Its Consequences','Edited by Robert N. Bellah and Hans Joas, Belknap Press of Harvard University Press (2012)','Essays by Taylor, Eisenstadt, Arnason, Assmann and others.',wc('Bellah Joas The Axial Age and Its Consequences Harvard 2012'),'debate'),
+   A('a11','A Systematic Assessment of “Axial Age” Proposals Using Global Comparative Historical Evidence','Daniel Austin Mullins et al., American Sociological Review 83.3 (2018) 596–626','Tests the claims against a large historical database; finds many traits much older.',doi('10.1177/0003122418772567'),'debate'),
+   A('a12','Testing the Big Gods Hypothesis with Global Historical Data: A Review and “Retake”','Harvey Whitehouse, Pieter François, Patrick E. Savage and Daniel Hoyer, Religion, Brain & Behavior 13.2 (2022 online) 124–166','The follow-up after the 2019 Nature paper was retracted.',doi('10.1080/2153599x.2022.2074085'),'debate'),
+   V('v15','The “Axial Age”: Problematising Religious History in a Post-Colonial Setting, with Jack Tsonis','Religious Studies Project','An interview with a critic of the concept.',YT('LwPDsoR1FZc'),'debate'),
+   A('x6','Some Remarks on Whitehouse et al. (2019), “Complex Societies Precede Moralizing Gods throughout World History”','Franziska Naether, Journal of Cognitive Historiography 6.1–2 (2022)','A critique of the data for Egypt and Rome.',doi('10.1558/jch.39578'),'debate',OPT),
+   A('x7','Moralizing Supernatural Punishment and Reward','Jennifer Larson, Harvey Whitehouse and others, Journal of Cognitive Historiography 8.1–2 (2024) 168–183','A response to critics.',doi('10.1558/jch.25994'),'debate',OPT),
+   A('x8','Historians Respond to Whitehouse et al. (2019)','Edward Slingerland, M. Willis Monroe, Rachel Spicer and Michael Muthukrishna, preprint (2019)','A preprint, not peer reviewed.',doi('10.31234/osf.io/2amjz'),'debate',OPT)
+  ]},
+ {unit:2,civ:null,title:'Final project',focus:'Answer the course question, using sources from all three units.',
+  gq:['Which claim in your verdict rests on a primary text, and which on a scholar?','What would you read next?'],
+  final:true,
+  items:[
+   {id:'f1',type:'task',ev:'scholar',title:'Re-read your notes on the five civilizations and mark where the thesis fits best and worst',by:'Your own pass',note:'One page.'},
+   {id:'f2',type:'task',ev:'scholar',title:'Outline the final project and bring it to Claude for feedback',by:'Your own work',note:'Thesis, five sources, one objection you cannot fully answer.'},
+   {id:'f3',type:'task',ev:'scholar',title:'Final project: 3,000 to 4,000 words answering the course question',by:'Your own work',note:'Cite sources from at least four different weeks.'}
+  ]}
+];
+const UNITS = [
+ {n:'Unit 1: The idea',d:'Weeks 1 to 3'},
+ {n:'Unit 2: The voices',d:'Weeks 4 to 12'},
+ {n:'Unit 3: The debate',d:'Weeks 13 to 16'}
+];
+const CIV = {china:'China',india:'India',persia:'Persia',israel:'Israel',greece:'Greece'};
+const CIV_ORDER = ['china','india','persia','israel','greece'];
+const CIV_COLOR = {china:'var(--china)',india:'var(--india)',persia:'var(--persia)',israel:'var(--israel)',greece:'var(--greece)'};
+
+
+
+/* ---------- state ---------- */
+const KEY = 'axial-age-course-v1';
+let S = {checks:{},mins:{},quiz:{},essay:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const TYPE_LABEL = {book:'Book',article:'Article',video:'Video',task:'Task'};
+const EV_LABEL = {primary:'Ancient text in translation',scholar:'Scholarship',debate:'Critique or test',popular:'Talk or explainer'};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const weekKeys = (w,i) => { const k = w.items.filter(x=>!x.optional).map(x=>'i:'+x.id); k.push('q:'+i,'e:'+i); return k; };
+function isDone(key){
+  if (key.startsWith('i:')) return !!S.checks[key.slice(2)];
+  if (key.startsWith('q:')) { const v=S.quiz[key.slice(2)]; return v!==undefined && v!==''; }
+  if (key.startsWith('e:')) return ['Submitted','Revised'].includes(S.essay[key.slice(2)]);
+}
+const weekDone = (w,i) => weekKeys(w,i).every(isDone);
+
+/* ---------- render ---------- */
+const weeksEl = document.getElementById('weeks');
+function itemHTML(it){
+  const kind = it.type==='task' ? '' : `<span class="tag">${TYPE_LABEL[it.type]}</span>`;
+  const title = it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title);
+  return `<li class="item${S.checks[it.id]?' checked':''}">
+    <input type="checkbox" id="c-${it.id}" data-id="${it.id}"${S.checks[it.id]?' checked':''}>
+    <label for="c-${it.id}"><span class="ti">${title}</span>${it.optional?'<span class="opt">optional</span>':''}${it.extra?'<span class="opt">extra, not on your list</span>':''}
+    <span class="meta">${kind}<span class="tag"><i class="dot ${it.ev}"></i>${EV_LABEL[it.ev]}</span>${esc(it.by||'')}</span>
+    ${it.note?`<span class="note">${esc(it.note)}</span>`:''}</label></li>`;
+}
+function render(){
+  let html='', last=-1;
+  WEEKS.forEach((w,i)=>{
+    if (w.unit!==last){ html += `<div class="unit"><h2>${UNITS[w.unit].n}</h2><p>${UNITS[w.unit].d}</p></div>`; last=w.unit; }
+    let open=''; try { if (localStorage.getItem('aa-open-'+i)==='1') open=' open'; } catch(e){}
+    html += `<details class="week" id="week-${i}" data-w="${i}" data-civ="${w.civ||''}"${open}>
+      <summary><span class="wn">Week ${i+1}</span><span class="wt">${esc(w.title)}${w.civ?`<small>${CIV[w.civ]}</small>`:''}</span><span class="wc" id="wc${i}"></span><div class="wbar"><i id="wb${i}"></i></div></summary>
+      <div class="wbody">
+        <p class="focus">${esc(w.focus)}</p>
+        ${w.heavy?`<p class="ask"><strong>Heavy week.</strong> ${esc(w.heavy)}</p>`:''}
+        <h3>Material</h3>
+        <ul class="items">${w.items.map(itemHTML).join('')}</ul>
+        <h3>Guiding questions</h3>
+        <ol class="gq">${w.gq.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+        <h3>Quiz and essay</h3>
+        <p class="ask">${w.final?'The final project is your essay.':(w.review?esc(w.review):'Essay: 800 to 1,200 words on one of three prompts (argument, craft, personal myth).')} Ask Claude: <code>quiz week ${i+1}</code> or <code>essay week ${i+1}</code>.</p>
+        <div class="track">
+          <label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-k="quiz" data-w="${i}" value="${esc(S.quiz[i]??'')}"></label>
+          <label>Essay<select data-k="essay" data-w="${i}">${['Not started','Drafting','Submitted','Revised'].map(o=>`<option${(S.essay[i]||'Not started')===o?' selected':''}>${o}</option>`).join('')}</select></label>
+          <label>Minutes logged<input type="number" min="0" step="5" inputmode="numeric" data-k="mins" data-w="${i}" value="${esc(S.mins[i]??'')}"></label>
+        </div>
+      </div></details>`;
+  });
+  weeksEl.innerHTML = html;
+  update();
+}
+
+/* ---------- axis diagram ---------- */
+function drawAxis(doneArr, pct){
+  const X0=24, X1=316, L=X1-X0, AX=170, TOP=24, BOT=300;
+  const ys = {china:62,india:112,persia:162,israel:212,greece:262};
+  let svg='';
+  svg += `<line class="axisbase" x1="${AX}" y1="${TOP}" x2="${AX}" y2="${BOT}"/>`;
+  const ay = BOT - (BOT-TOP)*pct/100;
+  if (pct>0) svg += `<line class="axisfill" x1="${AX}" y1="${BOT}" x2="${AX}" y2="${ay.toFixed(1)}"/>`;
+  CIV_ORDER.forEach(c=>{
+    const y=ys[c];
+    const idx = WEEKS.map((w,i)=>w.civ===c?i:-1).filter(i=>i>=0);
+    const done = idx.filter(i=>doneArr[i]).length;
+    const p = idx.length ? done/idx.length : 0;
+    svg += `<text class="lab" x="${X0}" y="${y-12}">${CIV[c]}</text>`;
+    svg += `<line class="base" x1="${X0}" y1="${y}" x2="${X1}" y2="${y}"/>`;
+    if (p>0) svg += `<line class="fill" x1="${X0}" y1="${y}" x2="${(X0+L*p).toFixed(1)}" y2="${y}" stroke="${CIV_COLOR[c]}"/>`;
+    idx.forEach((wi,k)=>{
+      const x = X0 + L*(k+.5)/(idx.length===1?2:idx.length) ; // keeps nodes off the axis
+      const cls = doneArr[wi] ? 'node done' : 'node';
+      svg += `<g class="${cls}" data-w="${wi}" tabindex="0" role="button" aria-label="Week ${wi+1}: ${esc(WEEKS[wi].title)}${doneArr[wi]?', done':''}"><circle cx="${x.toFixed(1)}" cy="${y}" r="12" stroke="${CIV_COLOR[c]}" ${doneArr[wi]?`fill="${CIV_COLOR[c]}"`:''}/><text x="${x.toFixed(1)}" y="${y}">${wi+1}</text></g>`;
+    });
+  });
+  svg += `<text class="lab" x="${AX+8}" y="${TOP+4}">The axis</text>`;
+  document.getElementById('axis').innerHTML = svg;
+}
+
+function update(){
+  let total=0, done=0, hrs=0; const doneArr=[];
+  WEEKS.forEach((w,i)=>{
+    const keys=weekKeys(w,i), d=keys.filter(isDone).length;
+    total+=keys.length; done+=d; doneArr.push(d===keys.length);
+    const el=document.getElementById('wc'+i), bar=document.getElementById('wb'+i);
+    el.textContent=d+' of '+keys.length; el.classList.toggle('full',d===keys.length);
+    bar.style.width=(100*d/keys.length)+'%'; bar.classList.toggle('full',d===keys.length);
+    hrs += Number(S.mins[i]||0);
+  });
+  const pct=Math.round(100*done/total);
+  document.getElementById('sPct').textContent=pct+'%';
+  document.getElementById('sDone').textContent=done+' of '+total;
+  document.getElementById('sHrs').textContent=(hrs/60).toFixed(1);
+  drawAxis(doneArr, pct);
+  const nx=doneArr.indexOf(false);
+  document.getElementById('next').textContent = nx<0 ? 'All sixteen weeks are done' : (done===0 ? 'Start with week 1: ' : 'Next: week '+(nx+1)+': ')+(nx<0?'':WEEKS[nx].title);
+  document.getElementById('nextnote').textContent = doneArr.filter(Boolean).length+' of '+WEEKS.length+' weeks finished.';
+}
+
+/* ---------- events ---------- */
+weeksEl.addEventListener('change', e=>{
+  const t=e.target;
+  if (t.matches('input[type=checkbox]')){ S.checks[t.dataset.id]=t.checked; t.closest('.item').classList.toggle('checked',t.checked); }
+  else if (t.dataset.k){
+    const w=t.dataset.w,k=t.dataset.k;
+    if (k==='quiz') S.quiz[w]= t.value===''?'':Math.max(0,Math.min(100,Number(t.value)));
+    if (k==='mins') S.mins[w]=t.value;
+    if (k==='essay') S.essay[w]=t.value;
+  }
+  save(); update();
+});
+weeksEl.addEventListener('input', e=>{ const t=e.target; if (t.dataset.k==='mins'){ S.mins[t.dataset.w]=t.value; save(); update(); } });
+weeksEl.addEventListener('toggle', e=>{
+  const d=e.target; if(!d.matches||!d.matches('details.week')) return;
+  try { localStorage.setItem('aa-open-'+d.dataset.w, d.open?'1':'0'); } catch(err){}
+}, true);
+document.getElementById('axis').addEventListener('click', e=>{
+  const g=e.target.closest('.node'); if(!g) return;
+  const d=document.getElementById('week-'+g.dataset.w); d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'});
+});
+document.getElementById('axis').addEventListener('keydown', e=>{
+  if(e.key!=='Enter'&&e.key!==' ') return;
+  const g=e.target.closest&&e.target.closest('.node'); if(!g) return;
+  e.preventDefault(); const d=document.getElementById('week-'+g.dataset.w); d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'});
+});
+let allOpen=false;
+document.getElementById('expand').addEventListener('click', ()=>{
+  allOpen=!allOpen; document.querySelectorAll('details.week').forEach(d=>d.open=allOpen);
+  document.getElementById('expand').textContent = allOpen?'Close all weeks':'Open all weeks';
+});
+document.getElementById('theme').addEventListener('click', ()=>{
+  const r=document.documentElement; const dark=getComputedStyle(r).getPropertyValue('--paper').trim()==='#14181C';
+  r.setAttribute('data-theme', dark?'light':'dark');
+});
+document.getElementById('reset').addEventListener('click', ()=>{
+  if (confirm('Reset all progress in this browser? This cannot be undone.')){ S={checks:{},mins:{},quiz:{},essay:{}}; save(); render(); }
+});
+render();
+</script>
+</body>
+</html>
+
+</body></html>

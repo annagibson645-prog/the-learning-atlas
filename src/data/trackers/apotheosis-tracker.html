@@ -1,0 +1,633 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+
+
+<title>Apotheosis Tracker</title>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+/* Concept: a night page with a seated figure inside six nested layers of light, one layer per unit of the course.
+   Each layer takes its colour from the spectrum (the rainbow body) and fills as its weeks are finished.
+   A fixed side panel on wide screens keeps the figure in view while the 24 weeks scroll past. */
+:root {
+  --bg: #F5F4FA;
+  --panel: #FFFFFF;
+  --text: #1B1830;
+  --muted: #5F5B7C;
+  --line: rgba(27, 24, 48, .14);
+  --track: rgba(27, 24, 48, .1);
+  --u0: #D1303F; --u1: #C9640C; --u2: #9C7000; --u3: #1B8C58; --u4: #2A68C9; --u5: #7447D1;
+  --glow: 0;
+  --font-display: "Gilda Display", Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #07080F; --panel: #101326; --text: #ECEAF7; --muted: #9E9BBD; --line: rgba(236, 234, 247, .14); --track: rgba(236, 234, 247, .09);
+    --u0: #FF6B78; --u1: #FFA14A; --u2: #FFD65A; --u3: #62E4A8; --u4: #68B0FF; --u5: #B994FF; --glow: 1; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #07080F; --panel: #101326; --text: #ECEAF7; --muted: #9E9BBD; --line: rgba(236, 234, 247, .14); --track: rgba(236, 234, 247, .09);
+  --u0: #FF6B78; --u1: #FFA14A; --u2: #FFD65A; --u3: #62E4A8; --u4: #68B0FF; --u5: #B994FF; --glow: 1; color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  background:
+    radial-gradient(ellipse 60% 40% at 25% 0%, color-mix(in srgb, var(--u5) 14%, transparent), transparent 70%),
+    var(--bg);
+  color: var(--text); font: 400 16px/1.6 var(--font-body);
+  padding-block: 36px 90px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--u4); outline-offset: 3px; border-radius: 6px; }
+.page { max-width: 1020px; margin-inline: auto; display: grid; gap: 28px; }
+@media (min-width: 880px) { .page { grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: start; } }
+
+/* side panel */
+.side { display: grid; gap: 18px; justify-items: center; text-align: center; }
+@media (min-width: 880px) { .side { position: sticky; top: 28px; } }
+.side h1 { font: 400 clamp(2.2rem, 7vw, 2.8rem)/1.05 var(--font-display); margin: 0; }
+.side .sub { margin: 0; color: var(--muted); font-size: .95rem; max-width: 30ch; }
+.aura { width: min(260px, 70vw); }
+.aura svg { width: 100%; height: auto; display: block; overflow: visible; }
+.l-track { fill: none; stroke: var(--track); stroke-width: 7; }
+.l-fill { fill: none; stroke-width: 7; stroke-linecap: round; transition: stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1); }
+.l-fill.on { filter: drop-shadow(0 0 calc(var(--glow) * 6px) currentColor); }
+.figure { fill: color-mix(in srgb, var(--text) 16%, transparent); }
+.spine { stroke: var(--line); stroke-width: 1; }
+.dot { fill: var(--track); transition: fill .4s; }
+.dot.on { filter: drop-shadow(0 0 calc(var(--glow) * 5px) currentColor); }
+.pct { font: 400 2.8rem/1 var(--font-display); margin: 0; font-variant-numeric: tabular-nums; }
+.pct small { font: 400 .9rem var(--font-body); color: var(--muted); margin-left: 6px; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px 22px; margin: 0; padding: 0; list-style: none; font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; width: 100%; }
+.stats li { border-top: 1px solid var(--line); padding-top: 6px; }
+.stats b { display: block; color: var(--text); font: 400 1.25rem/1.2 var(--font-display); }
+.go { font: 500 .95rem/1 var(--font-body); color: var(--bg); background: var(--text); border: 0; border-radius: 999px; padding: 13px 22px; cursor: pointer; }
+.go:hover { background: var(--u4); }
+.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: .8rem; color: var(--muted); text-align: left; width: 100%; }
+.legend li { display: flex; gap: 8px; align-items: baseline; }
+.legend i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); flex: none; transform: translateY(0); }
+
+/* weeks */
+.units { display: grid; gap: 34px; }
+.unit-head { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 0 10px; background: var(--bg); border-bottom: 2px solid var(--c); margin-bottom: 8px; }
+.unit-head h2 { font: 400 1.35rem/1.2 var(--font-display); margin: 0; color: var(--c); }
+.unit-head span { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.week { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--c); border-radius: 12px; margin-bottom: 10px; scroll-margin-top: 70px; }
+.week > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 3ch minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 16px; }
+.week > summary::-webkit-details-marker { display: none; }
+.wn { font: 400 1.7rem/1 var(--font-display); color: var(--c); font-variant-numeric: tabular-nums; text-align: center; }
+.wt { font-weight: 600; line-height: 1.3; }
+.wt small { display: block; font-weight: 400; font-size: .83rem; color: var(--muted); margin-top: 2px; }
+.wc { color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.week.complete .wc { color: var(--c); font-weight: 600; }
+.week.complete .wt { color: var(--muted); }
+.panel { padding: 2px 18px 20px 18px; display: grid; gap: 14px; }
+.focus { margin: 0; font: italic 400 1.05rem/1.5 var(--font-display); color: var(--text); max-width: 56ch; }
+.grp h3 { display: flex; justify-content: space-between; align-items: baseline; font: 600 .8rem/1.3 var(--font-body); color: var(--muted); letter-spacing: .02em; margin: 6px 0 2px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.grp h3 span { font-variant-numeric: tabular-nums; font-weight: 500; }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 12px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.item:last-child { border-bottom: 0; }
+.item input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border-radius: 50%;
+  border: 1.5px solid var(--muted); background: transparent; cursor: pointer; transition: background-color .15s, border-color .15s;
+}
+.item input[type="checkbox"]:hover { border-color: var(--c); }
+.item input[type="checkbox"]:checked {
+  background-color: var(--c); border-color: var(--c);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%2307080F' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+.item label { cursor: pointer; overflow-wrap: anywhere; line-height: 1.45; }
+.item input:checked + label { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 45%, transparent); }
+.open { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: var(--muted); margin: -3px -5px 0 0; }
+.open:hover { background: var(--track); color: var(--c); }
+.open svg { width: 16px; height: 16px; }
+.log { display: grid; gap: 12px; margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line); }
+@media (min-width: 560px) { .log { grid-template-columns: 1fr 1fr; } .log .wide { grid-column: 1 / -1; } }
+.log label { display: grid; gap: 5px; font-size: .84rem; color: var(--muted); font-weight: 500; }
+.log input, .log select, .log textarea { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 11px; width: 100%; color: var(--text); }
+.log textarea { min-height: 84px; resize: vertical; }
+.switch { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.switch button { font: 500 .92rem/1 var(--font-body); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer; color: var(--muted); }
+.switch button[aria-selected="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.tag { display: inline-block; font-size: .68rem; font-weight: 600; padding: 1px 7px; margin-right: 8px; border-radius: 999px; border: 1px solid currentColor; vertical-align: 1px; letter-spacing: .02em; }
+.tag-b { color: var(--u4); } .tag-p { color: var(--u5); } .tag-t { color: var(--u2); } .tag-v { color: var(--u0); } .tag-w { color: var(--muted); } .tag-o { color: var(--muted); border-style: dashed; }
+.lib h2 { font: 400 1.4rem/1.2 var(--font-display); margin: 30px 0 4px; }
+.lib h2:first-of-type { margin-top: 0; }
+.lib .lead { color: var(--muted); margin: 0 0 12px; font-size: .92rem; max-width: 62ch; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.tbl table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.tbl th { text-align: left; font-weight: 600; color: var(--muted); font-size: .78rem; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td.n { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+.tbl a { color: var(--text); text-decoration-color: var(--line); text-underline-offset: 3px; }
+.tbl a:hover { color: var(--u4); }
+.tbl em { color: var(--muted); font-style: normal; }
+.bottom { grid-column: 1 / -1; display: grid; gap: 10px; color: var(--muted); font-size: .85rem; max-width: 66ch; margin-top: 10px; }
+.bottom p { margin: 0; }
+.reset { justify-self: start; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; color: var(--muted); }
+.reset:hover { color: var(--u0); border-color: var(--u0); }
+.reset.armed { background: var(--u0); color: #fff; border-color: var(--u0); }
+@media (prefers-reduced-motion: reduce) { .l-fill, .dot { transition: none; } }
+</style>
+
+<div class="page">
+  <aside class="side">
+    <h1>Apotheosis</h1>
+    <p class="sub">The light and subtle body across six traditions. Twenty-four weeks, Nov 9, 2026 to Apr 25, 2027. One written assignment per unit, no weekly essays.</p>
+    <div class="aura" id="aura"></div>
+    <p class="pct"><span id="pct">0%</span><small>of the course</small></p>
+    <ul class="stats" id="stats"></ul>
+    <button class="go" id="next" type="button"></button>
+    <ul class="legend" id="legend" aria-label="Layers"></ul>
+  </aside>
+  <div id="mainwrap">
+    <div class="switch" role="tablist" aria-label="View">
+      <button type="button" role="tab" id="tab-weeks" aria-selected="true">Week by week</button>
+      <button type="button" role="tab" id="tab-lib" aria-selected="false">Library: exactly what you will read and watch</button>
+    </div>
+    <main class="units" id="units"></main>
+    <section class="lib" id="lib" hidden></section>
+  </div>
+  <footer class="bottom">
+    <p id="save" role="status"></p>
+    <p>Video titles and channels were confirmed but the videos were not watched, and I did not open the books or papers, so check each against its listing. Papers on Academia.edu need a free account. Guests in the Body of Light series are testimony, not independent verification. Full detail for every week is on the course page in Notion.</p>
+    <button class="reset" id="reset" type="button">Reset all progress</button>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var GROUPS = [["b", "Read in full"], ["r", "Optional and shorter reading"], ["v", "Watch and listen"], ["w", "Write and review"]];
+  var UNITS = [
+    { name: "Maps of the subtle body", weeks: [1, 2, 3, 4] },
+    { name: "India: tantra, the Siddhas and Babaji", weeks: [5, 6, 7, 8, 9] },
+    { name: "Tibet: the rainbow body", weeks: [10, 11, 12] },
+    { name: "Daoist inner alchemy", weeks: [13, 14, 15] },
+    { name: "Hermes, theurgy and Egypt", weeks: [16, 17, 18, 19, 20] },
+    { name: "Christian mysticism", weeks: [21, 22, 23, 24] }
+  ];
+  var YT = "https://www.youtube.com/watch?v=";
+  var AC = "https://www.academia.edu/";
+  var BOL = function (id, t) { return ["v", "Body of Light, " + t, YT + id]; };
+  var W = {
+    1: ["Three bodies and five sheaths", "What is a subtle body, where does the idea come from, and how does the Hindu five-sheath teaching map it?", "About 135 pages", [
+      ["b", "Samuel and Johnston (eds.), Religion and the Subtle Body in Asia and the West (Routledge, 2013): the General Introduction and Part 1 in full (chapters 1 to 3)", "https://www.routledge.com/Religion-and-the-Subtle-Body-in-Asia-and-the-West-Between-Mind-and-Bod/Johnston-Samuel/p/book/9780415608114"],
+      ["b", "Simon Cox, The Subtle Body: A Genealogy (Oxford University Press, 2022), Part 1 of 3: the Introduction and chapters 1 and 2 (pp. 1-62)", "https://global.oup.com/academic/product/the-subtle-body-9780197581032"],
+      ["b", "Taittiriya Upanishad, Brahmananda Valli: the five sheaths, in full (Max Muller translation)", "https://www.hinduwebsite.com/sacredscripts/hinduism/upanishads/taittiriya.asp"],
+      ["v", "The Integral Stage: The Subtle Body, interview with Simon Cox (about 81 min)", YT + "hNlty7pppzE"],
+      BOL("zoA_N5idzCE", "Introduction: Nicolas Elumen (12 min)"),
+      ["v", "Body of Light: NOT Just About Rainbow Body and Light Body (10 min)", YT + "9QAP1YnArjU"],
+      ["v", "Swami Sarvapriyananda: What is the Subtle Body? (re-upload)", YT + "08k_OSMhXQQ"],
+      ["v", "Yes Vedanta: How 3 Bodies (Gross, Subtle, Causal) Seemingly Condition Atman", YT + "4d6S2X2sfuA"],
+      ["v", "Optional: Esalen, The Subtle Body, Ep. 1: Michael Murphy and Simon Cox", YT + "fikDPEFa6aY"],
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: People use 'subtle body' for ideas from India, Greece and modern Europe. Is it one idea under many names, or a modern label stuck onto different things? Read for it: Cox Part 1, the Samuel and Johnston introduction and Part 1, the Taittiriya five sheaths, and one Week 1 video. Cover: Explain in your own words what two of the traditions mean by their version of it. Say whether Cox's history shows a real thread or an invention. End with your verdict: does the term help us understand these traditions, or mislead us?"]]],
+    2: ["Subtle bodies in Tibet", "How do Tibetan traditions map channels, winds and drops, and how do scholars explain them?", "About 165 pages", [
+      ["b", "Simon Cox, The Subtle Body: A Genealogy, Part 2 of 3: chapters 3 to 5, Oriental Origins, The Wisdom of the Mahatmas, Theosophical Gnosis and Astral Hermeneutics (pp. 63-136)", "https://global.oup.com/academic/product/the-subtle-body-9780197581032"],
+      ["b", "Samuel and Johnston: Part 2, Subtle Bodies in Tibet, in full (chapters 4 to 6)", "https://www.routledge.com/Religion-and-the-Subtle-Body-in-Asia-and-the-West-Between-Mind-and-Bod/Johnston-Samuel/p/book/9780415608114"],
+      ["b", "The Body as a Vehicle to Enlightenment: Hatha Yoga and Tibetan Buddhist Tantra, the whole article (22 pp)", AC + "9318056/The_Body_as_a_Vehicle_to_Enlightenment_A_Brief_History_of_Physical_Practices_in_Ha%E1%B9%ADha_Yoga_and_Tibetan_Buddhist_Tantra"],
+      ["r", "Optional: G. R. S. Mead, The Doctrine of the Subtle Body in Western Tradition (109 pp in the 1967 editions)"],
+      BOL("dAQymWvHwAo", "Episode 6, Lama Surya Das (1 h 8 min)"),
+      ["v", "Ho Centre for Buddhist Studies: Wind and Breath in Tibetan Thought, Geoffrey Samuel", YT + "f_v4tk3xPrs"],
+      ["v", "Center for Bhutan and GNH Studies: Geoffrey Samuel, Why Did Rtsa rlung Become Part of Vajrayana Longevity Practice?", YT + "vR4MUsn4Ex0"],
+      ["v", "Wellcome Collection: Tibet's Secret Temple, Body, Mind and Meditation in Tantric Buddhism", YT + "ZpUaTwYl0lU"],
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: Some scholars say the Tibetan picture of energy channels and centres was shaped by 19th-century Western occultists (Theosophy). How much of that holds up? Read for it: Cox Part 2 and Samuel and Johnston Part 2. Cover: Say which parts of the Tibetan picture scholars trace to before Theosophy. Report what Samuel says about the overlap between Tibetan practice and Indian medicine. Give the strongest case for the claim, then say whether you accept it."]]],
+    3: ["Subtle bodies in Greece, Europe and Islam", "What is the vehicle of the soul in Platonism, and how does it compare with Eastern maps?", "About 160 pages", [
+      ["b", "Simon Cox, The Subtle Body: A Genealogy, Part 3 of 3: chapters 6 to 8 and the Conclusion, Crowley, Jung, Eranos to Esalen, What Is the Subtle Body? (pp. 137-217)", "https://global.oup.com/academic/product/the-subtle-body-9780197581032"],
+      ["b", "Samuel and Johnston: Part 3, Subtle Bodies in Europe and Islam, in full (chapters 7 to 9)", "https://www.routledge.com/Religion-and-the-Subtle-Body-in-Asia-and-the-West-Between-Mind-and-Bod/Johnston-Samuel/p/book/9780415608114"],
+      ["b", "E. R. Dodds, Proclus: The Elements of Theology, Appendix II, The Astral Body in Neoplatonism (pp. 313-321)"],
+      ["v", "HDS Center for the Study of World Religions: Simon Cox and Charles Stang in Conversation (about 45 min)", YT + "W1BJNuz8jC4"],
+      BOL("68Hg7Zfxicc", "Episode 4, Aletheia Pistis Sophia (46 min)"),
+      ["v", "Angela's Symposium: Plotinus and Iamblichus on Magic and Theurgy", YT + "lNqnNjsGExM"],
+      ["v", "BBC In Our Time: Neoplatonism (audio, April 2012)", "https://braggoscope.com/2012/04/19/neoplatonism.html"],
+      ["v", "Optional: Esalen, The Subtle Body, Ep. 2: Charles Stang and Simon Cox", YT + "cSNrHeTwNZ4"],
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: Neoplatonists said the soul travels in a subtle 'vehicle'. Is that a literal body or a metaphor? Read for it: Dodds's appendix, Addey's chapter, and Cox's chapter on Jung. Cover: Define what you mean by 'body' before you argue. Give the best evidence for the literal reading and for the metaphor reading. Show how Cox traces later writers reusing the idea of the vehicle."]]],
+    4: ["Subtle bodies and modernity, and the Unit 1 review", "How did the West rediscover the subtle body in the occult revival?", "About 115 pages", [
+      ["b", "Samuel and Johnston: Part 4, Subtle Bodies and Modernity, in full (chapters 10 to 12)", "https://www.routledge.com/Religion-and-the-Subtle-Body-in-Asia-and-the-West-Between-Mind-and-Bod/Johnston-Samuel/p/book/9780415608114"],
+      ["b", "Review of Simon Cox, The Subtle Body: A Genealogy (2022), the whole review (4 pp)", AC + "125762445/REVIEW_of_Simon_Cox_The_Subtle_Body_A_Genealogy_2022_"],
+      ["b", "The Paradox of the Subtle Body: Dance, Tantra, and Science, the whole chapter (19 pp)", AC + "128402640/The_Paradox_of_the_Subtle_Body_Dance_Tantra_and_Science_University_Press_of_Florida"],
+      ["b", "Understanding the Subtle Body: chakras in the modern West, the whole paper (20 pp)", AC + "6959581/UNDERSTANDING_THE_SUBTLE_BODY_Examining_how_Chakras_are_most_generally_understood_through_the_lens_of_Tantric_Hatha_Kundalini_Yoga_in_the_Modern_West"],
+      ["v", "Consciousness and Healing Initiative: Subtle Fields and Their Prehistory with Simon Cox (about 66 min)", YT + "9PQhjwY2yFM"],
+      BOL("rwAWNAar9Cs", "Episode 2, Illuminati Congo (1 h)"),
+      ["r", "Optional, from your own copy: William Bodri, The Various Stages of the Spiritual Experience (2003), two short passages only: the opening on the common goal of the traditions (PDF p. 7) and the warning against matching different subtle bodies one to one (PDF p. 145). A practitioner's self-published book, so read it as how the idea is taught, not as scholarship. Skimmed, not read."],
+      ["w", "Optional review quiz"],
+      ["w", "Unit assignment, 1,200 words, written once at the end of the unit. Question: Across the Hindu, Tibetan, Chinese, Greek and modern sources so far, the word 'subtle' is used in different ways. What are those ways, and do the traditions share anything real? Read for it: At least four sources from Weeks 1 to 3, including the Paradox chapter and the chakra paper. Your essay must: Name three or four distinct meanings of 'subtle'. Test the claim that today's chakra system is ancient, using the modern-yoga sources. Give one case where two traditions use similar words but mean different things. Easier alternative, 600 words: Pick the two traditions you found most different. Explain what a person from each would find strange about the other."]]],
+    5: ["The Radiance Sutras, I", "How does a Kashmir Shaiva tantra teach awareness through the body?", "About 215 pages", [
+      ["b", "Lorin Roche, The Radiance Sutras (Sounds True, 2014): the first half of the book, in full", "https://search.icpl.org/Record/1442898"],
+      ["b", "Subtle Body: Rethinking the Body's Subjectivity through Abhinavagupta, the whole chapter (26 pp)", AC + "95267902/_2019_SubtleBody"],
+      BOL("K3G0tGq7wb8", "Episode 12, Kulavadhuta Satpurananda (53 min)"),
+      ["v", "The Light Collective: What is Kriya Yoga? Lecture on Tantra, Energetics and the Subtle Body (a teacher's lecture)", YT + "Emjt3dbhcwg"],
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: The Radiance Sutras is presented as a translation of an ancient text but also contains the author's own interpretation. Can a reader tell which is which? Read for it: The first half of the book and the Abhinavagupta chapter. Cover: Choose two claims you would attribute to the old tantra and two you would attribute to Roche, and give your basis for each. Say what the Abhinavagupta chapter tells us about the body that Roche's version leaves out."]]],
+    6: ["The Radiance Sutras, II", "What do the 112 practices have in common, and who is the translator writing for?", "About 190 pages", [
+      ["b", "Lorin Roche, The Radiance Sutras: the second half of the book, in full", "https://search.icpl.org/Record/1442898"],
+      BOL("_yHy1h2kH4E", "Episode 7, Dr. Lorin Roche and Camille Maurine"),
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: Is the Radiance Sutras an old text, or a modern book with an old title? Read for it: The second half of the book, Episode 7, and Cox's modern-yoga sources. Cover: State your tests for what counts as a historical document. Compare the book's practices for ordinary life with the immortality claims you read next week. Give the strongest case against your own view."]]],
+    7: ["The alchemical body of the Siddhas", "What did medieval Indian Siddha and alchemical traditions think the body could become?", "About 150 pages", [
+      ["b", "David Gordon White, The Alchemical Body (Chicago, 1996): the introduction and first chapters in full, about 150 of 596 pages", "https://content.wellcomecollection.org/works/uyemeawz"],
+      BOL("sC4GHmbXpbc", "Episode 11, Ashana (51 min)"),
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: For the medieval Siddhas, did making the body immortal mean escaping it or perfecting it? Read for it: The first 150 pages of White. Cover: Describe three features of the alchemical body. Contrast it with the body in the Radiance Sutras. Explain why later Kriya claims should not be read back onto medieval Siddhas."]]],
+    8: ["Babaji and the 18 Siddhas", "Who is Babaji according to his tradition, and what does the book claim and not claim?", "About 200 pages", [
+      ["b", "Marshall Govindan, Babaji and the 18 Siddha Kriya Yoga Tradition (1991): the whole book (194, 198 or 270 pp by listing)", "https://www.goodreads.com/book/show/473137"],
+      BOL("CVRIICjm6LM", "Episode 3, Amrita Baba (1 h 24 min)"),
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: What can Govindan's Babaji book tell us about Babaji, and what can it only tell us about what the Kriya tradition believes? Read for it: The book and its Goodreads reviews. Cover: Sort the book's claims into three lists: documented, mixed, and unverified. Note the book's own source for each. Say what independent evidence would look like."]]],
+    9: ["Yogananda's Babaji, and the Unit 2 review", "How did the Kriya Yoga story become a modern myth of an immortal master?", "About 60 pages", [
+      ["b", "Yogananda, Autobiography of a Yogi: chapter 26 and chapters 33 to 36 in full (Project Gutenberg)", "https://gutenberg.org/cache/epub/7452/pg7452-images.html"],
+      ["r", "Wikipedia: Mahavatar Babaji", "https://en.wikipedia.org/wiki/Mahavatar_Babaji"],
+      ["r", "Wikipedia: Kriya Yoga school", "https://en.wikipedia.org/wiki/Kriya_Yoga_school"],
+      BOL("U-UfvBwLW0A", "Episode 13, Amrita Baba (1 h 43 min)"),
+      ["w", "Optional review quiz"],
+      ["w", "Unit assignment, 1,200 words, written once at the end of the unit. Question: The Radiance Sutras, White's Siddhas, and the Babaji tradition each describe a body that does not die. Do they describe the same thing, or does the difference lie mostly in who is telling the story? Read for it: At least four sources from Weeks 5 to 8, including the Yogananda chapters. Your essay must: For each account, state the author, the audience and the aim. Treat Yogananda as hagiography (a devotional biography) and say how that changes how you read it. Say what evidence exists outside the tradition. Easier alternative, 600 words: Choose one account and write what it would take to convince you."]]],
+    10: ["Rainbow Body and Resurrection, I", "What is the rainbow body, and what is the case of Khenpo A Cho?", "About 215 pages", [
+      ["b", "Francis V. Tiso, Rainbow Body and Resurrection (North Atlantic Books, 2016): the first half of the book, in full", "https://www.northatlanticbooks.com/shop/rainbow-body-and-resurrection/"],
+      ["b", "Modern Perception of the Rainbow Body Phenomenon in Tibetan Buddhism, the whole article (11 pp)", AC + "127852484/Modern_perception_of_the_rainbow_body_phenomenon_in_Tibetan_Buddhism"],
+      BOL("L7n94rip2V4", "Episode 1, Father Francis Tiso (1 h 7 min)"),
+      ["v", "Mind and Life Europe: Rainbow Body and Resurrection with Father Francis Tiso (about 61 min)", YT + "sDyu39FCAMk"],
+      ["v", "CIIS: Fr. Francis V. Tiso, Rainbow Body and Resurrection, April 12, 2016 (about 110 min)", YT + "XwY8BO29zjk"],
+      ["v", "The Wonderstruck Podcast: Father Francis Tiso, Part 1", YT + "V-E3JMuVo3g"],
+      ["v", "The Wonderstruck Podcast: Father Francis Tiso, Part 2", YT + "X7z6pRVJ4ZI"],
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: The Tibetan 'rainbow body' is said to leave almost no corpse. What does the case of Khenpo A Cho actually establish? Read for it: Tiso Part 1 and the Modern Perception article. Cover: Keep four things separate: reports, testimony, physical evidence and interpretation. Explain the article's distinction between rainbow body and light body. Say what stronger evidence would look like."]]],
+    11: ["Rainbow Body and Resurrection, II", "What does Tiso conclude, and what would a skeptic say?", "About 220 pages", [
+      ["b", "Francis V. Tiso, Rainbow Body and Resurrection: the second half of the book, in full", "https://www.northatlanticbooks.com/shop/rainbow-body-and-resurrection/"],
+      ["b", "Taking the Next Step in Rainbow Body Research, the whole article (17 pp)", AC + "40878745/Taking_the_next_step_in_rainbow_body_research"],
+      BOL("Dr2ORCLBVsA", "Episode 8, Lama Glenn Mullin (1 h 40 min)"),
+      ["v", "CircleofAtonement: Rainbow Body and the Resurrection with Dale Allison and Father Francis Tiso", YT + "7VkWeRTsqTk"],
+      ["v", "MindOnly: Did Jesus Study Buddhism? Father Francis Tiso", YT + "53NxsLfHNN0"],
+      ["v", "Optional: Resurrection and Biophotons (Fr. Francis V. Tiso), a claim to test", YT + "D-StGkzjVlM"],
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: Tiso compares the rainbow body to Christian resurrection. Is that comparison history, theology, or both? Read for it: Tiso Part 2, the Next Step article, and the Allison conversation. Cover: Point to three places where he moves from history to theology. Explain what the research-protocol article says a real test would need. Give the best defence of Tiso."]]],
+    12: ["The Crystal and the Way of Light, and the Unit 3 review", "How does a Dzogchen master present the path, and where does the light body fit?", "About 176 pages", [
+      ["b", "Namkhai Norbu, The Crystal and the Way of Light (Snow Lion, 1999): the whole book (176 pp)", "https://www.shambhala.com/the-crystal-and-the-way-of-light-2355.html"],
+      ["r", "Optional: Sam van Schaik, Approaching the Great Perfection (Wisdom, 2004)", "https://wisdomexperience.org/product/approaching-great-perfection"],
+      ["v", "The Buddhist Society: Tibetan Yoga, Principles and Practices, Ian Baker (about 58 min)", YT + "KGGQpJalh5E"],
+      ["v", "Keen on Yoga: #175 Dr Ian Baker, Tantra Buddhism, A Body-Positive Approach (about 61 min)", YT + "hr6SWfcW-V4"],
+      BOL("Ru6q2vpb6bE", "Episode 17, Dr. Ian Baker (1 h)"),
+      ["v", "Optional: Dr. Miles Neale: Tibetan Yoga with Dr. Ian Baker (about 140 min)", YT + "kYZ3dCCLIFo"],
+      ["w", "Optional review quiz"],
+      ["w", "Unit assignment, 1,200 words, written once at the end of the unit. Question: What does the Tibetan light body claim, who makes the claim, and could it ever be tested? Read for it: Norbu, the Baker videos and the research articles; at least four sources. Your essay must: Treat Norbu as a teacher who believes the claim, and say how that affects how much weight he carries as a source. Write a two-paragraph test design using the Next Step article. State the limits of any such test. Easier alternative, 600 words: Write about what you personally find believable in the Tibetan account, and why."]]],
+    13: ["Taoist Meditation, I", "What is the Mao-shan tradition, and how does it picture the body?", "About 190 pages", [
+      ["b", "Isabelle Robinet, Taoist Meditation (SUNY, 1993): the first half of the book, in full", "https://49thshelf.com/Books/T/Taoist-Meditation"],
+      ["b", "The Alchemical Body in Daoism, the whole paper (29 pp)", AC + "6950136/The_Alchemical_Body_in_Daoism"],
+      BOL("yUpUNfNg2qg", "Episode 9, Lama Jinpa and Dr. Asa Hershoff (1 h 10 min)"),
+      ["v", "Let's Talk Religion: Internal Alchemy in Daoism", YT + "XcuNwDyFmkc"],
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: Mao-shan Daoists reported visions inside the body. How is that different from the later inner alchemy (Neidan)? Read for it: The first half of Robinet and The Alchemical Body in Daoism. Cover: Explain how Robinet separates the two. Describe one inner-body vision precisely. Compare it with a Tibetan visualization from earlier in the course."]]],
+    14: ["Taoist Meditation, II", "What does the adept become, and how do scholars know?", "About 215 pages", [
+      ["b", "Isabelle Robinet, Taoist Meditation: the second half of the book, in full", "https://49thshelf.com/Books/T/Taoist-Meditation"],
+      ["b", "Daoist Body in Internal Alchemy (Neidan), the whole paper (18 pp)", AC + "36514487/Daoist_Body_in_Internal_Alchemy_Neidan_"],
+      ["b", "Daoist Body and Cosmos, Part II: Body Worms and Inner Alchemical Body, Journal of Daoist Studies 4 (2011), the whole article (39 pp)", AC + "1851994/_Daoist_Body_and_Cosmos_Part_II_Body_Worms_and_Inner_Alchemical_Body_Journal_of_Daoist_Studies_4_2011_33_64"],
+      ["r", "Optional: Livia Kohn (ed.), Daoist Body Cultivation (Three Pines Press, 2006; 246 pp)"],
+      BOL("kSKa_Wc0Nr0", "Episode 14, Lama Jinpa and Dr. Asa Hershoff (1 h 48 min)"),
+      ["v", "Claire Villarreal: The Taoist subtle body with Dr. Simon Cox (about 56 min)", YT + "hSdFFW82_g4"],
+      ["v", "Damo Mitchell: Internal Alchemy, Nei Dan Explained, Part 1 (a teacher who sells training)", YT + "r9jULf5cDsY"],
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: In Daoist inner alchemy the immortal body is built rather than found. What is built, from what, and how? Read for it: The second half of Robinet and the two Neidan papers. Cover: Trace the 'embryo' through your sources. Some Neidan sources call the dharma-body the true immortal body; say what that suggests about Buddhist influence. Flag the practitioner video as a pitch."]]],
+    15: ["The Secret of the Golden Flower, and the Unit 4 review", "What is the circulation of the light, and how did Jung read it?", "About 215 pages", [
+      ["b", "The Secret of the Golden Flower (Wilhelm and Jung; Harcourt, 1962): the whole book, with the Book of Consciousness and Life", "https://ofj.org/?p=3479"],
+      ["b", "Taoist Internal Alchemy: An Anthology of Neidan Texts, the whole anthology (66 pp)", AC + "38563458/Taoist_Internal_Alchemy_An_Anthology_of_Neidan_Texts"],
+      ["r", "Optional: Fabrizio Pregadio, Great Clarity (Stanford, 2006)", "https://goldenelixir.com/publications/great_clarity.html"],
+      BOL("k5sEjIBKvag", "Episode 16, Roshi / Max Christensen (1 h 46 min)"),
+      ["w", "Optional review quiz"],
+      ["w", "Unit assignment, 1,200 words, written once at the end of the unit. Question: Jung read the Golden Flower as psychology. What does his reading tell us about Jung, and what is left of the text without it? Read for it: The Golden Flower, the Neidan anthology, and Cox's chapter on Jung; at least four sources. Your essay must: Name two things Wilhelm and Jung add. Use the anthology to test them. Say what the 'circulation of the light' means without them. Easier alternative, 600 words: Write about a time you read your own meaning into someone else's text, and what the Golden Flower case teaches about it."]]],
+    16: ["Hermetica, I", "What does the Hermetic ascent and rebirth promise?", "About 60 pages (unchecked)", [
+      ["b", "Clement Salaman, Dorine van Oyen, William D. Wharton and Jean-Pierre Mahe, The Way of Hermes (Duckworth, 1999): the first half of the book, in full, beginning with the Poimandres", "https://openlibrary.org/search?q=the+way+of+hermes+salaman"],
+      ["v", "ESOTERICA: Corpus Hermeticum, Introduction to Hermes Trismegistus and Hermetic Philosophy", YT + "kHHTt6Yiv5U"],
+      BOL("GRqDazJ1-xQ", "Episode 10, J. Thomas Devins (58 min)"),
+      ["v", "Optional: Noetic Society: Hermes Trismegistus, Corpus Hermeticum, Command Your Soul to Go Anywhere", YT + "Nb4_P7kTkHQ"],
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: The Hermetic ascent in the Poimandres: is it a philosophy of mind or a ritual? Read for it: The first half of The Way of Hermes, including the Poimandres, and the ESOTERICA video. Cover: Say what the soul leaves behind at each stage and what it becomes. Give your own criteria for telling philosophy from ritual. Note that this plain translation gives little scholarly background, so say what you would still need to check about when and where the texts were written."]]],
+    17: ["Hermetica, II, and the Mithras Liturgy", "What does an ancient immortalization ritual actually say?", "About 60 pages plus the Asclepius (unchecked)", [
+      ["b", "Salaman and others, The Way of Hermes: the second half of the book, in full (confirm that it includes Corpus Hermeticum XIII, which this week's essay uses)", "https://openlibrary.org/search?q=the+way+of+hermes+salaman"],
+      ["r", "The Latin Asclepius, a short separate reading: in Copenhaver, Hermetica (Cambridge, 1992) from a library copy, or in an older public-domain translation online", "https://www.cambridge.org/core/product/identifier/9781107050075/type/book"],
+      ["b", "The Mithras Liturgy (Greek Magical Papyri IV, about lines 475-834), in Meyer's translation in Betz (ed.), The Greek Magical Papyri in Translation (Chicago, 1986)", "https://en.wikipedia.org/wiki/Mithras_Liturgy"],
+      BOL("B7VeWH-van4", "Episode 5, Adam Apollo (49 min)"),
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: The Mithras Liturgy promises rebirth. What kind of text is it, and what is the body for? Read for it: The Liturgy, the second half of The Way of Hermes, and the Asclepius. Cover: Say what its genre, audience and purpose are. Compare its rebirth with Corpus Hermeticum XIII. State the limits of working from a translation whose line numbers vary."]]],
+    18: ["Theurgy and the Soul, I", "Why did Iamblichus insist that ritual, not thought alone, raises the soul?", "About 125 pages", [
+      ["b", "Gregory Shaw, Theurgy and the Soul (Penn State, 1995; Angelico Press, 2014): the first half of the book, in full", "https://relbib.de/Record/165453958"],
+      ["r", "Optional: Gregory Shaw, Hellenic Tantra (publisher and year not confirmed): his later book framing Iamblichean theurgy through Tantra. Read alongside Weeks 18 and 19 and use it to test the Tantric comparison", "https://www.google.com/search?q=Gregory+Shaw+Hellenic+Tantra"],
+      ["v", "The Sacred Speaks: 124, Gregory Shaw, The Ancient Art of Theurgy, Hellenic Tantra", YT + "ZUFrV4KqN6I"],
+      ["v", "Arcanvm: Iamblichus, Neoplatonic Theurgy and the Spiritual Virtue of Authenticity, Dr. Gregory Shaw", YT + "9T3dBhTgThw"],
+      BOL("qrAMe0iDp4s", "Episode 15, Alex and Allyson Grey"),
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: Iamblichus insisted the soul needs rituals that use matter. Why not simply escape the body, as Plotinus wanted? Read for it: The first half of Shaw and the two interviews. Cover: State Shaw's argument against Plotinus. Note that 'Hellenic Tantra' is Shaw's own framing. Distinguish the scholarly book from the promotional interviews."]]],
+    19: ["Theurgy and the Soul, II", "What is the luminous vehicle, and how is it purified?", "About 125 pages", [
+      ["b", "Gregory Shaw, Theurgy and the Soul: the second half of the book, in full", "https://relbib.de/Record/165453958"],
+      ["r", "Wikipedia: Okhema", "https://en.wikipedia.org/wiki/Okhema"],
+      ["r", "Optional: John F. Finamore, Iamblichus and the Theory of the Vehicle of the Soul (Scholars Press, 1985; publisher and year from memory, unchecked): a specialist book on the vehicle, to test the claims in Cox, Dodds and Shaw", "https://www.google.com/search?q=Finamore+Iamblichus+and+the+Theory+of+the+Vehicle+of+the+Soul"],
+      ["v", "Rune Soup: Iamblichus, Theurgy and The Body, Professor Gregory Shaw", YT + "506RfE0dhvg"],
+      ["v", "Arcanvm: Hellenic Tantra, Theurgic Currents and the Sacrament of Human Existence, Gregory Shaw", YT + "ujatzPKqTkg"],
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: The luminous vehicle, the karana sharira (causal body) and the rainbow body: are they equivalent or merely similar? Read for it: The second half of Shaw, Okhema, and your earlier notes. Cover: Make a comparison table first. Then argue where each analogy breaks down, with evidence."]]],
+    20: ["Egypt, ka, ba and akh, and the Unit 5 review", "What are the Egyptian parts of the person, and what did Greek Hermetism inherit?", "Optional, about 100 pages", [
+      ["r", "Optional: Jan Assmann, Death and Salvation in Ancient Egypt (Cornell, 2005; 277 or 504 pp by listing): the chapters on the soul", "https://woodslane.com.au/products/9780801479731"],
+      ["r", "Optional: Garth Fowden, The Egyptian Hermes (Princeton, 1986/1993)"],
+      BOL("KpnR6nVE2xQ", "Episode 18, Nicolas Elumen, final episode (30 min)"),
+      ["w", "Optional review quiz"],
+      ["w", "Unit assignment, 1,200 words, written once at the end of the unit. Question: The Hermetic ascent, the Mithras Liturgy and Iamblichean theurgy each describe a body that rises. What does each ask of the body? Read for it: The Way of Hermes, the Asclepius, the Liturgy and Shaw (and Assmann if you read it); at least four sources. Your essay must: Say what each asks of the body. Give one counterexample to your own account. Add a short method note on how you compared texts written centuries apart. Easier alternative, 600 words: Choose the ascent you find most persuasive and say why."]]],
+    21: ["The Resurrection of the Body, I", "What did early and medieval Christians think the risen body would be?", "About 210 pages", [
+      ["b", "Caroline Walker Bynum, The Resurrection of the Body in Western Christianity, 200-1336 (Columbia, 1995): the first half of the book, in full", "https://www.degruyterbrill.com/document/doi/10.7312/bynu18528/html"],
+      ["b", "Orthodoxy and Hellenism in St. Gregory Palamas, the whole paper (26 pp)", AC + "50930045/Orthodoxy_and_Hellenism_in_St_Gregory_Palamas"],
+      ["r", "1 Corinthians 15 and 2 Corinthians 12:1-10 (Paul's spiritual body and ascent); optional: Dale Martin, The Corinthian Body"],
+      ["v", "Revisit Tiso's CIIS lecture with Bynum's argument in mind", YT + "XwY8BO29zjk"],
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: Paul calls the resurrection body 'spiritual'. Does that mean it is not physical? Read for it: The first half of Bynum, 1 Corinthians 15, and the Orthodoxy and Hellenism paper. Cover: Explain what 'pneuma' means in Paul's setting (Martin is optional reading). Say where Bynum finds the first strain between body and spirit. Name one Greek philosophical idea that entered the argument."]]],
+    22: ["The Resurrection of the Body, II", "How did the medieval West argue about bodily identity and decay?", "About 195 pages", [
+      ["b", "Caroline Walker Bynum, The Resurrection of the Body: the second half of the book, in full", "https://www.degruyterbrill.com/document/doi/10.7312/bynu18528/html"],
+      ["b", "Does Maximus' Doctrine of Theosis Collapse without Gregory Palamas' Doctrine of Divine Energies?, the whole paper (12 pp)", AC + "8585788/Does_Maximus_Doctrine_of_Theosis_Collapse_without_Gregory_Palamas_Doctrine_of_Divine_Energies"],
+      ["v", "Christian Youth Channel: Deification in St. Cyril's Trinitarian Theology, Fr. Pashoy Wasfy (about 24 min)", YT + "xK_XC6DPotI"],
+      ["v", "Optional: Patristic Nectar: The Deification of the Mind, Father Alexis Torrance", YT + "wSnrAXeGgek"],
+      ["w", "Think about it (no weekly essay; jot a few notes for your unit assignment). Question: Bynum's resurrection and the rainbow body both worry about what survives when the body dissolves. Is it the same worry? Read for it: The second half of Bynum, Tiso, and the Maximus paper. Cover: Define what you mean by 'identity'. Give the strongest disanalogy between the two. Say what Maximus's idea of theosis (becoming divine) adds."]]],
+    23: ["Palamas and the uncreated light, and the Unit 6 review", "What is the uncreated light of Mount Tabor, and who is it for?", "About 205 pages", [
+      ["b", "Gregory Palamas, The Triads (Paulist Press, 1983; 192 pp): the whole book", "https://en.wikipedia.org/wiki/Triads_(Gregory_Palamas)"],
+      ["b", "\"Light\" as an Orthodox Christian concept: Palamas and Divine Light in the Corpus Dionysiacum, the whole paper (13 pp)", AC + "30353469/_Light_as_an_Orthodox_Christian_concept_Gregory_Palamas_and_the_understanding_of_Divine_Light_in_the_Corpus_Dionysiacum"],
+      ["r", "Optional: Vladimir Lossky, The Mystical Theology of the Eastern Church"],
+      ["v", "Angelicum Thomistic Institute: The Doctrine of Deification, Mystical Experience as Dogmatic Foundation in Palamas, Marcus Plested (about 52 min)", YT + "OjjxPT6Mjv8"],
+      ["v", "Online Athens-Edinburgh Byzantine Book Festival: Norman Russell on Gregory Palamas", YT + "dxb9_o9aj0s"],
+      ["v", "The Mount Thabor Academy: St. Gregory Palamas, An Introduction, Dr. Christopher Veniamin", YT + "rkM5Mhd_s7c"],
+      ["w", "Optional review quiz"],
+      ["w", "Unit assignment, 1,200 words, written once at the end of the unit. Question: The uncreated light of Mount Tabor is a relation to God, not a substance. How does that set it apart from the light bodies elsewhere in the course? Read for it: The Triads, the Light paper, and one Tibetan and one Daoist source; at least four sources. Your essay must: Use Barlaam's objection as the counterargument. Say what each tradition claims the light does to the body. Say where you cannot tell. Easier alternative, 600 words: Describe in your own words what Tabor's light is, and what would count as seeing it."]]],
+    24: ["Final project", "What is a body of light, across traditions, in your own words?", "About 45 pages", [
+      ["b", "Becoming Homotheos: St. Gregory Palamas' Eschatology of Body, the whole paper (44 pp); read it before you draft", AC + "3416238/Becoming_Homotheos_St_Gregory_Palamas_Eschatology_of_Body"],
+      ["r", "Leads: Pregadio, Great Clarity; Kohn, Daoist Body Cultivation; Mullin on the Six Yogas of Naropa; Tibetan Book of the Dead (Penguin); The Serpent Power; Pistis Sophia (Mead); McGinn, The Foundations of Mysticism"],
+      ["r", "Leads from your PDF's footnotes (titles only): The Rainbow Body as a Body Without Organs; Melchisedek and the Rainbow Body; Epistle of Morienus; Kelley, Orthodoxy, History and Esotericism"],
+      ["w", "Choose: a comparative essay, a case study (Babaji, Khenpo A Cho, the Mithras Liturgy or the hesychasts), or a diagram with a 1,500-word commentary"],
+      ["w", "Draft the project, 3,000 to 4,000 words, with sources from every unit"],
+      ["w", "Revise and check every claim against a source"],
+      ["w", "Submit to Claude for feedback and your certificate"],
+      ["w", "Write one question for your next course"]]]
+  };
+
+  function tagOf(it) {
+    var u = it[2] || "", g = it[0], t = it[1];
+    if (g === "w") return ["Write", "w"];
+    if (/youtube\.com|braggoscope/.test(u)) return [/audio/.test(t) ? "Audio" : "Video", "v"];
+    if (/academia\.edu/.test(u)) return ["Paper", "p"];
+    if (/^(Taittiriya|The Mithras|Yogananda, Autobiography|E\. R\. Dodds|1 Corinthians)/.test(t)) return ["Text", "t"];
+    if (g === "b") return ["Book", "b"];
+    return ["Optional", "o"];
+  }
+  var LIB_BOOKS = [
+    ["The Subtle Body: A Genealogy (Oxford University Press, 2022)", "Simon Cox", "230 (244 in one listing)", "1, 2, 3", "The whole book (pp. 1-217), in three parts; the bibliography and index are optional"],
+    ["Religion and the Subtle Body in Asia and the West: Between Mind and Body (Routledge, 2013)", "Geoffrey Samuel and Jay Johnston (eds.)", "275", "1, 2, 3, 4", "Whole book, in four parts"],
+    ["The Radiance Sutras: 112 Gateways to the Yoga of Wonder and Delight (Sounds True, 2014)", "Lorin Roche", "386", "5, 6", "Whole book, in two halves"],
+    ["The Alchemical Body: Siddha Traditions in Medieval India (University of Chicago Press, 1996)", "David Gordon White", "596", "7", "Only the first 150 pages; the rest is optional"],
+    ["Babaji and the 18 Siddha Kriya Yoga Tradition (1991)", "Marshall Govindan", "194, 198 or 270", "8", "Whole book"],
+    ["Rainbow Body and Resurrection (North Atlantic Books, 2016)", "Francis V. Tiso", "408", "10, 11", "Whole book, in two halves"],
+    ["The Crystal and the Way of Light (Snow Lion, 1999)", "Namkhai Norbu", "176", "12", "Whole book"],
+    ["Taoist Meditation: The Mao-shan Tradition of Great Purity (SUNY Press, 1993)", "Isabelle Robinet", "316", "13, 14", "Whole book, in two halves"],
+    ["The Secret of the Golden Flower (Harcourt, 1962)", "Richard Wilhelm (translator), commentary by C. G. Jung", "about 149", "15", "Whole book"],
+    ["The Way of Hermes (Duckworth, 1999)", "Clement Salaman, Dorine van Oyen, William D. Wharton and Jean-Pierre Mahe (translators)", "not confirmed", "16, 17", "Whole book, in two halves"],
+    ["Theurgy and the Soul: The Neoplatonism of Iamblichus (Penn State, 1995)", "Gregory Shaw", "not confirmed", "18, 19", "Whole book, in two halves"],
+    ["The Resurrection of the Body in Western Christianity, 200-1336 (Columbia, 1995)", "Caroline Walker Bynum", "368", "21, 22", "Whole book, in two halves"],
+    ["The Triads (Paulist Press, 1983)", "Gregory Palamas, translated by Nicholas Gendle", "192", "23", "Whole book"]
+  ];
+  var LIB_TEXTS = [
+    ["Taittiriya Upanishad, Brahmananda Valli", "short", "1"],
+    ["E. R. Dodds, Proclus: The Elements of Theology, Appendix II (a scholarly appendix)", "9 pp", "3"],
+    ["Yogananda, Autobiography of a Yogi, chapters 26 and 33 to 36", "about 60 pp", "9"],
+    ["The Latin Asclepius (in Copenhaver, Hermetica, or an older public-domain translation)", "short", "17"],
+    ["The Mithras Liturgy (Greek Magical Papyri IV, about lines 475 to 834)", "short", "17"],
+    ["1 Corinthians 15 and 2 Corinthians 12:1-10 (optional)", "short", "21"]
+  ];
+  function buildLib() {
+    var lib = document.getElementById("lib"), nPaper = 0, nVid = 0, papers = [], vids = [];
+    for (var n = 1; n <= 24; n++) W[n][3].forEach(function (it) {
+      var tg = tagOf(it);
+      if (tg[1] === "p") { nPaper++; papers.push([it[1], n, it[2]]); }
+      if (tg[1] === "v") { nVid++; vids.push([it[1], n, it[2]]); }
+    });
+    function table(heads, rows) {
+      var wrap = el("div", "tbl"), t = el("table"), th = el("tr");
+      heads.forEach(function (h) { th.appendChild(el("th", null, h)); }); t.appendChild(th);
+      rows.forEach(function (r) {
+        var tr = el("tr");
+        r.forEach(function (c, i) {
+          var td = el("td"); if (/^\d/.test(String(c)) && c.length < 14) td.className = "n";
+          if (c && typeof c === "object") { var a = el("a", null, c.t); a.href = c.u; a.target = "_blank"; a.rel = "noopener"; td.appendChild(a); }
+          else td.textContent = c;
+          tr.appendChild(td);
+        }); t.appendChild(tr);
+      });
+      wrap.appendChild(t); return wrap;
+    }
+    function sec(title, lead) { lib.appendChild(el("h2", null, title)); if (lead) lib.appendChild(el("p", "lead", lead)); }
+    sec("At a glance", LIB_BOOKS.length + " books, " + nPaper + " papers, " + LIB_TEXTS.length + " shorter texts and " + nVid + " videos or audio items. Each item below appears in its week, with its tick box.");
+    sec("The " + LIB_BOOKS.length + " books", "Where a book is split, the week-by-week view says which half or quarter. Optional books are listed at the end.");
+    lib.appendChild(table(["#", "Book", "Author", "Pages", "Weeks", "How much"], LIB_BOOKS.map(function (b, i) { return [String(i + 1), b[0], b[1], b[2], b[3], b[4]]; })));
+    sec(papers.length + " papers (Academia.edu, free account needed)");
+    lib.appendChild(table(["#", "Paper", "Week"], papers.map(function (p, i) { return [String(i + 1), { t: p[0].replace(/, the (whole )?(paper|article|review|chapter|anthology).*$/, ""), u: p[2] }, String(p[1])]; })));
+    sec("Shorter texts");
+    lib.appendChild(table(["Text", "Length", "Week"], LIB_TEXTS));
+    sec("Every video and audio item, by week", "Titles were confirmed through YouTube; none were watched.");
+    lib.appendChild(table(["Week", "Video"], vids.map(function (v) { return [String(v[1]), { t: v[0], u: v[2] }]; })));
+  }
+
+  var START = new Date(2026, 10, 9), today = new Date();
+  var currentWeek = Math.min(24, Math.max(1, Math.floor((today - START) / (7 * 864e5)) + 1));
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function weekRange(n) {
+    var a = new Date(START.getTime() + (n - 1) * 7 * 864e5), b = new Date(a.getTime() + 6 * 864e5);
+    return MON[a.getMonth()] + " " + a.getDate() + " to " + MON[b.getMonth()] + " " + b.getDate();
+  }
+  var ESSAY = ["Not started", "Submitted", "Revised"];
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  var NS = "http://www.w3.org/2000/svg";
+
+  var S = { done: {}, quiz: {}, essay: {}, notes: {} };
+  var all = [], weeks = [], byN = {}, unitObjs = [];
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function sv(tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+  function norm(x) {
+    x = x && typeof x === "object" ? x : {};
+    return { done: Object.assign({}, x.done || {}), quiz: Object.assign({}, x.quiz || {}), essay: Object.assign({}, x.essay || {}), notes: Object.assign({}, x.notes || {}) };
+  }
+
+  /* aura: six nested layers, outermost is the last unit */
+  var auraEl = document.getElementById("aura");
+  var svg = sv("svg", { viewBox: "0 0 300 420", role: "img", "aria-label": "Six layers of light, one per unit" });
+  var CX = 150, CY = 215, layers = [];
+  for (var i = 0; i < 6; i++) {
+    var rx = 62 + i * 15, ry = 92 + i * 21, c = "var(--u" + i + ")";
+    var d = "M" + CX + " " + (CY + ry) + " A" + rx + " " + ry + " 0 1 1 " + CX + " " + (CY - ry) + " A" + rx + " " + ry + " 0 1 1 " + CX + " " + (CY + ry);
+    var tr = sv("path", { d: d, class: "l-track" });
+    var fl = sv("path", { d: d, class: "l-fill", pathLength: "100", stroke: c, "stroke-dasharray": "100", "stroke-dashoffset": "100" });
+    fl.style.color = c;
+    svg.appendChild(tr); svg.appendChild(fl); layers.push(fl);
+  }
+  svg.appendChild(sv("line", { x1: CX, y1: 145, x2: CX, y2: 288, class: "spine" }));
+  svg.appendChild(sv("circle", { cx: CX, cy: 152, r: 13, class: "figure" }));
+  svg.appendChild(sv("path", { class: "figure", d: "M150 168 C128 170 118 190 116 214 C114 232 124 244 140 246 L160 246 C176 244 186 232 184 214 C182 190 172 170 150 168 Z" }));
+  svg.appendChild(sv("path", { class: "figure", d: "M92 272 C96 252 120 246 150 250 C180 246 204 252 208 272 C190 284 110 284 92 272 Z" }));
+  var dots = [];
+  for (var j = 0; j < 7; j++) {
+    var dc = sv("circle", { cx: CX, cy: 276 - j * 20, r: 4, class: "dot" });
+    svg.appendChild(dc); dots.push(dc);
+  }
+  auraEl.appendChild(svg);
+
+  /* legend */
+  var legend = document.getElementById("legend");
+  UNITS.forEach(function (u, i) { var li = el("li"); var sw = el("i"); sw.style.setProperty("--c", "var(--u" + i + ")"); li.appendChild(sw); li.appendChild(document.createTextNode(u.name)); legend.appendChild(li); });
+
+  /* weeks */
+  var unitsEl = document.getElementById("units");
+  UNITS.forEach(function (u, ui) {
+    var sec = el("section"); sec.style.setProperty("--c", "var(--u" + ui + ")");
+    var head = el("div", "unit-head"); head.appendChild(el("h2", null, u.name)); var uc = el("span"); head.appendChild(uc); sec.appendChild(head);
+    var uo = { weeks: [], uc: uc, ui: ui };
+    u.weeks.forEach(function (n) {
+      var d = W[n];
+      var det = el("details", "week"); det.id = "week-" + n;
+      var sum = el("summary");
+      sum.appendChild(el("span", "wn", String(n)));
+      var wt = el("span", "wt", d[0]); wt.appendChild(el("small", null, weekRange(n) + " · " + d[2])); sum.appendChild(wt);
+      var cnt = el("span", "wc"); sum.appendChild(cnt); det.appendChild(sum);
+      var panel = el("div", "panel");
+      panel.appendChild(el("p", "focus", d[1]));
+      var week = { n: n, det: det, cnt: cnt, items: [], groups: [], uo: uo };
+      GROUPS.forEach(function (g) {
+        var its = d[3].filter(function (it) { return it[0] === g[0]; });
+        if (!its.length) return;
+        var grp = el("div", "grp");
+        var h = el("h3", null, g[1]); var gc = el("span"); h.appendChild(gc); grp.appendChild(h);
+        var ul = el("ul", "items"); var gobj = { cnt: gc, items: [] };
+        its.forEach(function (it) {
+          var idx = d[3].indexOf(it), id = "w" + n + "-" + idx;
+          var row = el("li", "item");
+          var cb = el("input"); cb.type = "checkbox"; cb.id = id;
+          var lab = el("label"); lab.setAttribute("for", id);
+          var tg = tagOf(it); lab.appendChild(el("span", "tag tag-" + tg[1], tg[0])); lab.appendChild(document.createTextNode(it[1]));
+          row.appendChild(cb); row.appendChild(lab);
+          if (it[2]) { var a = el("a", "open"); a.href = it[2]; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "Open: " + it[1]); a.innerHTML = ICON; row.appendChild(a); }
+          else row.appendChild(el("span"));
+          ul.appendChild(row);
+          var rec = { id: id, cb: cb, row: row, week: week };
+          cb.addEventListener("change", function () { if (cb.checked) S.done[id] = true; else delete S.done[id]; render(); save(); });
+          gobj.items.push(rec); week.items.push(rec); all.push(rec);
+        });
+        grp.appendChild(ul); panel.appendChild(grp); week.groups.push(gobj);
+      });
+      var log = el("div", "log");
+      var l1 = el("label", null, "Quiz score (%, optional)"); var q = el("input"); q.type = "number"; q.min = 0; q.max = 100; q.id = "quiz-" + n; l1.appendChild(q);
+      var isLast = (u.weeks[u.weeks.length - 1] === n); var l2 = el("label", null, isLast ? (n === 24 ? "Final project" : "Unit assignment") : "Essay"); if (!isLast) l2.hidden = true; var es = el("select"); es.id = "essay-" + n;
+      ESSAY.forEach(function (o) { var op = el("option", null, o); op.value = o; es.appendChild(op); }); l2.appendChild(es);
+      var l3 = el("label", "wide", "Notes"); var ta = el("textarea"); ta.id = "notes-" + n; ta.placeholder = "What stood out, what to revisit"; l3.appendChild(ta);
+      log.appendChild(l1); log.appendChild(l2); log.appendChild(l3); panel.appendChild(log);
+      week.q = q; week.es = es; week.ta = ta;
+      q.addEventListener("input", function () {
+        var v = q.value === "" ? null : Math.max(0, Math.min(100, Number(q.value)));
+        if (v == null || isNaN(v)) delete S.quiz[n]; else S.quiz[n] = v;
+        render(); save(true);
+      });
+      es.addEventListener("change", function () { if (es.value === ESSAY[0]) delete S.essay[n]; else S.essay[n] = es.value; render(); save(); });
+      ta.addEventListener("input", function () { if (ta.value) S.notes[n] = ta.value; else delete S.notes[n]; save(true); });
+      det.appendChild(panel); sec.appendChild(det);
+      weeks.push(week); uo.weeks.push(week); byN[n] = week;
+      /* every week starts closed */
+    });
+    unitsEl.appendChild(sec); unitObjs.push(uo);
+  });
+
+  buildLib();
+  var tabW = document.getElementById("tab-weeks"), tabL = document.getElementById("tab-lib");
+  function view(lib) {
+    document.getElementById("units").hidden = lib; document.getElementById("lib").hidden = !lib;
+    tabW.setAttribute("aria-selected", lib ? "false" : "true"); tabL.setAttribute("aria-selected", lib ? "true" : "false");
+  }
+  tabW.addEventListener("click", function () { view(false); });
+  tabL.addEventListener("click", function () { view(true); });
+
+  var nextBtn = document.getElementById("next");
+  nextBtn.addEventListener("click", function () {
+    var rec = all.filter(function (r) { return !S.done[r.id]; })[0];
+    if (!rec) return;
+    rec.week.det.open = true;
+    rec.row.scrollIntoView({ block: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    rec.cb.focus({ preventScroll: true });
+  });
+  var resetBtn = document.getElementById("reset"), armTimer = null;
+  resetBtn.addEventListener("click", function () {
+    if (!resetBtn.classList.contains("armed")) { resetBtn.classList.add("armed"); resetBtn.textContent = "Tap again to erase everything"; armTimer = setTimeout(disarm, 4000); return; }
+    disarm(); S = norm(null); render(); save();
+  });
+  function disarm() { clearTimeout(armTimer); resetBtn.classList.remove("armed"); resetBtn.textContent = "Reset all progress"; }
+
+  /* render */
+  function setVal(inp, v) { if (document.activeElement !== inp && inp.value !== v) inp.value = v; }
+  function render() {
+    var tot = all.length, got = 0;
+    all.forEach(function (r) { var on = !!S.done[r.id]; r.cb.checked = on; if (on) got++; });
+    var p = tot ? got / tot : 0;
+    document.getElementById("pct").textContent = Math.round(p * 100) + "%";
+    var wdone = 0, scores = [];
+    weeks.forEach(function (w) {
+      var c = w.items.filter(function (r) { return S.done[r.id]; }).length, comp = c === w.items.length;
+      if (comp) wdone++;
+      if (S.quiz[w.n] != null) scores.push(S.quiz[w.n]);
+      w.cnt.textContent = comp ? "Done" : c + " / " + w.items.length;
+      w.det.classList.toggle("complete", comp);
+      w.groups.forEach(function (g) { g.cnt.textContent = g.items.filter(function (r) { return S.done[r.id]; }).length + " of " + g.items.length; });
+      setVal(w.q, S.quiz[w.n] != null ? String(S.quiz[w.n]) : "");
+      w.es.value = S.essay[w.n] || ESSAY[0];
+      setVal(w.ta, S.notes[w.n] || "");
+    });
+    unitObjs.forEach(function (uo) {
+      var t = 0, c = 0, wd = 0;
+      uo.weeks.forEach(function (w) { var k = w.items.filter(function (r) { return S.done[r.id]; }).length; t += w.items.length; c += k; if (k === w.items.length) wd++; });
+      var f = t ? c / t : 0;
+      layers[uo.ui].setAttribute("stroke-dashoffset", String(100 - f * 100));
+      layers[uo.ui].classList.toggle("on", f > 0);
+      uo.uc.textContent = wd + " of " + uo.weeks.length + " weeks";
+    });
+    dots.forEach(function (dc, i) { var on = p >= (i + 1) / 8; dc.classList.toggle("on", on); dc.style.fill = on ? "var(--u" + Math.min(5, Math.floor(i * 6 / 7)) + ")" : ""; dc.style.color = on ? "var(--u" + Math.min(5, Math.floor(i * 6 / 7)) + ")" : ""; });
+    var avg = scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length) : null;
+    var st = document.getElementById("stats"); st.textContent = "";
+    [[got + " of " + tot, "items done"], [wdone + " of 24", "weeks complete"], [avg == null ? "–" : avg + "%", "quiz average"], [String(Object.keys(S.essay).length) + " of 6", "unit assignments in"]].forEach(function (x) {
+      var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(document.createTextNode(x[1])); st.appendChild(li);
+    });
+    var nx = all.filter(function (r) { return !S.done[r.id]; })[0];
+    nextBtn.hidden = !nx;
+    if (nx) nextBtn.textContent = got ? "Continue with week " + nx.week.n : "Begin with week 1";
+  }
+
+  /* saving */
+  var KEY = "apotheosis-tracker-v1";
+  var saveEl = document.getElementById("save");
+  function say(t) { saveEl.textContent = t; }
+  try { var raw = localStorage.getItem(KEY); if (raw) S = norm(JSON.parse(raw)); } catch (e) {}
+  render();
+  var ref = null, writing = false, dirty = false, firstSnap = true, timer = null;
+  function save(slow) {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) { say("Saved on this device"); return; }
+    dirty = true; clearTimeout(timer); timer = setTimeout(flush, slow ? 600 : 50);
+  }
+  function flush() {
+    if (writing || !dirty) return;
+    writing = true; dirty = false; say("Saving…");
+    ref.set(JSON.parse(JSON.stringify(S))).then(function () { writing = false; say(dirty ? "Saving…" : "Saved"); if (dirty) flush(); },
+      function () { writing = false; say("Saved on this device only"); });
+  }
+  try {
+    if (window.claude && window.claude.use) {
+      window.claude.use("db").then(function (db) {
+        if (!db) { say("Saved on this device"); return; }
+        ref = db.doc("progress/v1");
+        ref.onSnapshot(function (snap) {
+          if (writing || dirty) return;
+          var first = firstSnap; firstSnap = false;
+          if (snap.exists) { S = norm(snap.data()); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} render(); say("Saved"); }
+          else if (first && Object.keys(S.done).length) { dirty = true; flush(); }
+          else say("Saved");
+        }, function () { ref = null; say("Saved on this device only"); });
+      }, function () { say("Saved on this device"); });
+    } else say("Saved on this device");
+  } catch (e) { say("Saved on this device"); }
+})();
+</script>
+
+
+</body></html>

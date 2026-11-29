@@ -1,0 +1,422 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>How Religions Spread</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root {
+  --fog: #eef0ef; --sheet: #fbfbf9; --ink: #323842; --dim: #6a707a; --line: #e0e2e0;
+  --u1: #d8aea4; --u1d: #b9877b; --u2: #a9c6bb; --u2d: #789f92; --u3: #e2cb9e; --u3d: #bf9f63;
+  --done: #5f8573;
+  --serif: 'Newsreader', Georgia, serif; --sans: 'Figtree', 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--fog); color: var(--ink); font-family: var(--serif); font-size: 19px; line-height: 1.7; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid #4a6da8; outline-offset: 2px; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 48px 28px 80px; }
+body.reading { overflow: hidden; }
+
+/* opening */
+.intro { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 40px; align-items: end; }
+h1 { font-weight: 500; font-size: clamp(42px, 7vw, 84px); line-height: .98; letter-spacing: -0.02em; margin: 0; }
+.q { font-style: italic; font-size: 21px; line-height: 1.5; margin: 0; color: var(--ink); }
+.facts { font-family: var(--sans); font-size: 15px; color: var(--dim); margin: 14px 0 0; }
+
+/* the streams */
+.streams { margin: 38px 0 0; background: var(--sheet); border-radius: 18px; padding: 22px 22px 14px; }
+svg.flow { display: block; width: 100%; height: auto; }
+.flow .wk { cursor: pointer; }
+.flow .wk rect.hit { fill: transparent; }
+.flow .wk:hover rect.hit { fill: rgba(50,56,66,.04); }
+.flow .wk:focus { outline: none; }
+.flow .wk:focus-visible rect.hit { fill: rgba(74,109,168,.1); }
+.flow .wn { font-family: var(--sans); font-size: 13px; font-weight: 600; fill: var(--dim); text-anchor: middle; pointer-events: none; }
+.flow .wn.done { fill: var(--done); }
+.flow .ul { font-family: var(--serif); font-style: italic; font-size: 17px; fill: var(--ink); pointer-events: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--sans); font-size: 14px; color: var(--dim); margin: 10px 2px 0; }
+.legend span::before { content: ""; display: inline-block; width: 22px; height: 8px; border-radius: 4px; margin-right: 8px; vertical-align: middle; background: var(--c); }
+.tally { font-family: var(--sans); font-size: 15px; color: var(--dim); margin: 18px 2px 0; display: flex; flex-wrap: wrap; gap: 6px 26px; }
+.tally b { color: var(--ink); font-weight: 600; }
+.savenote { margin: 14px 0 0; padding: 10px 14px; background: #f3ead2; color: #4a3d1c; border-radius: 8px; font-family: var(--sans); font-size: 15px; }
+
+/* almanac */
+.alm { margin-top: 48px; }
+.alm h2 { font-weight: 500; font-size: 32px; margin: 0 0 4px; }
+.alm .lead { font-family: var(--sans); font-size: 15px; color: var(--dim); margin: 0 0 18px; }
+.unit { margin-top: 26px; }
+.unit h3 { font-weight: 500; font-style: italic; font-size: 22px; margin: 0 0 2px; display: flex; align-items: center; gap: 12px; }
+.unit h3::before { content: ""; width: 28px; height: 10px; border-radius: 5px; background: var(--c); }
+.unit p { font-family: var(--sans); font-size: 14.5px; color: var(--dim); margin: 0 0 8px 40px; }
+.row { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 56px minmax(0, 1fr) 150px; gap: 16px; align-items: center; width: 100%; padding: 14px 16px; border-radius: 12px; }
+.row:hover { background: var(--sheet); }
+.row:focus-visible { outline: 2px solid #4a6da8; outline-offset: 0; }
+.row .n { font-family: var(--sans); font-weight: 600; font-size: 15px; color: var(--dim); }
+.row .t { font-size: 21px; line-height: 1.25; }
+.row .b { display: block; font-family: var(--sans); font-size: 14px; color: var(--dim); margin-top: 3px; }
+.row .p { font-family: var(--sans); font-size: 13.5px; color: var(--dim); text-align: right; }
+.row .p i { display: block; height: 5px; border-radius: 3px; background: var(--line); margin-top: 6px; overflow: hidden; }
+.row .p i s { display: block; height: 100%; background: var(--c); text-decoration: none; }
+.row.done .p { color: var(--done); }
+
+/* reader */
+.reader { position: fixed; inset: 0; background: var(--fog); z-index: 10; overflow-y: auto; }
+.reader[hidden] { display: none; }
+.rbar { position: sticky; top: 0; background: rgba(238,240,239,.96); border-bottom: 1px solid var(--line); z-index: 2; }
+.rbar .in { max-width: 860px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: var(--sans); font-size: 15px; }
+.rbar button { font: inherit; font-weight: 500; background: transparent; color: var(--ink); border: 1px solid #cfd3d0; border-radius: 999px; padding: 8px 16px; cursor: pointer; min-height: 40px; }
+.rbar button[disabled] { opacity: .35; cursor: default; }
+.rbar .mid { color: var(--dim); text-align: center; flex: 1; }
+.page { max-width: 860px; margin: 0 auto; padding: 40px 24px 80px; }
+.page .kick { font-family: var(--sans); font-size: 15px; color: var(--dim); margin: 0 0 6px; display: flex; align-items: center; gap: 10px; }
+.page .kick::before { content: ""; width: 28px; height: 10px; border-radius: 5px; background: var(--c); }
+.page h2 { font-weight: 500; font-size: clamp(32px, 5vw, 50px); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 14px; }
+.page .focus { font-style: italic; font-size: 22px; line-height: 1.5; margin: 0 0 18px; }
+.page .prog { font-family: var(--sans); font-size: 14.5px; color: var(--dim); margin: 0 0 30px; }
+.page .prog i { display: block; height: 6px; max-width: 320px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+.page .prog i s { display: block; height: 100%; background: var(--c); text-decoration: none; }
+.page h3 { font-weight: 500; font-size: 25px; margin: 34px 0 10px; }
+.page h3 small { font-family: var(--sans); font-size: 14px; color: var(--dim); font-weight: 400; margin-left: 8px; }
+.it { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 14px; padding: 15px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.it:last-child { border-bottom: 1px solid var(--line); }
+.bw { position: relative; display: inline-block; }
+.bw input { position: absolute; opacity: 0; width: 26px; height: 26px; margin: 0; }
+.bx { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid #9aa09d; border-radius: 7px; background: #fff; margin-top: 4px; }
+.bw input:checked + .bx { background: var(--done); border-color: var(--done); }
+.bw input:checked + .bx::after { content: ""; width: 6px; height: 11px; border: solid #fff; border-width: 0 2.4px 2.4px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.bw input:focus-visible + .bx { outline: 2px solid #4a6da8; outline-offset: 2px; }
+.it .k { font-family: var(--sans); font-size: 13px; color: var(--dim); display: block; }
+.it .t { display: block; font-size: 20px; line-height: 1.3; font-weight: 500; }
+.it.main .t { font-size: 24px; }
+.it .t a { text-decoration-color: #c6cbc8; text-underline-offset: 4px; }
+.it .t a:hover { text-decoration-color: var(--c); }
+.it .m { display: block; font-family: var(--sans); font-size: 14.5px; color: var(--dim); margin-top: 3px; line-height: 1.45; }
+.it .nn { display: block; font-size: 16.5px; font-style: italic; color: var(--dim); margin-top: 4px; line-height: 1.5; }
+.opt { font-family: var(--sans); font-size: 12px; color: var(--dim); border: 1px solid #cfd3d0; border-radius: 999px; padding: 1px 8px; margin-left: 8px; vertical-align: 3px; font-weight: 400; }
+.it input:checked ~ .tx .t { color: var(--dim); }
+.page ol { padding-left: 24px; margin: 0; }
+.page p.note { margin: 0 0 10px; }
+.practice { background: var(--sheet); border-radius: 14px; padding: 18px 22px; margin-top: 8px; }
+.sub2 { font-family: var(--sans); font-size: 14.5px; color: var(--dim); }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
+.fields label { font-family: var(--sans); font-size: 14px; color: var(--dim); display: block; }
+.fields input, .fields select, .fields textarea { display: block; width: 100%; margin-top: 4px; font-family: var(--serif); font-size: 18px; color: var(--ink); background: #fff; border: 1px solid #d3d7d4; border-radius: 10px; padding: 8px 11px; }
+.fields .wide { grid-column: 1 / -1; }
+.fields textarea { min-height: 100px; resize: vertical; line-height: 1.5; }
+.more { margin-top: 48px; }
+.fold { border-top: 1px solid #dadddb; }
+.fold:last-child { border-bottom: 1px solid #dadddb; }
+.fold summary { cursor: pointer; padding: 16px 0; font-size: 21px; font-weight: 500; }
+.fold > :not(summary) { margin: 0 0 18px; max-width: 44em; }
+.fold li { margin-bottom: 8px; }
+
+@media (max-width: 820px) {
+  body { font-size: 18px; }
+  .wrap { padding: 28px 16px 60px; }
+  .intro { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .streams { padding: 14px 10px 10px; border-radius: 14px; }
+  .flow .ul { display: none; }
+  .row { grid-template-columns: 34px minmax(0, 1fr); padding: 12px 8px; }
+  .row .p { grid-column: 2; text-align: left; }
+  .row .p i { max-width: 200px; }
+  .unit p { margin-left: 0; }
+  .rbar .in { padding: 10px 12px; }
+  .rbar .mid { display: none; }
+  .page { padding: 26px 16px 60px; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* the delta: one week fans out below the streams */
+.flow .wk.sel rect.hit { fill: rgba(50,56,66,.07); }
+.flow .wk.sel .wn { fill: var(--ink); font-size: 15px; }
+.delta { margin-top: 0; }
+.fan { display: block; width: 100%; height: 58px; }
+.dpanel { border-radius: 0 0 22px 22px; padding: 30px 34px 34px; background: var(--tint); }
+.dhead { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 30px; align-items: start; }
+.dhead .kick { font-family: var(--sans); font-size: 15px; color: var(--dim); margin: 0 0 4px; }
+.dhead h2 { font-weight: 500; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; letter-spacing: -0.01em; margin: 0 0 10px; }
+.dhead .focus { font-style: italic; font-size: 21px; line-height: 1.5; margin: 0; max-width: 36em; }
+.dnav { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.dnav button { font-family: var(--sans); font-size: 15px; font-weight: 500; background: rgba(251,251,249,.75); color: var(--ink); border: 1px solid rgba(50,56,66,.15); border-radius: 999px; padding: 8px 16px; cursor: pointer; min-height: 40px; }
+.dnav button[disabled] { opacity: .35; cursor: default; }
+.dprog { font-family: var(--sans); font-size: 14.5px; color: var(--dim); margin: 16px 0 0; }
+.dprog i { display: block; height: 6px; max-width: 360px; background: rgba(255,255,255,.7); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+.dprog i s { display: block; height: 100%; background: var(--c); text-decoration: none; }
+.chans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 26px; }
+.ch { background: rgba(251,251,249,.82); border-radius: 16px; padding: 18px 20px 12px; }
+.ch h3 { font-weight: 500; font-size: 23px; margin: 0 0 4px; }
+.ch h3 small { display: block; font-family: var(--sans); font-size: 13.5px; color: var(--dim); font-weight: 400; margin-top: 2px; }
+.ch .it:first-of-type { border-top: 0; }
+.ch .it:last-child { border-bottom: 0; }
+.ch .empty { font-family: var(--sans); font-size: 14.5px; color: var(--dim); margin: 8px 0 10px; }
+.it .t { font-size: 18.5px; }
+.it.main .t { font-size: 21px; }
+.doit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.doit .ch p, .doit .ch ol { margin: 0 0 10px; }
+.doit .ch ol { padding-left: 22px; }
+.chooser { background: var(--sheet); border-radius: 0 0 22px 22px; padding: 26px 30px 30px; }
+.chooser > p { font-family: var(--sans); font-size: 15.5px; color: var(--dim); margin: 0 0 18px; }
+.ucols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.ucol { background: var(--tint); border-radius: 16px; padding: 18px 20px 14px; }
+.ucol h3 { font-weight: 500; font-style: italic; font-size: 22px; margin: 0 0 4px; }
+.ucol p { font-family: var(--sans); font-size: 14px; color: var(--dim); margin: 0 0 10px; line-height: 1.5; }
+.ucol button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; width: 100%; padding: 7px 0; border-top: 1px solid rgba(50,56,66,.1); font-size: 17.5px; line-height: 1.35; }
+.ucol button b { font-family: var(--sans); font-size: 14px; font-weight: 600; color: var(--dim); padding-top: 2px; }
+.ucol button.done b { color: var(--done); }
+.ucol button:hover span { text-decoration: underline; text-decoration-color: rgba(50,56,66,.3); text-underline-offset: 4px; }
+.ucol button:focus-visible { outline: 2px solid #4a6da8; outline-offset: 2px; }
+.streams.joined { border-radius: 18px 18px 0 0; }
+@media (max-width: 960px) { .chans { grid-template-columns: minmax(0, 1fr); } .doit { grid-template-columns: minmax(0, 1fr); } .ucols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 820px) { .dpanel { padding: 22px 16px 24px; } .dhead { grid-template-columns: minmax(0, 1fr); } .dnav { justify-content: flex-start; } .chooser { padding: 20px 14px 22px; } .fan { height: 36px; } }
+</style>
+
+<main class="wrap">
+  <section class="intro">
+    <h1>How Religions Spread</h1>
+    <div><p class="q" id="question"></p><p class="facts" id="facts"></p></div>
+  </section>
+  <section class="streams joined" aria-label="Three streams of the course; each week deepens in colour as you finish it">
+    <svg class="flow" id="flow" viewBox="0 0 1060 222" role="group" aria-label="The twelve weeks as three streams"></svg>
+    <div class="legend" id="legend"></div>
+    <div class="tally" id="tally"></div>
+    <p class="savenote" id="savenote" hidden></p>
+  </section>
+  <section class="delta" id="delta" aria-live="polite"></section>
+  <div class="more" id="more"></div>
+</main>
+
+<script id="data" type="application/json">{"title": "How Religions Spread", "question": "How do religions spread, take over or fade away, from the gods of Rome to India today, and is what happened to Roman paganism really happening to Hinduism?", "outcomes": ["Explain how Christianity grew inside the Roman Empire and what happened to the old gods, weighing three different readings of that story.", "Compare the main ways religions travel and take over: conquest, trade, courts and rulers, conversion networks and the law.", "Trace the long contest between one God and many, from the Axial Age and ancient Israel to Rome, Islam and India.", "Say what research shows about why people convert, and what it shows about modern India (switching, fertility, law).", "Judge the argument that Roman paganism and modern Hinduism face the same fate, using its strongest supporters and its strongest critics."], "respect": "", "units": [{"id": 1, "name": "From gods to God", "blurb": "Rome: how Christianity grew, what happened to the old gods, and the comparison with India."}, {"id": 2, "name": "Conquest, trade and the old roots", "blurb": "Islam's expansion, India's religions on the Golden Road, the Axial Age, and the long war between one God and many."}, {"id": 3, "name": "How the one God won", "blurb": "Christianity's triumph, the destruction of the classical world, how religions are born, and the family tree of faiths, with India today."}], "weeks": [{"n": 1, "unit": 1, "short": "From gods to God, I", "title": "From gods to God, part one", "focus": "How did a small Jewish sect become the faith of the Roman Empire, as the anchor book tells it?", "practice": "Write down three things you assumed about how Christianity spread before you started. Keep the list; you will test it in week 12.", "items": [{"id": "w1-b", "kind": "book", "title": "From Gods to the God: Christianization of the Roman Empire (first half)", "by": "Rama Seshan C.", "meta": "BluOne Ink, 2025, 568 pp (read about half this week)", "url": "https://www.bluone.ink/books/from-gods-to-the-god-christianization-of-the-roman-empire-9789365470833", "hrs": 6.5, "note": "The anchor book. It is long, so it takes two weeks. Confirmed on the publisher's page."}, {"id": "w1-v1", "kind": "video", "title": "The Conversion of Constantine: What Really Happened?", "by": "ReligionForBreakfast", "meta": "16:00", "url": "https://www.youtube.com/watch?v=rKZAuKGGo0M", "hrs": 0.27, "note": "How and why the first Christian emperor converted. Replaces Ehrman's video podcast, since his book is now week 9.", "optional": false}, {"id": "w1-a1", "kind": "article", "title": "Salvation: Hindu influence on Christianity", "by": "Indic Mandala (author not shown)", "meta": "Indic Mandala", "url": "https://indicmandala.com/salvation-hindu-influence-on-christianity/", "hrs": 0.4, "note": "Discusses Goel, Swarup and borrowing between traditions; questions a neat Abrahamic-versus-pagan split.", "optional": false}, {"id": "w1-q", "kind": "quiz", "title": "Quiz for week 1", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 1' to Claude. Record your score in Your record."}, {"id": "w1-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Seshan say made monotheism spread where the old gods did not?", "How did Constantine's conversion change the odds for the new faith, and does Seshan give it enough weight?", "What would an ordinary Roman have noticed changing in their town?"], "essay": {"words": 800, "main": "Argue what most explains Christianity's early growth in Rome, using Seshan and the Constantine video.", "alt": ["Craft: write a letter from a Roman family in 250 AD deciding whether to join the new faith.", "Personal myth: what made you take up a belief or practice that your family did not have?"]}, "hrs": 9.0}, {"n": 2, "unit": 1, "short": "From gods to God, II", "title": "From gods to God, part two: the comparison with India", "focus": "How did the old temples and gods lose their place, and why does the anchor book see the same pattern in India?", "practice": "Make a two-column list: the steps by which Rome's old religion lost ground, and anything that looks similar or different in India today.", "items": [{"id": "w2-b", "kind": "book", "title": "From Gods to the God: Christianization of the Roman Empire (second half)", "by": "Rama Seshan C.", "meta": "BluOne Ink, 2025 (finish the book)", "url": "https://www.bluone.ink/books/from-gods-to-the-god-christianization-of-the-roman-empire-9789365470833", "hrs": 6.5, "note": "Finish the anchor book, including its argument about Hinduism."}, {"id": "w2-v1", "kind": "video", "title": "Julian: Rise of the Last Pagan Emperor of Rome", "by": "Kings and Generals", "meta": "25:06", "url": "https://www.youtube.com/watch?v=ZshHmtmtsDs", "hrs": 0.42, "note": "The emperor who tried to bring the old gods back. New, not on your list.", "optional": false}, {"id": "w2-a1", "kind": "article", "title": "Papacy: Its Doctrine and History (selected pages)", "by": "Sita Ram Goel", "meta": "Voice of India, 1986 (PDF)", "url": "https://voiceofindia.me/wp-content/uploads/2024/07/papacy-its-doctrine-and-history.pdf", "hrs": 1.0, "note": "Goel's own statement of the Rome-India argument. A primary source for one side, not a neutral account. Read the chapters on Rome; the list did not name exact pages.", "optional": false}, {"id": "w2-a2", "kind": "article", "title": "Hindu View of Christianity and Islam (selected pages)", "by": "Ram Swarup", "meta": "Voice of India (PDF; year not confirmed)", "url": "https://voiceofindia.me/wp-content/uploads/2024/07/hindu-view-of-christianity-and-islam-ram-swarup.pdf", "hrs": 1.0, "note": "Swarup's critique of missionary religions. A primary source for one side. Exact pages not named.", "optional": false}, {"id": "w2-q", "kind": "quiz", "title": "Quiz for week 2", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 2' to Claude. Record your score in Your record."}, {"id": "w2-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Which steps in Rome's change does Seshan think are now happening in India?", "Where do Goel and Swarup agree with Seshan, and where do they go further?", "Why did Julian fail to bring the old gods back?"], "essay": {"words": 800, "main": "State the Rome-India argument as strongly as its supporters would, using Seshan, Goel and Swarup. You will test it in week 12.", "alt": ["Craft: write Julian's last speech defending the old gods.", "Personal myth: what old practice in your family is fading, and does it matter to you?"]}, "hrs": 10.7}, {"n": 3, "unit": 1, "short": "The sociologist", "title": "The sociologist's answer", "focus": "Can growth through friendships, families, women and plague-time care explain Christianity's rise without conquest?", "practice": "Draw your own network: who brought you into the groups you belong to? Count how many came through a friend or relative.", "items": [{"id": "w3-b", "kind": "book", "title": "The Rise of Christianity: A Sociologist Reconsiders History", "by": "Rodney Stark", "meta": "Princeton University Press, 1996, about 272 pp", "url": "https://www.goodreads.com/book/show/30948.The_Rise_of_Christianity", "hrs": 6.0, "note": "Growth through networks, households, mutual help, women and fertility. Confirmed via Open Library (1996)."}, {"id": "w3-v1", "kind": "video", "title": "Christianity from Judaism to Constantine", "by": "Crash Course World History", "meta": "11:37", "url": "https://www.youtube.com/watch?v=TG55ErfdaeY", "hrs": 0.19, "note": "A quick, lively overview. New, not on your list.", "optional": false}, {"id": "w3-a1", "kind": "article", "title": "The Rise of Christianity: A Summary of Rodney Stark's Proposal", "by": "Trevin Wax", "meta": "The Gospel Coalition, 2020", "url": "https://www.thegospelcoalition.org/blogs/trevin-wax/the-rise-of-christianity-a-summary-of-rodney-starks-proposal/", "hrs": 0.3, "note": "A short, sympathetic summary of Stark's argument.", "optional": false}, {"id": "w3-q", "kind": "quiz", "title": "Quiz for week 3", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 3' to Claude. Record your score in Your record."}, {"id": "w3-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What growth rate does Stark propose, and why does it matter?", "How did plagues and care for the sick help the church grow?", "What does Stark's view leave out that Seshan stresses?"], "essay": {"words": 800, "main": "Argue whether Stark's networks or Seshan's power and pressure better explain Rome's conversion.", "alt": ["Craft: describe a plague-year household in a Roman city that converts.", "Personal myth: when did a friend's example change what you believed?"]}, "hrs": 8.3}, {"n": 4, "unit": 1, "short": "The pagans", "title": "The pagans' side of the story", "focus": "What did 'pagan' mean, how did traditional worship actually end, and how much was destruction and how much slow change?", "practice": "Find one temple, shrine or holy place near you that has changed use over time, and note what replaced it.", "items": [{"id": "w4-b", "kind": "book", "title": "Pagans: The End of Traditional Religion and the Rise of Christianity", "by": "James J. O'Donnell", "meta": "Ecco (HarperCollins), 2015, about 300 to 400 pp", "url": "https://www.goodreads.com/book/show/22638154-pagans", "hrs": 7.5, "note": "A contrasting reading: imperial patronage, institutional change and the invented category 'pagan'. Confirmed via Open Library."}, {"id": "w4-v1", "kind": "video", "title": "Why Rome Converted? Rise of Christianity Explained", "by": "Invicta, with historian Kimble", "meta": "2:04:20", "url": "https://www.youtube.com/watch?v=dgIHChlPs50", "hrs": 2.07, "note": "A long interview on local practice, material culture and emperors. Optional because of its length.", "optional": true}, {"id": "w4-q", "kind": "quiz", "title": "Quiz for week 4", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 4' to Claude. Record your score in Your record."}, {"id": "w4-s", "kind": "essay", "title": "Unit essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Rome unit essay. Using weeks 1 to 4, write about how the old religion of Rome ended: by force, by persuasion, or by slow change, weighing Seshan, Stark and O'Donnell."}, "guiding": ["Why does O'Donnell dislike the word 'pagan'?", "Where do O'Donnell and Seshan most disagree?", "What does O'Donnell think finally ended traditional worship?"], "essay": {"words": 800, "main": "Argue how far the end of Roman paganism was a story of destruction or of slow change, using O'Donnell against Seshan.", "alt": ["Craft: write a temple priest's diary in the year the temple closes.", "Personal myth: what has changed in your own world slowly enough that nobody noticed it ending?"]}, "hrs": 9.8}, {"n": 5, "unit": 2, "short": "Islam's path", "title": "Conquest and conversion in early Islam", "focus": "How did the Arab conquests build an empire, and why did conversion to Islam take centuries rather than years?", "practice": "Draw a simple timeline for one region (Persia, Egypt, Bengal or Punjab): the year of conquest, and the time it took until most people were Muslim.", "items": [{"id": "w5-b", "kind": "book", "title": "In God's Path: The Arab Conquests and the Creation of an Islamic Empire", "by": "Robert G. Hoyland", "meta": "Oxford University Press, 2015, about 303 pp", "url": "https://www.goodreads.com/book/show/20911273-in-god-s-path", "hrs": 7.0, "note": "The military and political expansion against which slow conversion must be measured. Confirmed via Open Library."}, {"id": "w5-b2", "kind": "book", "title": "Conversion to Islam in the Medieval Period: An Essay in Quantitative History", "by": "Richard W. Bulliet", "meta": "Harvard University Press, 1979, about 158 pp", "url": "https://www.goodreads.com/book/show/1045846.Conversion_to_Islam_in_the_Medieval_Period", "hrs": 4.0, "note": "A classic, short study that uses the names people gave their children to measure how fast whole populations became Muslim. Replaces Armstrong's Islam: A Short History, which is about Islam itself rather than its spread. Optional.", "optional": true}, {"id": "w5-v1", "kind": "video", "title": "Spread of Islam, part 3", "by": "Khan Academy, World History", "meta": "12:11", "url": "https://www.youtube.com/watch?v=ojSkGvxFi4M", "hrs": 0.2, "note": "Separates conquest from conversion.", "optional": false}, {"id": "w5-p1", "kind": "podcast", "title": "Did Islam Spread by the Sword?", "by": "DoubleTake, a Yaqeen Podcast, with Hassam Munir", "meta": "32:52", "url": "https://www.youtube.com/watch?v=uUv73KXK7qE", "hrs": 0.55, "note": "A Muslim historian's answer to the old question. Read alongside Hoyland. New, not on your list.", "optional": false}, {"id": "w5-p2", "kind": "podcast", "title": "How did Islam REALLY Spread in India? (Episode 9)", "by": "Akhyan Diaries, Nikhil Sheth with Prof. Richard Eaton", "meta": "1:44:36", "url": "https://www.youtube.com/watch?v=nXjUeO3r17M", "hrs": 1.74, "note": "Bengal, Punjab, the Deccan, Sufis, shrines and gradual change, from the leading historian of the subject. Long, so optional.", "optional": true}, {"id": "w5-v2", "kind": "video", "title": "What is Sufism?", "by": "Let's Talk Religion", "meta": "56:21", "url": "https://www.youtube.com/watch?v=Yc9k9nvIHOU", "hrs": 0.94, "note": "How Sufis carried Islam to new places. New, not on your list.", "optional": true}, {"id": "w5-a1", "kind": "article", "title": "Review of Richard Eaton, 'Shrines, Cultivators, and Muslim Conversion in Punjab and Bengal, 1300-1700'", "by": "reviewer not named on the page", "meta": "Abstracta Iranica, 2013", "url": "https://journals.openedition.org/abstractairanica/40622?lang=en", "hrs": 0.3, "note": "A short summary of Eaton's argument about slow, farming-frontier conversion.", "optional": true}, {"id": "w5-q", "kind": "quiz", "title": "Quiz for week 5", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 5' to Claude. Record your score in Your record."}, {"id": "w5-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Why did the conquerors not force conversion at first?", "What finally made most people in a region Muslim?", "How does India's story differ from Persia's or Egypt's?"], "essay": {"words": 800, "main": "Argue whether conquest or slow social change did more to spread Islam, using Hoyland and the Yaqeen or Eaton episodes.", "alt": ["Craft: write a farmer's account of a new shrine opening near their village in Bengal.", "Personal myth: what new thing entered your life slowly rather than all at once?"]}, "hrs": 9.6}, {"n": 6, "unit": 2, "short": "The Golden Road", "title": "The Golden Road: India's religions travel", "focus": "How did Hindu and Buddhist ideas cross Asia through merchants, monks, Brahmins and courts, without conquest?", "practice": "Pick one place in Southeast or East Asia from the book and list what arrived there from India: gods, words, writing, art, ideas.", "items": [{"id": "w6-b", "kind": "book", "title": "The Golden Road: How Ancient India Transformed the World", "by": "William Dalrymple", "meta": "Bloomsbury, 2024, about 425 to 496 pp", "url": "https://www.goodreads.com/book/show/201608148-the-golden-road", "hrs": 10.0, "note": "Hindu and Buddhist transmission through trade and learning. The longest read in units 2 and 3."}, {"id": "w6-b2", "kind": "book", "title": "The Silk Road in World History", "by": "Xinru Liu", "meta": "Oxford University Press, 2010, about 154 to 176 pp", "url": "https://www.goodreads.com/book/show/8619917-the-silk-road-in-world-history", "hrs": 3.5, "note": "A short history of the routes that carried Buddhism, Christianity, Manichaeism and Islam across Asia. Replaces Keown's Buddhism: A Very Short Introduction, which is about Buddhism itself. Optional.", "optional": true}, {"id": "w6-b3", "kind": "book", "title": "Buddhism and Islam on the Silk Road", "by": "Johan Elverskog", "meta": "University of Pennsylvania Press, 2010, about 352 pp", "url": "https://www.goodreads.com/book/show/8045477-buddhism-and-islam-on-the-silk-road", "hrs": 8.0, "note": "Two missionary worlds meeting through trade and power. Optional; more academic.", "optional": true}, {"id": "w6-v1", "kind": "video", "title": "Ashoka the Great: The Buddhist Expansion (World History, part 3)", "by": "Extra History", "meta": "12:33", "url": "https://www.youtube.com/watch?v=Vpv6ZsXR1aA", "hrs": 0.21, "note": "How one emperor sent Buddhism abroad. New, not on your list.", "optional": false}, {"id": "w6-v2", "kind": "video", "title": "Spread of Buddhism along the Silk Road", "by": "Buddhist Gem Fellowship, Victor Wee", "meta": "56:45", "url": "https://www.youtube.com/watch?v=pb6vPY20MoE", "hrs": 0.95, "note": "A lecture (2019).", "optional": true}, {"id": "w6-q", "kind": "quiz", "title": "Quiz for week 6", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 6' to Claude. Record your score in Your record."}, {"id": "w6-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How did ideas spread without armies, according to Dalrymple?", "What did kings gain by adopting Indian gods and Buddhism?", "Does India's own story of spreading look like Rome's, or the opposite?"], "essay": {"words": 800, "main": "Argue how a religion can spread without conquest, using Dalrymple and the Ashoka story.", "alt": ["Craft: write a merchant's log arriving at a Southeast Asian port with a statue of Vishnu aboard.", "Personal myth: what idea did you pick up from travel or trade rather than from teaching?"]}, "hrs": 12.0}, {"n": 7, "unit": 2, "short": "The Axial Age", "title": "The great transformation", "focus": "Why did Israel, Greece, India and China all produce new kinds of religion and philosophy between about 900 and 200 BC, and what does that tell us about how faiths begin?", "practice": "Pick one teacher from the Axial Age (the Buddha, Confucius, Jeremiah, Socrates) and write three sentences on what was new in what they taught.", "items": [{"id": "w7-b", "kind": "book", "title": "The Great Transformation: The Beginning of Our Religious Traditions", "by": "Karen Armstrong", "meta": "Knopf / Anchor, 2006, about 470 to 565 pp", "url": "https://openlibrary.org/search?q=The+Great+Transformation+Karen+Armstrong", "hrs": 11.0, "note": "Your pick. The Axial Age across four civilisations. Long, so a heavy week. Note: this book is also weeks 2 and 3 of your Axial Age course. Confirmed via Open Library (2006).", "optional": false}, {"id": "w7-v1", "kind": "video", "title": "On the Axial Age", "by": "Prof Alan Macfarlane", "meta": "10:33", "url": "https://www.youtube.com/watch?v=j5X3JfEhm_4", "hrs": 0.18, "note": "A Cambridge anthropologist on the idea. New, not on your list.", "optional": false}, {"id": "w7-v2", "kind": "video", "title": "The Axial Age: Did the World's Moral Traditions Really Appear at Once?", "by": "The History Of Religions", "meta": "9:22", "url": "https://www.youtube.com/watch?v=efH5PQPrAKY", "hrs": 0.16, "note": "The case against a single 'axial' moment. A new small channel. New, not on your list.", "optional": false}, {"id": "w7-a1", "kind": "article", "title": "The Axial Age (opening chapter of The Origin and Goal of History)", "by": "Karl Jaspers", "meta": "Columbia University course reading", "url": "https://www.columbia.edu/itc/religion/f2001/docs/axial_age.html", "hrs": 0.6, "note": "The chapter that started the idea. The site blocks automated checks.", "optional": true}, {"id": "w7-q", "kind": "quiz", "title": "Quiz for week 7", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 7' to Claude. Record your score in Your record."}, {"id": "w7-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Armstrong think the Axial sages had in common?", "Why did these changes happen at roughly the same time?", "Is the Axial Age a real turning point or a convenient story?"], "essay": {"words": 800, "main": "Argue whether the Axial Age explains how the great religions began, using Armstrong and the critique video.", "alt": ["Craft: write a conversation between two Axial teachers who never met.", "Personal myth: what idea in your life arrived at the same time from several directions?"]}, "hrs": 13.1}, {"n": 8, "unit": 2, "short": "One God, many gods", "title": "God against the gods", "focus": "Why did belief in one God turn against belief in many, from Akhenaten and Josiah to Constantine and Julian, and what did each side fight for?", "practice": "Make two columns: what a polytheist and a monotheist would each say makes a religion true. Mark which points still matter today.", "items": [{"id": "w8-b", "kind": "book", "title": "God Against the Gods: The History of the War Between Monotheism and Polytheism", "by": "Jonathan Kirsch", "meta": "Viking / Penguin, 2004, about 336 pp", "url": "https://openlibrary.org/search?q=God+Against+the+Gods+Kirsch", "hrs": 7.5, "note": "Your pick. The long conflict between one God and many. Confirmed via Open Library (2004).", "optional": false}, {"id": "w8-v1", "kind": "video", "title": "How did Yahweh Become God? The Origins of Monotheism", "by": "ESOTERICA (Dr Justin Sledge)", "meta": "1:00:35", "url": "https://www.youtube.com/watch?v=lGCqv37O2Dg", "hrs": 1.0, "note": "A scholar on how Israel's God became the only God. New, not on your list.", "optional": false}, {"id": "w8-q", "kind": "quiz", "title": "Quiz for week 8", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 8' to Claude. Record your score in Your record."}, {"id": "w8-s", "kind": "essay", "title": "Unit essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Unit essay. Using weeks 5 to 8, compare how Islam, India's religions, the Axial teachers and the one God of Israel each spread, and say what made monotheism so good at it."}, "guiding": ["Why does Kirsch call it a war?", "What did polytheists lose when monotheism won?", "Is Kirsch fair to both sides?"], "essay": {"words": 800, "main": "Argue whether monotheism is by nature less tolerant than polytheism, using Kirsch.", "alt": ["Craft: write a speech by a pagan philosopher defending many gods.", "Personal myth: when have you been asked to choose one truth over many?"]}, "hrs": 10.8}, {"n": 9, "unit": 3, "short": "The triumph", "title": "How a forbidden religion swept the world", "focus": "How did Christianity grow from a few thousand followers to the religion of the Empire, and what did its victory cost the rest?", "practice": "Write down your own estimate of how many Christians there were in 100, 200, 300 and 400 AD, then check it against Ehrman.", "items": [{"id": "w9-b", "kind": "book", "title": "The Triumph of Christianity: How a Forbidden Religion Swept the World", "by": "Bart D. Ehrman", "meta": "Simon and Schuster, 2018, about 352 pp", "url": "https://openlibrary.org/search?q=The+Triumph+of+Christianity+Ehrman", "hrs": 7.5, "note": "Your pick. A clear account of growth and conversion. Confirmed via Open Library (2018).", "optional": false}, {"id": "w9-v1", "kind": "video", "title": "How Christianity Took Over the Roman Empire", "by": "Anthony Kaldellis with Lex Fridman (Lex Clips)", "meta": "25:41", "url": "https://www.youtube.com/watch?v=1xCICG2KGWI", "hrs": 0.43, "note": "A Byzantine historian's view. New, not on your list.", "optional": false}, {"id": "w9-v2", "kind": "video", "title": "Constantine and the Early Church (lecture 3)", "by": "Yale Courses", "meta": "45:17", "url": "https://www.youtube.com/watch?v=tcIuAJ-jaSg", "hrs": 0.75, "note": "A Yale lecture on the turning point.", "optional": true}, {"id": "w9-q", "kind": "quiz", "title": "Quiz for week 9", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 9' to Claude. Record your score in Your record."}, {"id": "w9-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How does Ehrman explain the growth rate?", "What role did Constantine really play?", "How does Ehrman's account compare with Stark's and Seshan's?"], "essay": {"words": 800, "main": "Argue what most explains Christianity's triumph, using Ehrman and one earlier book.", "alt": ["Craft: write a letter from a Christian in 380 AD about the new laws.", "Personal myth: when has something small in your life grown faster than you expected?"]}, "hrs": 9.7}, {"n": 10, "unit": 3, "short": "The darkening age", "title": "The destruction of the classical world", "focus": "How much did Christians destroy temples, statues and learning as they took over, and how much is that story exaggerated?", "practice": "Look up one ruined or converted temple (the Serapeum, the Parthenon, a temple turned church) and write what happened to it and when.", "items": [{"id": "w10-b", "kind": "book", "title": "The Darkening Age: The Christian Destruction of the Classical World", "by": "Catherine Nixey", "meta": "Macmillan, 2017, about 363 pp", "url": "https://www.goodreads.com/book/show/35450727-the-darkening-age", "hrs": 8.0, "note": "Your pick. The destruction-centred reading of Rome; it was optional in week 4 and is now this week's main book. Confirmed via Open Library (2017).", "optional": false}, {"id": "w10-v1", "kind": "video", "title": "Hypatia of Alexandria: Christians vs. Pagans (Roman History, part 2)", "by": "Extra History", "meta": "10:51", "url": "https://www.youtube.com/watch?v=RqUy82EeBkE", "hrs": 0.18, "note": "The murder of a pagan philosopher. New, not on your list.", "optional": false}, {"id": "w10-v2", "kind": "video", "title": "The Mystery of the Last Roman Pagans", "by": "toldinstone", "meta": "8:20", "url": "https://www.youtube.com/watch?v=flvulyDUdOQ", "hrs": 0.14, "note": "What happened to the people who kept the old gods. New, not on your list.", "optional": false}, {"id": "w10-a1", "kind": "article", "title": "Review of The Darkening Age", "by": "Tim O'Neill", "meta": "Goodreads review, December 2017", "url": "https://www.goodreads.com/book/show/35450727-the-darkening-age", "hrs": 0.5, "note": "A detailed criticism of Nixey's story. Moved here from week 4 to sit beside the book. Find O'Neill's review on the book page.", "optional": false}, {"id": "w10-a2", "kind": "article", "title": "The Temple of Serapis (Serapeum) in Alexandria", "by": "Encyclopaedia Romana (University of Chicago)", "meta": "Encyclopaedia Romana", "url": "https://penelope.uchicago.edu/~grout/encyclopaedia_romana/greece/paganism/serapeum.html", "hrs": 0.4, "note": "The famous destruction of 391 and what the sources really say. New, not on your list.", "optional": false}, {"id": "w10-q", "kind": "quiz", "title": "Quiz for week 10", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 10' to Claude. Record your score in Your record."}, {"id": "w10-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What evidence does Nixey give for destruction?", "Where does O'Neill say she goes too far?", "Is the truth closer to destruction or to slow change?"], "essay": {"words": 800, "main": "Argue how far the classical world was destroyed rather than transformed, using Nixey and O'Neill.", "alt": ["Craft: write the last day of the Serapeum from inside.", "Personal myth: what did you lose when you changed your beliefs?"]}, "hrs": 11.0}, {"n": 11, "unit": 3, "short": "Creating God", "title": "How religions are born and grow", "focus": "What do archaeology and history actually show about how Mormonism, Islam, Christianity, Judaism and Zoroastrianism began, and why some new faiths succeed?", "practice": "List three things every successful religion in the book seems to have had at its start, then test them on a faith you know.", "items": [{"id": "w11-b", "kind": "book", "title": "Creating God: The Birth and Growth of Major Religions", "by": "Robin Derricourt", "meta": "Manchester University Press, 2021", "url": "https://openlibrary.org/search?q=Creating+God+Derricourt", "hrs": 7.0, "note": "Your pick. A secular, archaeological look at how religions began, working backwards from Mormonism to Zoroastrianism. Confirmed via Open Library (2021).", "optional": false}, {"id": "w11-v1", "kind": "video", "title": "History of Ideas: Religion", "by": "The School of Life", "meta": "11:00", "url": "https://www.youtube.com/watch?v=ge071m9bGeY", "hrs": 0.18, "note": "A short animated look at why religions arise. New, not on your list.", "optional": false}, {"id": "w11-v2", "kind": "video", "title": "When Did Religion Actually Begin?", "by": "ASMR Historian", "meta": "1:02:55", "url": "https://www.youtube.com/watch?v=lP1c7ErYLV4", "hrs": 1.05, "note": "A long, calm narrated history. A new small channel (2026), so optional.", "optional": true}, {"id": "w11-a1", "kind": "article", "title": "Creating God by Robin Derricourt (review)", "by": "Ian Lipke", "meta": "Queensland Reviewers Collective", "url": "https://www.queenslandreviewerscollective.com/?p=3490", "hrs": 0.3, "note": "A short review of the book. New, not on your list.", "optional": false}, {"id": "w11-q", "kind": "quiz", "title": "Quiz for week 11", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 11' to Claude. Record your score in Your record."}, {"id": "w11-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does Derricourt think new religions need in order to survive?", "Why does he work backwards in time?", "How much can archaeology tell us about faith?"], "essay": {"words": 800, "main": "Argue what makes a new religion succeed, using Derricourt and two of his cases.", "alt": ["Craft: write the founding story of an imaginary religion that would succeed by Derricourt's rules.", "Personal myth: what gave a group you belonged to its staying power?"]}, "hrs": 9.3}, {"n": 12, "unit": 3, "short": "The family tree", "title": "The family tree of religions, and India today", "focus": "How are the world's religions related to each other, and after all this, is what happened to Roman paganism happening to Hinduism in India?", "final": true, "practice": "Go back to your list from week 1. Mark each assumption as confirmed, changed or wrong, and write one line on why.", "items": [{"id": "w12-b", "kind": "book", "title": "The Evolution of Religions: A History of Related Traditions", "by": "Lance Grande", "meta": "Columbia University Press, 2024, about 688 pp", "url": "https://www.goodreads.com/book/show/148655054", "hrs": 14.0, "note": "Your pick. Religions mapped as a family tree by a natural historian. Long, so the heaviest week; one reviewer (LSE, below) lists many errors of fact, so read it critically. Confirmed via the publisher and Goodreads.", "optional": false}, {"id": "w12-v0", "kind": "video", "title": "World Religions Family Tree (Expanded Supercut)", "by": "UsefulCharts", "meta": "2:40:03", "url": "https://www.youtube.com/watch?v=WzREQDz2u8A", "hrs": 2.67, "note": "A long visual family tree of faiths. Optional because of length. New, not on your list.", "optional": true}, {"id": "w12-a0", "kind": "article", "title": "The Evolution of Religions: review", "by": "LSE Review of Books", "meta": "LSE Review of Books, July 2024", "url": "https://blogs.lse.ac.uk/lsereviewofbooks/2024/07/18/book-review-the-evolution-of-religions-lance-grande", "hrs": 0.4, "note": "A critical review of Grande's book. New, not on your list.", "optional": false}, {"id": "w12-v1", "kind": "video", "title": "Q&A: Bhakti in Historical Perspective", "by": "Dr. John Stratton Hawley, Vedanta Society of New York", "meta": "32:34", "url": "https://www.youtube.com/watch?v=-L9SwWVzFgQ", "hrs": 0.54, "note": "Devotional traditions and the idea of a 'bhakti movement'.", "optional": false}, {"id": "w12-v2", "kind": "video", "title": "Are Hindus being Converted to Christianity? Forced Religious Conversions", "by": "StudyIQ IAS", "meta": "16:44", "url": "https://www.youtube.com/watch?v=A8G20ARadJ8", "hrs": 0.28, "note": "An Indian explainer of the conversion debate. New, not on your list.", "optional": false}, {"id": "w12-v3", "kind": "video", "title": "Anti-conversion laws stoke violence in India", "by": "DW News", "meta": "6:56", "url": "https://www.youtube.com/watch?v=ia56LzL5o6g", "hrs": 0.12, "note": "A German broadcaster's report, from the other side of the debate. New, not on your list.", "optional": false}, {"id": "w12-v4", "kind": "video", "title": "Is Kerala still secular?", "by": "BBC News India, Kochi Speaks", "meta": "2:30", "url": "https://www.youtube.com/watch?v=B_xUBrGA7AQ", "hrs": 0.04, "note": "Conversion controversy and coexistence in Kerala.", "optional": false}, {"id": "w12-a1", "kind": "article", "title": "The Religious Composition of India", "by": "Pew Research Center", "meta": "Pew Research Center, 2021", "url": "https://www.pewresearch.org/religion/2021/09/21/religious-composition-of-india/", "hrs": 1.0, "note": "Finds that fertility, not conversion, drives most religious change in India, and that switching is rare. Fills the empty 'demographics' slot on your list.", "optional": false}, {"id": "w12-a2", "kind": "article", "title": "India's State-Level Anti-Conversion Laws", "by": "U.S. Commission on International Religious Freedom", "meta": "USCIRF report", "url": "https://www.uscirf.gov/publications/indias-state-level-anti-conversion-laws", "hrs": 0.8, "note": "What the state laws say and how they are used. Written by a US government body that is critical of the laws. Fills the empty 'anti-conversion laws' slot.", "optional": false}, {"id": "w12-a3", "kind": "article", "title": "Demons in Hindutva: Writing a Theology for Hindu Nationalism", "by": "M. Reza Pirbhai", "meta": "Modern Intellectual History, 5(1), 2008", "url": "https://doi.org/10.1017/S1479244307001527", "hrs": 1.0, "note": "A scholarly critique of the thought of Goel and Swarup. It is the closest I found to a direct criticism of the Rome-India argument; no article attacking the analogy itself turned up. May need library access.", "optional": false}, {"id": "w12-a4", "kind": "article", "title": "The history of Hinduism", "by": "Encyclopaedia Britannica", "meta": "Britannica", "url": "https://www.britannica.com/topic/Hinduism/The-history-of-Hinduism", "hrs": 0.6, "note": "Background on change and continuity within Hindu traditions. The site blocks automated checks.", "optional": true}, {"id": "w12-q", "kind": "quiz", "title": "Quiz for week 12", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 12' to Claude. Record your score in Your record."}, {"id": "w12-e", "kind": "essay", "title": "Final project (about 2,500 words)", "by": "", "meta": "", "url": "", "hrs": 4.0, "note": "Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How does Grande's family tree change how you see the religions in this course?", "What do the Pew numbers say about conversion in India, and how do they fit Seshan's claim?", "After twelve weeks, how close is Rome to India?"], "essay": {"words": 2500, "main": "Final project. Is what happened to Roman paganism happening to Hinduism in India? Answer in 2,000 to 2,500 words, using the anchor book, its critics, the Pew data and at least one religion from units 2 and 3.", "alt": ["Craft: write the debate as a dialogue between Seshan and a historian of India, with a historian of Rome as chair.", "Personal myth: what has this course changed about how you see your own faith and its future?"]}, "hrs": 22.5}], "unconfirmed": ["Twelve weeks. The anchor book (568 pages) takes weeks 1 and 2. On your request, weeks 7 to 12 were replaced with your six books: Armstrong, Kirsch, Ehrman, Nixey, Derricourt and Grande. The earlier optional books for those weeks (Harrison, Lewis, Kay, Smith, Coleman, Bauman) were removed.", "With the new books: Ehrman's video in week 1 became ReligionForBreakfast on Constantine (one source per author, since Ehrman now has week 9); Nixey moved from optional in week 4 to the main book in week 10, with O'Neill's review beside her; the old videos and podcasts on missions, Korea, Pentecostalism and new religious movements were replaced with ones on the Axial Age, monotheism, Constantine, Hypatia, the last pagans, the birth of religions and the family tree of faiths. The India readings and videos in week 12 were kept, since they answer the course's main question.", "Armstrong's The Great Transformation is also in your Axial Age course (weeks 2 and 3). Grande (about 688 pages) makes week 12 the heaviest week; one LSE reviewer is sharply critical of its accuracy.", "All 14 videos and the podcast on your list were checked on YouTube or the show page (title, channel, runtime). One title differs: the Amimisu video is called 'The Beginning of Christmas and Christianity in Ancient China', not 'How Did the Birth of the Emperor become the Christmas of Jesus in China?'. The Eaton podcast is uploaded by 'History Optional for UPSC'.", "Left out to keep one source per author: the Dalrymple interview clip and the Griswold Frontline Club talk (their books are already in weeks 6 and 9), as your list itself suggested.", "Added, as you allowed: Crash Course on early Christianity, Kings and Generals on Julian, the Yaqeen podcast on whether Islam spread by the sword, Let's Talk Religion on Sufism, Extra History on Ashoka, the New Books Network interview with Alan Strathern, BBC Reel on Japan's hidden Christians, CaspianReport on Korea, CBS on the Baha'i Faith, and StudyIQ and DW on India's conversion debate (one from each side).", "The three empty reading slots on your list are now filled: Pew's 2021 'Religious Composition of India', the USCIRF report on India's anti-conversion laws, and Pirbhai's 2008 'Demons in Hindutva'. No scholarly article attacking the Rome-India analogy itself turned up; Pirbhai critiques Goel and Swarup's thought, which is the closest match.", "Swapped on your request for books about how religions spread, not about the religions themselves: Armstrong's Islam: A Short History became Bulliet's Conversion to Islam in the Medieval Period (week 5), Bushman's Mormonism became Barker's The Making of a Moonie (week 10), Keown's Buddhism became Liu's The Silk Road in World History (week 6), and Tharoor's Why I Am a Hindu became Bauman's book on Pentecostal conversion and its backlash in India (week 12). Barker's 1995 article and the two Joseph Smith articles (Wood, Hill) were dropped: one is by the same author as the new book and the other two are about Mormon origins rather than spread. The Goel and Swarup readings are whole PDFs; the list did not name exact pages.", "Several sites block automated checks (Britannica, The Revealer). The Religious Studies Project page does not show the episode's runtime.", "Page counts are estimates from Goodreads, Open Library and publisher pages. Nothing has been read or watched."], "avgHours": "11"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'religions-spread-v1';
+  var S = blank();
+  var cur = null;
+  var COL = { 1: ['var(--u1)', 'var(--u1d)', '#d8aea4', '#b9877b'], 2: ['var(--u2)', 'var(--u2d)', '#a9c6bb', '#789f92'], 3: ['var(--u3)', 'var(--u3d)', '#e2cb9e', '#bf9f63'] };
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    return b;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  function wk(n) { return D.weeks.filter(function (w) { return w.n === n; })[0]; }
+  function unit(id) { return D.units.filter(function (x) { return x.id === id; })[0]; }
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function totals() {
+    var d = 0, n = 0, wkd = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wkd++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    return { d: d, n: n, wk: wkd, mins: mins, avg: qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null };
+  }
+
+  /* ---------- the streams ---------- */
+  var X0 = 30, X1 = 1030, MID = 98, N = 12;
+  function xc(k) { return X0 + (k + 0.5) * (X1 - X0) / N; }
+  function thick(u, k) { var w = D.weeks[k]; if (w.unit === u) return 104; return w.unit < u ? 10 : 30; }
+  function stackAt(k) {
+    var t = [thick(1, k), thick(2, k), thick(3, k)], tot = t[0] + t[1] + t[2] + 16, y = MID - tot / 2, out = [];
+    for (var u = 0; u < 3; u++) { out.push([y, y + t[u]]); y += t[u] + 8; }
+    return out;
+  }
+  function smooth(pts) {
+    var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (var i = 1; i < pts.length; i++) { var a = pts[i - 1], b = pts[i], mx = (a[0] + b[0]) / 2; d += ' C' + mx + ' ' + a[1] + ' ' + mx + ' ' + b[1] + ' ' + b[0] + ' ' + b[1]; }
+    return d;
+  }
+  function bandPath(u) {
+    var st = [], top = [], bot = [];
+    for (var k = 0; k < N; k++) st.push(stackAt(k));
+    top.push([X0, st[0][u][0]]); bot.push([X0, st[0][u][1]]);
+    for (k = 0; k < N; k++) { top.push([xc(k), st[k][u][0]]); bot.push([xc(k), st[k][u][1]]); }
+    top.push([X1, st[N - 1][u][0]]); bot.push([X1, st[N - 1][u][1]]);
+    var d = smooth(top), rb = bot.slice().reverse();
+    d += ' L' + rb[0][0] + ' ' + rb[0][1];
+    for (var i = 1; i < rb.length; i++) { var a = rb[i - 1], b = rb[i], mx = (a[0] + b[0]) / 2; d += ' C' + mx + ' ' + a[1] + ' ' + mx + ' ' + b[1] + ' ' + b[0] + ' ' + b[1]; }
+    return d + ' Z';
+  }
+  function drawFlow() {
+    var cw = (X1 - X0) / N, h = '<defs>';
+    for (var u = 1; u <= 3; u++) {
+      h += '<clipPath id="cp' + u + '"><path d="' + bandPath(u - 1) + '"/></clipPath>';
+    }
+    h += '</defs>';
+    for (u = 1; u <= 3; u++) {
+      var p = bandPath(u - 1);
+      h += '<path d="' + p + '" fill="' + COL[u][2] + '" fill-opacity="0.38"/>';
+      h += '<g clip-path="url(#cp' + u + ')">';
+      D.weeks.forEach(function (w, k) { h += '<rect id="f' + u + '_' + w.n + '" x="' + (X0 + k * cw) + '" y="0" width="0" height="222" fill="' + COL[u][2] + '"/>'; });
+      h += '</g>';
+    }
+    // unit labels at the swell of each band
+    D.units.forEach(function (un) {
+      var ks = D.weeks.map(function (w, k) { return w.unit === un.id ? k : -1; }).filter(function (k) { return k >= 0; });
+      var k = ks[Math.floor((ks.length - 1) / 2)], s = stackAt(k)[un.id - 1];
+      h += '<text class="ul" x="' + (xc(ks[0]) - cw / 2 + 12) + '" y="' + ((s[0] + s[1]) / 2 + 5) + '">' + esc(un.name) + '</text>';
+    });
+    D.weeks.forEach(function (w, k) {
+      h += '<g class="wk" data-w="' + w.n + '" tabindex="0" role="button" aria-label="Open week ' + w.n + ', ' + esc(w.title) + '">' +
+        '<rect class="hit" x="' + (X0 + k * cw + 2) + '" y="6" width="' + (cw - 4) + '" height="212" rx="10"/>' +
+        '<text class="wn" id="wn' + w.n + '" x="' + xc(k) + '" y="214">' + w.n + '</text></g>';
+    });
+    $('flow').innerHTML = h;
+    $('legend').innerHTML = D.units.map(function (un) { return '<span style="--c:' + COL[un.id][2] + '">' + esc(un.name) + '</span>'; }).join('');
+    updateFlow();
+  }
+  function updateFlow() {
+    var cw = (X1 - X0) / N;
+    D.weeks.forEach(function (w) {
+      var p = wp(w).p;
+      for (var u = 1; u <= 3; u++) { var r = $('f' + u + '_' + w.n); if (r) r.setAttribute('width', String(cw * (u === w.unit ? p : 0))); }
+      var t = $('wn' + w.n); if (t) t.classList.toggle('done', p >= 1);
+    });
+    var t = totals();
+    $('tally').innerHTML = '<span><b>' + t.d + ' of ' + t.n + '</b> items done</span><span><b>' + t.wk + ' of 12</b> weeks finished</span><span><b>' + (Math.round(t.mins / 6) / 10) + '</b> hours logged</span><span>Average quiz <b>' + (t.avg === null ? 'none yet' : t.avg + '%') + '</b></span>';
+  }
+
+  var TINT = { 1: '#ead9d4', 2: '#d8e5df', 3: '#efe5cf' };
+
+  /* ---------- the delta ---------- */
+  var KIND = { book: 'Book', video: 'Video', podcast: 'Podcast', article: 'Reading', quiz: 'Quiz', essay: 'Essay' };
+  function tm(i) { return i.hrs ? (i.hrs < 1 ? Math.max(1, Math.round(i.hrs * 60)) + ' min' : i.hrs + ' h') : ''; }
+  function itHTML(i, main) {
+    var meta = [i.by, i.meta === i.by ? '' : i.meta, tm(i)].filter(Boolean).join('. ');
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="it' + (main ? ' main' : '') + '"><span class="bw"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="bx"></span></span>' +
+      '<span class="tx"><span class="k">' + KIND[i.kind] + '</span><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      (meta ? '<span class="m">' + esc(meta) + '</span>' : '') + (i.note ? '<span class="nn">' + esc(i.note) + '</span>' : '') + '</span></label>';
+  }
+  function progHTML(w) { var p = wp(w); return p.d + ' of ' + p.n + ' required items done. About ' + w.hrs + ' hours of required work.<i><s style="width:' + Math.round(p.p * 100) + '%"></s></i>'; }
+  function fan(k, color) {
+    var cw = (X1 - X0) / N, a = X0 + k * cw + 4, b = X0 + (k + 1) * cw - 4;
+    return '<svg class="fan" viewBox="0 0 1060 60" preserveAspectRatio="none" aria-hidden="true"><path d="M' + a + ' 0 L' + b + ' 0 C' + b + ' 34 1060 22 1060 60 L0 60 C0 22 ' + a + ' 34 ' + a + ' 0 Z" fill="' + color + '"/></svg>';
+  }
+  function deltaHTML(w) {
+    var u = unit(w.unit), k = D.weeks.indexOf(w);
+    var books = w.items.filter(function (i) { return i.kind === 'book'; });
+    var media = w.items.filter(function (i) { return i.kind === 'video' || i.kind === 'podcast'; });
+    var reads = w.items.filter(function (i) { return i.kind === 'article'; });
+    var tasks = w.items.filter(function (i) { return i.kind === 'quiz' || i.kind === 'essay'; });
+    var h = '<div style="background:var(--sheet)">' + fan(k, TINT[w.unit]) + '</div><div class="dpanel" style="--tint:' + TINT[w.unit] + ';--c:' + COL[w.unit][3] + '">' +
+      '<div class="dhead"><div><p class="kick">Week ' + w.n + ' of 12, ' + esc(u.name) + '</p><h2 id="dtitle">' + esc(w.title) + '</h2><p class="focus">' + esc(w.focus) + '</p></div>' +
+      '<div class="dnav"><button type="button" data-go="' + (w.n - 1) + '"' + (w.n === 1 ? ' disabled' : '') + '>Previous week</button><button type="button" data-go="' + (w.n + 1) + '"' + (w.n === 12 ? ' disabled' : '') + '>Next week</button><button type="button" data-close="1">Close</button></div></div>' +
+      '<p class="dprog" id="prog">' + progHTML(w) + '</p>';
+    h += '<div class="chans">' +
+      '<section class="ch"><h3>Read' + (books.length > 1 ? '<small>one main book, the rest optional</small>' : '') + '</h3>' + books.map(function (b, i) { return itHTML(b, i === 0); }).join('') + '</section>' +
+      '<section class="ch"><h3>Watch and listen</h3>' + (media.length ? media.map(function (i) { return itHTML(i); }).join('') : '<p class="empty">Nothing to watch this week. The book carries it.</p>') + '</section>' +
+      '<section class="ch"><h3>Shorter readings</h3>' + (reads.length ? reads.map(function (i) { return itHTML(i); }).join('') : '<p class="empty">No shorter readings this week.</p>') + '</section></div>';
+    var essay = w.synth
+      ? '<h3>Unit essay<small>about ' + w.synth.words + ' words, in place of the weekly essay</small></h3><p>' + esc(w.synth.prompt) + '</p><p class="sub2">Or answer one of these at the same length:</p><p>' + esc(w.essay.main) + '</p>' + w.essay.alt.map(function (a) { return '<p>' + esc(a) + '</p>'; }).join('')
+      : '<h3>' + (w.final ? 'Final project' : 'Essay') + '<small>about ' + w.essay.words + ' words</small></h3><p>' + esc(w.essay.main) + '</p>' + w.essay.alt.map(function (a) { return '<p>' + esc(a) + '</p>'; }).join('');
+    h += '<div class="doit"><section class="ch"><h3>This week\'s practice</h3><p>' + esc(w.practice) + '</p><h3 style="margin-top:16px">Questions to carry</h3><ol>' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></section>' +
+      '<section class="ch">' + essay + tasks.map(function (i) { return itHTML(i); }).join('') + '</section></div>';
+    h += '<div class="doit"><section class="ch" style="grid-column:1/-1"><h3>Your record</h3><div class="fields">' +
+      '<label for="qs' + w.n + '">Quiz score, percent<input id="qs' + w.n + '" data-f="q" data-w="' + w.n + '" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es' + w.n + '">Essay status<select id="es' + w.n + '" data-f="e" data-w="' + w.n + '">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ms' + w.n + '">Minutes spent<input id="ms' + w.n + '" data-f="m" data-w="' + w.n + '" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label class="wide" for="ns' + w.n + '">Notes<textarea id="ns' + w.n + '" data-f="t" data-w="' + w.n + '">' + esc(S.t[w.n] || '') + '</textarea></label></div></section></div></div>';
+    return h;
+  }
+  function chooserHTML() {
+    return '<div class="chooser"><p>Click a week on the streams, or a title below. Nothing is open until you do.</p><div class="ucols">' + D.units.map(function (un) {
+      return '<div class="ucol" style="--tint:' + TINT[un.id] + '"><h3>' + esc(un.name) + '</h3><p>' + esc(un.blurb) + '</p>' + D.weeks.filter(function (w) { return w.unit === un.id; }).map(function (w) {
+        var p = wp(w); return '<button type="button" class="' + (p.p >= 1 ? 'done' : '') + '" data-w="' + w.n + '"><b>' + w.n + '</b><span>' + esc(w.title) + '</span></button>';
+      }).join('') + '</div>';
+    }).join('') + '</div></div>';
+  }
+  function renderDelta() {
+    $('delta').innerHTML = cur ? deltaHTML(wk(cur)) : chooserHTML();
+    Array.prototype.forEach.call(document.querySelectorAll('.flow .wk'), function (g) { var on = Number(g.getAttribute('data-w')) === cur; g.classList.toggle('sel', on); g.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  function openWeek(n) { cur = n; renderDelta(); }
+  function closeWeek() { cur = null; renderDelta(); }
+  function renderAlm() { if (!cur) renderDelta(); }
+  function renderMore() {
+    var m = '';
+    m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>How to run the course</summary><p>One main book a week; the anchor book takes weeks 1 and 2. Other books, videos and readings marked optional do not count toward finishing a week. Click a week on the streams and it opens below into its channels: read, watch and listen, shorter readings, and what to do. Tick each item as you finish it; that week\'s stretch of stream deepens in colour. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Weeks 4 and 8 end a unit with a unit essay in place of the weekly essay; week 12 is the final project.</p></details>';
+    m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    $('more').innerHTML = m;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.closest('[data-close]')) { closeWeek(); return; }
+    var go = t.closest('[data-go]'); if (go && !go.disabled) { openWeek(Number(go.getAttribute('data-go'))); return; }
+    var w = t.closest('.wk, .ucol button'); if (w) openWeek(Number(w.getAttribute('data-w')));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && cur) { closeWeek(); return; }
+    var g = e.target && e.target.closest ? e.target.closest('.wk') : null;
+    if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openWeek(Number(g.getAttribute('data-w'))); }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id'), n = Number(id.split('-')[0].slice(1));
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      var pr = $('prog'); if (pr) pr.innerHTML = progHTML(wk(n));
+      updateFlow(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e') { S.e[t.getAttribute('data-w')] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t.getAttribute && t.getAttribute('data-f'), n = t.getAttribute && t.getAttribute('data-w');
+    if (!f || f === 'e') return;
+    if (f === 'q') { if (t.value === '') delete S.q[n]; else S.q[n] = Math.max(0, Math.min(100, Number(t.value))); }
+    else if (f === 'm') { if (t.value === '') delete S.m[n]; else S.m[n] = Math.max(0, Number(t.value)); }
+    else if (f === 't') { if (t.value === '') delete S.t[n]; else S.t[n] = t.value; }
+    updateFlow(); queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    $('question').textContent = D.question;
+    var nb = 0, nob = 0, nv = 0, na = 0;
+    D.weeks.forEach(function (w) { w.items.forEach(function (i) { if (i.kind === 'book') { if (i.optional) nob++; else nb++; } if (i.kind === 'video' || i.kind === 'podcast') nv++; if (i.kind === 'article') na++; }); });
+    $('facts').textContent = '12 weeks. ' + nb + ' main books and ' + nob + ' optional ones, ' + nv + ' videos and podcasts, ' + na + ' shorter readings. About ' + D.avgHours + ' hours a week.';
+    drawFlow(); renderDelta(); renderMore();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        updateFlow();
+        if (!(document.activeElement && $('delta').contains(document.activeElement) && document.activeElement.matches('input,textarea,select'))) renderDelta();
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+</body></html>

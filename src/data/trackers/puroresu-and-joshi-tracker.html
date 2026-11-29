@@ -1,0 +1,702 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+
+<title>Puroresu and Joshi Tracker</title>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: a twenty-segment moon ring (one segment per week) over a column of glass week panels.
+   Night violet, antique gold, amethyst. The ring is the memorable element; everything else stays quiet. */
+:root {
+  --bg: #F3F0FA;
+  --bg-glow: #E4DBFA;
+  --panel: rgba(255,255,255,.72);
+  --panel-solid: #FFFFFF;
+  --fg: #1F1540;
+  --muted: #655C8C;
+  --line: rgba(86,58,170,.18);
+  --gold: #8A5F0E;
+  --gold-fill: #C98F1C;
+  --gold-text-on: #1F1540;
+  --amethyst: #6A49D8;
+  --moon: #2E6DB4;
+  --rose: #B23A7A;
+  --ring-off: rgba(86,58,170,.16);
+  --star: rgba(86,58,170,.18);
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --font-body: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C091B; --bg-glow: #261A55; --panel: rgba(34,25,72,.55); --panel-solid: #1B1440;
+    --fg: #EFEAFF; --muted: #A89FCC; --line: rgba(226,185,100,.22);
+    --gold: #E6BD68; --gold-fill: #E6BD68; --gold-text-on: #1A1235;
+    --amethyst: #A68BFF; --moon: #8CC4FF; --rose: #F093BF;
+    --ring-off: rgba(166,139,255,.18); --star: rgba(239,234,255,.55);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C091B; --bg-glow: #261A55; --panel: rgba(34,25,72,.55); --panel-solid: #1B1440;
+  --fg: #EFEAFF; --muted: #A89FCC; --line: rgba(226,185,100,.22);
+  --gold: #E6BD68; --gold-fill: #E6BD68; --gold-text-on: #1A1235;
+  --amethyst: #A68BFF; --moon: #8CC4FF; --rose: #F093BF;
+  --ring-off: rgba(166,139,255,.18); --star: rgba(239,234,255,.55);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% -10%, var(--bg-glow), transparent 70%),
+    radial-gradient(1px 1px at 12% 22%, var(--star), transparent),
+    radial-gradient(1px 1px at 78% 12%, var(--star), transparent),
+    radial-gradient(1.5px 1.5px at 34% 62%, var(--star), transparent),
+    radial-gradient(1px 1px at 88% 48%, var(--star), transparent),
+    radial-gradient(1px 1px at 56% 84%, var(--star), transparent),
+    radial-gradient(1.5px 1.5px at 6% 90%, var(--star), transparent),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--fg);
+  font: 400 16px/1.6 var(--font-body);
+  padding-block: 40px 96px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+.col { max-width: 760px; margin-inline: auto; }
+
+/* hero */
+.hero { display: grid; gap: 28px; justify-items: center; text-align: center; margin-bottom: 40px; }
+@media (min-width: 720px) { .hero { grid-template-columns: 240px minmax(0,1fr); justify-items: start; text-align: left; gap: 40px; align-items: center; } }
+.ring { width: 240px; height: 240px; position: relative; flex: none; }
+.ring svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.seg-off { fill: none; stroke: var(--ring-off); stroke-width: 9; stroke-linecap: round; }
+.seg-on { fill: none; stroke: var(--gold-fill); stroke-width: 9; stroke-linecap: round; opacity: 0; transition: opacity .5s ease; }
+.seg-link { cursor: pointer; }
+.seg-link:hover .seg-off { stroke: var(--amethyst); }
+.seg-done .seg-on { filter: drop-shadow(0 0 5px var(--gold-fill)); }
+.ring-inner { fill: none; stroke: var(--line); stroke-width: 1; }
+.ring-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
+.ring-center b { font: 500 3.1rem/1 var(--font-display); color: var(--fg); font-variant-numeric: tabular-nums; }
+.ring-center span { font-size: .85rem; color: var(--muted); margin-top: 4px; }
+
+.hero h1 { font: 700 clamp(2.2rem, 6vw, 3.3rem)/1.1 var(--font-display); margin: 0 0 10px; text-wrap: balance; }
+.hero .sub { margin: 0 0 18px; color: var(--muted); max-width: 46ch; }
+.stats { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0 0 18px; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+@media (max-width: 719px) { .stats { justify-content: center; } }
+.stats li { color: var(--muted); font-size: .92rem; }
+.stats b { color: var(--gold); font: 500 1.35rem/1 var(--font-display); margin-right: 6px; }
+.next {
+  font: 500 .95rem/1 var(--font-body); color: var(--gold-text-on); background: var(--gold-fill);
+  border: 0; border-radius: 999px; padding: 12px 20px; cursor: pointer; box-shadow: 0 0 22px -6px var(--gold-fill);
+}
+.next:hover { filter: brightness(1.08); }
+
+/* filters */
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 28px; }
+.filters button {
+  font: 500 .9rem/1 var(--font-body); color: var(--muted); background: transparent;
+  border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer;
+}
+.filters button:hover { color: var(--fg); border-color: var(--amethyst); }
+.filters button[aria-pressed="true"] { color: var(--gold-text-on); background: var(--gold-fill); border-color: var(--gold-fill); }
+
+/* units and weeks */
+.unit { margin-bottom: 40px; }
+.unit-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 4px 12px; }
+.unit-head h2 { font: 500 1.25rem/1.2 var(--font-display); margin: 0; color: var(--gold); }
+.unit-head span { color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+
+.week {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin-bottom: 10px;
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); scroll-margin-top: 20px;
+}
+.week[open] { border-color: var(--amethyst); }
+.week > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 3ch minmax(0,1fr) auto; gap: 14px; align-items: center; padding: 16px 18px; }
+.week > summary::-webkit-details-marker { display: none; }
+.wn { font: 500 1.9rem/1 var(--font-display); color: var(--gold); font-variant-numeric: tabular-nums; text-align: center; }
+.wt { font-weight: 500; line-height: 1.35; }
+.wt small { display: block; color: var(--muted); font-weight: 400; font-size: .85rem; margin-top: 2px; }
+.now { color: var(--rose); font-size: .8rem; font-weight: 700; margin-left: 8px; }
+.wc { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+.mini { width: 56px; height: 4px; border-radius: 2px; background: var(--ring-off); overflow: hidden; }
+.mini i { display: block; height: 100%; width: 0; background: var(--gold-fill); transition: width .4s ease; }
+.week.complete .wc { color: var(--gold); font-weight: 700; }
+.week > summary:hover .wt { color: var(--amethyst); }
+
+.panel { padding: 0 18px 20px; display: grid; gap: 16px; }
+.focus { margin: 0; padding-left: 14px; border-left: 2px solid var(--gold); font: 500 1.02rem/1.55 var(--font-display); max-width: 58ch; }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 24px minmax(0,1fr) auto; gap: 12px; align-items: start; padding: 9px 0; border-top: 1px solid var(--line); }
+.item:first-child { border-top: 0; }
+.item input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 1px 0 0; border-radius: 50%;
+  border: 1.5px solid var(--gold); background: transparent; cursor: pointer; transition: background-color .15s, box-shadow .15s;
+}
+.item input[type="checkbox"]:hover { box-shadow: 0 0 0 4px var(--ring-off); }
+.item input[type="checkbox"]:checked {
+  background-color: var(--gold-fill); box-shadow: 0 0 12px -2px var(--gold-fill);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231A1235' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+.item label { cursor: pointer; overflow-wrap: anywhere; line-height: 1.5; }
+.item .k { font-size: .8rem; font-weight: 700; margin-right: 8px; }
+.k-watch { color: var(--rose); } .k-read { color: var(--moon); } .k-match { color: var(--amethyst); } .k-write { color: var(--gold); }
+.item input:checked + label { color: var(--muted); }
+.item input:checked + label .t { text-decoration: line-through; text-decoration-color: var(--line); }
+.go { color: var(--muted); display: inline-grid; place-items: center; width: 30px; height: 30px; margin: -3px -6px 0 0; border-radius: 8px; }
+.go:hover { color: var(--gold); background: var(--ring-off); }
+.go svg { width: 16px; height: 16px; }
+
+.track { display: grid; gap: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
+@media (min-width: 560px) { .track { grid-template-columns: 1fr 1fr; } .track .wide { grid-column: 1 / -1; } }
+.track label { display: grid; gap: 6px; font-size: .85rem; color: var(--muted); font-weight: 500; }
+.track input, .track select, .track textarea {
+  font: 400 .95rem/1.4 var(--font-body); color: var(--fg); background: var(--panel-solid);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; width: 100%;
+}
+.track textarea { min-height: 84px; resize: vertical; }
+.track input:focus-visible, .track select:focus-visible, .track textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; }
+
+[hidden] { display: none !important; }
+.switch { display: flex; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; justify-content: center; }
+.switch button { font: 500 .92rem/1 var(--font-body); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer; color: var(--muted); }
+.switch button:hover { color: var(--fg); border-color: var(--amethyst); }
+.switch button[aria-selected="true"] { color: var(--gold-text-on); background: var(--gold-fill); border-color: var(--gold-fill); }
+.lib h2 { font: 500 1.35rem/1.2 var(--font-display); margin: 32px 0 6px; color: var(--gold); }
+.lib h2:first-of-type { margin-top: 0; }
+.lib .lead { color: var(--muted); margin: 0 0 12px; font-size: .92rem; max-width: 62ch; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.tbl table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.tbl th { text-align: left; font-weight: 700; color: var(--muted); font-size: .78rem; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td.n { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+.tbl a { color: var(--fg); text-decoration-color: var(--line); text-underline-offset: 3px; }
+.tbl a:hover { color: var(--gold); }
+.foot { margin-top: 48px; display: grid; gap: 14px; color: var(--muted); font-size: .85rem; }
+.foot p { margin: 0; max-width: 60ch; }
+.save { min-height: 1.2em; }
+.reset { font: 500 .85rem/1 var(--font-body); color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 9px 14px; cursor: pointer; justify-self: start; }
+.reset:hover { color: var(--rose); border-color: var(--rose); }
+.reset.armed { color: #fff; background: var(--rose); border-color: var(--rose); }
+@media (max-width: 520px) { .week > summary { grid-template-columns: 2.4ch minmax(0,1fr); } .wc { grid-column: 2; } .mini { width: 80px; } }
+@media (prefers-reduced-motion: reduce) { .seg-on, .mini i { transition: none; } }
+</style>
+
+<div class="col">
+  <header class="hero">
+    <div class="ring" id="ring"><div class="ring-center"><b id="pct">0%</b><span>of 20 weeks</span></div></div>
+    <div>
+      <h1>Puroresu and Joshi</h1>
+      <p class="sub">From the early-90s boom to Okada, Omega, Ospreay and Devitt. Nov 9, 2026 to Mar 28, 2027.</p>
+      <ul class="stats" id="stats"></ul>
+      <button class="next" id="next" type="button"></button>
+    </div>
+  </header>
+  <div class="switch" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tab-weeks" aria-selected="true">Week by week</button>
+    <button type="button" role="tab" id="tab-lib" aria-selected="false">Library: exactly what you will read and watch</button>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Show"></div>
+  <main id="units"></main>
+  <section class="lib" id="lib" hidden></section>
+  <footer class="foot">
+    <p class="save" id="save" role="status"></p>
+    <p>Video titles and channels were confirmed but the videos were not watched, so check each against the written sources. Full detail for every week is on the course page in Notion.</p>
+    <button class="reset" id="reset" type="button">Reset all progress</button>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var KINDS = { v: ['watch', 'Watch'], r: ['read', 'Read'], m: ['match', 'Match'], w: ['write', 'Write'] };
+  var UNITS = [
+    { name: 'Roots', weeks: [1, 2, 3] },
+    { name: 'The early-90s boom', weeks: [4, 5, 6, 7, 8] },
+    { name: 'Collapse and fracture, 1997 to 2009', weeks: [9, 10, 11, 12] },
+    { name: 'Rebuilding', weeks: [13, 14, 15, 16] },
+    { name: 'The global style', weeks: [17, 18, 19, 20] }
+  ];
+  var YT = 'https://www.youtube.com/watch?v=';
+  var NIP = 'https://www.nippon.com/en/features/h00082/a-brief-history-of-japanese-professional-wrestling.html';
+  var RING = 'https://www.theringer.com/';
+  var W = {
+    1: ['Rikidozan to strong style', 'How did a TV-era spectacle become two rival promotions with different ideas of what wrestling is?', [
+      ['r', 'Nippon.com: A Brief History of Japanese Professional Wrestling', NIP],
+      ['r', 'The Ringer: Antonio Inoki Changed the World', RING + 'wwe/2022/10/4/23386666/antonio-inoki-obituary-strong-style-new-japan-pro-wrestling'],
+      ['r', 'Chris Charlton, Lion’s Pride: the chapters on origins and the 1972 founding'],
+      ['v', 'Kim Justice: Giant Baba and Antonio Inoki, how the biggest rivalry started', YT + 'vUngv5fzUY4'],
+      ['v', 'POST Wrestling: The Legacy of Antonio Inoki', YT + 'mXowT9j5wcU'],
+      ['v', 'It’s Not Cagefighting: Ali vs Inoki, the Genesis of MMA', YT + 'HyxCrH0Nk98'],
+      ['v', 'Wrestling Observer Radio: Inoki or Baba, who is more influential?', YT + 'zGYoao4xSkI'],
+      ['m', 'Antonio Inoki vs. Muhammad Ali (1976); find the footage yourself'],
+      ['m', 'One Inoki-era New Japan match of your choice'],
+      ['w', 'Essay, 600 words. Question: Inoki and Baba built two different versions of Japanese pro wrestling. What did each build, and why did Japan end up with two? Read for it: The Nippon.com timeline, the Ringer’s Inoki article, and one Week 1 video. Your essay must: Say what each man built: the company, the style, and what fans were sold. Separate facts (dates, matches) from what writers say they meant. Use the 1976 Ali match as a test case by comparing how the Ringer and the Genesis of MMA video describe it. Easier alternative, 300 words: Explain the difference between Baba’s and Inoki’s wrestling to a friend who knows only WWE.']]],
+    2: ['Baba, the King’s Road, and what a match is for', 'What is King’s Road wrestling, and how is it different from strong style?', [
+      ['r', 'Nippon.com: reread the 1970s and 1980s, UWF and the schism of styles', NIP],
+      ['r', 'Lion’s Pride: the essays on Japanese wrestling psychology'],
+      ['r', 'The Ringer: Keiji Muto’s Grand Journey as the Great Muta', RING + '2023/1/22/23566293/keiji-muto-great-muta-pro-wrestling-legacy'],
+      ['v', 'Dave Knows Wrestling: The History of King’s Road Style', YT + 'k2FpNXx1dyM'],
+      ['v', 'Walking the King’s Road, ep. 1: Tenryu and Kawada vs. Hansen and Gordy, 1988 (11 min)', YT + 'bOjt_W4rfm0'],
+      ['v', 'Walking the King’s Road, ep. 2: Tsuruta vs. Tenryu, 6/5/89 (15 min)', YT + 'oocqYCwCuCE'],
+      ['v', 'Walking the King’s Road, ep. 3: Misawa vs. Tsuruta, 1990 (25 min)', YT + 'cOUNAhNkAsg'],
+      ['v', 'Optional: Walking the King’s Road, ep. 4: Super Generation Army vs. Tsuruta-gun, 1990 (18 min)', YT + 'WJJMzM3ZyHY'],
+      ['v', 'Optional: Walking the King’s Road, ep. 5: The Greatest Six-Man Tag Match of All Time (18 min)', YT + 'IWFxC_a4XZY'],
+      ['v', 'Optional: Walking the King’s Road, ep. 6: Misawa and Kawada vs. Tsuruta and Taue, 9/4/91 (14 min)', YT + 'mvrV24SqdD4'],
+      ['m', 'Tenryu and Kawada vs. Hansen and Gordy (1988)', YT + 'bOjt_W4rfm0'],
+      ['m', 'Two more All Japan matches from the AJPW King’s Road channel', 'https://www.youtube.com/@ajpwkingsroad'],
+      ['w', 'Essay, 600 words. Question: King’s Road and strong style ask different things of a wrestler. What does each tradition ask the wrestler to give the audience? Read for it: One match from each tradition, plus one Walking the King’s Road episode or the Dave Knows Wrestling video. Your essay must: Describe two specific moments (say what happens, not just that it was great). Say what the crowd is being asked to feel. Name one thing a fan essay claims that the match itself does not show. Easier alternative, 300 words: Describe one moment from a match so that someone who has not seen it can picture it.']]],
+    3: ['Joshi from the Beauty Pair to the Crush Gals', 'Where did women’s wrestling in Japan come from, and why did schoolgirls fill arenas?', [
+      ['r', 'Nippon.com: The Furious Theater of Women’s Professional Wrestling in Japan', 'https://www.nippon.com/en/column/g00251/the-furious-theater-of-women%E2%80%99s-professional-wrestling-in-japan.html'],
+      ['r', 'Blog of Doom: Joshi Spotlight, the History of AJW', 'https://www.blogofdoom.com/2019/08/06/joshi-spotlight-the-history-of-ajw/'],
+      ['r', 'Tomoko Seto, From the Stage to the Ring (Journal of Women’s History, 2021); check library access'],
+      ['r', 'Monthly Puroresu: Rossy Ogawa and the Revolution of Joshi Puroresu', 'https://monthlypuroresu.com/features/rossy-ogawa-and-the-revolution-of-joshi-puroresu/'],
+      ['v', 'Til We Make It: Starting Points, Joshi and Japanese Wrestling', YT + 'ZBBuF25b9NY'],
+      ['v', 'The Truepenny Show: History of Pro Wrestling in Japan, Part 2', YT + '_wheNUV0thw'],
+      ['v', 'Kim Justice: How Chigusa Nagayo and Dump Matsumoto Made Joshi #1', YT + 'sHtmFfWZoRA'],
+      ['m', 'Chigusa Nagayo vs. Dump Matsumoto, Hair vs. Hair, Aug. 28, 1985'],
+      ['w', 'Essay, 700 words. Question: Joshi was built for a young female audience. Does that explain both its rise and its limits? Read for it: The Nippon.com joshi article, the Blog of Doom history, and Seto’s journal article. Your essay must: Say where each source gets its evidence about the audience. Name one effect of the rule that women retire in their mid-twenties on the athletes. Say how much weight a fan blog and a journal article each deserve. Easier alternative, 400 words: Describe why the Hair vs. Hair match mattered to a young fan in 1985.']]],
+    4: ['New Japan’s Three Musketeers and the G1', 'How did Muto, Chono and Hashimoto replace the old guard?', [
+      ['r', 'The Ringer: Muto’s Grand Journey, reread for the 1991 G1', RING + '2023/1/22/23566293/keiji-muto-great-muta-pro-wrestling-legacy'],
+      ['r', 'Wikipedia: The Three Musketeers (professional wrestling)', 'https://en.wikipedia.org/wiki/The_Three_Musketeers_(professional_wrestling)'],
+      ['r', 'Wikipedia: Shinya Hashimoto', 'https://en.wikipedia.org/wiki/Shinya_Hashimoto'],
+      ['v', 'Wrestling Colin: The Keiji Muto (Great Muta) Documentary', YT + 'agJ8mnGC88o'],
+      ['v', 'Wrestling Colin: The story of nWo Japan', YT + 'e-J2JFL6PXQ'],
+      ['v', 'Puroresu Legends: Why the Great Muta is Japan’s wrestling GOAT', YT + 'aSmsZQnrwBc'],
+      ['m', '1991 G1 Climax final: Chono vs. Muto'],
+      ['m', 'G1 Climax 1995 final: Mutoh vs. Hashimoto', YT + 'N7s_-qB2Rt0'],
+      ['m', 'The Great Muta vs. Sting, 1991'],
+      ['w', 'Essay, 600 words. Question: The Three Musketeers were marketed as a new generation. Were they one in the ring too? Read for it: The Ringer’s Muto profile, the Wikipedia entries, the 1991 G1 final and the 1995 G1 final. Your essay must: Name two things you can see in the footage that separate Muto, Chono and Hashimoto. Flag any 1991 claim you could only find on Wikipedia. Easier alternative, 300 words: Pick one of the three and explain what makes him worth watching.']]],
+    5: ['All Japan’s Four Pillars', 'Why do fans still call 1990s All Japan the best wrestling ever?', [
+      ['r', 'Fightful: Misawa vs. Kawada, 25 Years Later', 'https://www.fightful.com/wrestling/misawa-vs-kawada-25-years-later-how-greatest-match-all-time-endures'],
+      ['r', 'Brad Garoon: History of the Triple Crown, Part 3, Four Pillars', 'https://bradgaroon.com/2016/09/21/history-of-the-triple-crown-championship-part-3-four-pillars/'],
+      ['r', 'Pro Wrestling Stories: Four Pillars of Heaven', 'https://prowrestlingstories.com/pro-wrestling-stories/four-pillars-of-heaven'],
+      ['v', 'Walking the King’s Road, ep. 13: The Rise of the Holy Demon Army (30 min)', YT + 'ZrE0ZisiABM'],
+      ['v', 'Walking the King’s Road, ep. 14: Misawa vs. Kawada, 6/3/94 (29 min)', YT + 'xNRD6QDER8k'],
+      ['v', 'Walking the King’s Road, ep. 15: The Triple Crown Shifts (21 min)', YT + 'mXrL-GnbK1w'],
+      ['v', 'Walking the King’s Road, ep. 16: Misawa vs. Taue, 4/15/95 (25 min)', YT + 'pPX-XoCQJno'],
+      ['v', 'Optional: Walking the King’s Road, ep. 8: Jumbo’s Last Stand, 1992 (29 min)', YT + 'W2uLm8Vx3gs'],
+      ['v', 'Optional: Walking the King’s Road, ep. 9: Kobashi and Kikuchi vs. Kroffat and Furnas, 5/25/92 (14 min)', YT + 'Tey3BNWYUDM'],
+      ['v', 'Optional: Walking the King’s Road, ep. 10: Hansen vs. Misawa, 8/22/92 (17 min)', YT + 'wCOy4MTDE4c'],
+      ['v', 'Optional: Walking the King’s Road, ep. 12: Hansen vs. Kawada, Hansen vs. Kobashi, Kobashi vs. Williams (16 min)', YT + 'NoYrJvZOt-4'],
+      ['m', 'Misawa vs. Kawada, June 3, 1994'],
+      ['m', 'Misawa vs. Kobashi, January 1997'],
+      ['m', 'Optional: Misawa and Kobashi vs. Kawada and Taue, Oct. 15, 1995'],
+      ['w', 'Essay, 700 words. Question: Misawa vs. Kawada (1994) is called one of the greatest matches ever. How much of that reputation comes from the match, and how much from fans repeating it? Read for it: The match, the Fightful article, Garoon, and the Pro Wrestling Stories piece. Your essay must: Show how the injured-knee story is built, with timestamps. Say what star ratings and fan polls can and cannot prove. Look up what ’shitenno’ means in Japanese and say whether ’Four Pillars’ fits. Easier alternative, 400 words: Retell the knee story in your own words.']]],
+    6: ['Joshi’s peak: the Dream Slams and the Tokyo Dome', 'What did joshi look like at its height, and why was it fragile?', [
+      ['r', 'Pro Wrestling Stories: When Joshi Ruled the 90s, Then Collapsed', 'https://prowrestlingstories.com/pro-wrestling-stories/ajw-joshi-womens-wrestling-history-collapse/'],
+      ['r', 'Wikipedia: Manami Toyota', 'https://en.wikipedia.org/wiki/Manami_Toyota'],
+      ['r', 'Wikipedia: All Japan Women’s Pro-Wrestling', 'https://en.wikipedia.org/wiki/All_Japan_Women%27s_Pro-Wrestling'],
+      ['v', 'Wrestlespective: The Rise and Fall of All Japan Women’s Pro Wrestling', YT + 'XgdWa04Mi7w'],
+      ['v', 'Puroresu Archives: Why They Bleed, the Brutal Soul of Joshi Puroresu', YT + 'V_Mdbr4xOMM'],
+      ['m', 'Toyota and Yamada vs. Kansai and Ozaki; confirm the date'],
+      ['m', 'A Bull Nakano or Aja Kong match'],
+      ['m', 'Big Egg Wrestling Universe, Nov. 20, 1994, if footage exists'],
+      ['w', 'Essay, 700 words. Question: The 1994 Tokyo Dome show is often called joshi’s peak. Was it a peak, or the start of the fall? Read for it: Pro Wrestling Stories, Blog of Doom, the Wrestlespective video, and one match from the era. Your essay must: List the causes the sources give for the decline, such as management ventures, the retirement rule, television and the economy, with the evidence for each. Note that both articles are fan journalism. Give evidence that the in-ring product was still strong. Easier alternative, 400 words: Tell the story of the show as a fan who was there.']]],
+    7: ['Shoot-style, invasions and Pyongyang', 'What happens when wrestling tries to prove it is a real fight, or becomes a diplomatic stunt?', [
+      ['r', 'Korea Economic Institute: Wrestling With Diplomacy in North Korea', 'https://keia.org/analysis/wrestling-with-diplomacy-in-north-korea/'],
+      ['r', 'Wikipedia: Collision in Korea', 'https://en.wikipedia.org/wiki/Collision_in_Korea'],
+      ['r', 'Wikipedia: UWF International and Battle Formation (1996)', 'https://en.wikipedia.org/wiki/UWF_International'],
+      ['v', 'Puroresu Archives: Collision in Korea, the show that nearly bankrupted New Japan', YT + 'v4HjGcRhNPw'],
+      ['v', 'Kim Justice: Flair vs. Inoki in North Korea', YT + 'RtWvLob35j0'],
+      ['v', 'Dave Knows Wrestling: The UWFi Invasion of NJPW', YT + 'FkgFzGvRQUY'],
+      ['v', 'Wrestlespective: The Many Challenges of UWFi', YT + 'mLI_hdYrUJU'],
+      ['m', 'Muto vs. Takada, Oct. 9, 1995, Tokyo Dome'],
+      ['m', 'Hashimoto vs. Takada, April 29, 1996', YT + '8wBvvykc4FQ'],
+      ['m', 'Inoki vs. Flair, Pyongyang, April 1995'],
+      ['w', 'Essay, 700 words. Question: Was the 1995 UWFi invasion a rescue of New Japan or a risk to it? Read for it: Wikipedia (flag it as a secondary source), the Oct. 9, 1995 and April 1996 matches, Lion’s Pride, and the Collision in Korea sources. Your essay must: Compare the invasion and the Pyongyang show as uses of spectacle. Say what attendance and results can and cannot show. Easier alternative, 400 words: Explain the invasion angle to someone who knows nothing about UWFi.']]],
+    8: ['Unit 2 review and synthesis essay', 'What did each 1990s boom depend on, and which was more fragile?', [
+      ['m', 'Rewatch one match from each of weeks 4 to 7'],
+      ['r', 'Reread your notes from weeks 4 to 7'],
+      ['w', 'Review quiz taken'],
+      ['w', 'Synthesis essay, 1,200 words. Question: Compare the early-1990s boom in men’s and women’s wrestling. What did each depend on, and which proved more fragile? Read for it: At least four sources from Weeks 4 to 7, including one article, one video and one match. Your essay must: Build a chain of at least three cause-and-effect links. Give one case that cuts against your thesis. Add a paragraph on what evidence you wish you had. Easier alternative, 600 words: Write about which boom you would rather have watched, and why.']]],
+    9: ['Joshi’s collapse and the Gaea Girls', 'What does it take to become a joshi wrestler, and what did the collapse cost?', [
+      ['v', 'Gaea Girls (2000), Kim Longinotto and Jano Williams; check Kanopy through your library', 'https://www.wmm.com/catalog/film/gaea-girls/'],
+      ['v', 'WRITE THAT DOWN: The Evolution of Joshi Pro Wrestling, Part 3', YT + 'VSmoZ1xtlQ4'],
+      ['r', 'Pro Wrestling Stories: the 1997 sections on bankruptcy and Plum Mariko', 'https://prowrestlingstories.com/pro-wrestling-stories/ajw-joshi-womens-wrestling-history-collapse/'],
+      ['r', 'Optional: Keiko Aiba, Transformed Bodies and Gender (2017)'],
+      ['m', 'A Gaea Japan match of your choice'],
+      ['w', 'Essay, 700 words. Question: Gaea Girls is a documentary. What does it show that the histories of AJW leave out, and what does it leave out itself? Read for it: The film and the 1997 sections of the Pro Wrestling Stories piece. Your essay must: Say what the directors chose to show and omit, analyzing one scene without quoting more than a few words. Say whose voice is missing. Say what the film lets you say that the histories cannot. Easier alternative, 400 words: Describe one scene and what it made you feel.']]],
+    10: ['Baba’s death, the exodus and NOAH', 'Why did the best wrestling company of the 1990s split apart?', [
+      ['r', 'Garoon: Triple Crown Part 3, the final section on NOAH’s founding', 'https://bradgaroon.com/2016/09/21/history-of-the-triple-crown-championship-part-3-four-pillars/'],
+      ['r', 'Wikipedia: 2000 All Japan Pro Wrestling mass exodus', 'https://en.wikipedia.org/wiki/2000_All_Japan_Pro_Wrestling_mass_exodus'],
+      ['r', 'Metropolis: A Legacy of Emotion', 'https://metropolisjapan.com/a-legacy-of-emotion/'],
+      ['r', 'Sowetan (AFP): Misawa dies during wrestling; content note, a death in the ring', 'https://www.sowetanlive.co.za/news/2009-06-15-misawa-dies-during-wrestling/'],
+      ['v', 'Walking the King’s Road, ep. 18: Misawa vs. The Pillars (32 min)', YT + '8jkihYC6AVs'],
+      ['v', 'POST Wrestling: The History of Pro Wrestling NOAH', YT + 'djuwCGmg-V4'],
+      ['m', 'A NOAH-era Misawa vs. Kobashi match; confirm the card and footage'],
+      ['w', 'Essay, 700 words. Question: Was NOAH a continuation of King’s Road or a different company? Read for it: Garoon, the 2000 exodus page, Metropolis, and one NOAH-era match set against a 1990s All Japan match. Your essay must: Set out three criteria for what counts as continuation. Use Misawa’s death in the ring (content note) as one test of what changed. Say where outlets disagree. Easier alternative, 400 words: Compare the two matches in a few paragraphs.']]],
+    11: ['New Japan’s crisis and the MMA years', 'What did Inoki’s MMA experiments do to the sport?', [
+      ['r', 'Nippon.com: the 1990s decline and 2000s sections', NIP],
+      ['r', 'The Ringer: Antonio Inoki Changed the World, the MMA-style bouts', RING + 'wwe/2022/10/4/23386666/antonio-inoki-obituary-strong-style-new-japan-pro-wrestling'],
+      ['r', 'Lion’s Pride: the chapters on the decline and recovery'],
+      ['v', 'Dave Knows Wrestling: INOKISM, the Near Downfall of New Japan', YT + 'zh97xMW4Yz0'],
+      ['v', 'POST Wrestling: The Legacy of Antonio Inoki, the later career', YT + 'mXowT9j5wcU'],
+      ['v', 'Optional: Mr. Antonio Inoki at Pride Shockwave 2002 (raw footage)', YT + 'm7R9MTZXfd8'],
+      ['m', 'An early Tanahashi or Nakamura title match, from NJPW World'],
+      ['w', 'Essay, 700 words. Question: Did the MMA era hurt New Japan more than money problems did? Read for it: Nippon.com, the Ringer, Lion’s Pride, and the INOKISM video. Your essay must: Build a timeline of at least five dated events. Give the strongest alternative explanation. Test one claim from the video against a written source. Easier alternative, 400 words: Explain the MMA era to a friend in a few paragraphs.']]],
+    12: ['Unit 3 review and synthesis essay', 'What killed the 1990s booms, and what survived?', [
+      ['m', 'Rewatch one match and one film scene from the unit'],
+      ['w', 'Review quiz taken'],
+      ['w', 'Synthesis essay, 1,200 words. Question: What killed the 1990s booms in men’s and women’s wrestling, and what survived? Read for it: At least four sources across Gaea Girls, NOAH and New Japan. Your essay must: Say what survived and why. Offer a counterfactual (what would have had to be different). Add a paragraph on what your sources cannot show. Easier alternative, 600 words: Write about which collapse you find sadder, and why.']]],
+    13: ['Joshi after the fall: Satomura, Sendai Girls, Stardom', 'How did women’s wrestling survive in small venues and then return to arenas?', [
+      ['r', 'Nippon.com: The Furious Theater, the modern section', 'https://www.nippon.com/en/column/g00251/the-furious-theater-of-women%E2%80%99s-professional-wrestling-in-japan.html'],
+      ['r', 'Wikipedia: World Wonder Ring Stardom; confirm the current owner', 'https://en.wikipedia.org/wiki/World_Wonder_Ring_Stardom'],
+      ['r', 'Wikipedia: Rossy Ogawa', 'https://en.wikipedia.org/wiki/Rossy_Ogawa'],
+      ['r', 'Skull Kick Squad: Stardom, a beginner’s guide', 'https://skullkicksquad.substack.com/p/stardom-beginners-guide'],
+      ['v', 'World of Joshi: Four Decades in the Heart of Joshi Puroresu, Rossy Ogawa interview', YT + '2k2O_Jw4eWM'],
+      ['v', 'Count Out!: Stardom Road 3, Mayu Iwatani vs. KAIRI', YT + 'oiwWCUEXczo'],
+      ['v', 'Pro Wrestling Network: Io Shirai vs. Mayu Iwatani (in Spanish)', YT + 'kml596urinc'],
+      ['m', 'A Stardom match with Io Shirai or Kairi Sane'],
+      ['m', 'A Meiko Satomura match'],
+      ['w', 'Essay, 700 words. Question: What did Stardom copy from the AJW era, and what did it do differently? Read for it: Monthly Puroresu on Ogawa, the Ogawa interview, Wikipedia, and one match. Your essay must: Treat Ogawa as a narrator with a stake in the story. Compare the retire-by-26 rule with Stardom’s model. Name the evidence behind any claim you make about why Stardom survived. Easier alternative, 400 words: Describe one Stardom match and what it shows about the company.']]],
+    14: ['Bushiroad, Tanahashi and the Rainmaker', 'How did New Japan come back, and why does 2012 matter?', [
+      ['r', 'Brad Garoon: History of the IWGP Championship, Part 5, Rainmaker', 'https://bradgaroon.com/2016/09/21/history-of-the-iwgp-championship-part-5-rainmaker/'],
+      ['r', 'Wikipedia: The New Beginning (2012)', 'https://en.wikipedia.org/wiki/The_New_Beginning_(2012)'],
+      ['r', 'Wikipedia: King of Pro-Wrestling (2012) and Wrestle Kingdom 7', 'https://en.wikipedia.org/wiki/King_of_Pro-Wrestling_(2012)'],
+      ['v', 'Hey It’s Tempest!: Okada vs. Tanahashi, Wrestling’s Greatest Rivalry? Pt 1', YT + 'T-MlUecaBXo'],
+      ['m', 'Okada def. Tanahashi, The New Beginning, Feb. 12, 2012'],
+      ['m', 'Tanahashi def. Okada, Dominion, June 16, 2012'],
+      ['m', 'Tanahashi vs. Minoru Suzuki, Oct. 8, 2012'],
+      ['w', 'Essay, 700 words. Question: Why was Okada’s 2012 arrival more than a new champion? Read for it: Garoon, the 2012 Wikipedia pages, and three 2012 matches. Your essay must: Weigh booking, Bushiroad’s ownership and Okada’s return as causes. Say how the unconfirmed Bushiroad purchase date limits your claim. Cite one match for the story it tells. Easier alternative, 400 words: Retell one of the 2012 matches as a story.']]],
+    15: ['Prince Devitt, the juniors and the Bullet Club', 'How did a junior heavyweight found wrestling’s most famous stable?', [
+      ['r', 'Wikipedia: Bullet Club', 'https://en.wikipedia.org/wiki/Bullet_Club'],
+      ['r', 'WrestleTalk: What did Finn Balor want to originally call the Bullet Club', 'https://wrestletalk.com/news/what-did-finn-balor-want-to-originally-call-the-bullet-club/'],
+      ['r', 'Fightful: Finn Balor on joining another group', 'https://www.fightful.com/wrestling/finn-balor-i-was-reluctant-join-another-group-i-knew-there-would-be-comparisons-bullet-club'],
+      ['r', 'PWTorch: Devitt vs. Ibushi, 2011 Tokyo Dome', 'https://www.pwtorch.com/site/?p=7232'],
+      ['v', 'Ronin Films: Smack Em Up, Prince Devitt / Finn Balor documentary', YT + 'ggI_Gs7RpsQ'],
+      ['v', 'CVV CLIPS: Finn Bálor on forming Bullet Club', YT + 'Kg6AmIt55qI'],
+      ['m', 'Prince Devitt vs. Kota Ibushi, Jan. 4, 2011, Tokyo Dome'],
+      ['m', 'One Bullet Club match from 2013 to 2014'],
+      ['w', 'Essay, 700 words. Question: How did Bullet Club change what a New Japan stable was for? Read for it: Wikipedia, Balor’s account, the Fightful interview, the Devitt vs. Ibushi match, and the Three Musketeers or nWo Japan as an earlier model. Your essay must: Compare the two accounts of where the name came from and what each implies. Note the conflicting dates for Devitt’s departure. Easier alternative, 400 words: Explain Bullet Club to a friend who has never seen it.']]],
+    16: ['Unit 4 review and synthesis essay', 'Why did New Japan recover in the 2010s while joshi stayed small?', [
+      ['r', 'Reread ESPN’s Wrestle Kingdom 11 report (week 17) for the Nakamura and Styles exits', 'https://africa.espn.com/wwe/story/_/id/18413480/okada-omega-put-show-wrestle-kingdom-11-new-japan-pro-wrestling'],
+      ['w', 'Review quiz taken'],
+      ['w', 'Synthesis essay, 1,200 words. Question: Why did New Japan recover in the 2010s while joshi stayed small? Read for it: At least four sources. Your essay must: Treat business, television or streaming, and talent as separate causes. Use Stardom’s rise as a counterexample. Say what data you would need to be sure. Easier alternative, 600 words: Write about what joshi would need to grow.']]],
+    17: ['Kenny Omega, the Golden Lovers and Okada', 'How did an American in DDT become half of the most-rated rivalry in wrestling?', [
+      ['r', 'ESPN: Okada-Omega classic highlights Wrestle Kingdom 11', 'https://africa.espn.com/wwe/story/_/id/18413480/okada-omega-put-show-wrestle-kingdom-11-new-japan-pro-wrestling'],
+      ['r', 'Wikipedia: Golden Lovers and Kota Ibushi', 'https://en.wikipedia.org/wiki/Golden_Lovers'],
+      ['r', 'Sports Illustrated: Okada and Omega, the generational rivalry', 'https://www.si.com/fannation/wrestling/aew/kazuchika-okada-kenny-omega-the-generational-rivalry-that-changed-pro-wrestling-created-aew'],
+      ['r', 'Sportskeeda: Cornette criticises the 6-star rating', 'https://sportskeeda.com/wwe/wwe-njpw-news-jim-cornette-criticises-dave-meltzer-for-giving-6-star-rating-to-kenny-omega-kazuchika-okada-wrestle-kingdom-11-match'],
+      ['v', 'NJPW: THE RECOUNT, the story of Okada vs Omega', YT + 'fQcz9j0Ceoc'],
+      ['v', 'AEW: The history of the Okada vs Omega rivalry', YT + 'fjO7NW_pSTg'],
+      ['v', 'POST Wrestling: Omega on leaving NJPW and the Omega Man doc', YT + '-U2t3xAHq-I'],
+      ['v', 'NJPW OnTheRoad: Kenny Omega #1', YT + '-iNxQNJSPAw'],
+      ['m', 'Okada vs. Omega, Wrestle Kingdom 11, Jan. 4, 2017'],
+      ['m', 'Okada vs. Omega, Dominion, June 11, 2017 (60-minute draw)'],
+      ['m', 'Okada vs. Omega, Dominion, June 9, 2018; verify the rating'],
+      ['w', 'Essay, 800 words. Question: Did Okada vs. Omega change pro wrestling, or just its ratings? Read for it: The ESPN article, the Cornette piece, the three matches, and the NJPW and AEW videos. Your essay must: Say what a star rating measures and who benefits from it. Name two concrete changes after the series and note whether they were caused by it or only followed it. Remember that two of the videos come from companies with a stake. Easier alternative, 400 words: Describe the first match as a story, without ratings.']]],
+    18: ['Will Ospreay and the style debate', 'What is the Ospreay style, and why do fans fight about it?', [
+      ['r', 'Wikipedia: Will Ospreay', 'https://en.wikipedia.org/wiki/Will_Ospreay'],
+      ['r', 'Last Word on Sports: Will Ospreay makes NJPW history', 'https://lastwordonsports.com/prowrestling/2019/07/30/will-ospreay-makes-njpw-history/'],
+      ['r', 'Garoon, IWGP Part 5: reread his complaints about overlong main events', 'https://bradgaroon.com/2016/09/21/history-of-the-iwgp-championship-part-5-rainmaker/'],
+      ['r', 'SI: Tanahashi’s retirement at Wrestle Kingdom 20', 'https://www.si.com/fannation/wrestling/njpw/here-s-what-you-missed-from-hiroshi-tanahashi-retirement-at-wrestle-kingdom-20'],
+      ['v', 'Dropmick Wrestling: Complete Will Ospreay vs. Kenny Omega feud', YT + 'wlyXLdtaaPY'],
+      ['v', 'Optional: Jon Weigell, The rapid downfall of NJPW', YT + '5vriaS6q3Uw'],
+      ['m', 'Okada vs. Ospreay, G1 Climax, July 2019'],
+      ['m', 'Okada vs. Ospreay, Wrestle Kingdom 15 and 16'],
+      ['m', 'Ospreay vs. Omega, AEW'],
+      ['w', 'Essay, 800 words. Question: Is the Okada-Ospreay style the end point of King’s Road, or a break from it? Read for it: Wikipedia, the 2019 Okada match, Garoon’s complaints about long main events, and one Walking the King’s Road match. Your essay must: Define the style by three features you can see. Give the strongest version of the spot-fest criticism. Say what your definition leaves out. Easier alternative, 400 words: Explain the style debate to a friend in a few paragraphs.']]],
+    19: ['Joshi today, and the Unit 5 review', 'Where is joshi now, and what has crossed over to the West?', [
+      ['r', 'Wikipedia: Hana Kimura and the 2021 memorial show; content note, suicide and cyberbullying', 'https://en.wikipedia.org/wiki/Hana_Kimura'],
+      ['r', 'ESPN: Hana Kimura', 'https://www.espn.com/wwe/story/_/id/29213855'],
+      ['r', 'Wikipedia: Stardom, reread the ownership history', 'https://en.wikipedia.org/wiki/World_Wonder_Ring_Stardom'],
+      ['r', 'Wikipedia: Io Shirai, Kairi Sane and Meiko Satomura, to trace who went to WWE'],
+      ['v', 'POST Wrestling: History of NOAH and Hana Kimura', YT + 'djuwCGmg-V4'],
+      ['m', 'A current Stardom or Marigold match'],
+      ['w', 'Review quiz taken'],
+      ['w', 'Synthesis essay, 1,200 words. Question: How did the Okada, Omega, Ospreay and Devitt era depend on the earlier eras you studied, and what did joshi supply that men’s puroresu did not? Read for it: At least five sources. Your essay must: Draw a map of influences with evidence for each link. List the links you cannot document. Give one place where your claim of dependence fails. Easier alternative, 600 words: Write about the one earlier match or wrestler you think the modern era owes the most to.']]],
+    20: ['Final project', 'What is the story of Japanese wrestling from the early 1990s to now, in your own words?', [
+      ['w', 'Choose: narrative history, annotated viewing guide of 15 matches, or joshi vs. Okada-era comparison'],
+      ['w', 'Draft the project, 2,500 to 3,500 words, with sources from every unit'],
+      ['w', 'Revise and check every claim against a source'],
+      ['w', 'Submit to Claude for feedback and your certificate'],
+      ['w', 'Write one question for your next course']]]
+  };
+
+
+
+  var LIB_BOOKS = [
+    ["Lion's Pride: The Turbulent History of New Japan Pro Wrestling (self-published, 2015)", "Chris Charlton", "230", "1, 2, 11", "Partial: the chapters on origins, wrestling psychology, and decline and recovery"],
+    ["Transformed Bodies and Gender: Experiences of Women Pro Wrestlers in Japan (Union Press, 2017)", "Keiko Aiba", "254", "9", "Optional"]
+  ];
+  function buildLib() {
+    var lib = document.getElementById('lib'), arts = [], vids = [], mats = [];
+    for (var n = 1; n <= 20; n++) W[n][2].forEach(function (it) {
+      var row = [it[1], n, it[2]];
+      if (it[0] === 'r') arts.push(row); else if (it[0] === 'v') vids.push(row); else if (it[0] === 'm') mats.push(row);
+    });
+    function table(heads, rows) {
+      var wrap = el('div', 'tbl'), t = el('table'), th = el('tr');
+      heads.forEach(function (h) { th.appendChild(el('th', null, h)); }); t.appendChild(th);
+      rows.forEach(function (r) {
+        var tr = el('tr');
+        r.forEach(function (c) {
+          var td = el('td'); if (typeof c === 'string' && /^\d/.test(c) && c.length < 14) td.className = 'n';
+          if (c && typeof c === 'object') { var a = el('a', null, c.t); if (c.u) { a.href = c.u; a.target = '_blank'; a.rel = 'noopener'; td.appendChild(a); } else td.textContent = c.t; }
+          else td.textContent = c;
+          tr.appendChild(td);
+        }); t.appendChild(tr);
+      });
+      wrap.appendChild(t); return wrap;
+    }
+    function sec(title, lead) { lib.appendChild(el('h2', null, title)); if (lead) lib.appendChild(el('p', 'lead', lead)); }
+    sec('At a glance', '2 books (one optional, and the main one only in part), ' + arts.length + ' articles and readings, ' + vids.length + ' videos and audio items, and ' + mats.length + ' matches to find and watch. Each item appears in its week with a tick box.');
+    sec('Books', 'This course is built mostly on articles, videos and the matches themselves. The two books are read in part or optional.');
+    lib.appendChild(table(['#', 'Book', 'Author', 'Pages', 'Weeks', 'How much'], LIB_BOOKS.map(function (b, i) { return [String(i + 1), b[0], b[1], b[2], b[3], b[4]]; })));
+    sec('Articles and readings (' + arts.length + ')', 'Includes one journal article (Tomoko Seto, "From the Stage to the Ring," Journal of Women’s History, 2021, in Week 3).');
+    lib.appendChild(table(['Week', 'Reading'], arts.map(function (a) { return [String(a[1]), { t: a[0], u: a[2] }]; })));
+    sec('Videos and audio (' + vids.length + ')', 'Titles and channels were confirmed; none were watched.');
+    lib.appendChild(table(['Week', 'Video'], vids.map(function (v) { return [String(v[1]), { t: v[0], u: v[2] }]; })));
+    sec('Matches to watch (' + mats.length + ')', 'Footage is mostly on NJPW World, Stardom World or fan uploads; I did not confirm what is free.');
+    lib.appendChild(table(['Week', 'Match'], mats.map(function (m) { return [String(m[1]), { t: m[0], u: m[2] }]; })));
+  }
+
+  var START = new Date(2026, 10, 9);
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function weekRange(n) {
+    var a = new Date(START.getTime() + (n - 1) * 7 * 864e5), b = new Date(a.getTime() + 6 * 864e5);
+    return MON[a.getMonth()] + ' ' + a.getDate() + ' to ' + MON[b.getMonth()] + ' ' + b.getDate();
+  }
+  var today = new Date();
+  var currentWeek = Math.min(20, Math.max(1, Math.floor((today - START) / (7 * 864e5)) + 1));
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  var NS = 'http://www.w3.org/2000/svg';
+  var ESSAY = ['Not started', 'Submitted', 'Revised'];
+
+  var S = { done: {}, quiz: {}, essay: {}, notes: {} };
+  var filter = 'all', all = [], weeks = [], byN = {};
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function norm(x) {
+    x = x && typeof x === 'object' ? x : {};
+    return { done: Object.assign({}, x.done || {}), quiz: Object.assign({}, x.quiz || {}), essay: Object.assign({}, x.essay || {}), notes: Object.assign({}, x.notes || {}) };
+  }
+
+  /* ---- ring ---- */
+  var ringEl = document.getElementById('ring');
+  var svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 240 240'); svg.setAttribute('role', 'group'); svg.setAttribute('aria-label', 'Progress by week');
+  var inner = document.createElementNS(NS, 'circle');
+  inner.setAttribute('cx', 120); inner.setAttribute('cy', 120); inner.setAttribute('r', 84); inner.setAttribute('class', 'ring-inner');
+  svg.appendChild(inner);
+  var segs = {};
+  function pol(r, deg) { var a = (deg - 90) * Math.PI / 180; return [120 + r * Math.cos(a), 120 + r * Math.sin(a)]; }
+  function arc(a0, a1) { var p = pol(104, a0), q = pol(104, a1); return 'M' + p[0].toFixed(2) + ' ' + p[1].toFixed(2) + ' A104 104 0 0 1 ' + q[0].toFixed(2) + ' ' + q[1].toFixed(2); }
+  for (var n = 1; n <= 20; n++) {
+    var g = document.createElementNS(NS, 'g');
+    g.setAttribute('class', 'seg-link'); g.setAttribute('tabindex', '0'); g.setAttribute('role', 'link');
+    var a0 = (n - 1) * 18 + 3, a1 = n * 18 - 3, d = arc(a0, a1);
+    var off = document.createElementNS(NS, 'path'); off.setAttribute('d', d); off.setAttribute('class', 'seg-off');
+    var on = document.createElementNS(NS, 'path'); on.setAttribute('d', d); on.setAttribute('class', 'seg-on');
+    g.appendChild(off); g.appendChild(on); svg.appendChild(g);
+    segs[n] = { g: g, on: on };
+    (function (n) {
+      function go() { var w = byN[n]; w.det.open = true; w.det.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); }
+      g.addEventListener('click', go);
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    })(n);
+  }
+  ringEl.insertBefore(svg, ringEl.firstChild);
+
+  /* ---- weeks ---- */
+  var unitsEl = document.getElementById('units');
+  UNITS.forEach(function (u) {
+    var sec = el('section', 'unit');
+    var head = el('div', 'unit-head');
+    head.appendChild(el('h2', null, u.name));
+    var uc = el('span'); head.appendChild(uc); sec.appendChild(head);
+    var unit = { el: sec, uc: uc, weeks: [] };
+    u.weeks.forEach(function (n) {
+      var d = W[n];
+      var det = el('details', 'week'); det.id = 'week-' + n;
+      var sum = el('summary');
+      sum.appendChild(el('span', 'wn', String(n)));
+      var wt = el('span', 'wt', d[0]);
+      if (n === currentWeek && today >= START) wt.appendChild(el('span', 'now', 'This week'));
+      wt.appendChild(el('small', null, weekRange(n)));
+      sum.appendChild(wt);
+      var wc = el('span', 'wc'); var mini = el('span', 'mini'); var fill = el('i'); mini.appendChild(fill);
+      var cnt = el('span'); wc.appendChild(mini); wc.appendChild(cnt); sum.appendChild(wc);
+      det.appendChild(sum);
+      var panel = el('div', 'panel');
+      panel.appendChild(el('p', 'focus', d[1]));
+      var ul = el('ul', 'items');
+      var week = { n: n, det: det, cnt: cnt, fill: fill, items: [] };
+      d[2].forEach(function (it, i) {
+        var id = 'w' + n + '-' + i, k = KINDS[it[0]];
+        var li = el('li', 'item');
+        var cb = el('input'); cb.type = 'checkbox'; cb.id = id;
+        var lab = el('label'); lab.setAttribute('for', id);
+        lab.appendChild(el('span', 'k k-' + k[0], k[1])); lab.appendChild(el('span', 't', it[1]));
+        li.appendChild(cb); li.appendChild(lab);
+        if (it[2]) {
+          var a = el('a', 'go'); a.href = it[2]; a.target = '_blank'; a.rel = 'noopener';
+          a.setAttribute('aria-label', 'Open ' + it[1]); a.innerHTML = ICON; li.appendChild(a);
+        } else li.appendChild(el('span'));
+        ul.appendChild(li);
+        var rec = { id: id, type: it[0], cb: cb, li: li, week: week };
+        cb.addEventListener('change', function () { if (cb.checked) S.done[id] = true; else delete S.done[id]; render(); save(); });
+        week.items.push(rec); all.push(rec);
+      });
+      panel.appendChild(ul);
+
+      var tr = el('div', 'track');
+      var l1 = el('label', null, 'Quiz score (%)'); var q = el('input'); q.type = 'number'; q.min = 0; q.max = 100; q.id = 'quiz-' + n; l1.appendChild(q);
+      var l2 = el('label', null, 'Essay'); var es = el('select'); es.id = 'essay-' + n;
+      ESSAY.forEach(function (o) { var op = el('option', null, o); op.value = o; es.appendChild(op); }); l2.appendChild(es);
+      var l3 = el('label', 'wide', 'Notes'); var ta = el('textarea'); ta.id = 'notes-' + n; ta.placeholder = 'What stood out, what to revisit'; l3.appendChild(ta);
+      tr.appendChild(l1); tr.appendChild(l2); tr.appendChild(l3); panel.appendChild(tr);
+      week.q = q; week.es = es; week.ta = ta;
+      q.addEventListener('input', function () {
+        var v = q.value === '' ? null : Math.max(0, Math.min(100, Number(q.value)));
+        if (v == null || isNaN(v)) delete S.quiz[n]; else S.quiz[n] = v;
+        render(); save(true);
+      });
+      es.addEventListener('change', function () { if (es.value === ESSAY[0]) delete S.essay[n]; else S.essay[n] = es.value; save(); });
+      ta.addEventListener('input', function () { if (ta.value) S.notes[n] = ta.value; else delete S.notes[n]; save(true); });
+
+      det.appendChild(panel); sec.appendChild(det);
+      weeks.push(week); unit.weeks.push(week); byN[n] = week;
+      /* every week starts closed */
+    });
+    u.ref = unit; unitsEl.appendChild(sec);
+  });
+
+  var fEl = document.getElementById('filters');
+  [['all', 'Everything'], ['v', 'Watch'], ['r', 'Read'], ['m', 'Matches'], ['w', 'Writing']].forEach(function (c) {
+    var b = el('button', null, c[1]); b.type = 'button'; b.setAttribute('aria-pressed', c[0] === 'all' ? 'true' : 'false');
+    b.addEventListener('click', function () {
+      filter = c[0];
+      Array.prototype.forEach.call(fEl.children, function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      render();
+    });
+    fEl.appendChild(b);
+  });
+
+  buildLib();
+  var tabW = document.getElementById('tab-weeks'), tabL = document.getElementById('tab-lib');
+  function view(lib) {
+    document.getElementById('units').hidden = lib; document.getElementById('filters').hidden = lib; document.getElementById('lib').hidden = !lib;
+    tabW.setAttribute('aria-selected', lib ? 'false' : 'true'); tabL.setAttribute('aria-selected', lib ? 'true' : 'false');
+  }
+  tabW.addEventListener('click', function () { view(false); });
+  tabL.addEventListener('click', function () { view(true); });
+
+  var nextBtn = document.getElementById('next');
+  nextBtn.addEventListener('click', function () {
+    var rec = all.filter(function (r) { return !S.done[r.id]; })[0];
+    if (!rec) return;
+    filter = 'all';
+    Array.prototype.forEach.call(fEl.children, function (x, i) { x.setAttribute('aria-pressed', i === 0 ? 'true' : 'false'); });
+    render();
+    rec.week.det.open = true;
+    rec.li.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    rec.cb.focus({ preventScroll: true });
+  });
+
+  var resetBtn = document.getElementById('reset'), armTimer = null;
+  resetBtn.addEventListener('click', function () {
+    if (!resetBtn.classList.contains('armed')) {
+      resetBtn.classList.add('armed'); resetBtn.textContent = 'Tap again to erase everything';
+      armTimer = setTimeout(disarm, 4000); return;
+    }
+    disarm(); S = norm(null); render(); save();
+  });
+  function disarm() { clearTimeout(armTimer); resetBtn.classList.remove('armed'); resetBtn.textContent = 'Reset all progress'; }
+
+  /* ---- render ---- */
+  function setVal(inp, v) { if (document.activeElement !== inp && inp.value !== v) inp.value = v; }
+  function render() {
+    var tot = all.length, got = 0;
+    all.forEach(function (r) {
+      var on = !!S.done[r.id]; r.cb.checked = on; if (on) got++;
+      r.li.hidden = !(filter === 'all' || filter === r.type);
+    });
+    var p = tot ? Math.round(got / tot * 100) : 0;
+    document.getElementById('pct').textContent = p + '%';
+    var wdone = 0, scores = [];
+    weeks.forEach(function (w) {
+      var c = w.items.filter(function (r) { return S.done[r.id]; }).length, frac = c / w.items.length, comp = c === w.items.length;
+      if (comp) wdone++;
+      if (S.quiz[w.n] != null) scores.push(S.quiz[w.n]);
+      w.cnt.textContent = comp ? 'Done' : c + ' / ' + w.items.length;
+      w.fill.style.width = (frac * 100) + '%';
+      w.det.classList.toggle('complete', comp);
+      w.det.hidden = !w.items.some(function (r) { return !r.li.hidden; });
+      setVal(w.q, S.quiz[w.n] != null ? String(S.quiz[w.n]) : '');
+      w.es.value = S.essay[w.n] || ESSAY[0];
+      setVal(w.ta, S.notes[w.n] || '');
+      var sg = segs[w.n];
+      sg.on.style.opacity = frac === 0 ? 0 : (0.3 + 0.7 * frac);
+      sg.g.classList.toggle('seg-done', comp);
+      sg.g.setAttribute('aria-label', 'Week ' + w.n + ', ' + c + ' of ' + w.items.length + ' done');
+    });
+    var essays = Object.keys(S.essay).length;
+    var avg = scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length) : null;
+    var st = document.getElementById('stats'); st.textContent = '';
+    [[wdone + ' / 20', 'weeks done'], [got + ' / ' + tot, 'items'], [avg == null ? '–' : avg + '%', 'quiz average'], [String(essays), 'essays in']].forEach(function (x) {
+      var li = el('li'); li.appendChild(el('b', null, x[0])); li.appendChild(document.createTextNode(x[1])); st.appendChild(li);
+    });
+    UNITS.forEach(function (u) {
+      var d = u.ref.weeks.filter(function (w) { return w.det.classList.contains('complete'); }).length;
+      u.ref.uc.textContent = d + ' of ' + u.ref.weeks.length + ' weeks';
+      u.ref.el.hidden = u.ref.weeks.every(function (w) { return w.det.hidden; });
+    });
+    var nx = all.filter(function (r) { return !S.done[r.id]; })[0];
+    nextBtn.hidden = !nx;
+    if (nx) nextBtn.textContent = got ? 'Continue with week ' + nx.week.n : 'Begin week 1';
+  }
+
+  /* ---- saving: shared store when available, this device as backup ---- */
+  var KEY = 'puroresu-tracker-v2';
+  var saveEl = document.getElementById('save');
+  function say(t) { saveEl.textContent = t; }
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) S = norm(JSON.parse(raw));
+    else { var old = localStorage.getItem('puroresu-tracker-v1'); if (old) S = norm({ done: JSON.parse(old) }); }
+  } catch (e) {}
+  render();
+
+  var ref = null, writing = false, dirty = false, firstSnap = true, timer = null;
+  function save(slow) {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) { say('Saved on this device'); return; }
+    dirty = true; clearTimeout(timer);
+    timer = setTimeout(flush, slow ? 600 : 50);
+  }
+  function flush() {
+    if (writing || !dirty) return;
+    writing = true; dirty = false; say('Saving…');
+    ref.set(JSON.parse(JSON.stringify(S))).then(function () {
+      writing = false; say(dirty ? 'Saving…' : 'Saved'); if (dirty) flush();
+    }, function () { writing = false; say('Saved on this device only'); });
+  }
+  try {
+    if (window.claude && window.claude.use) {
+      window.claude.use('db').then(function (db) {
+        if (!db) { say('Saved on this device'); return; }
+        ref = db.doc('progress/main');
+        ref.onSnapshot(function (snap) {
+          if (writing || dirty) return;
+          var first = firstSnap; firstSnap = false;
+          if (snap.exists) {
+            S = norm(snap.data());
+            try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+            render(); say('Saved');
+          } else if (first && Object.keys(S.done).length) { dirty = true; flush(); }
+          else say('Saved');
+        }, function () { ref = null; say('Saved on this device only'); });
+      }, function () { say('Saved on this device'); });
+    } else say('Saved on this device');
+  } catch (e) { say('Saved on this device'); }
+})();
+</script>
+
+</body></html>

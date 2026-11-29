@@ -1,0 +1,577 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Breath Weather</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fog:#E3ECEF; --paper:#F2F7F8; --ink:#12242C; --ink-soft:#425963;
+  --line:#B6C8CF; --sea:#1D6A74; --pennant:#E9B91E;
+  --green:#276E52; --amber:#9A6414; --red:#A8352A;
+  --green-bg:#DCEEE5; --amber-bg:#F4E7C8; --red-bg:#F1D9D5;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --fog:#0E1B21; --paper:#15262D; --ink:#E4EEF1; --ink-soft:#9FB5BD;
+    --line:#2D444D; --sea:#58B7C2; --pennant:#F0C53B;
+    --green:#6FCB9F; --amber:#E2B157; --red:#EE8A7E;
+    --green-bg:#173528; --amber-bg:#3A2D12; --red-bg:#3F1D19;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+    --fog:#0E1B21; --paper:#15262D; --ink:#E4EEF1; --ink-soft:#9FB5BD;
+    --line:#2D444D; --sea:#58B7C2; --pennant:#F0C53B;
+    --green:#6FCB9F; --amber:#E2B157; --red:#EE8A7E;
+    --green-bg:#173528; --amber-bg:#3A2D12; --red-bg:#3F1D19;
+    color-scheme: dark;
+}
+*{box-sizing:border-box}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--fog)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fog);color:var(--ink);font-family:'Literata',Georgia,serif;font-size:17px;line-height:1.65}
+h1,h2,h3,h4{font-family:'Big Shoulders Display','Arial Narrow',sans-serif;font-weight:800;line-height:1.02;margin:0;letter-spacing:.005em}
+a{color:var(--sea);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--pennant);outline-offset:3px;border-radius:3px}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* hero */
+.hero{position:relative;height:min(78vh,560px);min-height:440px;overflow:hidden;border-bottom:1px solid var(--line)}
+#wind{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:36px}
+.hero h1{font-size:clamp(64px,13vw,150px);text-shadow:0 0 18px var(--fog),0 0 6px var(--fog)}
+.hero p.lede{max-width:34ch;font-size:clamp(18px,2.4vw,23px);margin:10px 0 0;text-shadow:0 0 14px var(--fog),0 0 6px var(--fog)}
+.pacer{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:36px;text-align:right;max-width:240px}
+.pacer button{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1.5px solid var(--ink);border-radius:999px;padding:8px 18px;cursor:pointer}
+.pacer button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.pacer .word{font-family:'Big Shoulders Display',sans-serif;font-weight:800;font-size:52px;line-height:1;margin-top:12px;min-height:52px;text-shadow:0 0 14px var(--fog)}
+.pacer .bar{height:4px;background:var(--line);margin-top:6px;border-radius:2px;overflow:hidden;opacity:0}
+.pacer .bar i{display:block;height:100%;width:0;background:var(--sea)}
+.pacer.on .bar{opacity:1}
+.pacer small{display:block;font-size:13px;color:var(--ink-soft);margin-top:8px;text-shadow:0 0 10px var(--fog)}
+@media(max-width:640px){.hero{height:auto;min-height:0;padding-bottom:28px}.hero .wrap{height:auto;min-height:340px;padding-bottom:12px}.pacer{position:relative;right:auto;bottom:auto;text-align:left;max-width:none;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}}
+
+/* nav */
+nav.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--fog) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:22px;align-items:center;overflow-x:auto;padding-top:10px;padding-bottom:10px}
+.themebtn{margin-left:auto;flex:none;font:inherit;font-size:14px;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:999px;padding:3px 14px;cursor:pointer;white-space:nowrap}
+.themebtn:hover{border-color:var(--ink)}
+nav.top a{color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap;padding:2px 0;border-bottom:2px solid transparent}
+nav.top a:hover{border-bottom-color:var(--sea)}
+
+section{padding:56px 0 8px}
+section>.wrap>h2{font-size:clamp(38px,6vw,64px);margin-bottom:6px}
+.sub{color:var(--ink-soft);max-width:60ch;margin:0 0 26px}
+
+/* three winds */
+.winds{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:22px 0 26px;border-top:1px solid var(--line)}
+.wind-col{padding:18px 20px 18px 0}
+.wind-col+.wind-col{padding-left:20px;border-left:1px solid var(--line)}
+.wind-col h3{font-size:30px;display:flex;align-items:center;gap:10px}
+.wind-col p{margin:6px 0 0;font-size:15.5px}
+.dot{width:14px;height:14px;border-radius:50%;display:inline-block;flex:none}
+.g .dot{background:var(--green)}.a .dot{background:var(--amber);border-radius:2px;transform:rotate(45deg)}.r .dot{background:var(--red);clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}
+.g h3{color:var(--green)}.a h3{color:var(--amber)}.r h3{color:var(--red)}
+@media(max-width:760px){.winds{grid-template-columns:1fr}.wind-col+.wind-col{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+.note{background:var(--paper);border-left:5px solid var(--red);padding:14px 18px;font-size:15.5px;margin:0 0 26px}
+.checklist{list-style:none;margin:0;padding:0}
+.checklist li{margin:0 0 4px}
+
+/* checkboxes */
+.chk{display:flex;gap:14px;align-items:flex-start;padding:10px 0;cursor:pointer}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk .box{flex:none;width:24px;height:24px;margin-top:2px;border:2px solid var(--ink);border-radius:5px;display:grid;place-items:center;background:var(--paper)}
+.chk .box svg{width:16px;height:16px;opacity:0}
+.chk input:checked+.box{background:var(--sea);border-color:var(--sea)}
+.chk input:checked+.box svg{opacity:1;stroke:var(--paper)}
+.chk input:focus-visible+.box{outline:3px solid var(--pennant);outline-offset:2px}
+.chk input:checked~.txt .ttl{color:var(--ink-soft);text-decoration:line-through;text-decoration-color:var(--line)}
+
+/* overview */
+.stats{display:flex;flex-wrap:wrap;gap:12px 40px;margin:8px 0 26px}
+.stat b{font-family:'Big Shoulders Display',sans-serif;font-size:46px;font-weight:800;display:block;line-height:1}
+.stat span{font-size:14.5px;color:var(--ink-soft)}
+.barbs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0;margin-bottom:4px}
+.barb{background:none;border:0;border-bottom:2px solid transparent;padding:4px 0 3px;min-width:0;cursor:pointer;color:var(--ink);font:inherit;text-align:center}
+.barb svg{display:block;margin:0 auto;width:100%;max-width:20px;height:32px;stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round}
+.barb span{font-size:12px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.barb[aria-current="true"]{border-bottom-color:var(--sea)}
+.barb[aria-current="true"] span{color:var(--ink);font-weight:600}
+.unitline{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 4px;margin-bottom:30px;font-size:13px;color:var(--ink-soft)}
+.unitline div:nth-child(1){grid-column:span 3}.unitline div:nth-child(2){grid-column:span 2}.unitline div:nth-child(3){grid-column:span 3}.unitline div:nth-child(4){grid-column:span 4}
+.unitline div{border-top:2px solid var(--ink);padding-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:700px){.barb svg{height:28px}.unitline{font-size:11.5px}}
+
+/* week */
+.weekhead .unit{color:var(--sea);font-size:15px;font-weight:600}
+.weekhead h3{font-size:clamp(40px,7vw,72px);margin:2px 0 12px}
+.weekhead .focus{font-style:italic;font-size:clamp(20px,2.6vw,25px);max-width:36ch;line-height:1.4;margin:0 0 22px}
+.meter{display:flex;gap:30px;flex-wrap:wrap;margin-bottom:12px;font-size:15px}
+.meter b{font-size:17px}
+.group{margin:28px 0 0}
+.group h4{font-size:26px;border-bottom:1px solid var(--line);padding-bottom:4px;margin-bottom:6px}
+.item .ttl{font-weight:600}
+.item .meta{font-size:14.5px;color:var(--ink-soft);display:block}
+.item .how{font-size:15px;display:block;margin-top:2px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:999px;margin-left:8px;vertical-align:1px}
+.tag.g{background:var(--green-bg);color:var(--green)}.tag.a{background:var(--amber-bg);color:var(--amber)}.tag.r{background:var(--red-bg);color:var(--red)}
+.opt{font-size:13px;color:var(--ink-soft);margin-left:8px;font-style:italic}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:34px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+.cols h4{font-size:26px;margin-bottom:8px}
+.cols ul{margin:0;padding-left:20px}.cols li{margin-bottom:8px}
+.logbox{margin-top:34px;padding:20px;background:var(--paper);border:1px solid var(--line)}
+.logbox .row{display:flex;flex-wrap:wrap;gap:18px;margin-bottom:14px}
+.logbox label{display:block;font-size:14.5px;color:var(--ink-soft)}
+.logbox input,.logbox select,.logbox textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--fog);border:1px solid var(--ink-soft);border-radius:4px;padding:6px 10px}
+.logbox input[type=number]{width:110px}
+.logbox textarea{width:100%;min-height:110px}
+.weeknav{display:flex;justify-content:space-between;margin-top:26px}
+.weeknav button{font:inherit;color:var(--ink);background:none;border:1.5px solid var(--ink);border-radius:999px;padding:7px 20px;cursor:pointer}
+.weeknav button[disabled]{opacity:.35;cursor:default}
+
+/* library */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{font:inherit;font-size:15px;color:var(--ink);background:none;border:1.5px solid var(--line);border-radius:999px;padding:4px 16px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.lib{list-style:none;margin:0;padding:0}
+.lib li{padding:16px 0 16px 18px;border-left:5px solid var(--line);margin-bottom:6px}
+.lib li.g{border-left-color:var(--green)}.lib li.a{border-left-color:var(--amber)}.lib li.r{border-left-color:var(--red)}
+.lib .t{font-weight:600;font-size:18px}
+.lib .m{font-size:14.5px;color:var(--ink-soft)}
+.lib .v{font-size:15px;margin-top:4px}
+
+/* project */
+.ideas{display:grid;gap:0}
+.idea{padding:22px 0;border-top:1px solid var(--line)}
+.idea h3{font-size:34px;margin-bottom:4px}
+.idea.pick{border-top:4px solid var(--pennant);background:linear-gradient(to bottom,var(--paper),transparent 70%);padding-left:18px;padding-right:18px}
+.idea p{margin:6px 0;max-width:68ch}
+footer{padding:60px 0 80px;color:var(--ink-soft);font-size:14.5px}
+</style>
+
+
+<header class="hero">
+  <canvas id="wind" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Breath Weather</h1>
+    <p class="lede">Twelve weeks of breathwork, from calm air to the gales.</p>
+  </div>
+  <div class="pacer" id="pacer">
+    <button id="pace" aria-pressed="false">Pace my breath</button>
+    <div class="word" id="paceWord" aria-hidden="true"></div>
+    <div class="bar" aria-hidden="true"><i id="paceBar"></i></div>
+    <small>Six breaths a minute: five seconds in, five out, through the nose.</small>
+  </div>
+</header>
+
+<nav class="top" aria-label="Sections">
+  <div class="wrap">
+    <a href="#course">The twelve weeks</a>
+    <a href="#library">Library</a>
+    <a href="#project">Final project</a>
+    <button type="button" class="themebtn" id="themeBtn"></button>
+  </div>
+</nav>
+
+<main>
+<section id="course">
+  <div class="wrap">
+    <h2>The twelve weeks</h2>
+    <p class="sub">The course question: what is the subtle breath, how do the Reality Files package and the modern teachers work with the breath, and how would you teach it? The weeks follow the package's four levels. Each week pairs its techniques with a modern comparison. About six to seven hours a week: watching, listening, practice, a quiz and an essay. Every fourth week adds a monthly reflection and a draft of your personal breathwork sequence.</p>
+    <div class="stats" id="stats"></div>
+    <div class="barbs" id="barbs" role="tablist" aria-label="Weeks"></div>
+    <div class="unitline"><div>Primers</div><div>Yin breaths</div><div>Solar breath</div><div>Adept work</div></div>
+    <div id="week"></div>
+  </div>
+</section>
+
+<section id="library">
+  <div class="wrap">
+    <h2>Library</h2>
+    <p class="sub">Everything below was checked: the Reality Files videos against YouTube (title, channel, runtime), the Drive recordings by file name, the Vimeo links where public, the Insight Timer tracks by page. Recordings the doc names without a link are listed by name, and two Loom links did not open for me. The package is one teacher's framework, so its claims about perception and energy are his teaching, not established science. The colour edge shows the wind: Light air, Fresh breeze or Gale.</p>
+    <div class="filters" id="filters"></div>
+    <ul class="lib" id="lib"></ul>
+  </div>
+</section>
+
+<section id="project">
+  <div class="wrap">
+    <h2>Final project</h2>
+    <p class="sub">One idea built into the whole course: in Latin, Greek, Hebrew, Sanskrit and Chinese the word for breath is also the word for wind or spirit (spiritus, pneuma, ruach, prana and vayu, qi). Wind is the right frame for a project.</p>
+    <div class="ideas" id="ideas"></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Progress saves automatically and follows you across devices when you are signed in. Nothing on this page flashes or strobes. If your motion settings are reduced, the wind field holds still.</div></footer>
+
+<script>
+/* ---------- DATA ---------- */
+const TIER={g:'Light air',a:'Fresh breeze',r:'Gale'};
+const UNITS=['Primers','Yin breaths','Solar breath','Adept work'];
+const YT=id=>'https://www.youtube.com/watch?v='+id;
+
+const SRC={
+ /* video: practical */
+ v_alt:{k:'video',mode:'practical',t:'Find Balance with Alternate Nostril Breathing | Nadi Shodhana Guide',by:'The School of Breath',m:'17:05',u:YT('WJD_dNc0qzk'),tier:'g',v:'A full guided alternate-nostril session.'},
+ v_ujj:{k:'video',mode:'practical',t:'10-Minute Guided Breathwork for Deep Relaxation | Ujjayi Pranayama, Ocean Breath',by:'The School of Breath',m:'9:35',u:YT('NiSwlyseDYM'),tier:'g',v:'Ujjayi, the soft ocean-sound breath, guided.'},
+ v_hum:{k:'video',mode:'practical',t:'Humming Bee Breath | Bhramari Pranayama Practice | Increase Nitric Oxide',by:'The School of Breath',m:'10:30',u:YT('eBqFqUxOvSU'),tier:'g',v:'A guided humming session.'},
+ v_eve:{k:'video',mode:'practical',t:'Fall Asleep INSTANTLY with This 10-Minute Evening Breathwork Routine',by:'The School of Breath',m:'14:51',u:YT('sCMbNI_ugQw'),tier:'g',v:'4-7-8 breathing, humming and yoga nidra as an evening routine. "Instantly" is the channel\'s wording.'},
+ v_hrv:{k:'video',mode:'practical',t:'5-Minute Breathing Exercise / Meditation for Improving HRV',by:'Andrew Huberman with Rick Rubin',m:'8:22',u:YT('Vi0_7idqcFI'),tier:'g',v:'A short paced-breathing practice built around heart rate variability.'},
+ v_box:{k:'video',mode:'practical',t:'4-Minute Box Breathing for Instant Calm',by:'The School of Breath',m:'5:04',u:YT('EOFlKCMId6c'),tier:'a',v:'The inhale, hold, exhale, hold pattern, taught short.'},
+ v_sigh:{k:'video',mode:'practical',t:'Reduce Anxiety & Stress with the Physiological Sigh',by:'Andrew Huberman (Quantal clip)',m:'2:45',u:YT('rBdhqBGqiMc'),tier:'a',v:'The double inhale and long exhale in under three minutes.'},
+ v_nsr:{k:'video',mode:'practical',t:'10 Minute Daily Breathwork For Nervous System Regulation | Pranayama for Inner Balance',by:'The School of Breath',m:'12:30',u:YT('QAqUZDbPpvg'),tier:'a',v:'An explanation, then alternate-nostril breathing with retention.'},
+ v_vagus:{k:'video',mode:'practical',t:'15 Min Morning Breathwork Routine to Activate Vagus Nerve and Reset Nervous System',by:'The School of Breath',m:'18:54',u:YT('SpCWvHMkKUI'),tier:'a',v:'Diaphragmatic breathing, alternate-nostril with holds, and chanting.'},
+ v_kap:{k:'video',mode:'practical',t:'Kapalbhati Pranayama 10x more effective | Breath of Fire Explained',by:'The School of Breath',m:'10:26',u:YT('jqBfOmaADl8'),tier:'r',v:'Kapalabhati instruction with a mudra. "10x" is the channel\'s promotional claim.'},
+ v_tummo:{k:'video',mode:'practical',t:'Tummo Breathing Tutorial: Master Ancient Tibetan Breathing',by:'The School of Breath',m:'9:26',u:YT('mxzdKTx7xJs'),tier:'r',v:'A tutorial on tummo breathing as taught on the channel.'},
+ v_hof:{k:'video',mode:'practical',t:'Guided Wim Hof Method Breathing',by:'Wim Hof',m:'11:00',u:YT('tybOi4hjZFQ'),tier:'r',v:'Wim Hof breathing with the founder, three rounds.'},
+ /* video: theory */
+ t_hub:{k:'video',mode:'theory',t:'How to Breathe Correctly for Optimal Health, Mood, Learning & Performance',by:'Andrew Huberman',m:'2:18:50',u:YT('x4m_PdFbu-s'),tier:'a',v:'Breathing physiology, oxygen and carbon dioxide, overbreathing, sighs and a tour of protocols from gentle to intense.'},
+ t_fel:{k:'video',mode:'theory',t:'Essentials: Breathing for Mental & Physical Health & Performance',by:'Andrew Huberman with Dr. Jack Feldman',m:'45:48',u:YT('Y3NUEPNZDMA'),tier:'g',v:'The neuroscience of breathing control and sighs, in the short recap.'},
+ t_5way:{k:'video',mode:'theory',t:'5 Ways to Improve Your Breathing with Pranayama Breathing Exercises',by:'The School of Breath',m:'18:27',u:YT('wTblhdeqbvQ'),tier:'g',v:'A broad overview of techniques and the channel\'s explanation of what they do.'},
+ t_seq:{k:'video',mode:'theory',t:'In what Sequence Should Pranayama Be Done? Correct Sequence of Breathing Exercises',by:'The School of Breath',m:'17:18',u:YT('rvvsj_V0LiY'),tier:'a',v:'The channel\'s rationale for ordering several techniques in a session.'},
+ t_bhr:{k:'video',mode:'theory',t:'Bhramari Pranayama Explained: Master the Humming Bee Breath to Increase Nitric Oxide',by:'The School of Breath',m:'3:39',u:YT('HA2a-xnIt9w'),tier:'g',v:'A short explanation of the humming breath.'},
+ t_epel:{k:'video',mode:'theory',t:'Benefits of Wim Hof Method & Tummo Breathing',by:'Dr. Elissa Epel and Andrew Huberman (Huberman Lab clip)',m:'6:47',u:YT('845b4xdl_QQ'),tier:'r',v:'A short scientific take on the intense end of the spectrum.'},
+ t_strom:{k:'video',mode:'theory',t:'Breathe to Heal | TEDxCapeMay',by:'Max Strom',m:'18:33',u:YT('4Lb5L-VEm34'),tier:'g',v:'Breath as a tool for emotional life, from a yoga teacher.'},
+ t_mck:{k:'video',mode:'theory',t:'Shut your Mouth and Change your Life | TEDxGalway',by:'Patrick McKeown',m:'16:33',u:YT('mBqGS-vEIs0'),tier:'g',v:'The case for nasal breathing in one talk.'},
+ /* Reality Files (the shared doc) */
+ rf_over:{g:'rf',k:'video',mode:'theory',t:'Breath Work Package Overview',by:'Reality Files',m:'8:42',u:YT('gO5AuGzPbtk'),tier:'g',v:'The teacher\'s own overview: heavy breath versus subtle breath awareness.'},
+ rf_rhy:{g:'rf',k:'video',mode:'theory',t:'Rhythmic Breathing & Hermetic Science',by:'Reality Files',m:'12:43',u:YT('ycSnEQcvc5g'),tier:'g',v:'Rhythmic breathing set in a Hermetic frame.'},
+ rf_chi:{g:'rf',k:'video',mode:'practical',t:'How to Feel Chi & Subtle Energy Body',by:'Reality Files',m:'13:43',u:YT('iw3ItqBHy1A'),tier:'g',v:'Primer: essentials and physical techniques for feeling chi.'},
+ rf_hid:{g:'rf',k:'video',mode:'practical',t:'Hidden Knowledge of Breathwork: How to Breathe & Secrets of Activation',by:'Reality Files',m:'16:16',u:YT('y1LN9BhD5qI'),tier:'a',v:'Beginner breathwork technique from the primers list.'},
+ rf_morn:{g:'rf',k:'video',mode:'practical',t:'Morning Breathwork Routine: Supercharge Your Day, Sun Meditation',by:'Reality Files',m:'18:17',u:YT('0kcFxgbJrfc'),tier:'a',v:'A morning routine ending in a sun meditation.'},
+ rf_align:{g:'rf',k:'video',mode:'practical',t:'Chi Breathwork Technique: Align Your Energy Body Instantly',by:'Reality Files',m:'11:11',u:YT('zPYQWLBAK-U'),tier:'g',v:'Dan-tien balancing: a basic technique for the toolbox.'},
+ rf_4a:{g:'rf',k:'video',mode:'practical',t:'How to Expand Perception & Feel Subtle Energy (4 A\'s of Esoteric ESP)',by:'Reality Files',m:'17:16',u:YT('bllMzqEO0AM'),tier:'g',v:'The bridge from primers to energy work.'},
+ rf_pot:{g:'rf',k:'video',mode:'practical',t:'The Most Potent Knowledge of Breath Out There: Secrets of Subtle Energy Activation',by:'Reality Files',m:'22:11',u:YT('5GfO3313uU8'),tier:'a',v:'Intermediate primer.'},
+ rf_guid:{g:'rf',k:'video',mode:'practical',t:'Subtle Energy Guided Meditation: Activate the Light Body & Extrasensory Perception',by:'Reality Files',m:'21:00',u:YT('Wu3FeyVK5Zk'),tier:'g',v:'The doc\'s recommended guided meditation.'},
+ rf_sac:{g:'rf',k:'video',mode:'practical',t:'Powerful Breathwork Technique 1: Sacred State Meditation & Chi Activation',by:'Reality Files',m:'18:36',u:YT('mIxIBDtzdu0'),tier:'a',v:'Principle technique 1, the yin full-body breathing.'},
+ rf_mom:{g:'rf',k:'video',mode:'practical',t:'Breath Work Package 2: Breathing with the Mother',by:'Reality Files',m:'17:17',u:YT('EEImVHmaVdY'),tier:'g',v:'Principle technique 2, Foundation 1.'},
+ rf_pyr:{g:'rf',k:'video',mode:'practical',t:'Pyramid Breathing: 3 Fold Breathing & Breathing with the Mother',by:'Reality Files',m:'9:08',u:YT('sf3oNlN60d0'),tier:'g',v:'A three-fold breathwork technique.'},
+ rf_fat:{g:'rf',k:'video',mode:'practical',t:'Breath Work Package 3: Breathing with the Father',by:'Reality Files',m:'23:21',u:YT('NMJbzPxCabo'),tier:'a',v:'Principle technique 3, Foundation 2.'},
+ rf_ud:{g:'rf',k:'video',mode:'practical',t:'Breathwork Technique: Up Down Breathing Method',by:'Reality Files',m:'17:32',u:YT('Rs0oSuSuwP4'),tier:'a',v:'Principle technique 4: sitting up (fire path) and laying down (water path).'},
+ rf_form:{g:'rf',k:'video',mode:'practical',t:'Breathwork Technique 4.2: Formless Subtle Energy Meditation',by:'Reality Files',m:'9:09',u:YT('lfiCNoHa4TU'),tier:'g',v:'The expanded down-breathing section.'},
+ rf_cyc:{g:'rf',k:'video',mode:'practical',t:'How to Cycle Chi: Powerful Breath Technique & Taoist Energy Work',by:'Reality Files',m:'7:54',u:YT('TbjEW5A_8lo'),tier:'g',v:'Taoist chi cycling, the bonus technique.'},
+ rf_tree:{g:'rf',k:'video',mode:'practical',t:'Hug a Tree: Energy Work & Grounding Meditation',by:'Reality Files',m:'19:23',u:YT('coP-895Lusc'),tier:'g',v:'A grounding practice for feeling subtle fields.'},
+ rf_wt:{g:'rf',k:'video',mode:'practical',t:'Weightlessness: Powerful Energy Work Technique',by:'Reality Files',m:'13:32',u:YT('IgAa4TSJsZ0'),tier:'g',v:'Principle technique 5.'},
+ rf_shiva:{g:'rf',k:'video',mode:'theory',t:'Shiva Shakti Esoteric Knowledge: Uniting the Divine Masculine & Feminine',by:'Reality Files',m:'23:23',u:YT('pbxWepbKmOg'),tier:'g',v:'The teacher\'s Shiva and Shakti framework.'},
+ rf_belt:{g:'rf',k:'video',mode:'practical',t:'Chi Belts & Cycling Energy Work Techniques (Lower Dan-Tien Activation)',by:'Reality Files',m:'16:15',u:YT('cH8aT9sFa5I'),tier:'a',v:'Principle technique 6, solar breath v1.'},
+ rf_sol2:{g:'rf',k:'video',mode:'practical',t:'Solar Center 2 Energy Work Technique Addition',by:'Reality Files',m:'9:30',u:YT('U7VtIuPRhtE'),tier:'a',v:'Principle technique 7, solar breath v2.'},
+ rf_sp1:{g:'rf',k:'video',mode:'practical',t:'Solar Plexus Energy Clearing: Breathwork Technique & Subtle Energy Anatomy',by:'Reality Files',m:'11:29',u:YT('pZR2ieKYot8'),tier:'a',v:'The three-axis meditation and solar plexus clearing.'},
+ rf_sp2:{g:'rf',k:'video',mode:'practical',t:'Breathwork & Subtle Energy: Solar Plexus Clearing Technique',by:'Reality Files',m:'8:54',u:YT('P0PyJQ-1-ck'),tier:'a',v:'A second solar plexus clearing.'},
+ rf_pa2:{g:'rf',k:'video',mode:'practical',t:'Solar Plexus Energy Work: Pathways of Activation 2',by:'Reality Files',m:'12:55',u:YT('NyWvfxfIEbk'),tier:'a',v:'Level 4: the full blueprint talk and tools.'},
+ rf_anat:{g:'rf',k:'video',mode:'theory',t:'Esoteric Anatomy of the Subtle Energy Body: Subtle Anatomy Blueprints',by:'Reality Files',m:'22:21',u:YT('9athz4bREJQ'),tier:'g',v:'Level 4: yin and yang of the body.'},
+ rf_nerv:{g:'rf',k:'video',mode:'theory',t:'Subtle Energy Anatomy & Nervous System Rewiring',by:'Reality Files',m:'37:49',u:YT('4pa0a3W-uaI'),tier:'g',v:'The teacher\'s account of the nervous system and the energy body.'},
+ rf_pol:{g:'rf',k:'video',mode:'practical',t:'Balancing Polarity: Energy Work Meditation Technique (Advanced Breathwork)',by:'Reality Files',m:'33:32',u:YT('5BhoN8STxN0'),tier:'a',v:'Principle technique 10, the main breakdown.'},
+ rf_pol2:{g:'rf',k:'video',mode:'practical',t:'Balancing Polarity: Energy Work Meditation Technique (clip)',by:'Reality Files',m:'11:54',u:YT('_7xwGpKcRew'),tier:'a',v:'The ending technique from the main blueprint.'},
+ rf_mk1:{g:'rf',k:'video',mode:'theory',t:'Esoteric Knowledge of the Merkaba: Hidden Teachings Beyond New Age',by:'Reality Files',m:'35:53',u:YT('o7dPoMMv_8s'),tier:'g',v:'Principle technique 11: the teacher\'s account of the Merkaba.'},
+ rf_mk2:{g:'rf',k:'video',mode:'practical',t:'The Merkaba Activation Simplified',by:'Reality Files',m:'19:55',u:YT('Y9LCPF9kUqk'),tier:'a',v:'A simplified Merkaba meditation.'},
+ rf_mk3:{g:'rf',k:'video',mode:'practical',t:'Merkaba Activation: Most Potent Energy Work & Esoteric Knowledge of Vital Magnetism',by:'Reality Files',m:'21:47',u:YT('QLGCswa1R6w'),tier:'a',v:'The "most potent" Merkaba practice.'},
+ rf_mk4:{g:'rf',k:'video',mode:'theory',t:'Merkaba Meditation Explained: Subtle Energy Body Activation',by:'Reality Files',m:'24:53',u:YT('1LuvNVgJxaE'),tier:'a',v:'The advanced explanation.'},
+ rf_mk5:{g:'rf',k:'video',mode:'practical',t:'The Merkaba: How To Full Light Body Activation (10-minute original)',by:'Reality Files',m:'12:33',u:YT('POB-inBwjy8'),tier:'a',v:'The original 10-minute Merkaba.'},
+ rf_twice:{g:'rf',k:'video',mode:'theory',t:'Secret of the Twice Born & Mystery of the Ether',by:'Reality Files',m:'13:22',u:YT('HAU0Ihv5qb0'),tier:'g',v:'An advanced esoteric meditation talk.'},
+ /* Reality Files recordings and extras (from the doc, in order) */
+ rf_vim1:{g:'rf',k:'video',mode:'theory',t:'Inside the Energy Work Package: Overview p2',by:'Reality Files (Vimeo)',m:'Vimeo, length not shown',u:'https://vimeo.com/380085598',tier:'g',v:'The package preview listed at the top of the doc.'},
+ rf_cycle:{g:'rf',k:'audio',mode:'practical',t:'Cycle Breathing Overview (.m4a)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/1ClS4OZT98HBvL97FAnlfAIwnupruRHg6/view',tier:'a',v:'Level 1 primer: setup and overview of cycle breathing.'},
+ rf_shivaintro:{g:'rf',k:'audio',mode:'practical',t:'Breath Training 2: Solar Breathing & Shiva Shakti Awareness (.m4a)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/1TN7-IaA7eU-uj3in0O5jg75ofabwkpLF/view',tier:'a',v:'The doc lists this as "Intro to Shiva / Shakti Breathing" (end of the primers) and again as the brief practice for solar breath v2.'},
+ rf_fullbody:{g:'rf',k:'audio',mode:'practical',t:'Full Body Breathing Overview (.m4a)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/1CoCEvzcbpdt11lmpblj_YzWG8b9G-_A0/view',tier:'g',v:'Technique 1 companion recording.'},
+ rf_mom_audio:{g:'rf',k:'audio',mode:'practical',t:'Breathing with the Mother: audio overview (Full body breathing 2, .m4a)',by:'Reality Files',m:'est. 20 min; named in the doc, no link',u:'',tier:'g',v:'Technique 2 audio overview. The doc names the file but gives no link.'},
+ rf_mom_q1:{g:'rf',k:'audio',mode:'practical',t:'Breathing with the Mother: quick addition 1 (.m4a)',by:'Reality Files',m:'est. 20 min; named in the doc, no link',u:'',tier:'g',v:'Guided expansion.'},
+ rf_mom_q2:{g:'rf',k:'audio',mode:'practical',t:'Quick addition 2 (Level 3 energy work): Stone Breathing & Healing with the Mother (.m4a)',by:'Reality Files',m:'est. 20 min; named in the doc, no link',u:'',tier:'g',v:'Guided expansion.'},
+ rf_mom_q3:{g:'rf',k:'audio',mode:'practical',t:'Quick addition 3 (Level 3): Releasing Blockages & Your Legs Are Pumps (.m4a)',by:'Reality Files',m:'est. 20 min; named in the doc, no link',u:'',tier:'a',v:'Guided expansion.'},
+ rf_ud_src2:{g:'rf',k:'video',mode:'practical',t:'Up Down Breathing: second source (Google Photos)',by:'Reality Files',m:'length not shown',u:'https://photos.app.goo.gl/ncVwbuieyNX5Z25SA',tier:'a',v:'The doc\'s second source for technique 4.'},
+ rf_vim_cyc1:{g:'rf',k:'video',mode:'practical',t:'Chi Cycling method, main 2 (Vimeo; password is in the doc)',by:'Reality Files (Vimeo)',m:'length not shown',u:'https://vimeo.com/374858731',tier:'g',v:'Bonus technique from week 2 of the Master-Course.'},
+ rf_vim_cyc2:{g:'rf',k:'video',mode:'practical',t:'Chi Cycling Technique: Moving Breathwork Practice (Vimeo)',by:'Reality Files (Vimeo)',m:'length not shown',u:'https://vimeo.com/375260776',tier:'g',v:'The implementation: a chi cycling moving meditation.'},
+ rf_warriors:{g:'rf',k:'doc',mode:'theory',t:'Solar Warriors doc: Advanced Solar Breathing Principles',by:'Reality Files (Google Doc)',m:'est. 20 min read',u:'https://docs.google.com/document/d/1zALv48QoN86KGUmLbqp4YXfwnSTCes46kE6u39SMYQg/edit',tier:'g',v:'"Very relevant from here on": the principles behind Level 3.'},
+ rf_weightless:{g:'rf',k:'audio',mode:'practical',t:'Weightless Meditation: The Tao + Void & Releasing All Blockages (.mp3)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/1NheqFqDGydwetNJSxR_RRGmbx_kKTAkR/view',tier:'g',v:'Guided meditation for technique 5.'},
+ rf_pracshiva:{g:'rf',k:'audio',mode:'practical',t:'Energy Work Principles & Meditation: Shiva Transmutation, "Feeling is Healing" (.m4a)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/1TWretlzMHdWk-siKHWwAIN-rDn15Zww9/view',tier:'g',v:'"Practicing Shiva".'},
+ rf_clarity:{g:'rf',k:'audio',mode:'practical',t:'Breathing into Clarity: Morning Practice (.mp3)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/1twvPvmJQGTh6Twbq2FT2qrXz4-pUQUdl/view',tier:'g',v:'"Clarity", a complement to Practicing Shiva.'},
+ rf_aura:{g:'rf',k:'audio',mode:'practical',t:'Aura Breathing & Christ Light: Energy Work guided meditation (.m4a)',by:'Reality Files',m:'est. 20 min; named in the doc, no link',u:'',tier:'g',v:'Additional audio in technique 5.'},
+ rf_superior:{g:'rf',k:'audio',mode:'practical',t:'Breathing in Superior Self: holding space and surrendering at the edges',by:'Reality Files',m:'est. 20 min; named in the doc, no link',u:'',tier:'g',v:'Additional audio in technique 5.'},
+ rf_empty:{g:'rf',k:'audio',mode:'practical',t:'Emptiness: Meditation & Energy Work (.m4a)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/1LpL_7JmtG8CuCIiZiqtr6oOFlsDW8jMV/view',tier:'g',v:'Additional audio in technique 5.'},
+ rf_eternity:{g:'rf',k:'audio',mode:'practical',t:'Eternity\'s Witness: Stillness meditation, expanding subtle perception (.m4a)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/1EmHU4YqoD_m3fWARIXaWQVF4xJC1_N4f/view',tier:'g',v:'The doc calls it a key meditation.'},
+ rf_shimmer:{g:'rf',k:'audio',mode:'practical',t:'Shimmering Breath: Energy Work, Shimmering Field (.m4a)',by:'Reality Files',m:'est. 20 min; named in the doc, no link',u:'',tier:'g',v:'Additional audio in technique 5.'},
+ rf_outside:{g:'rf',k:'audio',mode:'practical',t:'Feel Outside Body! Energy Work Blockages (.mp3)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/1nvu5iBk859yfdmyxrbaUdKlQ-ML1R2Nt/view',tier:'g',v:'"Feel outside you".'},
+ rf_dtloom:{g:'rf',k:'video',mode:'theory',t:'Energy Anatomy & Lower Dan-Tien overview (Loom)',by:'Reality Files (Loom)',m:'length not shown; link could not be checked',u:'https://www.loom.com/share/d2d57acc5c504931beb89e312a93c0c8',tier:'g',v:'Technique 6, main A. The Loom link did not open for me; it is listed as written in the doc.'},
+ rf_powercenter:{g:'rf',k:'audio',mode:'practical',t:'Basic Power Center Breathing (addition, Google Drive)',by:'Reality Files',m:'est. 20 min; link could not be checked',u:'https://drive.google.com/file/d/1IdilUcxpKVewBzwwBYIbz_DtByVV7tGj/view',tier:'a',v:'Technique 6, C. The Drive page did not show a file name for me.'},
+ rf_3axis_q:{g:'rf',k:'audio',mode:'practical',t:'3 Axis: Purging energy work (.m4a)',by:'Reality Files',m:'est. 20 min; named in the doc, no link',u:'',tier:'a',v:'Quick addition for the solar plexus work.'},
+ rf_purgebase:{g:'rf',k:'audio',mode:'practical',t:'Energy Work Essentials: Purging Base (.m4a)',by:'Reality Files',m:'est. 20 min; named in the doc, no link',u:'',tier:'a',v:'Quick addition for the solar plexus work.'},
+ rf_aaa:{g:'rf',k:'audio',mode:'practical',t:'Energy Work Technique: Releasing Lower Half of Body, Purging Solar Plexus (.m4a)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/1E_aaq2h8X-YbfKoj1PNZjfy9WUYI6Htu/view',tier:'a',v:'The doc\'s "AAA" practice: leaning on a railing or table.'},
+ rf_legs:{g:'rf',k:'audio',mode:'practical',t:'Breathing with the Mother: Releasing Your Legs (quick addition, .m4a)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/17zTtNsgalVAPXIM74jKtli5T2AO8Pc-Q/view',tier:'g',v:'Listed under additional audios.'},
+ rf_portals:{g:'rf',k:'audio',mode:'practical',t:'Energy Work 5: 5 Portals Meditation (.m4a)',by:'Reality Files',m:'est. 20 min; named in the doc, no link',u:'',tier:'a',v:'Technique 8, solar breath v3.'},
+ rf_portals_rev:{g:'rf',k:'audio',mode:'practical',t:'Energy Work 5: Portals part 2 in Reverse (.m4a)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/1-qDbYVldM7GRlcgQesBnRi2rJMmK8iOB/view',tier:'a',v:'Advanced energy work.'},
+ rf_hair:{g:'rf',k:'audio',mode:'practical',t:'Electric Hair: Cranium Energy Work Meditation (.m4a)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/1PPqwxXOoTVhZsCI6g9N6XxFnkzINdd_z/view',tier:'a',v:'Technique 9, "Hairs of Chi".'},
+ rf_vim_cs:{g:'rf',k:'video',mode:'practical',t:'Advanced Cranium Sacrum + Pathways of Activation (Vimeo; password is in the doc)',by:'Reality Files (Vimeo)',m:'length not shown',u:'https://vimeo.com/378529431',tier:'a',v:'Technique 9 advanced. The main blueprint video is private on YouTube, so this stands in for it.'},
+ rf_twopoles:{g:'rf',k:'audio',mode:'practical',t:'Two Poles Energy Work Meditation: 2 Poles Breath + Essential Notes (.m4a)',by:'Reality Files',m:'est. 20 min; named in the doc, no link',u:'',tier:'a',v:'Technique 10 audio.'},
+ rf_spine1:{g:'rf',k:'audio',mode:'theory',t:'The Spine 1: Skeletal structure + esoteric anatomy intro (.mp3)',by:'Reality Files',m:'est. 20 min; named in the doc, no link',u:'',tier:'g',v:'Quick addition.'},
+ rf_spine2:{g:'rf',k:'audio',mode:'practical',t:'The Spine 2: Breath techniques, basic to advanced (.mp3)',by:'Reality Files',m:'est. 20 min; named in the doc, no link',u:'',tier:'a',v:'Quick addition.'},
+ rf_serpent:{g:'rf',k:'audio',mode:'practical',t:'Advanced Energy Work: Raise the Dark Serpent, Pathways of Activation (.m4a)',by:'Reality Files (Google Drive)',m:'est. 20 min',u:'https://drive.google.com/file/d/1Qw-k9wucxil3wBFk8RtZL-HIVwTeOg7e/view',tier:'a',v:'From the advanced series.'},
+ rf_mkloom:{g:'rf',k:'video',mode:'theory',t:'Merkaba: in-depth overview (Loom)',by:'Reality Files (Loom)',m:'length not shown; link could not be checked',u:'https://www.loom.com/share/b234ab44f4d04f09984fbee316cd405c',tier:'g',v:'Technique 11. The Loom link did not open for me; it is listed as written in the doc.'},
+ rf_uniting:{g:'rf',k:'doc',mode:'theory',t:'Uniting Heaven & Earth doc',by:'Reality Files',m:'est. 20 min read; named in the doc, no link',u:'',tier:'g',v:'Listed under the Merkaba extras.'},
+ rf_sunstate:{g:'rf',k:'doc',mode:'theory',t:'Sun State Breath Method: advanced notes',by:'Reality Files',m:'est. 15 min read; named in the doc, no link',u:'',tier:'a',v:'Listed in the quick additions.'},
+ rf_photos:{g:'rf',k:'doc',mode:'theory',t:'Google Photos album: Esoteric Anatomy Blueprints',by:'Reality Files',m:'est. 15 min',u:'https://photos.app.goo.gl/NcnjzMPb826B7kVd8',tier:'g',v:'The doc calls it an incredible album of esoteric anatomy blueprints.'},
+ rf_playlist:{g:'rf',k:'doc',mode:'theory',t:'Reality Files Energy Work playlist: full archive of older work',by:'Reality Files (YouTube)',m:'playlist',u:'https://www.youtube.com/playlist?list=PLVRPj0k_5DJE-8UyKr7gETsd9ScJA-aEi',tier:'g',v:'The doc\'s own archive link, for anything beyond the course.'},
+ /* Insight Timer */
+ i_holg:{k:'track',mode:'practical',t:'Humming Breath',by:'Alex Holguin (Insight Timer)',m:'about 5 min',u:'https://insighttimer.com/alexholguin/guided-meditations/humming-breath',tier:'g',v:'A short humming practice for winding down.'},
+ i_focus:{k:'track',mode:'practical',t:'Focus In 5',by:'Stuart Sandeman (Insight Timer)',m:'about 5 min',u:'https://insighttimer.com/breathpod/guided-meditations/focus-in-5',tier:'g',v:'Single-nostril and alternate-nostril flow without the hands.'},
+ i_wald:{k:'track',mode:'practical',t:'4-7-8 Breathing Practice',by:'Kelly Waltman (Insight Timer)',m:'four cycles',u:'https://insighttimer.com/drkwaltman/guided-meditations/4-7-8-breathing-practice',tier:'g',v:'A guided 4-7-8 practice.'},
+ i_carl:{k:'track',mode:'practical',t:'Nadi Shodhana Pranayama: Alternate-Nostril Breathing',by:'Larissa Hall Carlson (Insight Timer)',m:'about 8 min',u:'https://insighttimer.com/larissahallcarlson',tier:'g',v:'A gentle alternate-nostril practice. The link is her profile; find the track in her list.'},
+ i_fear:{k:'track',mode:'practical',t:'Sigh Your Way Out Of Anxiety',by:'Rachel Fearnley (Insight Timer)',m:'8:28',u:'https://insighttimer.com/rachelfearnley/guided-meditations/sigh-your-way-out-of-anxiety',tier:'a',v:'Double inhale through the nose and long exhale.'},
+ i_budg:{k:'track',mode:'practical',t:'Physiological Sigh Breathwork',by:'Carolyn Anne Budgell (Insight Timer)',m:'length not confirmed',u:'https://insighttimer.com/carolynabudgell/guided-meditations/physiological-sigh-breathwork',tier:'a',v:'About 30 rounds of the sigh pattern, then holds.'},
+ i_alis:{k:'track',mode:'practical',t:'Breathe With Me #1: Alternate Nostril Breath',by:'Alison M (Insight Timer)',m:'length not confirmed',u:'https://insighttimer.com/seetheoneintheall/guided-meditations/breathe-with-me-number-1-alternate-nostril-breath',tier:'a',v:'Alternate nostril with 4:4:4 holds across nine rounds.'},
+ i_nyl:{k:'track',mode:'practical',t:'Breathwork For Energy And Focus',by:'Emil Nylander (Insight Timer)',m:'length not confirmed',u:'https://insighttimer.com/emilexpands/guided-meditations/pre-workout-breathwork-for-energy-and-focus',tier:'r',v:'An energising pattern with hyperventilation, combined with box breathing.'},
+ i_lyon:{k:'track',mode:'practical',t:'Dynamic Breathwork Beats: Energy Reset',by:'Kirsty Lyon (Insight Timer)',m:'about 4 min',u:'https://insighttimer.com/healingbreathalchemy/guided-meditations/breathwork-beats-energy-reset',tier:'r',v:'Breathing to the beat of the music, ending in stillness.'},
+ i_holo:{k:'track',mode:'practical',t:'Holotropic Breathing',by:'Stuart Sandeman (Insight Timer)',m:'15 min',u:'https://insighttimer.com/breathpod/guided-meditations/holotropic-breathing',tier:'r',v:'Continuous open-mouth breathing with sound and movement.'}
+};
+
+const S=(id,min,how,extra={})=>{const s=SRC[id];const k=(s.k==='book'||s.k==='doc')?'read':(s.k==='video'&&s.mode==='theory'?'watch':'practice');return Object.assign({k,src:id,min,how},extra)};
+const F=(n,min,how)=>Array.from({length:n},(_,i)=>({k:'practice',t:'Free practice '+(i+1),min,how,tier:'g'}));
+const Q=()=>({k:'quiz',t:'Weekly quiz (ask me: "quiz")',min:15});
+const E=(t,min)=>({k:'write',t,min});
+const FREE='Repeat any practice from this week, or try a tool from the week\'s book.';
+
+const NL='Named in the doc without a link: ask for the file.';
+const fill=(items,target)=>{const s=items.filter(i=>!i.opt).reduce((a,i)=>a+(i.min||0),0);const gap=Math.max(20,target-s);const n=Math.max(1,Math.min(6,Math.round(gap/20)));const m=Math.max(10,Math.min(30,Math.round(gap/n/5)*5));return [...items,...F(n,m,FREE)]};
+const LOG={k:'write',t:'Practice log: three lines after each session',min:20};
+const W=[
+{n:1,u:0,title:'The breath you have',q:'What is the ordinary breath doing, and what does the Reality Files package mean by the subtle breath?',
+ items:fill([S('rf_over',9,'The teacher\'s overview.'),S('rf_vim1',15,'Inside the package.'),S('rf_cycle',20,'Primer: cycle breathing.'),S('rf_rhy',13,'Primer: rhythmic breathing.'),S('t_hub',138,'The physiology anchor. Note every protocol named.'),S('i_holg',5,'A short humming practice.'),S('t_5way',18,'Optional extra.',{opt:true}),E('Essay (500 words)',45),Q()],400),
+ gq:['What does Huberman call the breath, and what does Kristian call it?','Which claims in each can you check, and which are the teacher\'s framework?','What do the two have in common about attention?'],
+ essay:{main:'Compare the physiology of one breath with the package\'s idea of the subtle breath.',alt:'Personal myth: the first time you noticed your own breath.'}},
+{n:2,u:0,title:'Feeling the breath',q:'How do you feel the breath in the body, and what does feeling chi mean in practice?',
+ items:fill([S('rf_chi',14,'Primer: follow along.'),S('rf_hid',16,'Primer: follow along.'),S('rf_morn',18,'Primer: follow along.'),S('v_ujj',10,'A modern comparison: ujjayi.'),S('t_fel',46,'Neuroscience of breathing control.'),S('v_alt',17,'Optional extra.',{opt:true}),LOG,E('Essay (500 words)',45),Q()],400),
+ gq:['Where did you feel the breath, and where didn\'t you?','What does the neuroscience of breathing say about sighs and calm?','What would count as evidence that you felt something?'],
+ essay:{main:'Describe an hour of attending to the breath, using the primers\' vocabulary and what the neuroscience adds.',alt:'Craft: write the instructions for one primer so a newcomer can follow.'}},
+{n:3,u:0,title:'Level 1 review: perception',q:'What does the package mean by expanding perception, and what does a sceptical reader make of it?',
+ items:fill([S('rf_align',11,'Primer: follow along.'),S('rf_4a',17,'The 4 As: follow along.'),S('rf_pot',22,'Intermediate primer: follow along.'),S('rf_shivaintro',20,'Intro to Shiva and Shakti breathing.'),S('rf_guid',21,'The guided meditation.'),S('i_focus',5,'Follow along.'),S('v_hrv',8,'Optional extra.',{opt:true}),S('v_sigh',3,'Optional extra.',{opt:true}),E('Level 1 review note (300 words)',45),Q()],400),
+ gq:['What is the 4 As doing, step by step?','Which parts of Level 1 could you test, and which rest on the teacher\'s say-so?','What stayed with you from Level 1?'],
+ essay:{main:'What do the primers teach, and how would you test any one claim?',alt:'Personal myth: write your breath as a weather report.'}},
+{n:4,u:1,title:'Sacred state and the Mother',q:'What are the first full-body breathing techniques of Level 2, and how do they relate to slow breathing?',
+ items:fill([S('rf_sac',19,'Technique 1: follow along.'),S('rf_fullbody',20,'Full body breathing overview.'),S('rf_mom',17,'Technique 2: follow along.'),S('rf_mom_audio',20,NL),S('rf_pyr',9,'Follow along.'),S('v_hum',11,'A modern comparison: humming.'),S('t_bhr',4,'Optional extra.',{opt:true}),LOG,{k:'write',t:'Sequence draft 1: a calm opening of about 5 minutes (arrive and slow down), with the source for each step',min:45},E('Month 1 reflection (1000 words)',90),Q()],400),
+ gq:['What does "Breathing with the Mother" ask you to do?','How does the slow breathing in the humming practice compare?','What differs between the video and the audio overview?'],
+ essay:{main:'Month 1 reflection: what you practised in weeks 1 to 4, what changed, and where the claims of the package and the physiology agree or part ways. Then say what your calm opening needs.',alt:'Personal myth: the month as a weather report.'}},
+{n:5,u:1,title:'Father, Up-Down and cycling chi',q:'What do the quick additions add to the Mother, what does the Up-Down method teach, and how do the Level 2 breaths fit a day?',
+ items:fill([S('rf_mom_q1',20,NL),S('rf_mom_q2',20,NL),S('rf_mom_q3',20,NL),S('rf_fat',23,'Technique 3: follow along.'),S('rf_ud',18,'Technique 4: follow along.'),S('rf_ud_src2',10,'Second source.'),S('rf_form',9,'Technique 4.2: follow along.'),S('rf_cyc',8,'Bonus technique: follow along.'),S('rf_vim_cyc1',15,'Vimeo; the password is in the doc.'),S('rf_vim_cyc2',15,'The implementation.'),S('i_carl',8,'A modern comparison: alternate nostril.'),S('v_nsr',13,'A modern comparison: alternate nostril with retention.'),S('i_wald',5,'Optional extra.',{opt:true}),S('v_vagus',19,'Optional extra.',{opt:true}),LOG,{k:'write',t:'Design a daily routine from the Level 2 techniques',min:45},E('Level 2 review note (300 words)',45),Q()],400),
+ gq:['What changes between the Mother and the Father?','What are the fire path and water path in the Up-Down method?','Which Level 2 technique would you teach first?'],
+ essay:{main:'Which Level 2 techniques belong in a daily routine, and why?',alt:'Personal myth: the difference between sitting up and laying down.'}},
+{n:6,u:2,title:'Weightlessness and Shiva',q:'What does the package teach about stillness and void, and how does it use the Shiva and Shakti frame?',
+ items:fill([S('rf_wt',14,'Technique 5: follow along.'),S('rf_warriors',20,'Read the Solar Warriors doc.'),S('rf_weightless',20,'Weightless meditation.'),S('rf_pracshiva',20,'Practicing Shiva.'),S('rf_clarity',20,'Clarity.'),S('rf_shiva',23,'The Shiva and Shakti talk.'),S('v_box',5,'A modern comparison: box breathing.'),S('i_fear',8,'A modern comparison: the sigh.'),LOG,E('Essay (600 words)',45),Q()],400),
+ gq:['What does weightlessness mean as a practice?','How does the Shiva and Shakti frame differ from yours?','What does a plain breath-and-attention practice share with it?'],
+ essay:{main:'Describe the weightlessness practice and say what you would keep for an outreach audience.',alt:'Personal myth: where in your life you have felt weightless.'}},
+{n:7,u:2,title:'The technique 5 recordings and the lower centre',q:'What do the additional audios add to weightlessness, and how does the package build the solar breath from the lower centre?',
+ items:fill([S('rf_aura',20,NL),S('rf_superior',20,NL),S('rf_empty',20,'Emptiness.'),S('rf_eternity',20,'Eternity\'s Witness.'),S('rf_shimmer',20,NL),S('rf_outside',20,'Feel outside the body.'),S('rf_dtloom',15,'Loom link as written in the doc.'),S('rf_belt',16,'Technique 6: follow along.'),S('rf_powercenter',20,'Basic power center breathing.'),S('rf_sol2',10,'Technique 7: follow along.'),S('t_strom',19,'Another teacher on breath and the emotions.'),S('i_alis',10,'A modern comparison: alternate nostril with holds.'),S('t_mck',17,'Optional extra.',{opt:true}),{k:'write',t:'Compare the six recordings in a table: what each asks you to do',min:30},LOG,E('Essay (500 words)',45),Q()],400),
+ gq:['What do emptiness and eternity have in common as practices?','What is the dan-tien in this frame?','Which recording would you share first with a newcomer?'],
+ essay:{main:'Describe what the six recordings train and how a session could use them.',alt:'Craft: write the opening instructions for one recording.'}},
+{n:8,u:2,title:'Level 3 review: the solar plexus',q:'How does the package clear and use the solar plexus, and what does the whole of Level 3 build?',
+ items:fill([S('rf_sp1',12,'Three-axis meditation.'),S('rf_3axis_q',20,NL),S('rf_purgebase',20,NL),S('rf_aaa',20,'Leaning on a railing or table.'),S('rf_tree',19,'Hug a tree.'),S('rf_sp2',9,'Solar plexus clearing 2.'),S('rf_legs',20,'Releasing your legs.'),S('i_nyl',8,'A modern comparison: energising breathwork.'),S('t_seq',17,'A modern comparison: sequencing a session.'),LOG,{k:'write',t:'Write a one-page summary of Level 3 as a sequence of practices',min:45},{k:'write',t:'Sequence draft 2: add a rhythm and holds block and a deeper block of 8 to 10 minutes each, with the source for each step',min:60},E('Month 2 reflection (1000 words)',75),Q()],400),
+ gq:['What does purging mean in this frame?','How would you order the Level 3 practices in one session?','Where does the framework claim more than the physiology supports?'],
+ essay:{main:'Month 2 reflection: what weightlessness and the solar work showed you, how the framework compares with the physiology, and what your rhythm and deeper blocks should include.',alt:'Personal myth: what you purge.'}},
+{n:9,u:3,title:'Esoteric anatomy and the 5 portals',q:'What is the package\'s anatomy of the subtle body, and what do the portals add?',
+ items:fill([S('rf_anat',22,'The anatomy talk.'),S('rf_pa2',13,'Pathways of Activation 2.'),S('rf_nerv',38,'The nervous-system talk.'),S('rf_portals',20,NL),S('rf_portals_rev',20,'5 Portals in reverse.'),S('i_holo',15,'A modern comparison: holotropic breathing.'),LOG,E('Essay (500 words)',45),Q()],400),
+ gq:['What are the yin and yang of the body in the talk?','How does the nervous-system talk relate to the physiology you met in Week 1?','What does the portals practice ask of you?'],
+ essay:{main:'Explain the package\'s map of the subtle body and what you would check against the physiology.',alt:'Craft: draw the map and annotate it.'}},
+{n:10,u:3,title:'Cranium, sacrum, the spine and the poles',q:'What does the cranium and sacrum work add to Up-Down breathing, and how does balancing the poles close the energy work?',
+ items:fill([S('rf_hair',20,'Electric hair.'),S('rf_vim_cs',15,'Vimeo; the password is in the doc.'),S('rf_serpent',20,'Raise the dark serpent.'),S('rf_spine1',20,NL),S('rf_spine2',20,NL),S('rf_pol',34,'Technique 10: follow along.'),S('v_hof',11,'A modern comparison: Wim Hof breathing.'),S('t_epel',7,'The scientific take.'),S('v_kap',10,'Optional extra.',{opt:true}),S('v_tummo',9,'Optional extra.',{opt:true}),LOG,E('Essay (600 words)',45),Q()],400),
+ gq:['What does the spine carry in this frame?','What are the two poles?','How would you introduce intense breathwork to an audience?'],
+ essay:{main:'Describe the cranium, sacrum and poles practices and how you would teach one of them.',alt:'Personal myth: your own poles.'}},
+{n:11,u:3,title:'The Merkaba',q:'What is the Merkaba meditation, and how does the package connect it to everything before?',
+ items:fill([S('rf_twopoles',20,NL),S('rf_pol2',12,'The ending technique.'),S('rf_mkloom',15,'Loom link as written in the doc.'),S('rf_mk1',36,'Technique 11: the teacher\'s account.'),S('rf_mk2',20,'Follow along.'),S('rf_mk3',22,'Follow along.'),S('rf_mk4',25,'The advanced explanation.'),S('i_lyon',4,'A modern comparison.'),S('v_eve',15,'Optional extra.',{opt:true}),S('i_budg',10,'Optional extra.',{opt:true}),{k:'write',t:'Map the subtle body: the package\'s anatomy across Levels 3 and 4 in one diagram',min:60},LOG,E('Essay (600 words)',45),Q()],400),
+ gq:['What does the Merkaba add to the earlier techniques?','What would you keep, and what would you reframe for an outreach audience?','Where do the practices and the physiology part ways?'],
+ essay:{main:'Describe the Merkaba practice and place it in the arc from primers to Level 4.',alt:'Personal myth: what "light body" means to you.'}},
+{n:12,u:3,title:'The final project',q:'What would you make that answers the course question for yourself and for others?',
+ items:[S('rf_mk5',13,'The 10-minute original.'),S('rf_uniting',20,NL),S('rf_sunstate',20,NL),S('rf_twice',13,'The Twice Born talk.'),S('rf_photos',15,'The esoteric anatomy blueprints album.'),S('rf_playlist',10,'Optional: the archive.',{opt:true}),...F(2,15,'Your own practice menu.'),{k:'write',t:'Final project: your personal breathwork sequence. Join the drafts into one 20 to 30 minute sequence and plan the order, timings and levels',min:30},{k:'write',t:'Build the sequence, its teaching script and a one-page handout',min:180},{k:'write',t:'Test the sequence: run it yourself at least three times and log what changes',min:45},{k:'write',t:'Publish or present it, and write your SPARK entry',min:45},E('Month 3 reflection and your answer to the course question (1000 words)',75),Q()],
+ gq:['What changed in how you breathe?','What will you use in outreach?','What question does this leave you with?'],
+ essay:{main:'Month 3 reflection: how your sequence worked across three runs, what you changed, and your answer to the course question in 3 to 5 sentences.',alt:'Personal myth: a letter to the person starting week 1.'}}
+];
+
+const IDEAS=[
+ {t:'Your personal breathwork sequence',pick:true,p:'A 20 to 30 minute sequence you can run yourself and teach: each step a practice from the course with its timing, level and source, a teaching script and a one-page handout, tested for a few weeks. It is built up across the four monthly drafts.'},
+ {t:'The Subtle Breath Field Guide',p:'A guide to the Reality Files techniques in order, each with its source teaching, the modern comparison (a Huberman, School of Breath or Insight Timer counterpart) and a script for teaching it. A map of the whole package that you can use in outreach.'},
+ {t:'The Beaufort Scale of Breath',p:'A field guide that rates 30 or more breathing practices on a wind-force scale from calm to hurricane, covering the package and the modern teachers. Built as a small site in the same wind language as this app.'},
+ {t:'The outreach session kit',p:'A ready-to-run breathwork session for a specific audience: script, timing, three tools from Light air to Fresh breeze, handout and a feedback card.'},
+ {t:'Wind rose of one breather',p:'Log mood and calm before and after every practice for twelve weeks, then draw the data as a wind rose.'},
+ {t:'A weather instrument for the breath',p:'A pacer where a wind field slows and swells with your breath, with soft wind audio. Builds on the pacer in this page.'},
+ {t:'Word for wind',p:'A short illustrated book of the words for breath that also mean wind or spirit (spiritus, pneuma, ruach, prana, qi), with a practice for each.'}
+];
+
+const SAFETY=[];
+
+/* ---------- STATE ---------- */
+const KEY='breath-weather-v1';
+let st={done:{},logged:{},score:{},essay:{},notes:{},safety:{},cur:1};
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+let dbDoc=null,tmr=null,busy=false,again=false,dirty=false,lastSent='';
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}dirty=true;if(dbDoc){clearTimeout(tmr);tmr=setTimeout(pushRemote,700)}}
+async function pushRemote(){
+  if(!dbDoc)return;
+  if(busy){again=true;return}
+  const body=JSON.stringify(st);
+  if(body===lastSent){dirty=false;return}
+  busy=true;
+  try{await dbDoc.set({state:JSON.parse(body)});lastSent=body;if(JSON.stringify(st)===body)dirty=false}catch(e){}
+  busy=false;
+  if(again){again=false;pushRemote()}
+}
+
+W.forEach(w=>{w.items.forEach((it,i)=>{it.id='w'+w.n+'-'+i;if(it.src){const s=SRC[it.src];it.t=it.t||s.t;it.url=s.u;it.by=s.by;it.tier=it.tier||s.tier}});});
+
+/* ---------- RENDER ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const check='<svg viewBox="0 0 16 16" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3.2L13 4.5"/></svg>';
+function chk(id,html,checked){return `<label class="chk"><input type="checkbox" data-id="${id}" ${checked?'checked':''}><span class="box">${check}</span><span class="txt">${html}</span></label>`}
+function weekProgress(w){const r=w.items.filter(i=>!i.opt);const d=r.filter(i=>st.done[i.id]).length;return {d,t:r.length,p:r.length?d/r.length:0}}
+function barb(p){
+  if(p===0)return '<svg viewBox="0 0 34 52" aria-hidden="true"><circle cx="17" cy="40" r="6"/></svg>';
+  let s='<svg viewBox="0 0 34 52" aria-hidden="true"><line x1="17" y1="48" x2="17" y2="4"/>';
+  const n=5;
+  for(let i=0;i<n;i++){
+    const y=6+i*7.5; const filled=p>=(i+1)/n; const part=!filled&&p>i/n;
+    s+=`<line x1="17" y1="${y}" x2="30" y2="${y-5}" ${filled?'':`style="opacity:${part?.6:.18}"`}/>`;
+  }
+  return s+'</svg>';
+}
+function renderStats(){
+  let td=0,tt=0,planned=0,mins=0,sc=[];
+  W.forEach(w=>{const p=weekProgress(w);td+=p.d;tt+=p.t;w.items.filter(i=>!i.opt).forEach(i=>planned+=i.min||0);mins+=+st.logged[w.n]||0;if(st.score[w.n]!==undefined&&st.score[w.n]!=='')sc.push(+st.score[w.n])});
+  const avg=sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length)+'%':'none yet';
+  $('#stats').innerHTML=`<div class="stat"><b>${td} of ${tt}</b><span>items done</span></div><div class="stat"><b>${Math.round(planned/60)} h</b><span>planned in total</span></div><div class="stat"><b>${(mins/60).toFixed(1)} h</b><span>logged so far</span></div><div class="stat"><b>${avg}</b><span>average quiz score</span></div>`;
+}
+function renderBarbs(){
+  $('#barbs').innerHTML=W.map(w=>{const p=weekProgress(w);return `<button class="barb" role="tab" aria-current="${st.cur===w.n}" aria-label="Week ${w.n}, ${p.d} of ${p.t} done" data-w="${w.n}">${barb(p.p)}<span>${w.n}</span></button>`}).join('');
+}
+const isRF=i=>i.src&&SRC[i.src].g==='rf';
+const GROUPS=[['rf','Reality Files, in the order of the doc',i=>isRF(i)],['read','Read',i=>i.k==='read'&&!isRF(i)],['mod','Modern comparison',i=>i.src&&!isRF(i)&&i.k!=='read'],['free','Practice',i=>!i.src&&i.k==='practice'],['write','Write and check',i=>i.k==='write'||i.k==='quiz']];
+function renderWeek(){
+  const w=W.find(x=>x.n===st.cur);
+  const planned=w.items.filter(i=>!i.opt).reduce((a,i)=>a+(i.min||0),0);
+  const p=weekProgress(w);
+  let h=`<div class="weekhead"><div class="unit">Level ${w.u+1}: ${UNITS[w.u]}</div><h3>Week ${w.n}. ${esc(w.title)}</h3><p class="focus">${esc(w.q)}</p></div>
+  <div class="meter"><span><b>${(planned/60).toFixed(1)} h</b> planned</span><span><b>${p.d} of ${p.t}</b> items done</span></div>`;
+  GROUPS.forEach(([k,label,pred])=>{
+    const its=w.items.filter(pred);
+    if(!its.length)return;
+    h+=`<div class="group"><h4>${label}</h4>`;
+    its.forEach(it=>{
+      const tag=it.tier&&(it.k!=='quiz')?`<span class="tag ${it.tier}">${TIER[it.tier]}</span>`:'';
+      const title=it.url?`<a href="${it.url}" target="_blank" rel="noopener">${esc(it.t)}</a>`:esc(it.t);
+      const html=`<span class="ttl">${title}</span>${tag}${it.opt?'<span class="opt">optional</span>':''}<span class="meta">${it.by?esc(it.by)+', ':''}${it.min} min${it.src&&SRC[it.src].m?' ('+esc(SRC[it.src].m)+')':''}</span>${it.how?`<span class="how">${esc(it.how)}</span>`:''}`;
+      h+=`<div class="item">${chk(it.id,html,st.done[it.id])}</div>`;
+    });
+    h+='</div>';
+  });
+  h+=`<div class="cols"><div><h4>Guiding questions</h4><ul>${w.gq.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></div><div><h4>Essay</h4><p>${esc(w.essay.main)}</p><p><i>Alternate: ${esc(w.essay.alt)}</i></p><p style="font-size:15px;color:var(--ink-soft)">Rubric: thesis, evidence, analysis, craft. Paste your essay to me with "submit" for feedback, or "quiz" for the quiz.</p></div></div>`;
+  h+=`<div class="logbox"><div class="row"><div><label for="lg">Minutes spent this week</label><input id="lg" type="number" min="0" value="${st.logged[w.n]??''}"></div><div><label for="sc">Quiz score (%)</label><input id="sc" type="number" min="0" max="100" value="${st.score[w.n]??''}"></div><div><label for="es">Essay</label><select id="es">${['Not started','Submitted','Revised'].map(o=>`<option ${((st.essay[w.n]||'Not started')===o)?'selected':''}>${o}</option>`).join('')}</select></div></div><label for="nt">Notes and marginalia</label><textarea id="nt">${esc(st.notes[w.n]||'')}</textarea></div>
+  <div class="weeknav"><button id="prev" ${w.n===1?'disabled':''}>Previous week</button><button id="next" ${w.n===12?'disabled':''}>Next week</button></div>`;
+  $('#week').innerHTML=h;
+}
+let libFilter='all';
+function renderLib(){
+  const f=[['all','Everything'],['rf','Reality Files'],['video','Other video'],['track','Insight Timer']];
+  $('#filters').innerHTML=f.map(([k,l])=>`<button data-f="${k}" aria-pressed="${libFilter===k}">${l}</button>`).join('');
+  const used={};W.forEach(w=>w.items.forEach(i=>{if(i.src){(used[i.src]=used[i.src]||[]).push(w.n)}}));
+  $('#lib').innerHTML=Object.entries(SRC).filter(([id,s])=>libFilter==='all'||(libFilter==='rf'?s.g==='rf':(libFilter==='video'?(s.k==='video'&&s.g!=='rf'):s.k===libFilter))).map(([id,s])=>{
+    const wk=[...new Set(used[id]||[])].join(', ');
+    return `<li class="${s.tier}"><div class="t">${s.u?`<a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a>`:esc(s.t)}</div><div class="m">${esc(s.by)}. ${esc(s.m)}${wk?'. Week '+wk:''}. <span class="tag ${s.tier}" style="margin-left:0">${TIER[s.tier]}</span></div><div class="v">${esc(s.v)}</div></li>`}).join('');
+}
+function renderIdeas(){
+  $('#ideas').innerHTML=IDEAS.map(i=>`<div class="idea${i.pick?' pick':''}"><h3>${esc(i.t)}${i.pick?' (my pick)':''}</h3><p>${esc(i.p)}</p></div>`).join('');
+}
+function renderAll(){renderStats();renderBarbs();renderWeek();}
+
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset&&t.dataset.id){const id=t.dataset.id;if(id[0]==='s'&&!id.startsWith('w')){st.safety[id]=t.checked}else{st.done[id]=t.checked}save();renderStats();renderBarbs();
+    const w=W.find(x=>x.n===st.cur);const p=weekProgress(w);document.querySelector('.meter').lastElementChild.innerHTML=`<b>${p.d} of ${p.t}</b> items done`;}
+  if(t.id==='lg'){st.logged[st.cur]=t.value;save();renderStats()}
+  if(t.id==='sc'){st.score[st.cur]=t.value;save();renderStats()}
+  if(t.id==='es'){st.essay[st.cur]=t.value;save()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='nt'){st.notes[st.cur]=e.target.value;save()}});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.barb');if(b){st.cur=+b.dataset.w;save();renderAll();return}
+  if(e.target.id==='prev'||e.target.id==='next'){st.cur+=(e.target.id==='next'?1:-1);save();renderAll();document.getElementById('course').scrollIntoView();return}
+  const f=e.target.closest('[data-f]');if(f){libFilter=f.dataset.f;renderLib()}
+});
+renderAll();renderLib();renderIdeas();
+
+/* light and dark: follows the system until you choose */
+(function(){
+  const root=document.documentElement,btn=document.getElementById('themeBtn');
+  if(!btn)return;
+  const cur=()=>root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const paint=()=>{const d=cur()==='dark';btn.textContent=d?'Light mode':'Dark mode';btn.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+  try{const t=localStorage.getItem('bw-theme');if(t==='light'||t==='dark')root.dataset.theme=t}catch(e){}
+  btn.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('bw-theme',n)}catch(e){}paint();dispatchEvent(new Event('themechange'))});
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);
+  paint();
+})();
+
+/* progress follows you across devices when the db capability is available */
+(async()=>{
+  try{
+    const db=await (window.claude&&window.claude.use?window.claude.use('db'):null);
+    if(!db)return;
+    dbDoc=db.doc('tracker/main');
+    dbDoc.onSnapshot((snap)=>{
+      if(snap.metadata&&snap.metadata.hasPendingWrites)return;
+      const d=snap.exists?snap.data():null;
+      if(!d||!d.state)return;
+      const remote=JSON.stringify(d.state);
+      lastSent=remote;
+      if(dirty||remote===JSON.stringify(st))return;
+      st=Object.assign({done:{},logged:{},score:{},essay:{},notes:{},safety:{},cur:1},JSON.parse(remote));
+      try{localStorage.setItem(KEY,remote)}catch(e){}
+      renderAll();
+    },()=>{});
+  }catch(e){}
+})();
+
+/* ---------- WIND FIELD + PACER ---------- */
+(function(){
+  const cv=$('#wind'),cx=cv.getContext('2d');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let w=0,h=0,dpr=1,P=[],t=0,mul=1,bg='#E3ECEF',fg='#12242C';
+  const N=460;
+  function colors(){const cs=getComputedStyle(document.documentElement);bg=cs.getPropertyValue('--fog').trim();fg=cs.getPropertyValue('--sea').trim()}
+  function size(){dpr=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0);colors();cx.fillStyle=bg;cx.fillRect(0,0,w,h);P=Array.from({length:N},()=>({x:Math.random()*w,y:Math.random()*h,a:Math.random()}));if(reduce)still()}
+  function ang(x,y){return Math.sin(x*.0042+t*.12)*.5+Math.cos(y*.0065-t*.09)*.45+Math.sin((x+y)*.003)*.3}
+  function step(spd,fade){
+    cx.fillStyle=bg;cx.globalAlpha=fade;cx.fillRect(0,0,w,h);cx.globalAlpha=1;
+    cx.strokeStyle=fg;cx.lineWidth=1.8;
+    for(const p of P){
+      const a=ang(p.x,p.y),sp=spd*(.6+p.a*.9);
+      const nx=p.x+Math.cos(a)*sp,ny=p.y+Math.sin(a)*sp;
+      cx.globalAlpha=.35+p.a*.5;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(nx,ny);cx.stroke();
+      p.x=nx;p.y=ny;
+      if(p.x>w+10||p.x<-10||p.y>h+10||p.y<-10){p.x=-5;p.y=Math.random()*h;}
+    }
+    cx.globalAlpha=1;
+  }
+  function still(){cx.fillStyle=bg;cx.fillRect(0,0,w,h);for(let i=0;i<70;i++){step(2.6,0)}}
+  function frame(){t+=.016;step(2.2*mul,.028);requestAnimationFrame(frame)}
+  size();addEventListener('resize',size);addEventListener('themechange',size);
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change',size);
+  if(!reduce)requestAnimationFrame(frame);
+
+  // pacer: 5 s in, 5 s out
+  const btn=$('#pace'),word=$('#paceWord'),bar=$('#paceBar'),box=$('#pacer');
+  let on=false,t0=0,raf;
+  function loop(now){
+    const s=((now-t0)/1000)%10, inh=s<5, ph=inh?s/5:(s-5)/5;
+    const ease=.5-.5*Math.cos(Math.PI*ph);
+    mul=inh?.5+1.6*ease:.5+1.6*(1-ease);
+    if(reduce)mul=1;
+    word.textContent=inh?'In':'Out';
+    bar.style.width=(ph*100)+'%';
+    raf=requestAnimationFrame(loop);
+  }
+  btn.addEventListener('click',()=>{
+    on=!on;btn.setAttribute('aria-pressed',on);btn.textContent=on?'Stop pacing':'Pace my breath';box.classList.toggle('on',on);
+    if(on){t0=performance.now();raf=requestAnimationFrame(loop)}else{cancelAnimationFrame(raf);mul=1;word.textContent='';bar.style.width='0'}
+  });
+})();
+</script>
+
+
+</body></html>

@@ -1,0 +1,339 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Self-Taught Mind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Spectral:ital,wght@0,400;0,600;0,800;1,400;1,600&display=swap">
+<style>
+:root {
+  --desk: #15222a; --desk2: #1d2e38; --desk-ink: #c9d6dc; --desk-dim: #8aa0ab;
+  --card: #f3f5ef; --card2: #e9ede4; --ink: #18222c; --dim: #4d5b66; --rule: #b4cde2; --red: #c4423a; --green: #2c7a66;
+  --serif: 'Spectral', Georgia, 'Times New Roman', serif; --type: 'Courier Prime', 'Courier New', monospace;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--desk-ink); font-family: var(--serif); font-size: 18px; line-height: 1.6; }
+a { color: inherit; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 80px; }
+:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+
+/* hero card */
+.hero { background: var(--card); color: var(--ink); border-radius: 6px; box-shadow: 0 2px 0 #0b1318, 0 18px 40px rgba(0,0,0,.35); position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; left: 0; right: 0; top: 64px; height: 2px; background: var(--red); }
+.hero-top { display: flex; justify-content: space-between; padding: 16px 28px 0; font-family: var(--type); font-size: 15px; color: var(--dim); height: 64px; align-items: flex-start; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; padding: 18px 28px 26px; }
+h1 { font-family: var(--serif); font-weight: 800; font-size: clamp(40px, 7vw, 74px); line-height: 1.02; margin: 6px 0 14px; letter-spacing: -0.02em; }
+.q { font-style: italic; font-size: 20px; line-height: 32px; margin: 0 0 14px; max-width: 34em; }
+.facts { font-family: var(--type); font-size: 15px; color: var(--dim); margin: 0; line-height: 32px; }
+.tree { width: 100%; height: auto; display: block; }
+.tree text { font-family: var(--type); font-size: 11px; fill: var(--dim); }
+.tree .lk { stroke: #7a8a97; stroke-width: 1.5; fill: none; }
+.tree .nd { fill: var(--card); stroke: var(--ink); stroke-width: 1.8; }
+.tree .fl { fill: var(--green); }
+.log { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--ink); font-family: var(--type); }
+.log div { padding: 10px 18px 12px; border-right: 1px solid var(--rule); }
+.log div:last-child { border-right: 0; }
+.log small { display: block; font-size: 13px; color: var(--dim); }
+.log b { font-size: 21px; font-weight: 700; }
+.savenote { margin: 14px 0 0; padding: 10px 14px; background: #3a3320; color: #ffe9a8; border-radius: 4px; font-size: 16px; }
+
+/* drawer */
+.drawer-h { margin: 44px 0 6px; font-weight: 800; font-size: 28px; letter-spacing: -0.01em; color: #fff; }
+.drawer-p { margin: 0 0 18px; color: var(--desk-dim); font-size: 17px; }
+.tab { display: flex; align-items: flex-end; gap: 14px; margin: 30px 0 -1px; }
+.tab .t { background: #cdd8c6; color: var(--ink); font-weight: 600; padding: 7px 18px 6px; border-radius: 8px 8px 0 0; font-size: 18px; }
+.tab .t b { font-family: var(--type); font-weight: 700; margin-right: 10px; }
+.tab p { margin: 0 0 4px; color: var(--desk-dim); font-size: 16px; font-style: italic; }
+.card { background: var(--card); color: var(--ink); border-radius: 0 5px 5px 5px; margin-bottom: 8px; box-shadow: 0 1px 0 #0b1318; position: relative; }
+.card.done .head::after { content: "filed"; position: absolute; right: 70px; top: 14px; font-family: var(--type); font-weight: 700; font-size: 14px; color: var(--red); border: 2px solid var(--red); padding: 0 8px; transform: rotate(-4deg); }
+.head { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 74px minmax(0, 1fr) 26px; gap: 4px 14px; width: 100%; padding: 14px 18px 14px 20px; cursor: pointer; border-left: 4px solid var(--red); }
+.head:focus-visible { outline: 3px solid #ffd166; outline-offset: -3px; }
+.head .id { font-family: var(--type); font-weight: 700; font-size: 20px; padding-top: 3px; }
+.head .tt { font-weight: 600; font-size: 23px; line-height: 1.25; }
+.head .tt small { display: block; font-weight: 400; font-size: 16px; color: var(--dim); line-height: 1.4; margin-top: 2px; font-style: italic; }
+.head .pm { align-self: center; width: 14px; height: 14px; position: relative; }
+.head .pm::before, .head .pm::after { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; background: var(--ink); transition: transform .2s; }
+.head .pm::after { transform: rotate(90deg); }
+.head[aria-expanded="true"] .pm::after { transform: rotate(0); }
+.prog { grid-column: 2; font-family: var(--type); font-size: 14px; color: var(--dim); display: flex; align-items: center; gap: 12px; }
+.prog .bar { flex: 0 1 180px; height: 5px; background: var(--card2); border-radius: 3px; overflow: hidden; }
+.prog .bar i { display: block; height: 100%; background: var(--green); }
+.body { padding: 4px 22px 24px 24px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px); border-left: 4px solid var(--red); }
+.body[hidden] { display: none; }
+.sec h3 { font-family: var(--type); font-size: 16px; font-weight: 700; margin: 26px 0 8px; line-height: 32px; }
+.sec h3 em { font-weight: 400; color: var(--dim); font-style: normal; margin-left: 10px; font-size: 14px; }
+.item { display: grid; grid-template-columns: 30px minmax(0, 1fr) 70px; gap: 12px; padding: 8px 0 8px; border-bottom: 1px solid var(--rule); cursor: pointer; align-items: start; background: rgba(243,245,239,.86); }
+.item input { position: absolute; opacity: 0; width: 28px; height: 28px; margin: 0; }
+.bx { width: 24px; height: 24px; border: 2px solid var(--ink); border-radius: 3px; margin-top: 3px; display: grid; place-items: center; background: #fff; position: relative; }
+.item input:checked + .bx { background: var(--green); border-color: var(--green); }
+.item input:checked + .bx::after { content: ""; width: 6px; height: 12px; border: solid #fff; border-width: 0 3px 3px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.item input:focus-visible + .bx { outline: 3px solid #ffd166; outline-offset: 2px; }
+.bw { position: relative; }
+.item .t { font-weight: 600; display: block; line-height: 1.35; }
+.item .t a { text-decoration-color: var(--rule); text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.item .t a:hover { text-decoration-color: var(--red); }
+.item .m { display: block; font-size: 15px; color: var(--dim); line-height: 1.4; margin-top: 2px; }
+.item .nn { display: block; font-size: 15px; font-style: italic; color: var(--dim); line-height: 1.45; margin-top: 3px; }
+.opt { font-family: var(--type); font-size: 12px; border: 1px solid var(--dim); border-radius: 3px; padding: 0 5px; margin-left: 8px; color: var(--dim); font-weight: 400; }
+.item .k { font-family: var(--type); font-size: 13px; text-align: right; color: var(--dim); line-height: 1.35; padding-top: 4px; }
+.item input:checked ~ .tx .t { text-decoration: line-through; text-decoration-color: var(--green); text-decoration-thickness: 2px; }
+.note { margin: 0; line-height: 32px; background: rgba(243,245,239,.86); }
+ol.note { padding-left: 24px; }
+.sub2 { font-family: var(--type); font-size: 14px; color: var(--dim); }
+.see { margin-top: 24px; font-family: var(--type); font-size: 15px; line-height: 32px; background: rgba(243,245,239,.86); }
+.see button { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; margin-right: 14px; font-weight: 700; }
+.see button:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 16px; }
+.fields label { font-family: var(--type); font-size: 14px; color: var(--dim); display: block; }
+.fields input, .fields select, .fields textarea { display: block; width: 100%; margin-top: 3px; font: inherit; font-size: 17px; color: var(--ink); background: #fff; border: 2px solid var(--ink); border-radius: 3px; padding: 7px 9px; }
+.fields .wide { grid-column: 1 / -1; }
+.fields textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+.more { margin-top: 40px; }
+.fold { background: var(--desk2); border-radius: 5px; margin-bottom: 8px; }
+.fold summary { cursor: pointer; padding: 14px 18px; font-weight: 600; font-size: 19px; color: #fff; }
+.fold > :not(summary) { padding: 0 18px 0 38px; margin: 0 0 16px; color: var(--desk-ink); }
+.fold p { padding-left: 18px; }
+.fold li { margin-bottom: 8px; }
+
+@media (max-width: 760px) {
+  body { font-size: 17px; }
+  .wrap { padding: 16px 16px 60px; }
+  .hero-grid { grid-template-columns: 1fr; padding: 14px 18px 20px; }
+  .hero-top { padding: 16px 18px 0; }
+  .log { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .log div:nth-child(2) { border-right: 0; } .log div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+  .head { grid-template-columns: 54px minmax(0, 1fr) 22px; padding: 12px 12px 12px 14px; gap: 4px 10px; }
+  .head .tt { font-size: 21px; }
+  .card.done .head::after { top: auto; bottom: 10px; right: 48px; }
+  .body { padding: 2px 14px 20px 16px; }
+  .item { grid-template-columns: 30px minmax(0, 1fr); }
+  .item .k { grid-column: 2; text-align: left; padding-top: 0; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .tab { flex-direction: column; align-items: flex-start; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main class="wrap">
+  <section class="hero" aria-label="Title card">
+    <div class="hero-top"><span>Card file</span><span id="callno">0 / 12</span></div>
+    <div class="hero-grid">
+      <div>
+        <h1>The Self-Taught Mind</h1>
+        <p class="q" id="question"></p>
+        <p class="facts" id="facts"></p>
+      </div>
+      <svg class="tree" id="tree" viewBox="0 0 380 300" role="img" aria-label="A branching tree of twelve cards in three groups of four, filled in as you finish each week"></svg>
+    </div>
+    <div class="log" id="log"></div>
+  </section>
+  <p class="savenote" id="savenote" hidden></p>
+
+  <h2 class="drawer-h">The drawer</h2>
+  <p class="drawer-p">Twelve cards in three groups. Open a card, tick each item as you finish it, and file the card when it is done.</p>
+  <section id="weeks" aria-label="The twelve cards"></section>
+  <div class="more" id="more"></div>
+</main>
+
+<script id="data" type="application/json">{"title": "The Self-Taught Mind", "question": "How have people taught themselves, from scribal pupils and travelling scholars to Franklin, Faraday, Douglass and the online learner, and what does the evidence say works?", "outcomes": ["Trace how people have gone looking for knowledge: teachers and travel, libraries, notebooks, night classes and online courses.", "Explain the tools of self-teaching in their time: the commonplace book, the reference book, the memory palace and the card catalogue.", "Describe how self-education worked for people shut out of schools (enslaved and freed African Americans, British workers, women) and what it cost them.", "Compare self-study traditions across cultures (Mesopotamia, Islamic scholarly travel, India, China, Europe, America).", "Say which study methods hold up under research (retrieval practice, spacing) and which popular ones do not, and design your own self-education plan."], "respect": "", "units": [{"id": 1, "name": "Seeking", "blurb": "The polymath, the pupil and the traveller: how knowledge was found before libraries were everywhere."}, {"id": 2, "name": "Keeping", "blurb": "Libraries, notebooks and memory: how learners stored what they found."}, {"id": 3, "name": "Reaching", "blurb": "Learning against the odds, learning for everyone, and what actually works."}], "weeks": [{"n": 1, "unit": 1, "short": "The polymath", "title": "The polymath", "focus": "Who tried to know everything, and what did it take before the age of specialists?", "practice": "Write down five subjects you know almost nothing about. Pick one and spend 30 minutes finding its best single introduction.", "items": [{"id": "w1-b", "kind": "book", "title": "The Polymath: A Cultural History from Leonardo da Vinci to Susan Sontag", "by": "Peter Burke", "meta": "Yale University Press, 2020, about 320 pp", "url": "https://yalebooks.yale.edu/book/9780300260465/the-polymath/", "hrs": 7.0, "note": "A cultural history of the all-round learner. Confirmed via the publisher page and Open Library."}, {"id": "w1-v1", "kind": "video", "title": "The evolution of the book", "by": "Julie Dreyfuss, TED-Ed", "meta": "4:17", "url": "https://www.youtube.com/watch?v=_YqYtdPUis4", "hrs": 0.07, "note": "A quick animated tour from scrolls to the printed page.", "optional": false}, {"id": "w1-a1", "kind": "article", "title": "A renaissance for polymaths", "by": "D. Devakumar, N. J. Russell and I. Wolfe", "meta": "Journal of the Royal Society of Medicine, 112(12), 2019", "url": "https://doi.org/10.1177/0141076819879682", "hrs": 0.3, "note": "A short discussion piece arguing that polymaths are rare in modern research.", "optional": false}, {"id": "w1-q", "kind": "quiz", "title": "Quiz for week 1", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 1' to Claude. Record your score in the Your record box."}, {"id": "w1-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did a polymath need that a specialist does not, and what did each age make easier or harder?", "Why does Burke think the polymath became rarer, and do you agree?", "Which kind of knowing do you want: wide, deep or both?"], "essay": {"words": 800, "main": "Argue whether the polymath has disappeared or only changed shape, using Burke.", "alt": ["Craft: write a 150-word portrait of someone who knew a little of everything, in Burke's plain style.", "Personal myth: what subject did you teach yourself as a child that nobody asked you to?"]}, "hrs": 9.2}, {"n": 2, "unit": 1, "short": "Teachers and travel", "title": "Teachers, travel and the pupil's road", "focus": "How did learners find teachers, from Mesopotamian scribal pupils to scholars walking across the medieval Islamic world?", "practice": "Name one teacher you would travel a long way to learn from, and write what you would ask them in your first hour.", "items": [{"id": "w2-b", "kind": "book", "title": "Islam and Travel in the Middle Ages", "by": "Houari Touati, translated by Lydia G. Cochrane", "meta": "University of Chicago Press, 2010, about 330 pp", "url": "https://press.uchicago.edu/ucp/books/book/chicago/I/bo6306688.html", "hrs": 7.0, "note": "Travel as a way of finding teachers and knowledge. Confirmed via the publisher page and Open Library."}, {"id": "w2-v1", "kind": "video", "title": "The History of Writing: Where the Story Begins", "by": "Extra History", "meta": "7:08", "url": "https://www.youtube.com/watch?v=HyjLt_RGEww", "hrs": 0.12, "note": "A lively animated story of how writing began and who learned it.", "optional": false}, {"id": "w2-v2", "kind": "video", "title": "Ibn Battuta: The Great Traveler, Part 1", "by": "Extra History", "meta": "8:42", "url": "https://www.youtube.com/watch?v=TEI0sVYKtg8", "hrs": 0.15, "note": "The best-known scholar-traveller of the medieval Islamic world, told as a story.", "optional": false}, {"id": "w2-a1", "kind": "article", "title": "Teacher-Student Relationships: Two Case Studies", "by": "Yoram Cohen and Sivan Kedar", "meta": "The Oxford Handbook of Cuneiform Culture, 2012", "url": "https://doi.org/10.1093/oxfordhb/9780199557301.013.0011", "hrs": 0.75, "note": "Scribal schooling and apprenticeship contracts. A scholarly chapter; may need library access.", "optional": true}, {"id": "w2-a2", "kind": "article", "title": "Blending Pilgrimage and Learning or the Literary Genres of Rihla and Mu'jam: Al-Tujibi's Travelogue to Egypt and Hijaz", "by": "Muhammet Enes Midilli", "meta": "Religions, 16(3), 2025", "url": "https://www.mdpi.com/2077-1444/16/3/344", "hrs": 0.8, "note": "Scholarly travel and teacher networks. Open access.", "optional": false}, {"id": "w2-a3", "kind": "article", "title": "Educational Philosophies of Self-Cultivation: Chinese Humanism", "by": "Michael A. Peters", "meta": "Educational Philosophy and Theory, 54(11), 2022 (online 2020)", "url": "https://doi.org/10.1080/00131857.2020.1811679", "hrs": 0.6, "note": "A philosophical overview of learning as moral cultivation; its cross-cultural comparisons are the author's framework.", "optional": true}, {"id": "w2-a4", "kind": "article", "title": "Swadhyaya Scale: An Indian Perspective", "by": "Kamlesh Singh and Pooja Sahni", "meta": "International Journal of Indian Psychology, 4(1), 2016", "url": "https://ijip.in/articles/swadhyaya-scale-an-indian-perspective/", "hrs": 0.5, "note": "A modern psychological attempt to measure swadhyaya (self-study). It is a scale-development study, not a history of the Sanskrit tradition.", "optional": true}, {"id": "w2-q", "kind": "quiz", "title": "Quiz for week 2", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 2' to Claude. Record your score in the Your record box."}, {"id": "w2-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did a Mesopotamian pupil copy, and what did copying teach beyond the signs?", "Why was travel itself part of the education in Touati's world?", "What do self-study traditions in India and China add to the European story?"], "essay": {"words": 800, "main": "Argue what travel gave a learner that a book or a local teacher could not, using Touati and one other source.", "alt": ["Craft: describe a school tablet or a travelling scholar in 150 words, separating what is known from what you infer.", "Personal myth: who did you travel to learn from, even if only across town?"]}, "hrs": 9.9}, {"n": 3, "unit": 1, "short": "Too much to know", "title": "Too much to know", "focus": "How did learners cope with more books than anyone could read, long before the internet?", "practice": "Pick one thing you learned this month and write it as an index entry: a heading, a one-line summary and where you would look for it again.", "items": [{"id": "w3-b", "kind": "book", "title": "Too Much to Know: Managing Scholarly Information before the Modern Age", "by": "Ann M. Blair", "meta": "Yale University Press, 2010, about 440 pp", "url": "https://yalebooks.yale.edu/book/9780300168495/too-much-to-know/", "hrs": 10.0, "note": "How scholars from antiquity to 1700 managed information overload. Confirmed via the publisher page and Open Library. The longest read of the first unit."}, {"id": "w3-v1", "kind": "video", "title": "The Library of Congress Card Catalog", "by": "Library of Congress", "meta": "2:20", "url": "https://www.youtube.com/watch?v=Yn47S-bsrsA", "hrs": 0.04, "note": "A very short institutional history. Your list gave 7 minutes; the video is 2:20.", "optional": false}, {"id": "w3-v2", "kind": "video", "title": "What really happened to the Library of Alexandria?", "by": "Elizabeth Cox, TED-Ed", "meta": "4:52", "url": "https://www.youtube.com/watch?v=jvWncVbXfJ0", "hrs": 0.08, "note": "A short animated look at the most famous library of the ancient world, and a myth about its end.", "optional": false}, {"id": "w3-q", "kind": "quiz", "title": "Quiz for week 3", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 3' to Claude. Record your score in the Your record box."}, {"id": "w3-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did Renaissance scholars do about information overload that we still do?", "Which reference tools (index, florilegium, encyclopedia) changed how people learned?", "What does a card catalogue make easy that a search box does not?"], "essay": {"words": 800, "main": "Argue whether our information overload is new, using Blair.", "alt": ["Craft: design a filing system for one subject in the style of an early modern index.", "Personal myth: what do you keep and never read again?"]}, "hrs": 11.9}, {"n": 4, "unit": 1, "short": "The memory palace", "title": "The art of memory", "focus": "Before notebooks were cheap, people trained memory as a craft: what did they build, and does it work?", "practice": "Build a memory palace of eight places in your home for a list of eight things you want to remember. Test yourself the next day.", "items": [{"id": "w4-b", "kind": "book", "title": "Excavating the Memory Palace: Arts of Visualization from the Agora to the Computer", "by": "Seth Long", "meta": "University of Chicago Press, 2020", "url": "https://press.uchicago.edu/ucp/books/book/chicago/E/bo49299173.html", "hrs": 7.0, "note": "The history of the art of memory from antiquity to digital visualization. Long's links to modern interfaces are an interpretive argument; the history is Europe-centred."}, {"id": "w4-v1", "kind": "video", "title": "Feats of memory anyone can do", "by": "Joshua Foer, TED", "meta": "20:29", "url": "https://www.youtube.com/watch?v=U6PoUg7jXsA", "hrs": 0.34, "note": "A funny, personal talk by a journalist who trained with the memory palace and won a memory championship.", "optional": false}, {"id": "w4-a1", "kind": "article", "title": "The method of loci in the context of psychological research: A systematic review and meta-analysis", "by": "Jan Ondrej", "meta": "British Journal of Psychology, 116(4), 2025", "url": "https://doi.org/10.1111/bjop.12799", "hrs": 0.8, "note": "Modern evidence for the memory palace. Open access. The authors rate the overall evidence for general effectiveness as very low, so historical popularity is not proof.", "optional": false}, {"id": "w4-q", "kind": "quiz", "title": "Quiz for week 4", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 4' to Claude. Record your score in the Your record box."}, {"id": "w4-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Seeking stage essay. Using weeks 1 to 4, write about how learners found and held knowledge before the printing press made books cheap, with one example from each of two cultures."}, "guiding": ["What did the memory palace make possible that writing did not?", "What do the modern studies say, and why does that not settle the question?", "Which of this unit's tools would you actually keep using?"], "essay": {"words": 800, "main": "Argue whether the art of memory is a lost skill or a curiosity, using Long and Ondrej.", "alt": ["Craft: write a short memory-palace walk through a place you love.", "Personal myth: what do you remember by place rather than by words?"]}, "hrs": 10.4}, {"n": 5, "unit": 2, "short": "The library", "title": "The library", "focus": "Where did self-learners go for books, and who decided what a library was for?", "practice": "Visit a library (or a library website) you have never used and borrow one book outside your usual subjects.", "items": [{"id": "w5-b", "kind": "book", "title": "The Library: A Fragile History", "by": "Andrew Pettegree and Arthur der Weduwen", "meta": "Yale University Press (2021 US edition), about 420 pp", "url": "https://books.google.com/books?id=CTAozgEACAAJ", "hrs": 8.0, "note": "Libraries from antiquity to the present as institutions for keeping and sharing knowledge. Confirmed via Google Books and the publisher; the link is the Google Books page."}, {"id": "w5-v1", "kind": "video", "title": "Free for All: The Public Library", "by": "PBS Independent Lens", "meta": "1:24:21", "url": "https://www.pbs.org/independentlens/documentaries/free-for-all/", "hrs": 1.4, "note": "A 2025 feature documentary on U.S. public libraries. A documentary argument about civic access, not a neutral survey of every library.", "optional": false}, {"id": "w5-q", "kind": "quiz", "title": "Quiz for week 5", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 5' to Claude. Record your score in the Your record box."}, {"id": "w5-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Which libraries were open to the self-taught, and which were closed to them?", "Why does Pettegree call the history of libraries fragile?", "What does a public library give a learner that a bookshop and a phone do not?"], "essay": {"words": 800, "main": "Argue what makes a library a tool for self-learners rather than only a store of books, using Pettegree and the documentary.", "alt": ["Craft: describe your ideal library in 150 words.", "Personal myth: what was the first library you remember, and what did you take from it?"]}, "hrs": 11.2}, {"n": 6, "unit": 2, "short": "Franklin's mind", "title": "The self-made mind of Benjamin Franklin", "focus": "How did a printer's apprentice build one of the great minds of his age, with no university?", "practice": "Start a Junto of one: pick a weekly time, a question to ponder and one idea to test, and keep it for a week.", "items": [{"id": "w6-b", "kind": "book", "title": "Undaunted Mind: The Intellectual Life of Benjamin Franklin", "by": "Kevin J. Hayes", "meta": "Oxford University Press, 2025", "url": "https://academic.oup.com/book/59847", "hrs": 9.0, "note": "Franklin's learning from childhood through the Junto, his library and his science. Confirmed via Crossref (April 2025)."}, {"id": "w6-v1", "kind": "video", "title": "Benjamin Franklin's 13 Virtues Explained", "by": "Elevate Uni", "meta": "7:37", "url": "https://www.youtube.com/watch?v=xEgvsIQSRIc", "hrs": 0.13, "note": "A popular explainer of Franklin's self-improvement plan; the book gives the evidence.", "optional": false}, {"id": "w6-a1", "kind": "article", "title": "An 'Invitation to Learning': Mortimer Adler's How to Read a Book, Everyman's Library, and the Ideal of a 'Common Culture'", "by": "Caterina Domeneghini", "meta": "Literary Imagination, 25(1), 2023", "url": "https://doi.org/10.1093/litimag/imad011", "hrs": 0.8, "note": "The Great Books ideal as a project in self-instruction. It complicates both celebratory and dismissive accounts of the movement.", "optional": true}, {"id": "w6-q", "kind": "quiz", "title": "Quiz for week 6", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 6' to Claude. Record your score in the Your record box."}, {"id": "w6-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What parts of Franklin's self-education were habits and what were circumstances?", "How did the Junto work, and what did it add to his reading?", "Does the Great Books ideal descend from men like Franklin, or contradict them?"], "essay": {"words": 800, "main": "Argue what Franklin's self-education owed to other people, using Hayes.", "alt": ["Craft: write Franklin's weekly plan as he might have kept it.", "Personal myth: what do you do every week to improve, and who sees it?"]}, "hrs": 10.9}, {"n": 7, "unit": 2, "short": "Notebooks", "title": "The commonplace book", "focus": "How did ordinary readers keep what they read, and what does a notebook do for a mind?", "practice": "Keep a commonplace book for the week: copy out five passages with a one-line note on why each matters, then write one sentence connecting two of them.", "items": [{"id": "w7-b", "kind": "book", "title": "Commonplace Books and Reading in Georgian England", "by": "David Allan", "meta": "Cambridge University Press, 2010, about 300 pp", "url": "https://www.cambridge.org/core/books/commonplace-books-and-reading-in-georgian-england/E13D10A67815C32005F181E8F3070431", "hrs": 7.0, "note": "How ordinary readers kept notebooks. Confirmed via the publisher page and Open Library."}, {"id": "w7-v1", "kind": "video", "title": "How to Keep a Commonplace Book (And Why You Should)", "by": "Jared Henderson", "meta": "5:53", "url": "https://www.youtube.com/watch?v=aaHEgPk0tNM", "hrs": 0.1, "note": "A friendly, practical introduction to the notebook tradition.", "optional": false}, {"id": "w7-v2", "kind": "video", "title": "Taking Notes: Crash Course Study Skills #1", "by": "CrashCourse", "meta": "8:50", "url": "https://www.youtube.com/watch?v=E7CwqNHn_Ns", "hrs": 0.15, "note": "A short, clear guide to note-taking methods.", "optional": false}, {"id": "w7-q", "kind": "quiz", "title": "Quiz for week 7", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 7' to Claude. Record your score in the Your record box."}, {"id": "w7-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did a Georgian commonplace book do that reading alone did not?", "What is the difference between copying a passage and understanding it?", "Which note-taking habit from the videos would you actually keep?"], "essay": {"words": 800, "main": "Argue what a notebook adds to a self-taught mind, using Allan.", "alt": ["Craft: design a notebook layout for a subject you know.", "Personal myth: what notebook have you kept longest, and what did it hold?"]}, "hrs": 9.1}, {"n": 8, "unit": 2, "short": "The self-taught scientist", "title": "The self-taught scientist", "focus": "How did a bookbinder's apprentice become Faraday, and how did a woman with no degree become the best-known science writer of her day?", "practice": "Pick one experiment, recipe or proof from a book and reproduce it with your own hands.", "items": [{"id": "w8-b", "kind": "book", "title": "Michael Faraday: A Very Short Introduction", "by": "Frank A. J. L. James", "meta": "Oxford University Press, 2010, about 150 pp", "url": "https://academic.oup.com/book/28446", "hrs": 3.5, "note": "Faraday's education and scientific career. A short book; confirmed via Crossref (November 2010)."}, {"id": "w8-v1", "kind": "video", "title": "The Poor Boy Who Powered the World (Michael Faraday)", "by": "Weight of Hours", "meta": "5:42", "url": "https://www.youtube.com/watch?v=ci3cXUF3KsE", "hrs": 0.1, "note": "A short animated story of Faraday's rise from bookbinder's apprentice.", "optional": false}, {"id": "w8-q", "kind": "quiz", "title": "Quiz for week 8", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 8' to Claude. Record your score in the Your record box."}, {"id": "w8-s", "kind": "essay", "title": "Unit synthesis essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Keeping stage essay. Using weeks 5 to 8, write about how libraries, notebooks and indexes helped self-taught people learn, with one example from Franklin or Faraday."}, "guiding": ["What did Faraday's books, lectures and patrons give him that a school would not?", "How did Somerville teach herself, and what did she have to overcome?", "What do the two lives have in common?"], "essay": {"words": 800, "main": "Argue how far Faraday was self-taught, using James and Hayes for contrast.", "alt": ["Craft: write a diary page as a young self-taught scientist.", "Personal myth: what did you work out for yourself that no one taught you?"]}, "hrs": 5.9}, {"n": 9, "unit": 3, "short": "Learning against the odds", "title": "Learning against the odds", "focus": "What did it mean to teach yourself when it was illegal, and how did people do it?", "practice": "Write the name of one person who taught you something at some cost to themselves, and what you owe them.", "items": [{"id": "w9-b", "kind": "book", "title": "Self-Taught: African American Education in Slavery and Freedom", "by": "Heather Andrea Williams", "meta": "University of North Carolina Press, 2005 (paperback 2007), about 280 pp", "url": "https://uncpress.org/9780807858219/self-taught/", "hrs": 7.0, "note": "How enslaved and freed African Americans pursued education. Confirmed via Crossref and the publisher; your list gave 2007, the paperback year."}, {"id": "w9-v1", "kind": "video", "title": "Frederick Douglass: Slavery, Literacy, Escape, Activism and More", "by": "Daily Dose Documentary", "meta": "2:58", "url": "https://www.youtube.com/watch?v=FMT4fnw4AT8", "hrs": 0.05, "note": "A very short overview of Douglass's life and how he learned to read.", "optional": false}, {"id": "w9-a1", "kind": "article", "title": "The Feminist Art of Self-Education", "by": "Victoria Horne", "meta": "Women: A Cultural Review, 30(3), 2019", "url": "https://doi.org/10.1080/09574042.2019.1653114", "hrs": 0.8, "note": "Reading and publishing communities in the British women's art movement. A case study, not all women's self-education.", "optional": false}, {"id": "w9-q", "kind": "quiz", "title": "Quiz for week 9", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 9' to Claude. Record your score in the Your record box."}, {"id": "w9-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What risks did learners take, and what did they get?", "Who taught whom in Williams's account?", "What do women's reading groups show about learning without institutions?"], "essay": {"words": 800, "main": "Argue what self-education meant to people who were denied schooling, using Williams.", "alt": ["Craft: write a scene of a learner hiding a book.", "Personal myth: what did you have to learn on the side, away from the official route?"]}, "hrs": 9.7}, {"n": 10, "unit": 3, "short": "Working-class readers", "title": "Mechanics' institutes, Chautauqua and the open classroom", "focus": "How did ordinary workers read their way into a wider life, and what did schemes for adult education actually deliver?", "practice": "Find out what free adult learning exists within 10 miles of you and note one thing you could join.", "items": [{"id": "w10-b", "kind": "book", "title": "The Intellectual Life of the British Working Classes", "by": "Jonathan Rose", "meta": "Yale University Press, 3rd ed., 2021, about 560 pp", "url": "https://yalebooks.yale.edu/book/9780300259827/the-intellectual-life-of-the-british-working-classes/", "hrs": 12.0, "note": "Working-class reading and self-education. Confirmed via the publisher page and Open Library. The longest book in the course."}, {"id": "w10-a1", "kind": "article", "title": "'Encouragement of sound education amongst the industrial classes': mechanics' institutes and working-class membership 1838-1881", "by": "Martyn Walker", "meta": "Educational Studies, 39(2), 2013", "url": "https://doi.org/10.1080/03055698.2012.686694", "hrs": 0.8, "note": "A focused study of particular institutions, not of all workers' education.", "optional": true}, {"id": "w10-a2", "kind": "article", "title": "Lessons from Chautauqua: The Evolution of the American Education Movement at 150", "by": "Karen Sieber", "meta": "Public Humanities, 1, 2025", "url": "https://doi.org/10.1017/pub.2025.16", "hrs": 0.8, "note": "Chautauqua's reading circles and tensions around class and race. Open access.", "optional": false}, {"id": "w10-q", "kind": "quiz", "title": "Quiz for week 10", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 10' to Claude. Record your score in the Your record box."}, {"id": "w10-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did working people read, and where did they find it?", "Who was served by mechanics' institutes and Chautauqua, and who was left out?", "Which of these schemes survives today?"], "essay": {"words": 800, "main": "Argue whether adult education schemes served the people who most needed them, using Rose and one article.", "alt": ["Craft: write a night-class timetable for a worker in 1880.", "Personal myth: what have you learned in the evenings after work?"]}, "hrs": 14.6}, {"n": 11, "unit": 3, "short": "Douglass and the street", "title": "Douglass and learning beyond the school", "focus": "How did learning happen outside school walls, from Douglass's secret lessons to a city's community education?", "practice": "Teach one thing you know to someone for 15 minutes, and note what you understood only by teaching it.", "items": [{"id": "w11-b", "kind": "book", "title": "Frederick Douglass in Context", "by": "edited by Michael Roy", "meta": "Cambridge University Press, 2021", "url": "https://www.cambridge.org/core/books/frederick-douglass-in-context/181BCAB94B6372F49EDF20E4197F4674", "hrs": 8.0, "note": "A full scholarly volume with a chapter on Douglass's education and self-education. No whole book on his study habits could be confirmed."}, {"id": "w11-a1", "kind": "article", "title": "Learning to Struggle, Learning to Govern: How Black Youth Marshaled Education to Navigate Urban Transformations in the Motor City, 1967-1972", "by": "Dara Walker", "meta": "Journal of Urban History, 51(2), first published online 2023", "url": "https://doi.org/10.1177/00961442231210553", "hrs": 0.8, "note": "Community and political education beyond school walls. Open access; specific to a place and a period.", "optional": false}, {"id": "w11-q", "kind": "quiz", "title": "Quiz for week 11", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 11' to Claude. Record your score in the Your record box."}, {"id": "w11-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What do Douglass's lessons show about who is allowed to learn?", "How did community education work in Detroit, and who ran it?", "Where does your own deepest learning happen: in a classroom, or elsewhere?"], "essay": {"words": 800, "main": "Argue how Douglass's learning connects to later community education, using the Cambridge volume and Walker.", "alt": ["Craft: write what Douglass might have said to a modern self-learner, in his own spare style.", "Personal myth: who taught you to read or write, and where?"]}, "hrs": 10.6}, {"n": 12, "unit": 3, "short": "What works", "title": "What works", "focus": "After all these ways of teaching yourself, which ones actually help you learn, and can anyone learn alone online?", "final": true, "practice": "Choose one thing to learn over the next 30 days and write a plan using spacing and retrieval practice, then start it.", "items": [{"id": "w12-b", "kind": "book", "title": "Make It Stick: The Science of Successful Learning", "by": "Peter C. Brown, Henry L. Roediger III and Mark A. McDaniel", "meta": "Belknap Press of Harvard University Press, 2014, about 313 pp", "url": "https://www.harvard.com/book/9780674729018", "hrs": 6.5, "note": "Research-based learning strategies. Confirmed via Crossref and Open Library."}, {"id": "w12-v1", "kind": "video", "title": "The Biggest Myth In Education", "by": "Veritasium", "meta": "14:27", "url": "https://www.youtube.com/watch?v=rhgwIhB58PA", "hrs": 0.25, "note": "A popular science video on why learning styles do not hold up, a good lead-in to the research.", "optional": false}, {"id": "w12-v2", "kind": "video", "title": "Build a School in the Cloud", "by": "Sugata Mitra, TED", "meta": "22:32", "url": "https://www.youtube.com/watch?v=y3jYVe1RGaU", "hrs": 0.38, "note": "A 2013 talk on self-organised learning; Mitra's claims are contested.", "optional": false}, {"id": "w12-v3", "kind": "video", "title": "Studying for Exams: Crash Course Study Skills #7", "by": "CrashCourse", "meta": "8:59", "url": "https://www.youtube.com/watch?v=mLhwdITTrfE", "hrs": 0.15, "note": "A clear, short guide to retrieval practice and spacing in practice.", "optional": false}, {"id": "w12-a1", "kind": "article", "title": "Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology", "by": "John Dunlosky, Katherine A. Rawson, Elizabeth J. Marsh, Mitchell J. Nathan and Daniel T. Willingham", "meta": "Psychological Science in the Public Interest, 14(1), 2013", "url": "https://doi.org/10.1177/1529100612453266", "hrs": 1.5, "note": "The major review of common study techniques. A stronger evidence base than popular advice.", "optional": false}, {"id": "w12-a2", "kind": "article", "title": "The science of effective learning with spacing and retrieval practice", "by": "Shana K. Carpenter, Steven C. Pan and Andrew C. Butler", "meta": "Nature Reviews Psychology, 1, 2022", "url": "https://doi.org/10.1038/s44159-022-00089-1", "hrs": 1.0, "note": "A strong research synthesis; not a recipe for every task.", "optional": false}, {"id": "w12-a3", "kind": "article", "title": "Influence of self-directed learning on learning outcomes in MOOCs: A meta-analysis", "by": "Min Young Doo, Meina Zhu and Curtis J. Bonk", "meta": "Distance Education, 44(1), 2023", "url": "https://doi.org/10.1080/01587919.2022.2155618", "hrs": 1.0, "note": "A meta-analysis; outcomes depend on which studies and populations are included.", "optional": false}, {"id": "w12-q", "kind": "quiz", "title": "Quiz for week 12", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 12' to Claude. Record your score in the Your record box."}, {"id": "w12-e", "kind": "essay", "title": "Final project (about 2,500 words)", "by": "", "meta": "", "url": "", "hrs": 4.0, "note": "Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Which techniques did Dunlosky's team rate highly, and which poorly?", "How do the old tools of this course (notebooks, memory palaces, libraries) fare against retrieval practice?", "What can an online self-learner do alone, and what needs other people?"], "essay": {"words": 2500, "main": "Final project. Answer the course question in 2,000 to 2,500 words, drawing on sources from all three units, and end with your own one-page self-education plan.", "alt": ["Craft: write the one-page plan alone, for a friend choosing what to teach themselves.", "Personal myth: what has this course changed about how you teach yourself?"]}, "hrs": 15.1}], "unconfirmed": ["Page counts and reading times are estimates based on Open Library and publisher pages, not on a specific edition. Rose in week 10 is the longest read.", "Williams's Self-Taught first came out in 2005; the Crossref and UNC Press records show the 2007 paperback, which is what your list gave.", "Hayes's Undaunted Mind is confirmed as Oxford University Press, April 2025. Faraday (James, 2010) was confirmed via Crossref. The Oxford and Harvard pages block automated checks, so their links could not be read directly, but the books are confirmed by their records.", "Douglass in Context is a collected volume. I could not confirm a whole book devoted to Douglass's study habits, as your note said.", "Videos were swapped for shorter, livelier ones from TED, TED-Ed, Crash Course, Extra History, Veritasium and similar channels. The long academic lectures (Delnero, Jack, Secord), the Chautauqua and Open University documentaries, the MOOC items and the TEDx talks were dropped. Title, channel and runtime of every video were read from YouTube; the Library of Congress card catalogue is 2:20 (your list said 7 minutes). Several are popular-level, so they introduce a subject and do not settle it.", "The dry scholarly articles (Cohen and Kedar, Domeneghini, Walker 2013, Peters, Singh and Sahni) are optional, so a week can be finished without them. Some may need library access.", "Nothing has been read or watched. Every link, title, author, year and runtime was checked against the live page, a DOI record, Open Library or YouTube metadata."], "avgHours": "11"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'selftaught-v1';
+  var S = blank();
+  var open = {};
+  var SEE = { 1: [8, 4], 2: [10, 9], 3: [7, 5], 4: [3, 7], 5: [3, 10], 6: [7, 12], 7: [3, 6], 8: [6, 1], 9: [11, 10], 10: [9, 5], 11: [9, 2], 12: [4, 7] };
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    return b;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  function wk(n) { return D.weeks.filter(function (w) { return w.n === n; })[0]; }
+  function unit(id) { return D.units.filter(function (x) { return x.id === id; })[0]; }
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function cid(w) { var idx = D.weeks.filter(function (x) { return x.unit === w.unit; }).indexOf(w) + 1; return w.unit + '/' + idx; }
+  function totals() {
+    var d = 0, n = 0, wkd = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wkd++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    return { d: d, n: n, wk: wkd, mins: mins, avg: qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null, p: n ? d / n : 0 };
+  }
+
+  /* ---------- the tree ---------- */
+  var X = [120, 185, 250, 315], Y = [60, 150, 240];
+  function buildTree() {
+    var h = '<path class="lk" d="M24 ' + Y[0] + ' V' + Y[2] + '"/>';
+    D.units.forEach(function (u, ui) {
+      var y = Y[ui];
+      h += '<path class="lk" d="M24 ' + y + ' H' + (X[3] + 6) + '"/>';
+      h += '<rect class="nd" x="12" y="' + (y - 12) + '" width="24" height="24" rx="2"/><text x="24" y="' + (y + 4) + '" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:13px">' + u.id + '</text>';
+      h += '<text x="24" y="' + (y + 32) + '" text-anchor="middle">' + esc(u.name) + '</text>';
+    });
+    D.weeks.forEach(function (w) {
+      var ui = w.unit - 1, k = D.weeks.filter(function (x) { return x.unit === w.unit; }).indexOf(w), x = X[k], y = Y[ui];
+      h += '<g><rect class="nd" x="' + (x - 14) + '" y="' + (y - 14) + '" width="28" height="28" rx="2"/><rect class="fl" id="tn' + w.n + '" x="' + (x - 14) + '" y="' + (y - 14) + '" width="28" height="28" rx="2" fill-opacity="0"/>' +
+        '<text x="' + x + '" y="' + (y + 32) + '" text-anchor="middle">' + cid(w) + '</text></g>';
+    });
+    $('tree').innerHTML = h;
+  }
+  function updateTree() { D.weeks.forEach(function (w) { var el = $('tn' + w.n); if (el) el.style.fillOpacity = String(wp(w).p); }); }
+
+  function renderTop() {
+    $('question').textContent = D.question;
+    var nb = 0, nv = 0, na = 0;
+    D.weeks.forEach(function (w) { w.items.forEach(function (i) { if (i.kind === 'book') nb++; if (i.kind === 'video') nv++; if (i.kind === 'article') na++; }); });
+    $('facts').textContent = D.weeks.length + ' cards, ' + nb + ' books, ' + nv + ' videos, ' + na + ' articles, about ' + D.avgHours + ' hours a week.';
+    buildTree(); updateTop();
+  }
+  function updateTop() {
+    var t = totals();
+    updateTree();
+    $('callno').textContent = t.wk + ' / ' + D.weeks.length;
+    $('log').innerHTML =
+      '<div><small>Cards filed</small><b>' + t.wk + ' of ' + D.weeks.length + '</b></div>' +
+      '<div><small>Items done</small><b>' + t.d + ' of ' + t.n + '</b></div>' +
+      '<div><small>Hours logged</small><b>' + (Math.round(t.mins / 6) / 10) + '</b></div>' +
+      '<div><small>Average quiz</small><b>' + (t.avg === null ? 'none yet' : t.avg + '%') + '</b></div>';
+  }
+
+  /* ---------- the cards ---------- */
+  var KIND = { book: 'book', video: 'video', article: 'article', quiz: 'quiz', essay: 'essay' };
+  function itemHTML(i) {
+    var meta = [i.by, i.meta].filter(Boolean).join('. ');
+    var tm = i.hrs ? (i.hrs < 1 ? Math.max(1, Math.round(i.hrs * 60)) + ' min' : i.hrs + ' h') : '';
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="item"><span class="bw"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="bx"></span></span>' +
+      '<span class="tx"><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      (meta ? '<span class="m">' + esc(meta) + '</span>' : '') + (i.note ? '<span class="nn">' + esc(i.note) + '</span>' : '') + '</span>' +
+      '<span class="k">' + esc(KIND[i.kind]) + (tm ? '<br>' + esc(tm) : '') + '</span></label>';
+  }
+  function cardBody(w) {
+    var p = wp(w), u = unit(w.unit);
+    var h = '<div class="sec"><h3>On this card<em>tick each item when done</em></h3>' + w.items.map(itemHTML).join('') + '</div>';
+    if (w.practice) h += '<div class="sec"><h3>Do this week</h3><p class="note">' + esc(w.practice) + '</p></div>';
+    h += '<div class="sec"><h3>Ask yourself</h3><ol class="note">' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></div>';
+    if (w.synth) {
+      h += '<div class="sec"><h3>Unit essay<em>about ' + w.synth.words + ' words, replaces the weekly essay</em></h3><p class="note">' + esc(w.synth.prompt) + '</p>' +
+        '<p class="note sub2">Or answer one of these at the same length:</p><p class="note">' + esc(w.essay.main) + '</p>' + w.essay.alt.map(function (a) { return '<p class="note">' + esc(a) + '</p>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="sec"><h3>' + (w.final ? 'Final project' : 'Essay') + '<em>about ' + w.essay.words + ' words</em></h3><p class="note">' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p class="note">' + esc(a) + '</p>'; }).join('') + '</div>';
+    }
+    var see = (SEE[w.n] || []).map(function (n) { var o = wk(n); return '<button type="button" data-see="' + n + '">' + cid(o) + ' ' + esc(o.short) + '</button>'; }).join('');
+    if (see) h += '<p class="see">See also: ' + see + '</p>';
+    h += '<div class="sec"><h3>Your record</h3><div class="fields">' +
+      '<label for="qs' + w.n + '">Quiz score, percent<input id="qs' + w.n + '" data-f="q" data-w="' + w.n + '" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es' + w.n + '">Essay status<select id="es' + w.n + '" data-f="e" data-w="' + w.n + '">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ms' + w.n + '">Minutes spent<input id="ms' + w.n + '" data-f="m" data-w="' + w.n + '" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label class="wide" for="ns' + w.n + '">Notes<textarea id="ns' + w.n + '" data-f="t" data-w="' + w.n + '">' + esc(S.t[w.n] || '') + '</textarea></label></div></div>';
+    return h;
+  }
+  function progText(w) { var p = wp(w); return p.d + ' of ' + p.n + ' items, about ' + w.hrs + ' hours' + (w.heavy ? ', a heavy week' : ''); }
+  function renderWeeks() {
+    var h = '';
+    D.units.forEach(function (u) {
+      h += '<div class="tab"><span class="t"><b>' + u.id + '</b>' + esc(u.name) + '</span><p>' + esc(u.blurb) + '</p></div>';
+      D.weeks.filter(function (w) { return w.unit === u.id; }).forEach(function (w) {
+        var p = wp(w), isOpen = !!open[w.n];
+        h += '<article class="card' + (p.p >= 1 ? ' done' : '') + '" id="sh' + w.n + '" data-week="' + w.n + '">' +
+          '<button class="head" aria-expanded="' + isOpen + '" aria-controls="sp' + w.n + '"><span class="id">' + cid(w) + '</span>' +
+          '<span class="tt">' + esc(w.title) + '<small>' + esc(w.focus) + '</small></span><span class="pm" aria-hidden="true"></span>' +
+          '<span class="prog"><span class="bar"><i style="width:' + Math.round(p.p * 100) + '%"></i></span><span class="pt">' + progText(w) + '</span></span></button>' +
+          '<div class="body" id="sp' + w.n + '"' + (isOpen ? '' : ' hidden') + '>' + (isOpen ? cardBody(w) : '') + '</div></article>';
+      });
+    });
+    $('weeks').innerHTML = h;
+  }
+  function updateWeek(n) {
+    var w = wk(n), p = wp(w), el = $('sh' + n);
+    el.classList.toggle('done', p.p >= 1);
+    el.querySelector('.bar i').style.width = Math.round(p.p * 100) + '%';
+    el.querySelector('.pt').textContent = progText(w);
+  }
+  function renderMore() {
+    var m = '';
+    m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>How to run the course</summary><p>One whole book a week, in three groups of four weeks: Seeking, Keeping and Reaching. Open a card, tick each item as you finish it, do the week\'s practice, and log your quiz score, essay status and minutes. A card is filed when every required item is ticked, and its square on the tree above fills in. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Optional items do not count toward filing a card. Weeks 4 and 8 end a unit with a unit essay in place of the weekly essay; week 12 is the final project.</p></details>';
+    m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    $('more').innerHTML = m;
+  }
+  function fullRender() { renderTop(); renderWeeks(); }
+
+  /* ---------- events ---------- */
+  function toggle(n, now) {
+    var hd = $('sh' + n).querySelector('.head'), box = $('sp' + n);
+    open[n] = now; hd.setAttribute('aria-expanded', now ? 'true' : 'false');
+    if (now) { box.innerHTML = cardBody(wk(n)); box.hidden = false; } else { box.hidden = true; box.innerHTML = ''; }
+  }
+  document.addEventListener('click', function (e) {
+    var sb = e.target.closest ? e.target.closest('[data-see]') : null;
+    if (sb) { var m = Number(sb.getAttribute('data-see')); if (!open[m]) toggle(m, true); $('sh' + m).scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    var hd = e.target.closest ? e.target.closest('.head') : null;
+    if (!hd) return;
+    var n = Number(hd.parentNode.getAttribute('data-week'));
+    toggle(n, hd.getAttribute('aria-expanded') !== 'true');
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id'), n = Number(id.split('-')[0].slice(1));
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      updateWeek(n); updateTop(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e') { S.e[t.getAttribute('data-w')] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t.getAttribute && t.getAttribute('data-f'), n = t.getAttribute && t.getAttribute('data-w');
+    if (!f || f === 'e') return;
+    if (f === 'q') { if (t.value === '') delete S.q[n]; else S.q[n] = Math.max(0, Math.min(100, Number(t.value))); updateTop(); }
+    else if (f === 'm') { if (t.value === '') delete S.m[n]; else S.m[n] = Math.max(0, Number(t.value)); updateTop(); }
+    else if (f === 't') { if (t.value === '') delete S.t[n]; else S.t[n] = t.value; }
+    queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    fullRender(); renderMore();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        if (!(document.activeElement && $('weeks').contains(document.activeElement))) fullRender(); else updateTop();
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+
+</body></html>

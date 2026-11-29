@@ -1,0 +1,432 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Long Fire</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a tall flame, then twelve weeks down one column. A burn bar beside each week
+   drains as items are ticked. A tapped week opens on a new screen. */
+:root {
+  --night: #0D1016;
+  --panel: #151A23;
+  --panel-2: #1B212C;
+  --line: #2B3342;
+  --paper: #EDE6D6;
+  --muted: #A9A597;
+  --ember: #FF6F2D;
+  --gold: #FFC24D;
+  --char: #17120F;
+  --wood: #D9BE8F;
+  --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  background: var(--night);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
+  padding-block: 0 72px;
+}
+.wrap { max-width: 1080px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--gold); text-underline-offset: 3px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* Hero */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 48px;
+  align-items: end;
+  padding: clamp(36px, 8vw, 88px) 0 clamp(26px, 5vw, 48px);
+  border-bottom: 1px solid var(--line);
+}
+.hero h1 { font-size: clamp(72px, 15vw, 176px); line-height: .86; letter-spacing: -0.02em; }
+.hero .question { font-size: clamp(18px, 2.1vw, 21px); line-height: 1.5; max-width: 42ch; margin-top: 22px; color: var(--paper); }
+.hero .facts { font-size: 15px; color: var(--muted); margin-top: 12px; }
+.hero .art { width: clamp(120px, 22vw, 250px); align-self: stretch; display: flex; align-items: flex-end; justify-content: center; }
+.hero .art svg { width: 100%; height: auto; display: block; }
+
+/* The matchbox */
+.intro { margin: 34px 0 20px; color: var(--muted); max-width: 56ch; font-size: 16px; }
+.list { max-width: 820px; }
+.unit { margin-bottom: 14px; }
+.unit-head { padding: 26px 0 6px; }
+.unit-head h2 { font-size: clamp(30px, 4.4vw, 40px); line-height: 1.1; }
+.unit-head p { font-size: 15px; color: var(--muted); margin-top: 4px; max-width: 50ch; }
+.wk {
+  width: 100%; display: grid; grid-template-columns: 10px 52px minmax(0, 1fr) auto; gap: 0 18px; align-items: stretch;
+  text-align: left; background: none; border: 0; border-top: 1px solid var(--line); padding: 0; cursor: pointer;
+}
+.wk:hover { background: var(--panel); }
+.wk .track { background: #262D3A; position: relative; display: block; min-height: 78px; }
+.wk .track i { position: absolute; left: 0; right: 0; top: 0; background: linear-gradient(to bottom, var(--gold), var(--ember)); display: block; }
+.wk.done .track i { background: var(--gold); }
+.wk .n { font-family: var(--serif); font-size: 40px; line-height: 1; padding: 18px 0; color: var(--muted); }
+.wk.done .n { color: var(--gold); }
+.wk .body { padding: 16px 0; min-width: 0; }
+.wk .ttl { display: block; font-size: 19px; font-weight: 500; line-height: 1.3; }
+.wk .foc { display: block; font-size: 15px; color: var(--muted); line-height: 1.45; margin-top: 3px; }
+.wk .pct { font-size: 14px; color: var(--gold); padding: 18px 14px 0 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Progress */
+.striker { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 22px; }
+.streaks { display: flex; gap: 4px; height: 26px; }
+.streaks i { flex: 1 1 0; min-width: 0; background: #262D3A; transform: skewX(-22deg); display: block; }
+.streaks i.on { background: linear-gradient(to top, var(--ember), var(--gold)); }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.stat b { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1; display: block; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 14.5px; color: var(--muted); }
+.savenote { margin-top: 14px; font-size: 14.5px; color: var(--gold); }
+
+/* Notes under the box */
+.more { margin-top: 36px; }
+details.fold { border-top: 1px solid var(--line); padding: 14px 0 6px; }
+details.fold summary { cursor: pointer; font-family: var(--serif); font-size: 24px; padding-bottom: 8px; }
+details.fold > :not(summary) { max-width: 68ch; color: var(--paper); }
+details.fold ul { padding-left: 1.2em; margin: 6px 0 12px; }
+details.fold li { margin-bottom: 8px; }
+
+/* A week */
+.back {
+  background: none; border: 1px solid var(--line); border-radius: 4px; padding: 9px 16px;
+  cursor: pointer; margin: 30px 0 28px; font-size: 15px;
+}
+.back:hover { border-color: var(--gold); }
+.weekhead { display: block; }
+.weekhead h2 { font-size: clamp(44px, 7.5vw, 84px); line-height: .98; }
+.weekhead .where { font-size: 15px; color: var(--muted); margin-top: 10px; }
+.weekhead .focus { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.3; margin-top: 12px; max-width: 34ch; }
+.bar { height: 6px; background: #262D3A; margin-top: 20px; max-width: 420px; }
+.bar i { display: block; height: 100%; background: linear-gradient(to right, var(--ember), var(--gold)); width: 0; transition: width .25s ease; }
+.barlabel { font-size: 14.5px; color: var(--muted); margin-top: 8px; font-variant-numeric: tabular-nums; }
+.week-body { margin-top: 40px; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 36px 56px; align-items: start; }
+.grp { margin-bottom: 32px; }
+.grp h3 { font-size: 30px; margin-bottom: 6px; }
+.item { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 14px; padding: 15px 0; border-top: 1px solid var(--line); cursor: pointer; }
+.boxwrap { position: relative; width: 24px; height: 24px; margin-top: 3px; }
+.item input { position: absolute; inset: 0; opacity: 0; width: 24px; height: 24px; margin: 0; cursor: pointer; }
+.item .check { display: block; width: 24px; height: 24px; border: 2px solid #6E7587; border-radius: 3px; position: relative; }
+.item input:checked + .check { background: var(--gold); border-color: var(--gold); }
+.item input:checked + .check::after {
+  content: ""; position: absolute; left: 6px; top: 1px; width: 7px; height: 13px;
+  border: solid var(--char); border-width: 0 3px 3px 0; transform: rotate(40deg);
+}
+.item input:focus-visible + .check { outline: 3px solid var(--gold); outline-offset: 3px; }
+.item .t { display: block; font-size: 18px; line-height: 1.35; font-weight: 500; }
+.item .m { display: block; font-size: 14.5px; color: var(--muted); line-height: 1.45; margin-top: 3px; }
+.item .n { display: block; font-size: 15px; margin-top: 6px; opacity: .9; }
+.item input:checked ~ .itemtext .t { opacity: .6; }
+.opt { font-size: 12.5px; font-weight: 400; border: 1px solid var(--muted); border-radius: 3px; padding: 0 6px; margin-left: 8px; color: var(--muted); white-space: nowrap; }
+.side .card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 20px 22px; margin-bottom: 20px; }
+.side h3 { font-size: 26px; margin-bottom: 8px; }
+.side ol { padding-left: 1.2em; margin: 6px 0 0; }
+.side li { margin-bottom: 10px; }
+.side .sub { font-size: 14.5px; color: var(--muted); }
+.fields { display: grid; gap: 14px; }
+.fields label { display: grid; gap: 5px; font-size: 15px; color: var(--muted); }
+.fields input, .fields select, .fields textarea {
+  font: inherit; font-size: 16px; background: var(--night); color: var(--paper);
+  border: 1px solid var(--line); border-radius: 4px; padding: 9px 11px; width: 100%;
+}
+.fields textarea { min-height: 130px; resize: vertical; }
+.fields input:focus, .fields select:focus, .fields textarea:focus { border-color: var(--gold); outline: none; }
+
+@keyframes flick {
+  from { transform: scale(1, 1) rotate(-1.5deg); }
+  to { transform: scale(.95, 1.06) rotate(2deg); }
+}
+.flame { transform-box: fill-box; transform-origin: 50% 100%; animation: flick 1.3s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) {
+  .flame { animation: none; }
+  .bar i { transition: none; }
+}
+
+@media (max-width: 760px) {
+  body { font-size: 16.5px; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .hero .art { width: 120px; order: -1; justify-content: flex-start; }
+  .wk { grid-template-columns: 8px 40px minmax(0, 1fr); gap: 0 12px; }
+  .wk .n { font-size: 32px; }
+  .wk .pct { display: none; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .week-body { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<main class="wrap">
+  <header class="hero" id="hero">
+    <div>
+      <h1>The Long Fire</h1>
+      <p class="question" id="question"></p>
+      <p class="facts" id="facts"></p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 200 280">
+        <defs>
+          <linearGradient id="hf1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF4E1A"/><stop offset="0.6" stop-color="#FF8A2D"/><stop offset="1" stop-color="#FFC24D"/></linearGradient>
+          <linearGradient id="hf2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF8A2D"/><stop offset="1" stop-color="#FFE08A"/></linearGradient>
+          <linearGradient id="hf3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFD35E"/><stop offset="1" stop-color="#FFF6D6"/></linearGradient>
+        </defs>
+        <g class="flame">
+          <path d="M100 8 C128 52 168 96 164 164 C160 224 130 268 100 268 C70 268 40 224 36 164 C33 128 52 104 68 78 C72 104 84 116 94 104 C108 86 88 44 100 8 Z" fill="url(#hf1)"/>
+          <path d="M104 96 C124 128 144 156 140 196 C137 232 120 256 100 256 C80 256 63 232 60 196 C57 172 72 156 82 138 C86 156 96 160 102 150 C108 138 98 116 104 96 Z" fill="url(#hf2)"/>
+          <path d="M102 164 C114 180 122 198 119 218 C117 238 110 250 100 250 C90 250 83 238 81 218 C79 202 90 192 94 182 C97 190 102 190 104 184 C106 178 100 172 102 164 Z" fill="url(#hf3)"/>
+        </g>
+      </svg>
+    </div>
+  </header>
+
+  <section id="boxView" aria-label="The twelve weeks">
+    <p class="intro">Twelve weeks, top to bottom. The bar beside each week burns down as you tick things off, and turns solid gold when the week is finished. Tap a week to open it.</p>
+    <div class="list" id="tray"></div>
+    <div class="striker">
+      <div class="streaks" id="streaks" role="img" aria-label="Overall progress"></div>
+      <div class="stats" id="stats"></div>
+      <p class="savenote" id="savenote" hidden></p>
+    </div>
+    <div class="more" id="more"></div>
+  </section>
+
+  <section id="weekView" hidden></section>
+</main>
+
+<script id="data" type="application/json">{"title": "The Long Fire", "question": "How did fire make people human, why have people treated it as a sacred gift, a craft and a weapon, and what does tending it well look like?", "outcomes": ["Say what is known, and what is only argued, about when humans learned to keep and make fire, and what it changed in bodies and habits.", "Explain how fire sits at the centre of sacrifice, hearth cults and festivals in the Vedic, Greek, Roman, Zoroastrian, Christian and Celtic worlds.", "Describe the smith and the alchemist as people who worked with fire, and what that work did to ideas of matter and the sacred.", "Compare Indigenous fire stewardship with fire suppression, and say what the ecological evidence supports.", "Write an account of fire as destroyer (firestorm, city fire, incendiary weapon) that you could publish, with its sources checked."], "respect": "", "units": [{"id": 1, "name": "Fire makes us", "blurb": "How humans got fire, kept it, and changed because of it."}, {"id": 2, "name": "Fire as gift and rite", "blurb": "Altars, hearths, stolen fire and festival fire."}, {"id": 3, "name": "The fire that makes things", "blurb": "The smith and the alchemist at the furnace."}, {"id": 4, "name": "Fire tended", "blurb": "Burning on purpose, and the people who keep fire in the land."}, {"id": 5, "name": "Fire let loose", "blurb": "Firestorm, city fire and fire as a weapon."}], "weeks": [{"n": 1, "unit": 1, "short": "First keepers", "title": "The first flame keepers", "focus": "When did people start using, keeping and making fire, and what changed once they could?", "items": [{"id": "w1-b", "kind": "book", "title": "Fire and Civilization", "by": "Johan Goudsblom", "meta": "1992, 247 pp", "url": "https://nias.knaw.nl/books/fire-and-civilization/", "hrs": 7.0, "note": "A sociologist's long view: fire as a thing people had to agree how to live with."}, {"id": "w1-v1", "kind": "video", "title": "HOT (Human Origins Today) Topic: Ancient Pyrotechnology, the Role of Fire in Human Evolution", "by": "Smithsonian National Museum of Natural History", "meta": "1:00:41", "url": "https://www.youtube.com/watch?v=1hfwuCC7WI0", "hrs": 1.0, "note": "A museum research panel (2022). Listen for where the evidence is firm and where it is thin.", "optional": false}, {"id": "w1-a", "kind": "article", "title": "The discovery of fire by humans: a long and convoluted process", "by": "J. A. J. Gowlett", "meta": "Philosophical Transactions of the Royal Society B, 2016", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4874402/", "hrs": 1.0, "note": "A specialist's survey of the archaeology. Free in PubMed Central.", "optional": false}, {"id": "w1-q", "kind": "quiz", "title": "Quiz for week 1", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 1' to Claude. Record your score on the right."}, {"id": "w1-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What is the difference between using fire, keeping it alive, and being able to make it? Which does the evidence show, and from when?", "What did a group have to do differently once it had to keep a fire going day and night?", "Which claim in the week's sources would an archaeologist challenge first, and why?"], "essay": {"words": 800, "main": "Argue which came first in importance: the technology of fire or the social rules for living around it. Use the book and the article.", "alt": ["Craft: how do you write the history of something that left almost no trace? Use this week's sources as examples.", "Personal myth: what is the fire you keep alive in your own life or work, and who else tends it?"]}, "hrs": 10.8}, {"n": 2, "unit": 1, "short": "Fire and the body", "title": "Fire and the human body", "focus": "Did fire change human bodies, or only human habits?", "items": [{"id": "w2-b", "kind": "book", "title": "Fire: The Spark That Ignited Human Evolution", "by": "Frances D. Burton", "meta": "2011, 256 pp", "url": "https://www.unmpress.com/9780826346483/fire/", "hrs": 6.5, "note": "An anthropologist who studies primates argues from behaviour and biology. The press page lists 2011."}, {"id": "w2-v1", "kind": "video", "title": "Discovering the earliest evidence of human-made fire", "by": "The British Museum", "meta": "16:13", "url": "https://www.youtube.com/watch?v=_-ZuS0m1Oso", "hrs": 0.3, "note": "A museum talk (2026) on the evidence for the earliest made fire.", "optional": false}, {"id": "w2-a1", "kind": "article", "title": "Why Fire Makes Us Human", "by": "Jerry Adler", "meta": "Smithsonian Magazine (2013 per the original list)", "url": "https://www.smithsonianmag.com/science-nature/why-fire-makes-us-human-72989884/", "hrs": 0.4, "note": "A magazine report on the cooking hypothesis. It reports other people's research, so test its claims against the book.", "optional": false}, {"id": "w2-a2", "kind": "article", "title": "Fire as an engineering tool of early modern humans", "by": "Kyle S. Brown and others", "meta": "Science, 2009", "url": "https://pubmed.ncbi.nlm.nih.gov/19679810/", "hrs": 1.0, "note": "Evidence that early humans heat-treated stone to make tools: fire as a workshop.", "optional": false}, {"id": "w2-q", "kind": "quiz", "title": "Quiz for week 2", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 2' to Claude. Record your score on the right."}, {"id": "w2-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What would count as evidence that cooking changed human bodies? What would count against it?", "The Science paper shows fire used on stone, not food. What does that add to the story?", "Where does the magazine article go further than the book or the paper does?"], "essay": {"words": 800, "main": "Is 'fire made us human' a defensible scientific claim or a slogan? Take a side and use at least two of the week's sources.", "alt": ["Argument: rank three ways fire could have changed early humans (food, warmth and light, tools). Defend your order.", "Craft: write the opening of a popular article about fire and evolution, then mark each claim as 'on the record' or 'argued'."]}, "hrs": 10.0}, {"n": 3, "unit": 1, "short": "Fire on Earth", "title": "Fire as a planetary force", "focus": "Is fire a human tool, a natural process, or both?", "items": [{"id": "w3-b", "kind": "book", "title": "Fire: A Brief History, 2nd edition", "by": "Stephen J. Pyne", "meta": "2019", "url": "https://uwapress.uw.edu/book/9780295746203/fire/", "hrs": 7.0, "note": "A leading fire historian's overview, from natural fire to ceremony to technology."}, {"id": "w3-v1", "kind": "video", "title": "Living with Fire: Prescribed Burning", "by": "U.S. Geological Survey", "meta": "short clip; runtime not shown on the page", "url": "https://www.usgs.gov/media/videos/living-fire-prescribed-burning", "hrs": 0.1, "note": "A government science agency's view of burning on purpose. Compare it with week 9.", "optional": false}, {"id": "w3-a1", "kind": "article", "title": "Resilience of terrestrial and aquatic fauna to historical and future wildfire regimes in western North America", "by": "Henriette I. Jager and others", "meta": "Ecology and Evolution, 2021", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8462151/", "hrs": 1.0, "note": "A long ecology review. Read the abstract and discussion closely, skim methods.", "optional": false}, {"id": "w3-a2", "kind": "article", "title": "The importance of habitat type and historical fire regimes in arthropod community response following large-scale wildfires", "by": "Holmquist, Markelz, Martinez, Gillespie", "meta": "Global Change Biology, 2024", "url": "https://onlinelibrary.wiley.com/doi/10.1111/gcb.17135", "hrs": 1.0, "note": "A field study of insects after big fires. Look at what 'historical fire regime' means in the data.", "optional": false}, {"id": "w3-q", "kind": "quiz", "title": "Quiz for week 3", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 3' to Claude. Record your score on the right."}, {"id": "w3-s", "kind": "essay", "title": "Unit synthesis essay (about 1500 words)", "by": "", "meta": "", "url": "", "hrs": 2.5, "note": "This replaces the weekly essay. Prompt on the right. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does it mean to call a place 'fire-adapted'? What happens when fire is removed?", "Where does the book draw the line between natural fire and human fire, and is that line firm?", "What can an insect study tell you that a history of fire cannot?"], "synth": {"words": 1500, "prompt": "Unit 1 essay. Using weeks 1 to 3, write a short definition of the relationship between fire and people, then test it against one case where it breaks."}, "essay": {"words": 800, "main": "Argue whether fire is better understood as a human technology or a force of nature that humans learned to share.", "alt": ["Craft: choose the strongest sentence in the Pyne book and explain what makes it work.", "Personal myth: where in your life have you tried to put out something that needed to burn?"]}, "hrs": 11.9}, {"n": 4, "unit": 2, "short": "The Vedic altar", "title": "The Vedic fire altar", "focus": "How can an offering into a fire hold up a whole society?", "items": [{"id": "w4-b", "kind": "book", "title": "The Broken World of Sacrifice", "by": "J. C. Heesterman", "meta": "1993", "url": "https://doi.org/10.7208/CHICAGO/9780226922553.001.0001", "hrs": 7.0, "note": "A dense Indological study of Vedic sacrifice. This is the hardest book of the course, so the rest of the week is light."}, {"id": "w4-v1", "kind": "video", "title": "Athiraathram 2006 Documentary", "by": "Heritage India", "meta": "1:14:33", "url": "https://www.youtube.com/watch?v=jgH8jYfzcLA", "hrs": 1.25, "note": "A documentary of a large Vedic fire ritual held in Kerala in 2006 (title only; the maker is not named on the page). Watch how the fire is built and fed.", "optional": false}, {"id": "w4-a", "kind": "article", "title": "Vedic Agni", "by": "Herman Tull", "meta": "Oxford Bibliographies in Hinduism, 2014", "url": "https://doi.org/10.1093/obo/9780195399318-0145", "hrs": 1.0, "note": "A guide to the scholarship on Agni, the fire god. Use it to place Heesterman among other readers.", "optional": false}, {"id": "w4-q", "kind": "quiz", "title": "Quiz for week 4", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 4' to Claude. Record your score on the right."}, {"id": "w4-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does the fire do in the ritual? Who is it carrying offerings to, and what comes back?", "Why does a ritual that looks like a fixed routine matter so much to the people who perform it?", "Where do Heesterman and the bibliography disagree, and what does that tell you about the evidence?"], "essay": {"words": 800, "main": "Explain what the fire does in the Vedic ritual, using the documentary as evidence and the book as interpretation.", "alt": ["Argument: is sacrifice about giving something up, or about feeding something? Defend one.", "Personal myth: what is the closest thing in your life to a ritual you perform to keep something going?"]}, "hrs": 11.1}, {"n": 5, "unit": 2, "short": "Stolen fire", "title": "Stolen fire and tended fire", "focus": "Why do so many peoples tell of fire as stolen or given, and who is trusted to tend it?", "items": [{"id": "w5-b", "kind": "book", "title": "Myths of the Origin of Fire", "by": "James G. Frazer", "meta": "2001, 248 pp", "url": "https://www.routledge.com/Myths-of-the-Origin-of-Fire/Frazer/p/book/9781138879195", "hrs": 6.0, "note": "A collection of origin stories from many peoples. The Routledge page lists 2001 for the edition; the work is older. Read it as a collection and as a product of its time."}, {"id": "w5-v1", "kind": "video", "title": "Prometheus and the Limits of Technology", "by": "The University of Chicago Graham School (Clare Pearson)", "meta": "1:12:14", "url": "https://www.youtube.com/watch?v=UaZD_S2lJbo", "hrs": 1.2, "note": "A university lecture (2023) on the Prometheus story and technology.", "optional": false}, {"id": "w5-v2", "kind": "video", "title": "Who were the Vestal Virgins, and what was their job?", "by": "TED-Ed (Peta Greenfield)", "meta": "4:33", "url": "https://www.youtube.com/watch?v=ER0Cu0KQFqM", "hrs": 0.1, "note": "A short animated lesson on the women who kept Rome's sacred fire.", "optional": false}, {"id": "w5-a1", "kind": "article", "title": "Hestia: hearth, goddess, and cult", "by": "Mika Kajava", "meta": "Harvard Studies in Classical Philology (the record lists 2005)", "url": "https://researchportal.helsinki.fi/en/publications/hestia-hearth-goddness-and-cult/", "hrs": 1.0, "note": "Scholarship on the Greek hearth goddess and her cult.", "optional": false}, {"id": "w5-a2", "kind": "article", "title": "The morphology of Prometheus, literary geography and the geoethical project", "by": "Charles Travis", "meta": "Geosciences, 2021", "url": "https://www.mdpi.com/2076-3263/11/8/340", "hrs": 1.0, "note": "A modern reading of the Prometheus story that links it to ideas about the Earth.", "optional": false}, {"id": "w5-q", "kind": "quiz", "title": "Quiz for week 5", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 5' to Claude. Record your score on the right."}, {"id": "w5-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What do the stories of stolen fire have in common, and what changes from culture to culture?", "A stolen fire has to be defended and a tended fire has to be kept. How are the two ideas different?", "What does Frazer's way of collecting stories show, and what does it hide?"], "essay": {"words": 800, "main": "Compare a story of stolen fire with the Roman keeping of a sacred fire. What does each say about who owns fire?", "alt": ["Argument: is Frazer still worth reading? Answer with specific examples from the book.", "Craft: retell one fire myth in 200 words in your own voice, then say what you changed and why."]}, "hrs": 11.1}, {"n": 6, "unit": 2, "short": "The dreamer's fire", "title": "Fire in the imagination and in festival", "focus": "What does fire do to a mind, and what does fire do to a crowd?", "items": [{"id": "w6-b", "kind": "book", "title": "The Psychoanalysis of Fire", "by": "Gaston Bachelard", "meta": "1987, 128 pp", "url": "https://www.beacon.org/The-Psychoanalysis-of-Fire-P25.aspx", "hrs": 4.0, "note": "A French philosopher's reflection on reverie by the fire (English edition 1964; Beacon reprint 1987). A short book that is slow to read; it is philosophy, not data."}, {"id": "w6-v1", "kind": "video", "title": "Concept Functions of the Zoroastrian Fire Temple", "by": "Elahé Omidyar Mir-Djalali Institute (Ervad Dr. Ramiyar Parvez Karanjia)", "meta": "57:23", "url": "https://www.youtube.com/watch?v=6ghcV0eJBVM", "hrs": 1.0, "note": "A lecture (2023) by a Zoroastrian priest-scholar. Treat it as the teaching of the tradition.", "optional": false}, {"id": "w6-a1", "kind": "article", "title": "The tongues of Pentecost", "by": "R. O. P. Taylor", "meta": "The Expository Times, 1929", "url": "https://doi.org/10.1177/001452462904000703", "hrs": 0.3, "note": "A short older note on 'tongues of fire' in the New Testament.", "optional": false}, {"id": "w6-a2", "kind": "article", "title": "Layers of passage: the ritual performance and liminal bleed of the Beltane Fire Festival, Edinburgh", "by": "Ross Tinsley and Catherine M. Matheson", "meta": "Academic repository record, 2014", "url": "https://eresearch.qmu.ac.uk/items/190b53bd-56c5-4e38-ba83-7f3b88f25e85/full", "hrs": 1.0, "note": "A study of a modern fire festival that borrows from older ones.", "optional": false}, {"id": "w6-q", "kind": "quiz", "title": "Quiz for week 6", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 6' to Claude. Record your score on the right."}, {"id": "w6-s", "kind": "essay", "title": "Unit synthesis essay (about 1500 words)", "by": "", "meta": "", "url": "", "hrs": 2.5, "note": "This replaces the weekly essay. Prompt on the right. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Bachelard writes about what fire does to the person who watches it. Which of his claims could be tested, and which are poetry?", "What do the Zoroastrian temple fire, the Pentecost flames and the Beltane festival share, and what do they not?", "What does the festival study add that the philosophy and the lecture cannot?"], "synth": {"words": 1500, "prompt": "Unit 2 essay. Using weeks 4 to 6, explain why so many cultures put fire at the centre of their rites. Include one case where the fire is feared, not honoured."}, "essay": {"words": 800, "main": "Argue whether the power of fire in ritual comes from what fire is or from what people have said about it.", "alt": ["Craft: write a paragraph of your own reverie by a fire or candle, then say what it borrowed from Bachelard.", "Personal myth: what is a fire you have gathered around, and what did the group become around it?"]}, "hrs": 9.1}, {"n": 7, "unit": 3, "short": "The smith", "title": "The smith's fire", "focus": "Why have smiths been seen as holy, dangerous, or both?", "items": [{"id": "w7-b", "kind": "book", "title": "The Forge and the Crucible: The Origins and Structure of Alchemy", "by": "Mircea Eliade", "meta": "Chicago edition (1978 to 1979)", "url": "https://press.uchicago.edu/ucp/books/book/chicago/F/bo3643675.html", "hrs": 5.5, "note": "A historian of religions on smiths, miners and alchemists. Older and much debated; read the claims as hypotheses."}, {"id": "w7-v1", "kind": "video", "title": "STRIKING IRON: DOKWAZA: Last of the African Iron Masters", "by": "Fowler Museum at UCLA", "meta": "8:45", "url": "https://www.youtube.com/watch?v=J6fUHetYxMI", "hrs": 0.2, "note": "A museum film (2018) on a master of traditional iron smelting.", "optional": false}, {"id": "w7-q", "kind": "quiz", "title": "Quiz for week 7", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 7' to Claude. Record your score on the right."}, {"id": "w7-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What do smiths do with fire that no one else does, and why might that make them set apart?", "Which of Eliade's claims is backed by evidence you can see in the film?", "What would a metallurgist say to the idea that smelting is a sacred act?"], "essay": {"words": 800, "main": "Use the film as evidence to test one claim from The Forge and the Crucible.", "alt": ["Argument: is the sacred smith a universal figure or a pattern scholars have imposed? Defend one.", "Personal myth: what craft in your life transforms raw material, and what does it ask of you?"]}, "hrs": 7.5}, {"n": 8, "unit": 3, "short": "The laboratory", "title": "Fire in the laboratory", "focus": "Did alchemy fail at chemistry, or did it invent the experiment?", "items": [{"id": "w8-b", "kind": "book", "title": "The Experimental Fire: Inventing English Alchemy, 1300 to 1700", "by": "Jennifer M. Rampling", "meta": "2020", "url": "https://www.bibliovault.org/BV.landing.epl?ISBN=9780226710846", "hrs": 8.0, "note": "A historian of science on how English alchemists used fire and furnaces to test ideas."}, {"id": "w8-v1", "kind": "video", "title": "Alchemy: Where to Begin, Introduction to the Summa Perfectionis of Pseudo-Geber", "by": "ESOTERICA", "meta": "42:13", "url": "https://www.youtube.com/watch?v=CKDbXSgurys", "hrs": 0.7, "note": "A scholar-hosted video essay on one key medieval alchemical text. It is an academic's channel; check its claims against the book.", "optional": false}, {"id": "w8-a", "kind": "article", "title": "Alchemy and fire assay: an analytical approach", "by": "Thilo Rehren", "meta": "Historical Metallurgy (the journal page lists 1996)", "url": "https://www.hmsjournal.org/index.php/home/article/view/423", "hrs": 1.0, "note": "A metallurgist looks at how assaying and alchemy used the same fire methods.", "optional": false}, {"id": "w8-q", "kind": "quiz", "title": "Quiz for week 8", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 8' to Claude. Record your score on the right."}, {"id": "w8-s", "kind": "essay", "title": "Unit synthesis essay (about 1500 words)", "by": "", "meta": "", "url": "", "hrs": 2.5, "note": "This replaces the weekly essay. Prompt on the right. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did alchemists do with fire that counts as an experiment? What did they believe about it that does not?", "How does an assayer's furnace differ from an alchemist's?", "Does the book's argument change how you see the video's treatment of Pseudo-Geber?"], "synth": {"words": 1500, "prompt": "Unit 3 essay. Using weeks 7 and 8, write about the people who worked with fire to change matter and what those people believed they were doing."}, "essay": {"words": 800, "main": "Argue whether the alchemist's furnace belongs in the history of science or the history of religion.", "alt": ["Craft: explain the difference between an assay and an alchemical experiment to someone who has never heard of either.", "Personal myth: what has been through your own fire and come out changed?"]}, "hrs": 12.5}, {"n": 9, "unit": 4, "short": "Burning on purpose", "title": "Burning on purpose", "focus": "What does it mean to say fire has been managed for thousands of years, not only feared?", "items": [{"id": "w9-b", "kind": "book", "title": "Fire Otherwise: Ethnobiology of Burning for a Changing World", "by": "Edited by Cynthia T. Fowler and James R. Welch", "meta": "2018, 240 pp", "url": "https://uofupress.com/books/fire-otherwise/", "hrs": 6.5, "note": "Case studies from many places on how people burn the land. Edited collection; read the introduction and the cases that interest you most, then finish it."}, {"id": "w9-v1", "kind": "video", "title": "Fighting Fire With Fire: Using Cultural Burning Practices", "by": "University of California Television (UCTV)", "meta": "3:23", "url": "https://www.youtube.com/watch?v=eg876VdW7Qk", "hrs": 0.1, "note": "A short report (2018) on cultural burning in California.", "optional": false}, {"id": "w9-v2", "kind": "video", "title": "Fighting carbon with fire, Arnhem Land, Australia", "by": "UN University", "meta": "5:32", "url": "https://www.youtube.com/watch?v=Qfjw5Vts8hQ", "hrs": 0.1, "note": "A short film (2009) on savanna burning in Arnhem Land. It also promotes a carbon-credit programme, so note who benefits.", "optional": false}, {"id": "w9-a", "kind": "article", "title": "Centering Indigenous voices: the role of fire in the boreal forest of North America", "by": "Amy Cardinal Christianson and others", "meta": "Current Forestry Reports, 2022", "url": "https://link.springer.com/article/10.1007/s40725-022-00168-9", "hrs": 1.0, "note": "A review that asks for Indigenous knowledge to be central in fire research.", "optional": false}, {"id": "w9-q", "kind": "quiz", "title": "Quiz for week 9", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 9' to Claude. Record your score on the right."}, {"id": "w9-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What is the difference between fire suppression and fire stewardship, and who decides which one a place gets?", "Where do the two short films agree, and where does each one have something to sell?", "What would change in the ecology papers of week 3 if Indigenous burning were treated as the baseline?"], "essay": {"words": 800, "main": "Argue what the evidence shows about the effects of Indigenous burning compared with suppression.", "alt": ["Craft: write a caption for a photograph of a controlled burn that is honest about who is doing the burning and why.", "Argument: does the idea of 'managing' fire still treat it as an enemy? Answer using the book and one film."]}, "hrs": 9.5}, {"n": 10, "unit": 4, "short": "Fire and kin", "title": "Fire, land and kinship", "focus": "Can fire stewardship be a way of belonging to a place, and not only a technique?", "items": [{"id": "w10-b", "kind": "book", "title": "Landkeeping: Restoring Indigenous Fire Stewardship and Ecological Partnerships", "by": "Edited by Jared D. Aldern and Theresa Lynn Gregor", "meta": "2026", "url": "https://www.ubcpress.ca/landkeeping", "hrs": 6.0, "note": "A 2026 book (released 2 June 2026) on Indigenous fire stewardship and land care, co-published with Oregon State University Press."}, {"id": "w10-v1", "kind": "video", "title": "Pele: Legends, Beliefs and Practices of the Volcano Goddess in Modern Day Hawai'i", "by": "Heritage ForAll", "meta": "36:08", "url": "https://www.youtube.com/watch?v=htdJxh4pClA", "hrs": 0.6, "note": "A talk (2020) on Pele devotion today. Pele is a living deity for many people; listen as a student of a present tradition.", "optional": false}, {"id": "w10-a", "kind": "article", "title": "Indigenous fire stewardship shaped North American Great Lakes forests", "by": "Evan R. Larson and others", "meta": "Proceedings of the National Academy of Sciences, 2025", "url": "https://doi.org/10.1073/pnas.2500024122", "hrs": 0.75, "note": "A research paper that uses tree-ring and forest data, with Indigenous co-authors.", "optional": false}, {"id": "w10-q", "kind": "quiz", "title": "Quiz for week 10", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 10' to Claude. Record your score on the right."}, {"id": "w10-s", "kind": "essay", "title": "Unit synthesis essay (about 1500 words)", "by": "", "meta": "", "url": "", "hrs": 2.5, "note": "This replaces the weekly essay. Prompt on the right. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What does the book mean by stewardship, and how is it different from 'management'?", "How does Pele devotion treat fire as a person and not a thing? What would that mean for how fire is lived with?", "What kind of evidence does the PNAS paper use, and how does it fit with the book's accounts?"], "synth": {"words": 1500, "prompt": "Unit 4 essay. Using weeks 9 and 10, write about what it would mean to tend fire well. Name what a good steward knows and what the scientist adds."}, "essay": {"words": 800, "main": "Is fire stewardship mainly a body of knowledge or a relationship? Argue one, using the book and the PNAS paper.", "alt": ["Craft: write one paragraph on the land you live on and its fire history, citing what you can verify.", "Personal myth: what do you tend that would die if you stopped?"]}, "hrs": 10.2}, {"n": 11, "unit": 5, "short": "Fire from the sky", "title": "Fire from the sky", "focus": "How does a society decide to turn fire into a weapon against a city, and how does it remember afterward?", "heavy": true, "items": [{"id": "w11-b", "kind": "book", "title": "The Fire: The Bombing of Germany, 1940 to 1945", "by": "Jörg Friedrich", "meta": "2008, 552 pp", "url": "https://cup.columbia.edu/book/the-fire/9780231133807/", "hrs": 13.0, "note": "The longest book of the course (552 pages; the paperback is April 2008). Its language is vivid and disputed. Plan this as a heavy week and read it as one voice in an argument."}, {"id": "w11-v1", "kind": "video", "title": "The Bombing of Dresden: Complete Animated Documentary", "by": "The Operations Room", "meta": "46:24", "url": "https://www.youtube.com/watch?v=ppEZqr0ZSso", "hrs": 0.8, "note": "An animated documentary (2025) from a YouTube channel. Check its figures against the book.", "optional": false}, {"id": "w11-a", "kind": "article", "title": "Greek Fire: The Byzantines' Secret Weapon", "by": "Mark Cartwright", "meta": "World History Encyclopedia, 14 November 2017", "url": "https://www.worldhistory.org/Greek_Fire/", "hrs": 0.3, "note": "A short reference article on the earliest famous fire weapon. Optional this week, because the book is long.", "optional": true}, {"id": "w11-q", "kind": "quiz", "title": "Quiz for week 11", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 11' to Claude. Record your score on the right."}, {"id": "w11-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did planners believe fire would do to a city, and what did it actually do?", "How does the book's account of the firestorm compare with the documentary's? Where do the numbers or the tone differ?", "What is the line between describing suffering and using it for effect?"], "essay": {"words": 800, "main": "Explain how fire became a weapon against whole cities, and what the sources let you say about its human cost.", "alt": ["Argument: the book's language about the bombing is disputed. Pick two phrases from it and defend or reject each one.", "Craft: describe a burning city in 150 words with no adjectives, then reflect on what you left out."]}, "hrs": 15.6}, {"n": 12, "unit": 5, "short": "The city burns", "title": "The city burns", "focus": "What can a city fire teach that a campfire cannot?", "final": true, "items": [{"id": "w12-b", "kind": "book", "title": "The Great Fire of London: In That Apocalyptic Year, 1666", "by": "Neil Hanson", "meta": "2002", "url": "https://turnerpublishing.com/collections/turner-imprint-books/products/the-great-fire-of-london", "hrs": 7.0, "note": "A popular narrative history. The publisher page gives 15 August 2002 for the hardcover and a later paperback."}, {"id": "w12-v1", "kind": "video", "title": "The Great Fire", "by": "PBS", "meta": "runtime not shown on the page", "url": "https://www.pbs.org/show/great-fire/", "hrs": 2.0, "note": "A PBS drama that recreates the 1666 fire. It is a dramatisation, so read it as a story about the fire, not evidence of it.", "optional": false}, {"id": "w12-v2", "kind": "video", "title": "The Great Fire of London (school resource with video)", "by": "London Museum", "meta": "runtime not shown on the page", "url": "https://www.londonmuseum.org.uk/schools-communities/schools/resources/the-great-fire-of-london/", "hrs": 0.3, "note": "A museum resource page with a video and activities.", "optional": false}, {"id": "w12-a", "kind": "article", "title": "The Great Fire of London", "by": "London Museum", "meta": "London Stories (no author named, year not shown)", "url": "https://www.londonmuseum.org.uk/collections/london-stories/great-fire-of-london/", "hrs": 0.2, "note": "A museum overview. The same institution as the video page above; here it is a different kind of source.", "optional": false}, {"id": "w12-q", "kind": "quiz", "title": "Quiz for week 12", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 12' to Claude. Record your score on the right."}, {"id": "w12-e", "kind": "essay", "title": "Final project (about 2,500 words)", "by": "", "meta": "", "url": "", "hrs": 4.0, "note": "Prompt on the right. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What made the 1666 fire so large, and what was human choice and what was chance?", "How does the drama change the way the story is told compared with the museum and the book?", "Which of the five units in this course best explains what happened in London, and which does not?"], "essay": {"words": 2500, "main": "Final project. Answer the course question in 2,000 to 2,500 words, drawing on sources from at least four of the five units.", "alt": ["Craft: write a one-page version of your answer for a general reader who has not taken the course.", "Personal myth: what has this course changed about how you treat fire, in speech or in life?"]}, "hrs": 13.8}], "unconfirmed": ["Page counts and hours: page counts were read from publisher pages only for Goudsblom (247), Burton (256), Bachelard (128), Fowler and Welch (240), Frazer (248) and Friedrich (552). Other book times are estimates.", "Burton: the press page lists 2011 (eBook sales date); check the print edition year before citing.", "Adler (Smithsonian Magazine): the article is by Jerry Adler about Wrangham's research; the 2013 date is from the original list and was not read from the page.", "Athiraathram 2006 Documentary: the maker is not named on its YouTube page. Watched? No. Only metadata was checked.", "Runtimes not shown on the page: the USGS prescribed burning page, the PBS Great Fire page and the London Museum school page.", "PBS The Great Fire: the page describes a drama that recreates the 1666 fire. It may not stream outside the U.S.", "Landkeeping (2026): release date 2 June 2026 from the UBC Press page; library and online availability not checked.", "Fire Otherwise: the editors are Cynthia T. Fowler and James R. Welch, from the publisher's contents; the year is 2018.", "Bachelard: the Beacon page gives 30 January 1987 for the reprint; the English edition is 1964.", "Eliade: the Chicago page shows the Phoenix edition (1979); the original English edition is older.", "Nothing has been read or watched. Every link, title, author, year and runtime was checked against the live page, DOI record, PubMed or YouTube metadata.", "Three sources carry corrections from your original list: The Experimental Fire is by Rampling (not Principe); the Gowlett article replaces a mis-attributed Roebroeks and Villa citation; the Rehren article is dated 1996, not 2022."]}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'longfire-v1';
+  var S = blank();
+  var view = 'box';
+  var openWeek = null;
+  var lastWeek = 1;
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') {
+      ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    }
+    return b;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- progress ---------- */
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) {
+    var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length;
+    return { d: d, n: r.length, p: r.length ? d / r.length : 0 };
+  }
+  function totals() {
+    var d = 0, n = 0, wk = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wk++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    var avg = qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null;
+    return { d: d, n: n, wk: wk, mins: mins, avg: avg, p: n ? d / n : 0 };
+  }
+
+  /* ---------- the list of weeks ---------- */
+  function renderBox() {
+    $('question').textContent = D.question;
+    var nb = 0, nv = 0, na = 0;
+    D.weeks.forEach(function (w) { w.items.forEach(function (i) { if (i.kind === 'book') nb++; if (i.kind === 'video') nv++; if (i.kind === 'article') na++; }); });
+    $('facts').textContent = D.weeks.length + ' weeks, ' + nb + ' books, ' + nv + ' videos, ' + na + ' articles. About 11 hours a week on average.';
+
+    var html = '';
+    D.units.forEach(function (u) {
+      html += '<section class="unit"><div class="unit-head"><h2>' + esc(u.name) + '</h2><p>' + esc(u.blurb) + '</p></div>';
+      D.weeks.filter(function (w) { return w.unit === u.id; }).forEach(function (w) {
+        var p = wp(w), pct = Math.round(p.p * 100);
+        var label = 'Week ' + w.n + ', ' + w.title + ', ' + pct + ' percent done';
+        html += '<button class="wk' + (p.p >= 1 ? ' done' : '') + '" data-week="' + w.n + '" aria-label="' + esc(label) + '">' +
+          '<span class="track"><i style="height:' + pct + '%"></i></span>' +
+          '<span class="n">' + w.n + '</span>' +
+          '<span class="body"><span class="ttl">' + esc(w.title) + '</span><span class="foc">' + esc(w.focus) + '</span></span>' +
+          '<span class="pct">' + (p.p >= 1 ? 'finished' : (pct > 0 ? pct + '%' : '')) + '</span></button>';
+      });
+      html += '</section>';
+    });
+    $('tray').innerHTML = html;
+
+    var t = totals();
+    var on = Math.round(t.p * 48), st = '';
+    for (var i = 0; i < 48; i++) st += '<i' + (i < on ? ' class="on"' : '') + '></i>';
+    $('streaks').innerHTML = st;
+    $('streaks').setAttribute('aria-label', 'Overall progress: ' + Math.round(t.p * 100) + ' percent');
+    $('stats').innerHTML =
+      '<div class="stat"><b>' + t.d + ' of ' + t.n + '</b><span>items done</span></div>' +
+      '<div class="stat"><b>' + t.wk + ' of ' + D.weeks.length + '</b><span>weeks finished</span></div>' +
+      '<div class="stat"><b>' + (Math.round(t.mins / 6) / 10) + '</b><span>hours logged</span></div>' +
+      '<div class="stat"><b>' + (t.avg === null ? 'none yet' : t.avg + '%') + '</b><span>average quiz score</span></div>';
+
+    if (!$('more').firstChild) {
+      var m = '';
+      m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+      if (D.respect) m += '<details class="fold"><summary>A note on respect</summary><p>' + esc(D.respect) + '</p></details>';
+      m += '<details class="fold"><summary>How to run the course</summary><p>One whole book a week. Tick each item as you finish it. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Optional items do not count toward finishing a week. Weeks 3, 6, 8 and 10 end a unit and carry a longer synthesis essay in place of the weekly essay; week 12 is the final project.</p></details>';
+      m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+      $('more').innerHTML = m;
+    }
+  }
+
+  /* ---------- a week ---------- */
+  function itemHTML(i) {
+    var meta = [i.by, i.meta].filter(Boolean).join(' · ');
+    var hrs = i.hrs ? (meta ? ' · ' : '') + 'about ' + (i.hrs < 1 ? Math.round(i.hrs * 60) + ' min' : i.hrs + ' h') : '';
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="item"><span class="boxwrap"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="check"></span></span>' +
+      '<span class="itemtext"><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      ((meta || hrs) ? '<span class="m">' + esc(meta) + esc(hrs) + '</span>' : '') +
+      (i.note ? '<span class="n">' + esc(i.note) + '</span>' : '') + '</span></label>';
+  }
+  function group(title, items) {
+    if (!items.length) return '';
+    return '<div class="grp"><h3>' + title + '</h3>' + items.map(itemHTML).join('') + '</div>';
+  }
+  function renderWeek(n) {
+    var w = D.weeks.filter(function (x) { return x.n === n; })[0];
+    if (!w) return;
+    var u = D.units.filter(function (x) { return x.id === w.unit; })[0];
+    var p = wp(w);
+    var books = w.items.filter(function (i) { return i.kind === 'book'; });
+    var vids = w.items.filter(function (i) { return i.kind === 'video'; });
+    var arts = w.items.filter(function (i) { return i.kind === 'article'; });
+    var work = w.items.filter(function (i) { return i.kind === 'quiz' || i.kind === 'essay'; });
+    var h = '<button class="back" id="backBtn">Back to the weeks</button>';
+    h += '<div class="weekhead"><div>' +
+      '<h2>Week ' + w.n + ': ' + esc(w.title) + '</h2>' +
+      '<p class="where">' + esc(u.name) + (w.heavy ? ' · a heavy reading week' : '') + ' · about ' + w.hrs + ' hours</p>' +
+      '<p class="focus">' + esc(w.focus) + '</p>' +
+      '<div class="bar"><i id="wbar" style="width:' + Math.round(p.p * 100) + '%"></i></div>' +
+      '<p class="barlabel" id="wlabel">' + p.d + ' of ' + p.n + ' items done</p></div></div>';
+    h += '<div class="week-body"><div class="main">' +
+      group('The book', books) + group('Videos', vids) + group('Articles', arts) + group('Quiz and writing', work) +
+      '</div><aside class="side">';
+    h += '<div class="card"><h3>Questions to hold</h3><ol>' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></div>';
+    if (w.synth) {
+      h += '<div class="card"><h3>Unit synthesis essay</h3><p><b>About ' + w.synth.words + ' words. This replaces the weekly essay.</b> ' + esc(w.synth.prompt) + '</p>' +
+        '<p class="sub" style="margin-top:12px">Or answer one of these at the same length:</p><p style="margin-top:6px">' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p style="margin-top:8px">' + esc(a) + '</p>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="card"><h3>' + (w.final ? 'Final project' : 'Essay prompts') + '</h3><p><b>' + (w.final ? 'About ' : 'Main, about ') + w.essay.words + ' words.</b> ' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p style="margin-top:8px">' + esc(a) + '</p>'; }).join('') + '</div>';
+    }
+    h += '<div class="card"><h3>Your record</h3><div class="fields">' +
+      '<label for="qs">Quiz score, percent<input id="qs" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es">Essay status<select id="es">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') +
+      '</select></label>' +
+      '<label for="ms">Minutes spent this week<input id="ms" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label for="ns">Notes<textarea id="ns">' + esc(S.t[w.n] || '') + '</textarea></label>' +
+      '</div></div></aside></div>';
+    $('weekView').innerHTML = h;
+  }
+  function updateWeekMeta() {
+    if (openWeek === null) return;
+    var w = D.weeks.filter(function (x) { return x.n === openWeek; })[0];
+    var p = wp(w);
+    $('wbar').style.width = Math.round(p.p * 100) + '%';
+    $('wlabel').textContent = p.d + ' of ' + p.n + ' items done';
+  }
+
+  function show(which, n) {
+    view = which;
+    $('boxView').hidden = which !== 'box';
+    $('weekView').hidden = which !== 'week';
+    $('hero').hidden = which === 'week';
+    if (which === 'box') {
+      openWeek = null;
+      $('weekView').innerHTML = '';
+      renderBox();
+    } else {
+      openWeek = n; lastWeek = n;
+      renderWeek(n);
+    }
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var m = e.target.closest ? e.target.closest('.wk') : null;
+    if (m) { show('week', Number(m.getAttribute('data-week'))); return; }
+    if (e.target.id === 'backBtn') {
+      show('box');
+      var b = document.querySelector('.wk[data-week="' + lastWeek + '"]');
+      if (b) b.focus({ preventScroll: true });
+    }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      if (t.checked) S.c[t.getAttribute('data-id')] = 1; else delete S.c[t.getAttribute('data-id')];
+      updateWeekMeta(); queueSave();
+    } else if (t.id === 'es') { S.e[openWeek] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (t.id === 'qs') { if (t.value === '') delete S.q[openWeek]; else S.q[openWeek] = Math.max(0, Math.min(100, Number(t.value))); queueSave(); }
+    else if (t.id === 'ms') { if (t.value === '') delete S.m[openWeek]; else S.m[openWeek] = Math.max(0, Number(t.value)); queueSave(); }
+    else if (t.id === 'ns') { if (t.value === '') delete S.t[openWeek]; else S.t[openWeek] = t.value; queueSave(); }
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true;
+    lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return Object.keys(o.c).length || Object.keys(o.q).length || Object.keys(o.m).length || Object.keys(o.t).length || Object.keys(o.e).length; }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    renderBox();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j;
+        S = merge(snap.data());
+        if (view === 'box') renderBox();
+        else if (!(document.activeElement && $('weekView').contains(document.activeElement))) renderWeek(openWeek);
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+
+</body></html>

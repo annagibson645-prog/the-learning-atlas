@@ -1,0 +1,282 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three Mystic Traditions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Jewel grounds are the design. Light is a pale version, reached with the toggle at the end of the page. */
+:root{
+  --hero-bg:#0B0E1F; --hero-ink:#EEF0FB; --hero-ink2:#A3AAD0;
+  --j-bg:#131A3E; --j-panel:#1B2452; --j-ink:#E9ECFA; --j-ink2:#A9B2DA; --j-ac:#9DB4FF;
+  --c-bg:#3A1425; --c-panel:#4A1C30; --c-ink:#F9EAED; --c-ink2:#D8B0BA; --c-ac:#F29BAE;
+  --o-bg:#12291F; --o-panel:#1A382C; --o-ink:#F4EFDD; --o-ink2:#C0C8B2; --o-ac:#E8B64F;
+  --s-bg:#0A383C; --s-panel:#104750; --s-ink:#E6F6F4; --s-ink2:#A6D0CC; --s-ac:#5FD6CA;
+  --f-bg:#16161D; --f-panel:#20202A; --f-ink:#F0F0F4; --f-ink2:#AAAAB5; --f-ac:#DDB95B;
+  --display:'Cormorant Garamond',Georgia,serif; --sans:'Albert Sans',system-ui,sans-serif;
+  --focus:#E8B64F;
+}
+:root[data-theme="light"]{
+  --hero-bg:#EEF0F8; --hero-ink:#151A3A; --hero-ink2:#4B5278;
+  --j-bg:#E3E8FA; --j-panel:#F2F4FD; --j-ink:#141B47; --j-ink2:#4A5485; --j-ac:#3552C9;
+  --c-bg:#F7E2E7; --c-panel:#FCF1F3; --c-ink:#3F1325; --c-ink2:#7A4658; --c-ac:#A4294B;
+  --o-bg:#EFE8CF; --o-panel:#F8F3E1; --o-ink:#17301F; --o-ink2:#4F6150; --o-ac:#946200;
+  --s-bg:#D7EEEB; --s-panel:#EAF7F5; --s-ink:#08333A; --s-ink2:#3D6A70; --s-ac:#0C7C75;
+  --f-bg:#E8E8EC; --f-panel:#F4F4F6; --f-ink:#1B1B24; --f-ink2:#56565F; --f-ac:#7E6314;
+  --focus:#B8860B;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--hero-bg);color:var(--hero-ink);font-family:var(--sans);font-size:16.5px;line-height:1.6}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-weight:600;margin:0}
+
+/* the thread of light that runs down the page */
+.thread{position:absolute;left:16px;top:0;bottom:0;width:3px;border-radius:2px;background:linear-gradient(var(--j-ac),var(--c-ac) 34%,var(--o-ac) 62%,var(--s-ac) 86%,var(--f-ac));opacity:.28;z-index:5;pointer-events:none}
+.thread i{position:absolute;left:0;top:0;width:100%;background:inherit;opacity:1;border-radius:2px;box-shadow:0 0 12px 1px color-mix(in srgb,var(--j-ac) 40%,transparent);height:0}
+.thread i{background:linear-gradient(var(--j-ac),var(--c-ac) 34%,var(--o-ac) 62%,var(--s-ac) 86%,var(--f-ac));background-size:100% var(--tall,3000px)}
+.wrap{position:relative}
+
+/* hero */
+.hero-bg{background:
+  radial-gradient(circle at 12% 18%,color-mix(in srgb,var(--j-ac) 22%,transparent),transparent 34%),
+  radial-gradient(circle at 88% 12%,color-mix(in srgb,var(--c-ac) 18%,transparent),transparent 32%),
+  radial-gradient(circle at 78% 92%,color-mix(in srgb,var(--s-ac) 20%,transparent),transparent 34%),
+  radial-gradient(circle at 30% 100%,color-mix(in srgb,var(--o-ac) 20%,transparent),transparent 30%),
+  var(--hero-bg)}
+.hero{padding:72px 20px 56px 44px;max-width:1160px;margin:0 auto;display:grid;gap:32px;align-items:center}
+@media(min-width:900px){.hero{grid-template-columns:1.25fr 1fr;gap:56px}}
+.hero h1{font-size:clamp(2.1rem,5vw,3.9rem);line-height:1.08;font-weight:500;max-width:22ch;color:var(--hero-ink)}
+.facts{margin:16px 0 0;color:var(--hero-ink2);max-width:58ch}
+.facts b{color:var(--hero-ink);font-weight:600}
+.lamps{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:0;max-width:460px}
+.lamp{all:unset;box-sizing:border-box;cursor:pointer;display:grid;justify-items:center;gap:6px;padding:12px 6px;text-align:center;border-radius:4px;color:var(--hero-ink)}
+.lamp{background:color-mix(in srgb,var(--hero-ink) 5%,transparent);padding:18px 8px;border:1px solid color-mix(in srgb,var(--hero-ink) 12%,transparent)}
+.lamp:hover{background:color-mix(in srgb,var(--hero-ink) 10%,transparent)}
+.lamp:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.lamp svg{width:84px;height:84px;overflow:visible}
+.lamp .nm{font-family:var(--display);font-size:1.25rem;font-weight:600;line-height:1.1}
+.lamp .ct{font-size:.82rem;color:var(--hero-ink2)}
+.lamp[data-c=j]{--ac:var(--j-ac)}.lamp[data-c=c]{--ac:var(--c-ac)}.lamp[data-c=o]{--ac:var(--o-ac)}.lamp[data-c=s]{--ac:var(--s-ac)}
+.lamp .ring{fill:none;stroke:var(--ac);stroke-width:2;opacity:.8}
+.lamp .core{fill:var(--ac);transition:r .5s,opacity .5s}
+.lamp.full svg{filter:drop-shadow(0 0 10px var(--ac))}
+
+/* chapters */
+.chap{background:var(--bg);color:var(--ink);padding:64px 20px 56px 44px;transition:background .3s}
+.chap[data-c=j]{--bg:var(--j-bg);--panel:var(--j-panel);--ink:var(--j-ink);--ink2:var(--j-ink2);--ac:var(--j-ac)}
+.chap[data-c=c]{--bg:var(--c-bg);--panel:var(--c-panel);--ink:var(--c-ink);--ink2:var(--c-ink2);--ac:var(--c-ac)}
+.chap[data-c=o]{--bg:var(--o-bg);--panel:var(--o-panel);--ink:var(--o-ink);--ink2:var(--o-ink2);--ac:var(--o-ac)}
+.chap[data-c=s]{--bg:var(--s-bg);--panel:var(--s-panel);--ink:var(--s-ink);--ink2:var(--s-ink2);--ac:var(--s-ac)}
+.chap[data-c=f]{--bg:var(--f-bg);--panel:var(--f-panel);--ink:var(--f-ink);--ink2:var(--f-ink2);--ac:var(--f-ac)}
+.inner{max-width:1040px;margin:0 auto}
+.chap{position:relative}
+.chap::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--ac),transparent);opacity:.7}
+.chap h2{font-size:clamp(2.4rem,6.4vw,4.6rem);line-height:1;font-weight:600;letter-spacing:-.01em}
+.chap .aim{margin:12px 0 0;font-size:1.1rem;color:var(--ink2);max-width:46ch}
+.chap .range{margin:14px 0 26px;font-size:.88rem;color:var(--ink2)}
+.chap .range b{color:var(--ac);font-weight:600}
+
+details.week{border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+details.week:last-of-type{border-bottom:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+details.week>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.2rem 1fr auto;gap:14px;align-items:center;padding:16px 0}
+details.week>summary::-webkit-details-marker{display:none}
+.wnum{font-family:var(--display);font-style:italic;font-weight:600;font-size:2.6rem;line-height:1;color:var(--ac);text-align:right}
+.wt{font-family:var(--display);font-size:clamp(1.35rem,2.6vw,1.8rem);line-height:1.15;font-weight:600}
+.wc{font-size:.85rem;color:var(--ink2);white-space:nowrap}
+.wc.full{color:var(--ac);font-weight:600}
+.wbar{grid-column:2/-1;height:3px;background:color-mix(in srgb,var(--ink) 16%,transparent);margin-top:-6px}
+.wbar i{display:block;height:100%;width:0;background:var(--ac);transition:width .4s}
+details.week[open]>summary .wnum{text-shadow:0 0 24px var(--ac)}
+.wbody{padding:6px 0 30px 0}
+@media(min-width:700px){.wbody{padding-left:calc(3.2rem + 14px)}}
+.focus{font-family:var(--display);font-style:italic;font-weight:500;font-size:1.3rem;line-height:1.35;margin:0 0 12px;max-width:52ch}
+.heavy{margin:0 0 14px;max-width:62ch;border-left:3px solid var(--ac);padding-left:12px;font-size:.95rem;color:var(--ink2)}
+.wbody h3{font-size:1.25rem;margin:24px 0 8px;color:var(--ac)}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.item{display:grid;grid-template-columns:30px 1fr;gap:10px;padding:12px 14px 12px 12px;background:var(--panel);border-radius:6px}
+.item input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:2px 0 0;border:2px solid var(--ac);border-radius:6px;background:transparent;cursor:pointer;display:grid;place-content:center;transition:background .2s}
+.item input::after{content:"";width:6px;height:11px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);transition:transform .15s;margin-top:-2px}
+.item input:checked{background:var(--ac)}
+.item input:checked::after{transform:rotate(45deg) scale(1)}
+.item label{cursor:pointer;display:block}
+.ti{font-weight:600;font-size:1.02rem}
+.item.checked .ti{text-decoration:line-through;text-decoration-color:var(--ink2);color:var(--ink2)}
+.kind{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:2px;font-size:.84rem;color:var(--ink2)}
+.kind em{font-style:normal;color:var(--ac);font-weight:600}
+.kind .opt{border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:20px;padding:0 8px;font-size:.78rem}
+.note{display:block;font-size:.93rem;margin-top:4px;max-width:66ch}
+.item.isopt{background:transparent;border:1px dashed color-mix(in srgb,var(--ink) 30%,transparent)}
+.gq{margin:0;padding-left:1.2em;max-width:62ch}.gq li{margin:4px 0}
+.ask{font-size:.9rem;color:var(--ink2);margin:8px 0 0;max-width:64ch}
+.ask code{font-family:inherit;background:color-mix(in srgb,var(--ink) 12%,transparent);padding:0 4px;border-radius:3px}
+.track{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:14px;padding:14px;background:var(--panel);border-radius:6px}
+.track label{font-size:.82rem;color:var(--ink2);display:grid;gap:3px}
+.track input,.track select{font:inherit;font-size:.95rem;padding:7px 9px;background:var(--bg);color:var(--ink);border:1px solid color-mix(in srgb,var(--ink) 40%,transparent);border-radius:4px;width:100%}
+
+/* end matter */
+.end{background:var(--hero-bg);color:var(--hero-ink);padding:60px 20px 80px 44px}
+.end .inner{max-width:760px}
+.end h2{font-size:2rem;margin-bottom:8px}
+.end ul{padding-left:1.2em}.end li{margin:5px 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+button.t{font:inherit;font-size:.88rem;padding:8px 14px;background:transparent;border:1px solid var(--hero-ink);color:var(--hero-ink);cursor:pointer;border-radius:30px}
+button.t:hover{background:var(--hero-ink);color:var(--hero-bg)}
+footer{font-size:.82rem;color:var(--hero-ink2);margin-top:20px}
+@media(max-width:640px){
+  .thread{left:8px}
+  .hero,.chap,.end{padding-left:28px;padding-right:16px}
+  details.week>summary{grid-template-columns:2.4rem 1fr}
+  .wnum{font-size:2rem}
+  .wc{grid-column:2}
+  .wbar{grid-column:1/-1}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="thread" aria-hidden="true"><i id="threadfill"></i></div>
+  <div class="hero-bg"><header class="hero">
+    <div><h1 id="q"></h1>
+    <p class="facts" id="facts"></p></div>
+    <div class="lamps" id="lamps"></div>
+  </header></div>
+  <main id="chaps"></main>
+  <section class="end" id="end"></section>
+</div>
+<script>
+const D = {"q": "What do Jewish, Christian, Orthodox and Sufi mystics mean by meeting God, how did each tradition grow its practices and books, and can their mysticisms be compared?", "outcomes": ["Tell the story of Jewish, Christian, Orthodox and Sufi mysticism, with the main figures, texts and practices of each.", "Explain the difference between symbolic, ecstatic, apophatic and devotional ways of speaking about God.", "Read a thesis or a lecture critically, saying what it assumes and who made it.", "Tell a source from inside a tradition from a source about it.", "Argue whether these mysticisms are one thing or several, using sources from at least three traditions."], "shelves": [{"k": "B", "name": "Books", "c": "#9A6A1C", "c2": "#E0B04E", "d": "One whole book a week. Schimmel takes two weeks."}, {"k": "L", "name": "Lectures", "c": "#7B3F73", "c2": "#D08CC6", "d": "Talks, lecture series and audio courses."}, {"k": "T", "name": "Theses", "c": "#365A8C", "c2": "#86AEE6", "d": "Read the abstract, introduction and conclusion, then the chapter that fits."}, {"k": "V", "name": "Videos and documentaries", "c": "#A23B3B", "c2": "#EE8E8E", "d": "Short films, talks and feature documentaries. Each is a source to analyse, not an authority."}], "units": [{"t": "Jewish mysticism", "d": "Weeks 1 to 3", "w": [1, 2, 3], "aim": "From Ezekiel’s chariot to the Zohar and the ecstatic names of God."}, {"t": "Christian mysticism", "d": "Weeks 4 to 6", "w": [4, 5, 6], "aim": "Platonism, visionary women and the language that unsays itself."}, {"t": "Orthodox mysticism", "d": "Weeks 7 and 8", "w": [7, 8], "aim": "The divine darkness, the uncreated light and the prayer of the heart."}, {"t": "Sufism", "d": "Weeks 9 to 11", "w": [9, 10, 11], "aim": "Love, remembrance, annihilation and the orders that carried them."}, {"t": "Final project", "d": "Week 12", "w": [12], "aim": "Put the traditions side by side and say what the comparison proves."}], "weeks": [{"n": 1, "t": "The chariot and the heavenly halls", "f": "How did visions of Ezekiel’s chariot and journeys through heavenly palaces become a Jewish mystical tradition, and why is the word “mysticism” hard to use?", "hv": "", "rv": "", "gq": ["What does Schäfer say makes “Jewish mysticism” hard to define?", "What is the aim of the ascent in the Hekhalot texts: knowledge, transformation or something else?"], "es": "Is “mysticism” the right word for the Merkavah texts? Argue it using Schäfer."}, {"n": 2, "t": "The Zohar and its symbols", "f": "What is the Zohar, who wrote it, and how does its symbolism work?", "hv": "", "rv": "", "gq": ["What does Green say the Zohar is doing with the Torah?", "Why does Matt call the Shekhinah the Zohar’s boldest idea?"], "es": "Does the Zohar describe the inner life of God or the inner life of the reader? Take a side."}, {"n": 3, "t": "Ecstasy and the divine name", "f": "How did Abraham Abulafia turn philosophy and Hebrew letters into a technique of ecstasy?", "hv": "Wolfson is an advanced book, so treat it as an optional stretch.", "rv": "Unit review essay (longer): compare the symbolic mysticism of the Zohar with the ecstatic mysticism of Abulafia.", "gq": ["What did Abulafia take from Maimonides, and what did he leave behind?", "What does a film like Kabbalah Me show about how people meet Kabbalah today?"], "es": "Unit review essay (longer, 1,500 to 2,000 words): compare the symbolic mysticism of the Zohar with the ecstatic mysticism of Abulafia."}, {"n": 4, "t": "Christian mysticism and Plato", "f": "How did early Christian writers use Platonism to talk about God, and what did they change?", "hv": "", "rv": "", "gq": ["Which Platonist ideas does Louth say Denys the Areopagite uses?", "What is lost if Christian mysticism is described as only Platonism?"], "es": "Was Christian mysticism borrowed from Plato or grown from the gospel? Use Louth."}, {"n": 5, "t": "Visionary women: Hildegard and Julian", "f": "What did Hildegard and Julian see, how did they claim authority, and what did they say about God’s love?", "hv": "Heavy week: nine sources and two theses. Skip the Julian Lecture and the BBC film first.", "rv": "", "gq": ["How did Hildegard and Julian each claim the right to write?", "What does Julian mean by “all shall be well”, and what does she do to earn it?"], "es": "Were Hildegard and Julian saying the same thing in different words? Use at least one thesis."}, {"n": 6, "t": "Unsaying God: Eckhart and apophasis", "f": "How do Eckhart and the other mystics use language that cancels itself, and why?", "hv": "", "rv": "Unit review essay (longer): compare how a Jewish mystic and a Christian mystic speak about what cannot be said.", "gq": ["What is apophasis, and how does Sells show it in Eckhart?", "Why was Eckhart condemned, and why do his admirers say he was misread?"], "es": "Unit review essay (longer, 1,500 to 2,000 words): compare how a Jewish mystic and a Christian mystic speak about what cannot be said."}, {"n": 7, "t": "The Orthodox way: darkness and energies", "f": "What do the Orthodox mean by the divine darkness and the uncreated energies?", "hv": "The Veniamin audio series runs across weeks 7 and 8.", "rv": "", "gq": ["Why does Lossky say the Eastern church never separated mysticism from theology?", "What does the Meyendorff lecture say hesychasm and Merkavah mysticism have in common?"], "es": "Is Orthodox mysticism a different thing from Western mysticism? Use Lossky and Louth."}, {"n": 8, "t": "Hesychasm and the Jesus Prayer", "f": "What is hesychasm, how does the Jesus Prayer work, and why did Palamas defend it?", "hv": "", "rv": "Unit review essay (longer): how does the Orthodox idea of union differ from the Western Christian one, using Lossky, Ware, Louth and Sells?", "gq": ["What does Ware say the Jesus Prayer is for?", "What was the quarrel between Palamas and Barlaam about?"], "es": "Unit review essay (longer, 1,500 to 2,000 words): how does the Orthodox idea of union differ from the Western Christian one, using Lossky, Ware, Louth and Sells?"}, {"n": 9, "t": "Sufism begins", "f": "What is Sufism, how did it begin, and what do its critics say?", "hv": "", "rv": "", "gq": ["What does Ernst say Sufis took from the Quran and what from outside it?", "What was Ibn Taymiyya’s case against the metaphysics of Ibn Arabi, and how would a Sufi answer it?"], "es": "Is Sufism part of Islam or a separate current? Use Ernst and Aliyu."}, {"n": 10, "t": "Love, annihilation and the saints", "f": "How did Sufis describe love, the loss of the self and the work of remembering God?", "hv": "Schimmel is a two-week book: read the first half this week.", "rv": "", "gq": ["What do Sufis mean by dhikr and fana?", "What does the sema do that a sermon could not?"], "es": "Is the sema a prayer, a performance or both? Use Schimmel and the UNESCO video."}, {"n": 11, "t": "Ibn Arabi, Rumi and the orders", "f": "How did Sufism become a school of thought and a set of institutions?", "hv": "", "rv": "Unit review essay (longer): compare Sufi love and unity with Christian union and Jewish devekut.", "gq": ["What did Ibn Arabi mean by the unity of being, and why did it divide Muslims?", "What does a film like Rumi Returning leave out?"], "es": "Unit review essay (longer, 1,500 to 2,000 words): compare Sufi love and unity with Christian union and Jewish devekut."}, {"n": 12, "t": "Three traditions side by side", "f": "Can mystics in Jewish, Christian, Orthodox and Sufi traditions be compared fairly, and what does a comparison assume?", "hv": "The final project runs through this week, so spread the sources.", "rv": "", "gq": ["What does the Gresham lecture say Christian and Sufi mystics share about God near and far?", "What does the perennialist view in Shah-Kazemi’s thesis assume, and who does it persuade?"], "es": "The final project is your essay."}], "items": [{"id": "b1", "s": "B", "w": 1, "o": 0, "t": "The Origins of Jewish Mysticism", "by": "Peter Schäfer (Princeton University Press)", "n": "Earlier foundations, from Ezekiel to the late-antique Merkavah texts, with attention to how hard “Jewish mysticism” is to define.", "l": "https://press.princeton.edu/books/paperback/9780691142159/the-origins-of-jewish-mysticism", "h": 9}, {"id": "b2", "s": "B", "w": 2, "o": 0, "t": "A Guide to the Zohar", "by": "Arthur Green (Stanford University Press)", "n": "A scholar’s way into the Zohar’s symbolism, literary world and historical setting.", "l": "https://www.sup.org/books/religious-studies/guide-zohar", "h": 9}, {"id": "b3", "s": "B", "w": 3, "o": 1, "t": "Through a Speculum That Shines: Vision and Imagination in Medieval Jewish Mysticism", "by": "Elliot R. Wolfson (Princeton University Press)", "n": "An advanced study of visionary experience, imagination and interpretation. Dense; read it only if you have the hours.", "l": "https://press.princeton.edu/books/paperback/9780691017228/through-a-speculum-that-shines", "h": 9}, {"id": "b4", "s": "B", "w": 4, "o": 0, "t": "The Origins of the Christian Mystical Tradition: From Plato to Denys", "by": "Andrew Louth (Oxford University Press)", "n": "How early Christian mystical theology grew out of Platonism and what changed along the way.", "l": "https://global.oup.com/academic/product/the-origins-of-the-christian-mystical-tradition-9780199291403", "h": 9}, {"id": "b5", "s": "B", "w": 5, "o": 0, "t": "Revelations of Divine Love", "by": "Julian of Norwich (free text on CCEL)", "n": "The primary text. The free edition is the Revelations; the scholarly translation of Julian’s Showings is a separate edition, which I have not checked here.", "l": "https://www.ccel.org/ccel/julian/revelations", "h": 9}, {"id": "b6", "s": "B", "w": 6, "o": 0, "t": "Mystical Languages of Unsaying", "by": "Michael A. Sells (University of Chicago Press, 1994)", "n": "How Plotinus, Eriugena, Eckhart, Porete and Ibn Arabi use language that cancels itself to point past what words can say.", "l": "https://press.uchicago.edu/ucp/books/book/chicago/M/bo3635525.html", "h": 9}, {"id": "b7", "s": "B", "w": 7, "o": 0, "t": "The Mystical Theology of the Eastern Church", "by": "Vladimir Lossky (St Vladimir’s Seminary Press; first published in French in 1957)", "n": "The classic statement of Orthodox mystical theology: the divine darkness, the Trinity and the uncreated energies. Lossky writes as a believer.", "l": "https://svspress.com/mystical-theology-of-the-eastern-church-the/", "h": 9}, {"id": "b8", "s": "B", "w": 8, "o": 0, "t": "The Orthodox Way", "by": "Kallistos Ware (St Vladimir’s Seminary Press, 1979)", "n": "An Orthodox bishop’s overview of the faith as a way of life and prayer, including the Jesus Prayer. Written from inside the tradition.", "l": "https://svspress.com/the-orthodox-way/", "h": 9}, {"id": "b9", "s": "B", "w": 8, "o": 1, "t": "The Triads", "by": "Gregory Palamas (Classics of Western Spirituality)", "n": "The primary text of hesychasm: his defence of the monks’ prayer against Barlaam. Optional because it is hard going.", "l": "https://mitpressbookstore.mit.edu/book/9780809124473", "h": 9}, {"id": "b10", "s": "B", "w": 9, "o": 0, "t": "Sufism: An Introduction to the Mystical Tradition of Islam (first published as The Shambhala Guide to Sufism)", "by": "Carl W. Ernst (Shambhala)", "n": "The introductory survey: saints, practice, orders, poetry, music and dance. Count the two titles as one book.", "l": "https://www.shambhala.com/products/sufism-an-introduction-to-the-mystical-tradition-of-islam", "h": 9}, {"id": "b11", "s": "B", "w": 10, "o": 0, "t": "Mystical Dimensions of Islam", "by": "Annemarie Schimmel (University of North Carolina Press, 1975; 35th anniversary edition 2011)", "n": "The standard English survey of Sufism. A two-week book: read the first half now and finish it in week 11.", "l": "https://www.uncpress.org/book/9780807899762/mystical-dimensions-of-islam/", "h": 9}, {"id": "b12", "s": "B", "w": 11, "o": 1, "t": "The Sufi Path of Knowledge: Ibn al-ʿArabī’s Metaphysics of Imagination", "by": "William C. Chittick (SUNY Press)", "n": "An advanced extension into Ibn Arabi’s metaphysics. Optional.", "l": "https://sunypress.edu/Books/T/The-Sufi-Path-of-Knowledge", "h": 9}, {"id": "l1", "s": "L", "w": 1, "o": 0, "t": "How the Zohar Reimagines God", "by": "Daniel C. Matt (Gerson D. Cohen Memorial Lecture, Jewish Theological Seminary; WGBH Forum Network)", "n": "The Zohar’s translator on its boldest idea: the Shekhinah as the feminine side of God.", "l": "https://www.wgbh.org/forum-network/lectures/how-the-zohar-reimagines-god", "h": 1.2}, {"id": "l2", "s": "L", "w": 2, "o": 0, "t": "Day of Learning: How Kabbalah Reimagines God and Torah", "by": "Haberman Institute (podcast, 2026; speaker not confirmed here)", "n": "A study day on Kabbalah’s picture of God and the Torah.", "l": "https://www.habermaninstitute.org/podcast-archive/2026/5/21/day-of-learning-how-kabbalah-reimagines-god-and-torah", "h": 1.2}, {"id": "l3", "s": "L", "w": 4, "o": 0, "t": "Christian Mystical Traditions 2: Understanding Apophaticism", "by": "Oxford Centre for Hindu Studies (lecture series on mystical traditions in comparative perspective)", "n": "Despite the host’s name, this is about Christian negative theology: approaching God through the limits of what can be said.", "l": "https://ochs.org.uk/lecture/mystical-traditions-in-comparative-perspective-session-four-christian-mystical-traditions-2-understanding-apophaticism/", "h": 1.2}, {"id": "l4", "s": "L", "w": 5, "o": 0, "t": "The Unruly Mystic: Saint Hildegard of Bingen", "by": "Harvard Divinity School (video, 2015)", "n": "A recorded lecture on Hildegard. The speaker is not shown in the listing I saw.", "l": "https://news-archive.hds.harvard.edu/news/2015/04/08/video-unruly-mystic-saint-hildegard-bingen", "h": 1.2}, {"id": "l5", "s": "L", "w": 5, "o": 0, "t": "In Our Time: Hildegard of Bingen", "by": "BBC Radio 4 (Melvyn Bragg with Miri Rubin and Almut Suerbaum, 26 June 2014)", "n": "A panel of scholars on the abbess, her visions and her music. The link is the Hildegard Society’s note about the broadcast.", "l": "https://www.hildegard-society.org/2014/07/hildegard-on-bbc-radio-4-in-our-time.html", "h": 1.2}, {"id": "l6", "s": "L", "w": 5, "o": 0, "t": "In Our Time: Julian of Norwich", "by": "BBC Radio 4 (archive episode; guests not confirmed here)", "n": "A panel of scholars on the Showings. The link is a research-portal record of the broadcast.", "l": "https://pure.hud.ac.uk/en/clippings/in-our-time-julian-of-norwich/", "h": 1.2}, {"id": "l7", "s": "L", "w": 5, "o": 0, "t": "The Soul and the Trinity in Julian of Norwich", "by": "Rowan Williams (Alister Hardy Lampeter Lecture, 2022)", "n": "A keynote by a theologian and former Archbishop, so it is the tradition reading itself. The link is the conference programme.", "l": "https://repository.uwtsd.ac.uk/id/eprint/2938/1/RERC%20conference%202022%20programme.pdf", "h": 1.2}, {"id": "l8", "s": "L", "w": 5, "o": 1, "t": "The Julian Lecture 2007", "by": "The Julian Centre, Norwich (PDF)", "n": "A printed lecture on Julian from a centre devoted to her. Speaker not confirmed here.", "l": "https://cdn.shopify.com/s/files/1/0075/6206/8079/files/The_Julian_Lecture_2007.pdf", "h": 1.2}, {"id": "l9", "s": "L", "w": 12, "o": 0, "t": "“In All Things” or “Beyond All Things”", "by": "Gresham College", "n": "A Christian and Sufi comparison of divine immanence and transcendence. The week-12 lecture.", "l": "https://www.gresham.ac.uk/watch-now/all-things-or-beyond-all-things", "h": 1.2}, {"id": "l10", "s": "L", "w": 7, "o": 0, "t": "Force Your Mind to Descend into the Heart: Some Resemblances between Byzantine Hesychasm and Merkavah Mysticism", "by": "Father John Meyendorff Lecture, St Vladimir’s Seminary (audio; speaker not confirmed here)", "n": "A lecture that joins the Orthodox and Jewish weeks of this course.", "l": "https://www.ancientfaith.com/podcasts/svsvoices/force_your_mind_to_descend_into_the_heart", "h": 1.2}, {"id": "l11", "s": "L", "w": 7, "o": 0, "t": "Mystical Theology: Introducing the Theology and Spiritual Life of the Orthodox Church", "by": "Prof. Christopher Veniamin (audio series, Mount Athos)", "n": "An audio course on Orthodox theology, with a unit on Gregory Palamas. Start it in week 7 and finish it in week 8. Check whether the episodes are free.", "l": "https://www.buzzsprout.com/2232462/14829719", "h": 1.2}, {"id": "l12", "s": "L", "w": 8, "o": 1, "t": "Lecture on Palamas and Mysticism (1999 text)", "by": "Metropolitan Hierotheos (text of a lecture, on the Sanidopoulos blog)", "n": "Contrasts Palamas with Western scholasticism and Neoplatonist mysticism. A bishop’s view, so it speaks from inside.", "l": "https://www.johnsanidopoulos.com/2017/11/mysticism-and-rationalism-in-middle.html", "h": 1.2}, {"id": "l13", "s": "L", "w": 9, "o": 0, "t": "Mysticism in Comparative Perspective: Sufi Mysticism", "by": "Samer Akkach (Oxford Centre for Hindu Studies)", "n": "The most directly relevant academic lecture on Sufism in your list.", "l": "https://ochs.org.uk/lecture/mysticism-in-comparative-perspective-sufi-mysticism/", "h": 1.2}, {"id": "l14", "s": "L", "w": 10, "o": 0, "t": "On the Cosmology of Dhikr", "by": "William C. Chittick (Paths to the Heart conference, University of South Carolina, 2001; Matheson Trust)", "n": "On the divine names and the human work of remembering God, by Ibn Arabi’s main English translator.", "l": "https://themathesontrust.org/library/cosmology-of-dhikr", "h": 1.2}, {"id": "l15", "s": "L", "w": 10, "o": 1, "t": "From Medina to Malacca: The Spread of Sufism", "by": "Tufts University (video; speaker not confirmed here)", "n": "How Sufi orders carried the tradition across Asia.", "l": "https://dl.tufts.edu/concern/videos/tb09jk96v", "h": 1.2}, {"id": "t1", "s": "T", "w": 2, "o": 0, "t": "“Improper Twins”: the ambivalent “Other Side” in the Zohar and kabbalistic tradition", "by": "Nathaniel Berman, PhD, UCL (open access)", "n": "The demonic Sitra Ahra in the Zohar and closely related texts.", "l": "https://discovery-pp.ucl.ac.uk/id/eprint/1435419", "h": 2.5}, {"id": "t2", "s": "T", "w": 3, "o": 1, "t": "Open Secret: Henry Corbin, Elliot Wolfson, and the Mystical Poetics of Deification", "by": "Gregory Perron, doctoral dissertation, Rice University (from your list; I could not confirm it in a search)", "n": "A Jewish and Islamic comparison centred on deification and interpretation. Check that the record opens.", "l": "https://repository.rice.edu/items/0ec99216-e08f-43a2-ba42-4891c60afe49", "h": 2.5}, {"id": "t3", "s": "T", "w": 5, "o": 0, "t": "Poor Brides of Christ: distinctive forms of Franciscan mysticism in Bonaventure and Angela of Foligno", "by": "PhD, University of St Andrews (open access; author not confirmed here)", "n": "The Franciscan strand of medieval mysticism, a man and a woman side by side.", "l": "https://research-repository.st-andrews.ac.uk/handle/10023/20329", "h": 2.5}, {"id": "t4", "s": "T", "w": 5, "o": 0, "t": "Julian of Norwich on the deity and the self: apophatic matrices of love and dread", "by": "DPhil, University of Oxford (2021; author not confirmed here)", "n": "A close reading of how Julian speaks of God without claiming to describe him.", "l": "https://ora.ox.ac.uk/objects/uuid:a30e9b2e-8ccb-4933-8b53-08bc4a668ab0", "h": 2.5}, {"id": "t5", "s": "T", "w": 6, "o": 1, "t": "The Joyful and the Woeful: A Study of Uncertainty in Meister Eckhart, Derrida and Pinter", "by": "Ian Almond, PhD, University of Edinburgh", "n": "An advanced literary and philosophical comparison. Optional.", "l": "https://era.ed.ac.uk/handle/1842/27045", "h": 2.5}, {"id": "t6", "s": "T", "w": 8, "o": 1, "t": "Authority and tradition in contemporary understandings of hesychasm and the Jesus prayer", "by": "Thesis, University of Edinburgh (degree level and author not confirmed here)", "n": "The only Orthodox thesis on this list. The record shows an embargo field, so the full text may be locked.", "l": "https://era.ed.ac.uk/items/71f29a06-d557-41b7-b2ac-bb943faead49", "h": 2.5}, {"id": "t7", "s": "T", "w": 9, "o": 0, "t": "Ibn Taymiyya’s Attitude towards Sufism and His Critique of Ibn Al-ʿArabī’s Mystical Philosophy", "by": "Nur Al-Din Aliyu, PhD, University of Edinburgh", "n": "The internal Muslim argument against Sufi metaphysics, not an only-sympathetic account.", "l": "https://era.ed.ac.uk/handle/1842/7416", "h": 2.5}, {"id": "t8", "s": "T", "w": 10, "o": 0, "t": "Mystical Doctrine of Abū-Ṭālib al-Makkī as Found in His Book Qūt al-qulūb", "by": "M. A. Mohamed Shukri, PhD, University of Edinburgh", "n": "Early Sufi doctrine and practice.", "l": "https://era.ed.ac.uk/handle/1842/35373", "h": 2.5}, {"id": "t9", "s": "T", "w": 12, "o": 0, "t": "Paths to Transcendence: Shankara, Ibn Arabi and Meister Eckhart", "by": "Reza Shah-Kazemi, PhD, University of Kent (1994; open access)", "n": "A comparative study of three mystics. The author writes within the perennialist school, so it argues for a shared core. Read the Ibn Arabi and Eckhart chapters.", "l": "https://kar.kent.ac.uk/86268", "h": 2.5}, {"id": "t10", "s": "T", "w": 12, "o": 1, "t": "A Study in Comparative Mysticism: Spiritual Darkness in John of the Cross and Sufism", "by": "Cora Anne Desmond, master’s thesis, Rice University (from your list; I could not confirm it in a search)", "n": "A focused Christian and Sufi comparison. Search the Rice repository for the title.", "l": "https://repository.rice.edu/", "h": 2.5}, {"id": "v1", "s": "V", "w": 1, "o": 0, "t": "What is Kabbalah?", "by": "ReligionForBreakfast (YouTube)", "n": "An introduction that deals with popular misconceptions and exoticising.", "l": "https://www.youtube.com/watch?v=PLaE996B-lQ", "h": 1.0}, {"id": "v2", "s": "V", "w": 2, "o": 0, "t": "Kabbalah Me", "by": "Steven E. Bram (2014, about 80 minutes)", "n": "A filmmaker’s own journey into Kabbalah and religious life. He is the subject, so it is a personal account to analyse.", "l": "https://firstrunfeatures.com/kabbalahme_press.html", "h": 1.0}, {"id": "v3", "s": "V", "w": 3, "o": 0, "t": "Abulafia: Prophetic / Ecstatic Kabbalah — How to Combine Philosophy and Mysticism", "by": "ESOTERICA (YouTube)", "n": "Abulafia’s links to Maimonides, the active intellect and the Sefer Yetzirah.", "l": "https://www.youtube.com/watch?v=-u-ldZKTrao", "h": 1.0}, {"id": "v4", "s": "V", "w": 3, "o": 1, "t": "D’vekut: Hasidism and Jewish Mysticism", "by": "Willy Lindwer (2002, about 52 minutes)", "n": "A film on Hasidic groups in Israel. Prime Video lists it, but rights have lapsed in some regions.", "l": "https://www.primevideo.com/detail/Dvekut---Hasidism-and-Jewish-Mysticism/0G59COPZRPABCQ4NRH7M3BRRRM", "h": 1.0}, {"id": "v5", "s": "V", "w": 5, "o": 0, "t": "Julian of Norwich: mother, mystic, radical", "by": "Jesus College, Cambridge (article with a recording of the talk on YouTube)", "n": "A college talk on Julian. Check the article for the recording link.", "l": "https://www.jesus.cam.ac.uk/articles/julian-norwich-mother-mystic-radical", "h": 1.0}, {"id": "v6", "s": "V", "w": 5, "o": 0, "t": "Hildegard of Bingen", "by": "BBC (1994, 47 minutes; written and directed by James Runcie, with Patricia Routledge)", "n": "A dramatised documentary. Where to watch not confirmed.", "l": "https://watch.plex.tv/en/movie/hildegard-of-bingen", "h": 1.0}, {"id": "v7", "s": "V", "w": 6, "o": 0, "t": "Open Minds: Rhineland Mystics, Part 2: Meister Eckhart", "by": "Matthew Fox (Open Minds with Regina Meredith)", "n": "Fox is a former Dominican priest who champions Eckhart, so this is an advocate’s view.", "l": "https://tv.apple.com/us/person/matthew-fox/umc.cpc.1y0ed2pdgvpc8d8f1yfobpzf9", "h": 1.0}, {"id": "v8", "s": "V", "w": 6, "o": 1, "t": "Into Great Silence", "by": "Philip Gröning", "n": "An observational documentary about the Carthusians at the Grande Chartreuse: silence, prayer, work and routine, with no overview of history.", "l": "https://www.netflix.com/title/70045710", "h": 1.0}, {"id": "v9", "s": "V", "w": 7, "o": 0, "t": "Mysteries of the Jesus Prayer", "by": "Norris J. Chumley (with John McGuckin; also a book and a PBS special)", "n": "Monks and nuns describe the prayer of the heart. Reviewers found it talky and travelogue-like.", "l": "https://www.spiritualityandpractice.com/films/reviews/view/20957", "h": 1.0}, {"id": "v10", "s": "V", "w": 8, "o": 0, "t": "Where Are You, Adam?", "by": "Aleksandr Plyska (about one of the Mount Athos monasteries)", "n": "An observational film, often compared to Into Great Silence. The link is a news page on a free online showing.", "l": "https://orthochristian.com/144648.html", "h": 1.0}, {"id": "v11", "s": "V", "w": 8, "o": 1, "t": "Athos", "by": "Peter Bardehle and Andreas Martin (2016, about 1 hour 39 minutes; Greek interviews with English subtitles)", "n": "Monks at their daily tasks reflecting on faith.", "l": "https://mubi.com/en/us/films/athos", "h": 1.0}, {"id": "v12", "s": "V", "w": 9, "o": 0, "t": "What Is Sufism?", "by": "Let’s Talk Religion (YouTube)", "n": "An overview to start with. The same channel’s Sufism playlist adds Ibn Arabi, Ibn Sabʿin, Sufi music and Satan in Sufism as extras.", "l": "https://www.youtube.com/watch?v=Yc9k9nvIHOU", "h": 1.0}, {"id": "v13", "s": "V", "w": 9, "o": 0, "t": "Sufi Soul: The Mystic Music of Islam", "by": "William Dalrymple (Channel 4, 2005, about 48 minutes)", "n": "A travelogue through Syria, Turkey, Pakistan and Morocco. Sources differ on the director and broadcaster.", "l": "https://cosmolearning.org/documentaries/sufi-soul-the-mystic-music-of-islam-907", "h": 1.0}, {"id": "v14", "s": "V", "w": 10, "o": 0, "t": "Mevlevi Sema ceremony", "by": "UNESCO Intangible Cultural Heritage (video)", "n": "The whirling ceremony, the official record. Many tourist shows are shortened versions.", "l": "https://ich.unesco.org/en/video/41763", "h": 1.0}, {"id": "v15", "s": "V", "w": 11, "o": 1, "t": "Rumi Returning: The Triumph of Divine Passion", "by": "Kell Kearns", "n": "A strongly admiring portrait of Rumi, poetry and the dervish tradition, so a believer’s view to analyse.", "l": "https://tv.apple.com/us/movie/rumi-returning-the-triumph-of-divine-passion/umc.cmc.4sj3xe43a0imxxqc9hlfeavbs", "h": 1.0}], "tasks": [{"id": "k11", "w": 11, "t": "Finish Mystical Dimensions of Islam (second half)", "n": "Schimmel, from where you stopped in week 10."}, {"id": "f1", "w": 12, "t": "Plan: choose your thesis and list the sources you will use", "n": "One page, with eight or more sources from at least three traditions."}, {"id": "f2", "w": 12, "t": "Draft the project", "n": "Write the argument in full, then revise it once."}, {"id": "f3", "w": 12, "t": "Final project: 3,000 to 4,000 words answering the course question", "n": "Cite sources from Jewish, Christian, Orthodox and Sufi weeks."}]};
+const KEY = 'three-mystic-traditions-v1';
+let S = {checks:{},quiz:{},essay:{},mins:{}};
+try { const r = localStorage.getItem(KEY); if (r) S = Object.assign(S, JSON.parse(r)); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const SING = {B:'Book',L:'Lecture',T:'Thesis',V:'Video'};
+const ORDER = 'BLTV';
+const CH = ['j','c','o','s','f'];
+
+function weekKeys(w){
+  const k = [];
+  D.items.filter(i=>i.w===w.n && !i.o).forEach(i=>k.push('i:'+i.id));
+  D.tasks.filter(t=>t.w===w.n).forEach(t=>k.push('i:'+t.id));
+  if (w.n !== D.weeks.length) { k.push('q:'+w.n); k.push('e:'+w.n); }
+  return k;
+}
+function isDone(key){
+  if (key.startsWith('i:')) return !!S.checks[key.slice(2)];
+  if (key.startsWith('q:')) { const v = S.quiz[key.slice(2)]; return v!==undefined && v!==''; }
+  if (key.startsWith('e:')) return ['Submitted','Revised'].includes(S.essay[key.slice(2)]);
+  return false;
+}
+function itemHTML(i){
+  const link = i.l ? '<a href="'+esc(i.l)+'" target="_blank" rel="noopener">'+esc(i.t)+'</a>' : esc(i.t);
+  return '<li class="item'+(i.o?' isopt':'')+(S.checks[i.id]?' checked':'')+'" id="it-'+i.id+'">'+
+    '<input type="checkbox" id="c-'+i.id+'" data-id="'+i.id+'"'+(S.checks[i.id]?' checked':'')+'>'+
+    '<label for="c-'+i.id+'"><span class="ti">'+link+'</span>'+
+    '<span class="kind"><em>'+SING[i.s]+'</em><span>about '+i.h+' h</span>'+(i.o?'<span class="opt">optional</span>':'')+'<span>'+esc(i.by)+'</span></span>'+
+    '<span class="note">'+esc(i.n)+'</span></label></li>';
+}
+function taskHTML(t){
+  return '<li class="item'+(S.checks[t.id]?' checked':'')+'"><input type="checkbox" id="c-'+t.id+'" data-id="'+t.id+'"'+(S.checks[t.id]?' checked':'')+'>'+
+    '<label for="c-'+t.id+'"><span class="ti">'+esc(t.t)+'</span><span class="note">'+esc(t.n)+'</span></label></li>';
+}
+function weekHTML(w){
+  const its = D.items.filter(i=>i.w===w.n).sort((a,b)=>ORDER.indexOf(a.s)-ORDER.indexOf(b.s)||(a.o-b.o));
+  const tks = D.tasks.filter(t=>t.w===w.n);
+  const hrs = its.filter(i=>!i.o).reduce((a,i)=>a+i.h,0);
+  const last = w.n === D.weeks.length;
+  const body = '<p class="focus">'+esc(w.f)+'</p>'+(w.hv?'<p class="heavy">'+esc(w.hv)+'</p>':'')+
+    '<h3>Material</h3><ul class="items">'+its.map(itemHTML).join('')+tks.map(taskHTML).join('')+'</ul>'+
+    (hrs?'<p class="ask">Planning estimate for the required sources: about '+(Math.round(hrs*2)/2)+' hours, plus the essay'+(its.some(i=>i.o)?' and any optional items':'')+'.</p>':'')+
+    '<h3>Guiding questions</h3><ol class="gq">'+w.gq.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ol>'+
+    (last ? '<p class="ask">The final project is your essay. Ask Claude: <code>essay</code> or <code>submit</code>.</p>' :
+      '<h3>Quiz and essay</h3><p class="ask">'+esc(w.rv||w.es)+' Ask Claude: <code>quiz week '+w.n+'</code> or <code>essay week '+w.n+'</code>.</p>'+
+      '<div class="track"><label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-k="quiz" data-w="'+w.n+'" value="'+esc(S.quiz[w.n]??'')+'"></label>'+
+      '<label>Essay<select data-k="essay" data-w="'+w.n+'">'+['Not started','Drafting','Submitted','Revised'].map(o=>'<option'+((S.essay[w.n]||'Not started')===o?' selected':'')+'>'+o+'</option>').join('')+'</select></label>'+
+      '<label>Minutes logged<input type="number" min="0" step="5" inputmode="numeric" data-k="mins" data-w="'+w.n+'" value="'+esc(S.mins[w.n]??'')+'"></label></div>');
+  return '<details class="week" data-w="'+w.n+'"><summary><span class="wnum">'+w.n+'</span><span class="wt">'+esc(w.t)+'</span><span class="wc" id="wc'+w.n+'"></span><div class="wbar"><i id="wb'+w.n+'"></i></div></summary><div class="wbody">'+body+'</div></details>';
+}
+function lampSVG(k){
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"><circle class="ring" cx="32" cy="32" r="28"/><circle class="core" id="core-'+k+'" cx="32" cy="32" r="0" opacity=".9"/></svg>';
+}
+function render(){
+  $('q').textContent = D.q;
+  $('lamps').innerHTML = D.units.slice(0,4).map((u,ui)=>'<button class="lamp" data-c="'+CH[ui]+'" data-jump="'+CH[ui]+'" id="lamp-'+CH[ui]+'" aria-label="Go to '+esc(u.t)+'">'+lampSVG(CH[ui])+'<span class="nm">'+esc(u.t.replace(' mysticism',''))+'</span><span class="ct" id="lc-'+CH[ui]+'"></span></button>').join('');
+  $('chaps').innerHTML = D.units.map((u,ui)=>
+    '<section class="chap" data-c="'+CH[ui]+'" id="ch-'+CH[ui]+'"><div class="inner"><h2>'+esc(u.t)+'</h2><p class="aim">'+esc(u.aim)+'</p><p class="range">'+esc(u.d)+'. <b id="cc-'+CH[ui]+'"></b></p>'+
+    u.w.map(n=>weekHTML(D.weeks[n-1])).join('')+'</div></section>').join('');
+  renderEnd();
+  refresh();
+}
+function renderEnd(){
+  $('end').innerHTML = '<div class="inner"><h2>What you will be able to do</h2><ul>'+D.outcomes.map(o=>'<li>'+esc(o)+'</li>').join('')+'</ul>'+
+   '<h2 style="margin-top:28px">What was checked</h2><ul>'+
+   '<li>Every title was found in a web search in this session on a publisher, catalogue, repository or broadcaster page, and each link was opened by a script. A few publisher and university sites block automated checks, so I could not confirm those links, though they come from the publisher or from your own list. A source marked "not confirmed here" lacks a detail I could not check, such as the edition, the speaker or the author.</li>'+
+   '<li>I did not open the film, podcast or video pages to see them play. Some titles are listings, and some films may not be free in your country.</li>'+
+   '<li>No video was watched and no book or thesis was read. Descriptions come from catalogue and repository pages.</li>'+
+   '<li>English sources only. Where one speaker or maker appears twice, the second item is a different kind of source. Films made by believers, followers or the people filmed are sources to analyse, and each says so.</li>'+
+   '<li>Jewish mysticism has few lectures and Orthodox mysticism has few theses in this list; I found no dedicated Jewish-mysticism course or documentary I could keep.</li>'+
+   '<li>Optional items do not count toward finishing a week. Do them if you have the hours.</li></ul>'+
+   '<div class="tools"><button class="t" id="theme">Switch light or dark</button><button class="t" id="reset">Reset progress</button></div>'+
+   '<footer>Progress is saved in this browser only. Ask Claude for <code>quiz week N</code>, <code>essay week N</code> or <code>submit</code>.</footer></div>';
+}
+function refresh(){
+  let tot=0, don=0, mins=0;
+  const per = {};
+  D.units.forEach((u,ui)=>per[CH[ui]]={t:0,d:0});
+  D.weeks.forEach(w => {
+    const k = weekKeys(w), d = k.filter(isDone).length;
+    tot += k.length; don += d; mins += Number(S.mins[w.n]||0);
+    const ui = D.units.findIndex(u=>u.w.includes(w.n)); per[CH[ui]].t += k.length; per[CH[ui]].d += d;
+    const c = $('wc'+w.n), b = $('wb'+w.n);
+    if (c){ c.textContent = d+' of '+k.length; c.classList.toggle('full', d===k.length); }
+    if (b){ b.style.width = (100*d/k.length)+'%'; }
+  });
+  CH.forEach((k,ui)=>{
+    const p = per[k]; const f = p.t? p.d/p.t : 0;
+    const lc = $('lc-'+k); if (lc) lc.textContent = p.d+' of '+p.t+' done';
+    const cc = $('cc-'+k); if (cc) cc.textContent = p.d+' of '+p.t+' tasks done';
+    const core = $('core-'+k); if (core) core.setAttribute('r', (24*f).toFixed(1));
+    const lamp = $('lamp-'+k); if (lamp) lamp.classList.toggle('full', f>=1);
+  });
+  const src = D.items.filter(i=>S.checks[i.id]).length;
+  $('facts').innerHTML = D.weeks.length+' weeks at about 15 hours a week. <b>'+src+' of '+D.items.length+'</b> sources done, '+Math.round(100*don/tot)+'% of the course, '+(mins/60).toFixed(1)+' hours logged.';
+  const wrap = $('wrap'); wrap.style.setProperty('--tall', wrap.offsetHeight+'px');
+  $('threadfill').style.height = (100*don/tot)+'%';
+}
+/* events */
+$('lamps').addEventListener('click', e => { const b = e.target.closest('[data-jump]'); if (b) $('ch-'+b.dataset.jump).scrollIntoView({behavior:'smooth'}); });
+$('chaps').addEventListener('change', e => {
+  const t = e.target;
+  if (t.matches('input[type=checkbox]')){
+    S.checks[t.dataset.id] = t.checked;
+    const li = t.closest('.item'); if (li) li.classList.toggle('checked', t.checked);
+  } else if (t.dataset.k){
+    const w = t.dataset.w, k = t.dataset.k;
+    if (k==='quiz') S.quiz[w] = t.value==='' ? '' : Math.max(0, Math.min(100, Number(t.value)));
+    if (k==='essay') S.essay[w] = t.value;
+    if (k==='mins') S.mins[w] = t.value;
+  }
+  save(); refresh();
+});
+$('chaps').addEventListener('input', e => { const t = e.target; if (t.dataset.k==='mins'){ S.mins[t.dataset.w] = t.value; save(); refresh(); } });
+$('chaps').addEventListener('toggle', () => { refresh(); }, true);
+document.addEventListener('click', e => {
+  if (e.target.id==='theme'){ const r = document.documentElement; const light = r.getAttribute('data-theme')==='light'; r.setAttribute('data-theme', light?'dark':'light'); }
+  if (e.target.id==='reset'){ if (confirm('Reset all progress in this browser? This cannot be undone.')){ S = {checks:{},quiz:{},essay:{},mins:{}}; save(); render(); } }
+});
+addEventListener('resize', refresh);
+render();
+</script>
+</body>
+</html>
+
+</body></html>

@@ -1,0 +1,434 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fungi and the Sacred</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#D9D4DB; --sheet:#F5F2F5; --ink:#241B23; --ink-2:#5A4F59; --line:rgba(36,27,35,.22);
+  --amber:#A85A00; --red:#B3261E; --on:#17895A; --off:rgba(36,27,35,.25); --link:#245EA6; --u1:#17895A; --u2:#B3261E; --u3:#7A4FB0; --u4:#A85A00;
+  --head:'Young Serif',Georgia,serif; --sans:'Libre Franklin',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --page:#0E0B0D; --sheet:#191417; --ink:#F2ECF0; --ink-2:#B7ABB4; --line:rgba(242,236,240,.24);
+    --amber:#F0A53A; --red:#FF7B70; --on:#62E6A5; --off:rgba(242,236,240,.25); --link:#8FB9F2; --u1:#62E6A5; --u2:#FF7B70; --u3:#B79AF0; --u4:#F0A53A;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0E0B0D; --sheet:#191417; --ink:#F2ECF0; --ink-2:#B7ABB4; --line:rgba(242,236,240,.24);
+  --amber:#F0A53A; --red:#FF7B70; --on:#62E6A5; --off:rgba(242,236,240,.25); --link:#8FB9F2; --u1:#62E6A5; --u2:#FF7B70; --u3:#B79AF0; --u4:#F0A53A;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:16.5px;line-height:1.55}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 14px 70px}
+.mast{display:grid;gap:10px 28px;align-items:end;margin-bottom:14px}
+@media(min-width:860px){.mast{grid-template-columns:1fr 330px}}
+h1{font-family:var(--head);font-weight:400;font-size:clamp(2.6rem,7vw,4.6rem);line-height:.96;letter-spacing:-.02em;margin:0}
+.sub{margin:8px 0 0;color:var(--ink-2);max-width:54ch}
+.question{font-family:var(--head);font-size:1.25rem;line-height:1.3;margin:14px 0 0;max-width:46ch}
+.backbone{background:var(--sheet);border:1px solid var(--line);border-left:6px solid var(--on);padding:12px 14px;font-size:.92rem}
+.backbone h2{font-family:var(--head);font-weight:400;font-size:1.1rem;margin:0 0 4px}
+.backbone p{margin:4px 0}
+.stats{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0 8px}
+.stats span{display:block;font-size:.72rem;color:var(--ink-2)}
+.stats strong{font-family:var(--head);font-weight:400;font-size:1.6rem}
+.next{font-weight:600;margin:0 0 10px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 12px}
+button.t,.chip{font-family:var(--sans);font-size:.82rem;padding:7px 11px;background:transparent;border:1px solid var(--ink);color:var(--ink);cursor:pointer;border-radius:3px}
+button.t:hover,.chip:hover{background:var(--ink);color:var(--page)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--page)}
+/* ledger */
+.ledger{width:100%;border-collapse:collapse;background:var(--sheet);border:1px solid var(--line)}
+.ledger thead th{position:sticky;top:0;z-index:3;background:var(--sheet);text-align:left;font-size:.74rem;font-weight:600;color:var(--ink-2);padding:8px 8px;border-bottom:2px solid var(--ink)}
+.ledger td{padding:10px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
+td.gut{position:relative;width:48px;padding:0}
+td.gut::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:3px;background:var(--off)}
+tr.done td.gut::before,tr.done + tr.dt td.gut::before{background:var(--on);box-shadow:0 0 8px var(--on)}
+tr.wk td.gut::after{content:"";position:absolute;left:14px;top:18px;width:19px;height:19px;border-radius:50%;background:var(--sheet);border:3px solid var(--off)}
+tr.wk.part td.gut::after{border-color:var(--on)}
+tr.wk.done td.gut::after{background:var(--on);border-color:var(--on);box-shadow:0 0 12px var(--on)}
+tr.unit td{background:var(--page);font-family:var(--head);font-size:1.05rem;padding:9px 8px;border-bottom:2px solid var(--ink)}
+tr.unit td small{font-family:var(--sans);font-size:.78rem;color:var(--ink-2);margin-left:10px}
+tr.unit td.gut{background:var(--sheet);padding:0}
+.no{font-family:var(--head);font-size:1.4rem;line-height:1;width:54px;white-space:nowrap}
+.no i{display:inline-block;width:11px;height:11px;border-radius:50% 50% 2px 2px;background:var(--red);margin-left:4px;vertical-align:2px}
+.rowbtn{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;font-weight:600;font-size:1.02rem;line-height:1.3}
+.rowbtn:hover{text-decoration:underline}
+.rowbtn:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wsub{display:block;font-weight:400;font-size:.8rem;color:var(--ink-2);margin-top:2px}
+.cell-s{font-size:.86rem;color:var(--ink-2)}
+.cell-s b{color:var(--ink);font-weight:600}
+.pbar{height:6px;background:var(--line);margin:4px 0 2px;width:100%;min-width:70px}
+.pbar i{display:block;height:100%;background:var(--on);width:0}
+tr.dt td{background:var(--page)}
+tr.dt td.gut{background:var(--sheet)}
+tr.wk.hide,tr.dt.hide,tr.unit.hide{display:none}
+.detail{max-width:78ch;padding:6px 4px 14px}
+.focus{font-style:italic;margin:0 0 6px}
+.note-line{font-size:.88rem;margin:8px 0;padding:6px 10px;border-left:4px solid var(--amber);background:var(--sheet)}
+.detail h3{font-size:.95rem;margin:16px 0 4px;font-weight:600}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:8px 0;border-bottom:1px dotted var(--line)}
+.item input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--on);cursor:pointer}
+.item label{cursor:pointer;display:block;font-size:.95rem}
+.item .ti{font-weight:600}
+.item.checked .ti{text-decoration:line-through;text-decoration-color:var(--ink-2);color:var(--ink-2)}
+.meta{display:block;font-size:.8rem;color:var(--ink-2);margin-top:1px}
+.meta .tag{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+.opt{font-size:.72rem;border:1px solid var(--ink-2);padding:0 5px;border-radius:2px;margin-left:6px;color:var(--ink-2)}
+.note{display:block;font-size:.9rem;margin-top:3px}
+.gq{margin:0;padding-left:1.2em;font-size:.95rem}.gq li{margin:3px 0}
+.track{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:12px;padding:10px;background:var(--sheet);border:1px solid var(--line)}
+.track label{font-size:.78rem;color:var(--ink-2);display:grid;gap:3px}
+.track input,.track select{font:inherit;font-size:.92rem;padding:5px 7px;background:var(--page);color:var(--ink);border:1px solid var(--ink-2);border-radius:2px;width:100%}
+.ask{font-size:.84rem;color:var(--ink-2);margin:8px 0 0}
+.ask code{font-family:inherit;background:var(--sheet);padding:0 4px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.primary{background:var(--ink)}.dot.scholar{background:var(--link)}.dot.debate{background:var(--red)}.dot.doc{background:transparent;border:2px solid var(--amber)}
+/* notes */
+.notes{margin-top:34px;display:grid;gap:22px;max-width:78ch}
+.notes h2{font-family:var(--head);font-weight:400;font-size:1.35rem;margin:0 0 6px}
+.note-box{border-left:4px solid var(--amber);padding:4px 0 4px 14px;margin:0;font-size:.95rem}
+.note-box.red{border-left-color:var(--red)}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.notes p,.notes li{font-size:.95rem}
+footer{font-size:.8rem;color:var(--ink-2)}
+/* phones */
+@media(max-width:759px){
+  .ledger,.ledger tbody{display:block;border:0;background:transparent}
+  .ledger thead{display:none}
+  .ledger tr[hidden],.ledger tr.hide{display:none}
+  .ledger tr{display:grid;grid-template-columns:48px 1fr;background:var(--sheet);border-bottom:1px solid var(--line)}
+  .ledger td{display:block;border:0;padding:3px 10px 3px 0;grid-column:2}
+  .ledger td.gut{grid-column:1;grid-row:1/span 7}
+  tr.unit td:not(.gut){grid-column:2;padding:10px 10px 10px 0}
+  tr.wk .no{width:auto;padding-top:10px}
+  tr.dt td.det{grid-column:2;padding:0 10px 14px 0}
+  .cell-s::before{content:attr(data-l) ": ";font-weight:600;color:var(--ink)}
+  td.prog{padding-bottom:12px!important}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div>
+      <h1>Fungi and the Sacred</h1>
+      <p class="sub">A real class in mycology, with the long argument about the sacred mushroom running through it</p>
+      <p class="question">What are fungi and how do they live, and what do the biology and the history say about the claim that a mushroom stood at the root of religion?</p>
+    </div>
+    <aside class="backbone" aria-labelledby="bb">
+      <h2 id="bb">The backbone is a class</h2>
+      <p><b>Botany 135, Magical Mushrooms and Mystical Molds</b> (George Wong, University of Hawaiʻi at Mānoa): 29 free lecture pages. You take 16 of them, from week 1 to week 13.</p>
+      <p><b>A Fungal Immersion Course</b> (Purdue Extension): four recorded sessions, one in each of weeks 1 to 4.</p>
+      <p>Books and articles sit on top. A list of live online classes you could enrol in is at the foot of the page.</p>
+    </aside>
+  </header>
+  <div class="stats"><div><span>Complete</span><strong id="sPct">0%</strong></div><div><span>Tasks done</span><strong id="sDone">0</strong></div><div><span>Class lectures</span><strong id="sCls">0</strong></div><div><span>Hours logged</span><strong id="sHrs">0</strong></div></div>
+  <p class="next" id="next"></p>
+  <div class="bar" id="filters" role="group" aria-label="Filter the ledger"></div>
+  <table class="ledger" id="ledger">
+    <thead><tr><th class="gut"><span class="sr" style="position:absolute;left:-9999px">Growth</span></th><th>No.</th><th>Week</th><th>Class</th><th>Reading</th><th>Progress</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <section class="notes">
+    <div><h2>By the end you will be able to</h2>
+      <ul>
+        <li>Describe what a fungus is, how a mycelium lives, and what fungi do in a forest and in medicine.</li>
+        <li>Say which claims about mycelium networks, medicinal mushrooms and mushroom technology stand on evidence and which are hopes.</li>
+        <li>Tell the main theories of sacred mushrooms (Eleusis, Soma, the Cross, the Mazatec rite, the stoned ape) and the best argument for and against each.</li>
+        <li>Judge a bold historical claim by the kind of evidence it would need.</li>
+        <li>Write your own account of where the biology ends and the story begins.</li>
+      </ul></div>
+    <p class="note-box red"><b>Safety and law.</b> This course is history, biology and culture. It gives no instructions for growing, dosing or taking any psychoactive mushroom, and it does not teach you to eat wild ones. Several deadly species look like edible ones, so learn identification in person from a local expert. Psilocybin and some other compounds are illegal in many places; check your local law.</p>
+    <p class="note-box">Some of the traditions here are living, among them the Mazatec healing rite and the Vedic worship of Soma. The course reads them as the tradition's own subject and as history. It does not weigh their truth claims, and each tradition's own healers and teachers remain the authority on it. María Sabina's community was harmed by the attention that followed an outsider's 1957 article, and week 9 reads her words with that in mind. A red cap beside a week number marks the sacred-mushroom weeks.</p>
+    <div class="key" aria-label="Evidence key"><span><i class="dot primary"></i>Primary text or voice from the tradition</span><span><i class="dot scholar"></i>Scholarship or class lecture</span><span><i class="dot debate"></i>Critique or contested claim</span><span><i class="dot doc"></i>Documentary or talk, check its framing</span></div>
+    <div><h2>What was checked</h2>
+      <p>Every article's authors, journal, year and pages were confirmed in this session against Crossref. Every video's title and channel was confirmed against YouTube, and all 16 lecture links were taken from the course site's own menu. Books were found in Open Library or in publisher and library records.</p>
+      <ul>
+        <li>Not confirmed here: the original English publisher of Hofmann's book, the publisher of Muraresku's book, the year of Money's book, the teachers of the Purdue sessions (the listing does not name them), and the speaker of the Berkeley lecture.</li>
+        <li>The Wong lectures are one author's course, taken as one source. Everyone else appears once: no author or speaker is used twice, and no video is by a book's author. Paul Stamets appears only through his book.</li>
+        <li>Several videos are creator channels or third-party uploads rather than broadcasters. They are included on purpose and flagged on the item.</li>
+        <li>Wasson's 1957 magazine article and the Mazatec voice recordings were not used: I did not find a copy I could verify.</li>
+        <li>There is no video for week 7 (Soma): I did not find one I could verify.</li>
+        <li>No video was watched, and no book, article or lecture page was read. Descriptions come from titles, abstracts, catalogue listings and the course menu.</li>
+        <li>English sources only.</li>
+        <li>Items marked "extra, not on your list" are optional and not counted toward progress.</li>
+      </ul></div>
+    <div><h2>Live classes you could enrol in</h2>
+      <p>These were not taken or enrolled in. Prices and dates were as listed when I looked, and may have changed.</p>
+      <ul id="live"></ul></div>
+    <footer>Progress is saved in this browser only. Ask Claude for <code>quiz week N</code>, <code>essay</code> or <code>submit</code> when you are ready. <button class="t" id="theme">Light or dark</button> <button class="t" id="reset">Reset progress</button></footer>
+  </section>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const YT = id => 'https://www.youtube.com/watch?v=' + id;
+const doi = d => 'https://doi.org/' + d;
+const wc = q => 'https://search.worldcat.org/search?q=' + encodeURIComponent(q);
+const BOT = s => 'https://sites.google.com/site/135botany/welcome-to-the-botany-135-home-page/' + s;
+const mk = type => (id,title,by,note,link,ev,x) => Object.assign({id,type,title,by,note,link,ev:ev||'scholar'},x||{});
+const B = mk('book'), V = mk('video'), A = mk('article'), T = mk('text'), C = mk('class');
+const OPT = {optional:true,extra:true};
+const WONG = 'George Wong, University of Hawaiʻi at Mānoa (Botany 135, Magical Mushrooms and Mystical Molds)';
+const PURDUE = 'Purdue Extension (the listing does not name the teachers, so check the video)';
+
+const WEEKS = [
+ {unit:0,sacred:false,title:'What is a fungus?',focus:'What kind of living thing is a fungus, and why do biologists say it is closer to you than to a plant?',
+  gq:['What makes a fungus different from a plant and from an animal?','What is the mycelium, and why is the mushroom only its fruit?'],
+  items:[
+   C('c1','Lecture 1: Introduction',WONG,'The course page. Read it to see the scope of the class you will follow all the way through.',BOT('lect01-introduction'),'scholar'),
+   C('c2','Lecture 3: What is a Fungus',WONG,'The basic biology: cells, hyphae, feeding and reproduction.',BOT('lect03-what-is-a-fungus'),'scholar'),
+   C('c3','Lecture 4: Naming and Classification of Fungi',WONG,'How fungi are named and grouped.',BOT('lect04-naming-and-classification-of-fungi'),'scholar'),
+   C('c4','Mushrooms, Molds and Mycorrhizae: A Fungal Immersion Course, Part 1',PURDUE,'The first of four recorded class sessions, about 1 hour 28 minutes. You will take one a week for four weeks.',YT('dD1IL2dBLQ8'),'scholar'),
+   B('b1','Entangled Life: How Fungi Make Our Worlds, Change Our Minds and Shape Our Futures','Merlin Sheldrake, Random House (2020)','A biologist’s tour of fungal life, with the most vivid writing on mycelium.',wc('Sheldrake Entangled Life'),'scholar'),
+   B('x1','The Fifth Kingdom (free online edition and pictures)','Bryce Kendrick, Mycologue Publications (the print edition is from 1985)','A textbook with over 800 pictures and animations, kept online by its author. Use it to look things up.','https://www.mycolog.com/','scholar',OPT),
+   C('x2','Lecture 27: Introduction to Fungal Diversity and Reproduction (Biology 1B, UC Berkeley, Fall 2010)','CosmoLearning (a recording of a university lecture; the lecturer is not named in the listing)','A full university lecture, about 49 minutes.',YT('3Q-NVViCmTw'),'scholar',OPT),
+   C('x3','Introductory Mycology for the Curious Naturalist','Mohonk Preserve (channel)','A talk to general naturalists, about 57 minutes.',YT('eHu1WVQ-ONk'),'scholar',OPT)
+  ]},
+ {unit:0,sacred:false,title:'Networks, decomposers and the wood wide web',focus:'What do fungi do in a forest, and how much of the popular story of tree-to-tree networks is solid?',
+  gq:['What is a mycorrhiza, and what does each side give the other?','Which claims in the book are well supported, and which does the critique say are over-read?'],
+  items:[
+   C('c5','Lecture 10: Saprotrophic Fungi',WONG,'Fungi as decomposers.',BOT('lect10-saprotrophic-fungi'),'scholar'),
+   C('c6','Lecture 27: Symbiosis: Mycorrhizae and Lichens',WONG,'The partnerships behind the forest.',BOT('lect27-symbiosis-mycorrhizae-lichens'),'scholar'),
+   C('c7','Mushrooms, Molds and Mycorrhizae: A Fungal Immersion Course, Part 2',PURDUE,'About 1 hour 13 minutes.',YT('_bam3tF_a7M'),'scholar'),
+   B('b2','Finding the Mother Tree: Discovering the Wisdom of the Forest','Suzanne Simard, Allen Lane (2021)','A forest ecologist’s memoir and the source of the popular “mother tree” idea.',wc('Simard Finding the Mother Tree'),'scholar'),
+   A('a1','Positive citation bias and overinterpreted results lead to misinformation on common mycorrhizal networks in forests','Justine Karst, Melanie D. Jones and Jason D. Hoeksema, Nature Ecology and Evolution 7.4 (2023) 501–511','Argues that the popular story goes beyond the evidence. Read it against the book.',doi('10.1038/s41559-023-01986-1'),'debate'),
+   V('v1','Mycorrhizal Fungi as Forest Facilitators','TheMTRI (channel)','A talk of about 1 hour 8 minutes on mycorrhizal fungi in forests.',YT('nYiLA3s1IIQ'),'scholar')
+  ]},
+ {unit:0,sacred:false,title:'Mycelium as technology',focus:'What can fungi do for people besides feed them, and where does a working mycologist’s evidence stop and his hope begin?',
+  gq:['Which of Stamets’s proposals (cleaning soil, controlling insects, making materials) have a clear mechanism, and which are hopes?','How do the class lectures on insect symbioses and biological control support or complicate the book?'],
+  items:[
+   C('c8','Lecture 28: Fungi and Insect Symbioses',WONG,'Fungi and insects.',BOT('lect28-fungi-and-insect-symbioses'),'scholar'),
+   C('c9','Lecture 29: Use of Fungi as Agents of Biological Control',WONG,'Fungi as pest controls.',BOT('lect29-use-of-fungi-as-agents-of-biological-control'),'scholar'),
+   C('c10','Mushrooms, Molds and Mycorrhizae: A Fungal Immersion Course, Part 3',PURDUE,'About 1 hour 35 minutes.',YT('AiIUGGKjuwU'),'scholar'),
+   B('b3','Mycelium Running: How Mushrooms Can Help Save the World','Paul Stamets, Ten Speed Press (2005)','By the mycologist who wears the amadou hat. A scientist and a seller of mushroom products, so read his proposals as proposals.',wc('Stamets Mycelium Running Ten Speed Press'),'scholar'),
+   C('x4','Mycology 101, Class 1','The Open Discovery Institute (a community lab)','A community class, about 1 hour 13 minutes. It leans to cultivation. Take it as an optional look at how amateurs learn.',YT('QbD4iLBmQJE'),'doc',OPT)
+  ]},
+ {unit:0,sacred:false,title:'Hunters, poisoners and the table',focus:'Who hunts wild mushrooms, what makes some deadly, and how do you learn to tell the difference?',
+  heavy:'Safety: this course is history, biology and culture. Nothing here teaches you to eat a wild mushroom. Several deadly species look like edible ones, so learn identification in person from a local expert.',
+  review:'Unit review essay (longer): what do the class lectures, Sheldrake, Simard, Stamets and Bone each add to the idea that fungi are more than food or poison?',
+  gq:['Why are poisonings rarer than the fear suggests, and why are they still dangerous?','What does the world of hunters and cooks add to what the biology lectures tell you?'],
+  items:[
+   C('c11','Lecture 19: Poisonous Mushrooms',WONG,'The main poisonous groups and how they act.',BOT('lect19-poisonous-mushrooms'),'scholar'),
+   C('c12','Lecture 20: Foraging for Mushrooms',WONG,'The course’s lecture on foraging.',BOT('lect20-foraging-for-mushrooms'),'scholar'),
+   C('c13','Mushrooms, Molds and Mycorrhizae: A Fungal Immersion Course, Part 4',PURDUE,'About 1 hour 26 minutes.',YT('KLfwruf2xVA'),'scholar'),
+   B('b4','Mycophilia: Revelations from the Weird World of Mushrooms','Eugenia Bone, Rodale (2011)','A cook and writer on the people and passions around mushrooms.',wc('Bone Mycophilia Rodale'),'scholar'),
+   V('v2','Macabre Mushrooms','Christian Schwarz, Santa Cruz Museum of Natural History (channel)','A museum talk of about 1 hour 2 minutes.',YT('Xg-7nHWvw-I'),'scholar'),
+   V('x5','From Aflatoxins to Zombies: Weird, Weird, Weird Fungi','Britt Bunyard, Fungus Federation of Santa Cruz (channel)','A club talk of about 1 hour.',YT('aqFxPo_hIMg'),'scholar',OPT)
+  ]},
+ {unit:1,sacred:true,title:'Ergot and the chemist',focus:'How did a fungus of rye lead to LSD, and what does that story say about the line between medicine, poison and the sacred?',
+  gq:['What did people call the disease caused by ergot, and what did it do to them?','What does Hofmann’s account of discovery tell you about how he saw the experience?'],
+  items:[
+   C('c14','Lecture 13: Ergot of Rye I',WONG,'The fungus and the disease.',BOT('lect13-ergot-of-rye-i'),'scholar'),
+   C('c15','Lecture 14: Ergot of Rye II: The Discovery and Impact of LSD',WONG,'The class lecture on the discovery of LSD.',BOT('lect14-ergot-of-rye-ii-the-discovery-and-impact-of-lsd'),'scholar'),
+   B('b5','LSD: My Problem Child','Albert Hofmann (first published in German in 1979; the edition in catalogue records is from MAPS, so the original English publisher is not confirmed here)','The chemist’s own account of the discovery, and of his link to the Eleusinian and Mexican mushroom stories.',wc('Hofmann LSD My Problem Child'),'primary')
+  ]},
+ {unit:1,sacred:true,title:'Eleusis and the question of the secret',focus:'What happened at the Eleusinian Mysteries, and does the evidence allow a drink made with a fungus?',
+  gq:['What do we actually know about the rite, and what is silence?','What would count as strong evidence that the rite used a psychoactive drink, and does the new study meet it?'],
+  items:[
+   B('b6','The Immortality Key: The Secret History of the Religion with No Name','Brian C. Muraresku (2020; publisher not confirmed here)','A lawyer and classicist’s case that ancient Greek mysteries, and early Christian rites, used a psychoactive drink. A bold thesis, so keep the critics close.',wc('Muraresku The Immortality Key'),'scholar'),
+   A('a2','Muraresku, Brian C., The Immortality Key: The Secret History of the Religion with No Name (review)','Lucas F. Johnston, Journal for the Study of Religion, Nature and Culture (2023) 1–4','A short scholarly review of the book.',doi('10.1558/jsrnc.23577'),'debate'),
+   A('a3','Identification of ergot alkaloids and lysergic acid derivatives in Kykeon, a traditional concoction of the Eleusinian Mysteries','Romanos K. Antonopoulos and colleagues, Phytochemistry Letters 69 (2025) 103342','A chemical study that tests the ergot idea. Read the claim and the limits, and say what it shows.',doi('10.1016/j.phytol.2025.103342'),'scholar'),
+   V('v3','The Eleusinian Mysteries and the Afterlife','Prof. Elizabeth Vandiver (lecture, channel Φάτε Μάτια Ψάρια)','A lecture of about 31 minutes by a classicist.',YT('S9U4A4Ice7M'),'scholar'),
+   V('v4','Mystical Initiation in Ancient Greece: The Eleusinian Mysteries','Let’s Talk Religion (creator channel)','A creator explainer of about 20 minutes.',YT('3kz22-OVMCY'),'doc'),
+   V('x6','The Mythology and Chemistry of the Eleusinian Mysteries','Carl P. Ruck and Peter Webster (Gaia Media Foundation, Basel)','A talk by supporters of the drink theory, about 1 hour 26 minutes. Listen as the proponents’ own case.',YT('uwfkJkvbR-I'),'debate',OPT)
+  ]},
+ {unit:1,sacred:true,title:'Soma: the plant no one can name',focus:'The Rig Veda sings of Soma, a sacred plant drink. What was it, and why do scholars not agree?',
+  heavy:'This is a living-tradition week as well as a historical puzzle. The course reads Soma as the Vedic tradition’s own subject and as a question for historians, and does not weigh any faith’s claims.',
+  gq:['What does Wasson say points to the fly agaric, and what does the Indologist reply?','What kind of evidence would settle the question, and why does it not exist?'],
+  items:[
+   C('c16','Lecture 16: Mushrooms and Religion I: Soma',WONG,'The class lecture on the fly agaric and religion (the page itself is headed “Amanita muscaria: its role in religion”).',BOT('lect16-mushroom-and-religion-i-soma'),'scholar'),
+   B('b7','Soma: Divine Mushroom of Immortality','R. Gordon Wasson, Harcourt Brace Jovanovich (1968)','The proposal that Soma was the fly agaric. A banker and amateur mycologist’s book.',wc('Wasson Soma Divine Mushroom of Immortality'),'scholar'),
+   A('a4','Soma and Amanita muscaria','John Brough, Bulletin of the School of Oriental and African Studies 34.2 (1971) 331–362','A Sanskrit scholar’s reply to Wasson. The key critical article.',doi('10.1017/s0041977x0012957x'),'debate')
+  ]},
+ {unit:1,sacred:true,title:'The fly agaric, the Cross and Siberia',focus:'What do reports from Siberia say about the fly agaric, and why did a scholar of the Dead Sea Scrolls claim Christianity began as a mushroom cult?',
+  review:'Unit review essay (longer): compare the Eleusis, Soma and Allegro theories as arguments, and say what each would need to be accepted.',
+  gq:['What do the Siberian reports show about how the fly agaric was used, and what do they not show?','Why did Allegro’s colleagues reject his book, and what is the best case for a fair reading of it?'],
+  items:[
+   B('b8','The Sacred Mushroom and the Cross','John M. Allegro, Hodder and Stoughton (1970)','A claim that early Christianity grew from a mushroom cult. A scholar of the Dead Sea Scrolls wrote it, and almost no specialist accepts it. Read it as a case study.',wc('Allegro The Sacred Mushroom and the Cross'),'debate'),
+   A('a5','Odd Conspiracies: John Allegro, Sacred Mushrooms, and the Dead Sea Scrolls','Matthew James Goff, Religions 16.8 (2025) 946','A scholar of the Dead Sea Scrolls on Allegro, his theory and its reception.',doi('10.3390/rel16080946'),'debate'),
+   A('a6','Ethnomycological data from Siberia and north-east Asia on the effect of Amanita muscaria','Maret Saar, Journal of Ethnopharmacology 31.2 (1991) 157–173','A survey of the reports from Siberian peoples about the fly agaric.',doi('10.1016/0378-8741(91)90002-u'),'scholar'),
+   V('x7','Magic mushrooms and reindeer (Weird Nature)','BBC Studios (broadcaster)','A short natural-history clip of about 2 minutes.',YT('MkCS9ePWuLU'),'doc',OPT)
+  ]},
+ {unit:2,sacred:true,title:'María Sabina and the Mazatec velada',focus:'How do the Mazatec themselves describe the mushroom rite, and what did the arrival of outsiders in 1957 do to the woman at its centre?',
+  heavy:'María Sabina’s community was harmed by the attention that followed Wasson’s 1957 magazine article. Read her words with that in mind. The Mazatec are living people, and their healers are the authority on their own practice.',
+  gq:['How does Sabina describe the mushrooms and the work of the healer?','What did the arrival of outsiders change, and who carries that cost?'],
+  items:[
+   C('c17','Lecture 17: Mushrooms and Religion II: Teonánacatl',WONG,'The class lecture on the Mesoamerican mushroom tradition.',BOT('lect17-mushrooms-and-religion-ii-teonánacatl'),'scholar'),
+   B('b9','María Sabina: Her Life and Chants','Álvaro Estrada, translated by Henry Munn, Ross-Erikson (1981)','Sabina’s life told in her own voice and recorded by a member of her community, with her chants.',wc('Estrada Maria Sabina Her Life and Chants Ross-Erikson'),'primary'),
+   V('v5','María Sabina, Spirit Woman (1979 film by Nicolás Echeverría; English and Hungarian subtitles)','Uploaded by Kibontakozó Alapítvány (third-party upload)','A documentary of about 1 hour 21 minutes made with Sabina and her community.',YT('kFnMRrc7T3s'),'primary')
+  ]},
+ {unit:2,sacred:true,title:'The psychedelic renaissance',focus:'What do clinical studies of psilocybin show, and what does a journalist add to a lab report?',
+  heavy:'This week reports research. It does not give advice, and psilocybin remains illegal in many places. Check your local law.',
+  gq:['What did the 2006 study measure, and what did it not claim?','How does Pollan’s writing handle the gap between a trial and the story people tell about it?'],
+  items:[
+   B('b10','How to Change Your Mind: What the New Science of Psychedelics Teaches Us About Consciousness, Dying, Addiction, Depression, and Transcendence','Michael Pollan, Penguin Press (2018)','A journalist’s tour of the history and new science of psychedelics, including psilocybin.',wc('Pollan How to Change Your Mind'),'scholar'),
+   A('a7','Psilocybin can occasion mystical-type experiences having substantial and sustained personal meaning and spiritual significance','R. R. Griffiths, W. A. Richards, U. McCann and R. Jesse, Psychopharmacology 187.3 (2006) 268–283','The Johns Hopkins study that opened the modern research wave.',doi('10.1007/s00213-006-0457-5'),'scholar'),
+   V('v6','Psilocybin Medical Trial: The Healing Mushrooms','Real Stories (channel)','A documentary of about 1 hour 18 minutes on a clinical trial.',YT('UGN2l-XY_EE'),'doc'),
+   A('x8','Psilocybin with psychological support for treatment-resistant depression: an open-label feasibility study','Robin L. Carhart-Harris and colleagues, The Lancet Psychiatry 3.7 (2016) 619–627','A small open-label study. Note that it had no control group.',doi('10.1016/s2215-0366(16)30065-7'),'scholar',OPT)
+  ]},
+ {unit:2,sacred:true,title:'The stoned ape: a good story, tested',focus:'Did mushrooms make us human, as Terence McKenna argued, and what would it take to know?',
+  gq:['What is the hypothesis, and which parts are testable?','Why does a story spread even when the evidence for it is thin?'],
+  items:[
+   B('b11','Food of the Gods: The Search for the Original Tree of Knowledge','Terence McKenna, Bantam (1992)','The book that put forward the stoned ape idea. Most anthropologists do not accept it. Read it as a work of speculation.',wc('McKenna Food of the Gods The Search for the Original Tree of Knowledge Bantam'),'debate'),
+   V('v7','The Stoned Ape Theory Is Bad','Neuro Transmissions (creator channel)','A critical video of about 30 minutes. Check its claims against the book.',YT('FrYZzCtCZEs'),'debate'),
+   V('x9','Did Shrooms Make Us Human?','NORTH 02 (creator channel)','A video of about 21 minutes on the same idea.',YT('fVlDA5GGT_Q'),'doc',OPT)
+  ]},
+ {unit:2,sacred:true,title:'How the mushroom story was told',focus:'Looking back over the Wasson, Allegro, McKenna and clinical stories, how did each generation shape the mushroom to fit its own needs?',
+  review:'Unit review essay (longer): choose two of the mushroom stories (Eleusis, Soma, Allegro, Sabina, the stoned ape, the clinical trials) and say what each tells you about the people who told it.',
+  gq:['Which of Letcher’s stories survive his scrutiny, and which does he think are myths?','What is the difference between a sacred use of a mushroom and a story about sacred use?'],
+  items:[
+   C('c18','Lecture 18: Psychedelic Fungi, Music and Fashion',WONG,'The class lecture on how psychedelic fungi spread through culture.',BOT('lect18-psychedelic-fungi-music-fashion'),'scholar'),
+   B('b12','Shroom: A Cultural History of the Magic Mushroom','Andy Letcher, Faber and Faber (2006)','A historian’s look at the magic mushroom from Siberia to the present, and at the myths around it.',wc('Letcher Shroom A Cultural History of the Magic Mushroom Faber'),'scholar')
+  ]},
+ {unit:3,sacred:false,title:'Medicine, food and mold: claims and evidence',focus:'Which health claims about fungi stand up, and what does a small trial really tell you?',
+  gq:['Which fungal medicines have strong evidence, and which are hopes?','What are the limits of a trial of 30 people?'],
+  items:[
+   C('c19','Lecture 24: The Story of Penicillin',WONG,'The best-known medicine from a fungus.',BOT('lect24-the-story-of-penicillin'),'scholar'),
+   C('c20','Lecture 26: Medicinal Mushrooms',WONG,'The class lecture on medicinal mushrooms.',BOT('lect26-medicinal-mushrooms'),'scholar'),
+   B('b13','Fungi: A Very Short Introduction','Nicholas P. Money, Oxford University Press (year not confirmed here)','A short, clear overview of what fungi are and do.',wc('Money Fungi A Very Short Introduction Oxford University Press'),'scholar'),
+   A('a8','Improving effects of the mushroom Yamabushitake (Hericium erinaceus) on mild cognitive impairment','Koichiro Mori, Satoshi Inatomi and Kenzi Ouchi, Phytotherapy Research 23.3 (2008) 367–372','A small Japanese trial of lion’s mane. Read the design, the numbers and the limits.',doi('10.1002/ptr.2634'),'scholar'),
+   C('x10','Fungi: Death Becomes Them (CrashCourse Biology #39)','CrashCourse (channel)','A short overview, about 12 minutes.',YT('m4DUZhnNo4s'),'doc',OPT)
+  ]},
+ {unit:3,sacred:false,title:'Final project',focus:'Answer the course question, using sources from all four units.',
+  final:true,
+  gq:['Where does the biology of fungi end and the story of the sacred mushroom begin?','Which theory in this course would you defend, and which would you drop?'],
+  items:[
+   {id:'f1',type:'task',ev:'scholar',title:'Plan: choose your thesis and list the sources you will use',by:'Your own work',note:'One page, with five or more sources from at least four weeks, including at least two class lectures.'},
+   {id:'f2',type:'task',ev:'scholar',title:'Draft the project',by:'Your own work',note:'Write the argument in full, then revise it once.'},
+   {id:'f3',type:'task',ev:'scholar',title:'Final project: 3,000 to 4,000 words answering the course question',by:'Your own work',note:'Cite sources from at least four different weeks.'}
+  ]}
+];
+const UNITS = [
+ {n:'Unit 1: The class, what fungi are',d:'Weeks 1 to 4'},
+ {n:'Unit 2: Old World mysteries',d:'Weeks 5 to 8'},
+ {n:'Unit 3: The New World and the modern return',d:'Weeks 9 to 12'},
+ {n:'Unit 4: Evidence and the final project',d:'Weeks 13 and 14'}
+];
+const LIVE = [
+ {t:'Introduction to Fungi (online, 10 weeks)',by:'Aberystwyth University, lifelong learning (a fee applies; listed at £140 when I looked)',url:'https://www.aber.ac.uk/en/lifelong-learning/ecology/ecologycourses/introduction-to-fungi-xs12010/'},
+ {t:'Introduction to Mycology (online self-study)',by:'University of Victoria, Continuing Studies (registration was closed when I looked; textbook is Kendrick’s The Fifth Kingdom)',url:'https://continuingstudies.uvic.ca/science-and-the-environment/courses/introduction-to-mycology'},
+ {t:'Introduction to Mycology: The Science of Fungal Identification',by:'Kwantlen Polytechnic University, open to everyone (a fee applies)',url:'https://www.kpu.ca/cps/courses/introduction-mycology-science-fungal-identification'},
+ {t:'BIO 235 Mycology: Introduction to Fungi (15-week online course)',by:'University of Maine at Augusta (a prerequisite applies)',url:'https://www.uma.edu/news/explore-the-world-of-fungi-this-fall-with-bio-235-mycology/'}
+];
+
+
+/* ---------- state ---------- */
+const KEY = 'fungi-sacred-course-v1';
+let S = {checks:{},mins:{},quiz:{},essay:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const TYPE_LABEL = {class:'Class',book:'Book',article:'Article',video:'Video',text:'Book chapter',task:'Task'};
+const EV_LABEL = {primary:'Primary text or voice',scholar:'Scholarship or lecture',debate:'Critique or contested claim',doc:'Documentary or talk'};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const weekKeys = (w,i) => { const k = w.items.filter(x=>!x.optional).map(x=>'i:'+x.id); k.push('q:'+i,'e:'+i); return k; };
+function isDone(key){
+  if (key.startsWith('i:')) return !!S.checks[key.slice(2)];
+  if (key.startsWith('q:')) { const v=S.quiz[key.slice(2)]; return v!==undefined && v!==''; }
+  if (key.startsWith('e:')) return ['Submitted','Revised'].includes(S.essay[key.slice(2)]);
+}
+const prog = (w,i) => { const k=weekKeys(w,i), d=k.filter(isDone).length; return {d,n:k.length,full:d===k.length}; };
+const $ = id => document.getElementById(id);
+const N = WEEKS.length;
+let filter = 'all';
+const GROUPS = [['class','Class'],['book','Reading'],['article','Reading'],['text','Reading'],['video','Watch'],['task','Your work']];
+
+function itemHTML(it){
+  const kind = it.type==='task' ? '' : `<span class="tag">${TYPE_LABEL[it.type]}</span>`;
+  const title = it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title);
+  return `<li class="item${S.checks[it.id]?' checked':''}"><input type="checkbox" id="c-${it.id}" data-id="${it.id}"${S.checks[it.id]?' checked':''}>
+    <label for="c-${it.id}"><span class="ti">${title}</span>${it.optional?'<span class="opt">optional</span>':''}${it.extra?'<span class="opt">extra, not on your list</span>':''}
+    <span class="meta">${kind}<span class="tag"><i class="dot ${it.ev}"></i>${EV_LABEL[it.ev]}</span>${esc(it.by||'')}</span>${it.note?`<span class="note">${esc(it.note)}</span>`:''}</label></li>`;
+}
+function detailHTML(w,i){
+  const groups = [['Class',['class']],['Reading',['book','article','text']],['Watch',['video']],['Your work',['task']]];
+  const mat = groups.map(([name,types])=>{const its=w.items.filter(x=>types.includes(x.type)); return its.length?`<h3>${name}</h3><ul class="items">${its.map(itemHTML).join('')}</ul>`:'';}).join('');
+  return `<div class="detail"><p class="focus">${esc(w.focus)}</p>${w.heavy?`<p class="note-line">${esc(w.heavy)}</p>`:''}${mat}
+    <h3>Guiding questions</h3><ol class="gq">${w.gq.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+    <h3>Quiz and essay</h3>
+    <p class="ask">${w.final?'The final project is your essay.':(w.review?esc(w.review):'Essay: 800 to 1,200 words on one of three prompts (argument, craft, personal myth).')} Ask Claude: <code>quiz week ${i+1}</code> or <code>essay week ${i+1}</code>.</p>
+    <div class="track">
+      <label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-k="quiz" data-w="${i}" value="${esc(S.quiz[i]??'')}"></label>
+      <label>Essay<select data-k="essay" data-w="${i}">${['Not started','Drafting','Submitted','Revised'].map(o=>`<option${(S.essay[i]||'Not started')===o?' selected':''}>${o}</option>`).join('')}</select></label>
+      <label>Minutes logged<input type="number" min="0" step="5" inputmode="numeric" data-k="mins" data-w="${i}" value="${esc(S.mins[i]??'')}"></label>
+    </div></div>`;
+}
+function build(){
+  let h='', last=-1;
+  WEEKS.forEach((w,i)=>{
+    if(w.unit!==last){ h+=`<tr class="unit" data-u="${w.unit}"><td class="gut"></td><td colspan="5">${esc(UNITS[w.unit].n)}<small>${esc(UNITS[w.unit].d)}</small></td></tr>`; last=w.unit; }
+    const book = w.items.find(x=>x.type==='book');
+    const short = book ? book.title.split(':')[0].replace(/ \(.*$/,'') : '';
+    h+=`<tr class="wk" id="wk-${i}" data-u="${w.unit}" data-s="${w.sacred?1:0}"><td class="gut"></td>
+      <td class="no">${i+1}${w.sacred?'<i title="A sacred-mushroom week" aria-label="sacred-mushroom week"></i>':''}</td>
+      <td><button class="rowbtn" data-open="${i}" aria-expanded="false" aria-controls="dt-${i}">${esc(w.title)}<span class="wsub">${esc(UNITS[w.unit].n.replace(/^Unit \d: /,''))}</span></button></td>
+      <td class="cell-s" data-l="Class" id="cl-${i}"></td>
+      <td class="cell-s" data-l="Reading">${book?`<b>${esc(short)}</b>`:(w.final?'Your own writing':'No book this week')}</td>
+      <td class="prog cell-s" data-l="Progress"><div class="pbar"><i id="pb-${i}"></i></div><span id="pc-${i}"></span></td></tr>
+      <tr class="dt" id="dt-${i}" data-u="${w.unit}" data-s="${w.sacred?1:0}" hidden><td class="gut"></td><td class="det" colspan="5">${detailHTML(w,i)}</td></tr>`;
+  });
+  $('rows').innerHTML=h;
+  $('live').innerHTML = LIVE.map(c=>`<li><a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.t)}</a>. ${esc(c.by)}</li>`).join('');
+  const chips=[['all','All weeks'],['todo','Unfinished'],['sacred','Sacred-mushroom weeks']].concat(UNITS.map((u,i)=>['u'+i,u.n.replace(/^Unit \d: /,'')]));
+  $('filters').innerHTML = chips.map(([k,l])=>`<button class="chip" data-f="${k}" aria-pressed="${k===filter}">${esc(l)}</button>`).join('');
+}
+function applyFilter(){
+  WEEKS.forEach((w,i)=>{
+    const p=prog(w,i);
+    let show=true;
+    if(filter==='todo') show=!p.full; else if(filter==='sacred') show=!!w.sacred; else if(filter.startsWith('u')) show=w.unit===Number(filter.slice(1));
+    $('wk-'+i).classList.toggle('hide',!show); $('dt-'+i).classList.toggle('hide',!show);
+  });
+  document.querySelectorAll('tr.unit').forEach(r=>{
+    const u=r.dataset.u; const any=WEEKS.some((w,i)=>String(w.unit)===u && !$('wk-'+i).classList.contains('hide'));
+    r.classList.toggle('hide',!any);
+  });
+  document.querySelectorAll('#filters .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
+}
+function update(){
+  let total=0,done=0,hrs=0,nx=-1,cls=0,clsTotal=0;
+  WEEKS.forEach((w,i)=>{
+    const p=prog(w,i); total+=p.n; done+=p.d; if(!p.full&&nx<0) nx=i; hrs+=Number(S.mins[i]||0);
+    const ci=w.items.filter(x=>x.type==='class'&&!x.optional), cd=ci.filter(x=>S.checks[x.id]).length; cls+=cd; clsTotal+=ci.length;
+    $('cl-'+i).innerHTML = ci.length ? `<b>${cd}</b> of ${ci.length} lectures` : 'No class this week';
+    $('pb-'+i).style.width=(100*p.d/p.n)+'%'; $('pc-'+i).textContent=p.d+' of '+p.n+(p.full?' · done':'');
+    const row=$('wk-'+i); row.classList.toggle('done',p.full); row.classList.toggle('part',p.d>0&&!p.full);
+  });
+  $('sPct').textContent=Math.round(100*done/total)+'%'; $('sDone').textContent=done+' of '+total; $('sCls').textContent=cls+' of '+clsTotal; $('sHrs').textContent=(hrs/60).toFixed(1);
+  $('next').textContent = nx<0 ? 'The whole thread has grown.' : (done===0?'Start with week 1: ':'Next: week '+(nx+1)+': ')+WEEKS[nx].title;
+  applyFilter();
+}
+$('rows').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-open]'); if(!b) return;
+  const i=b.dataset.open, dt=$('dt-'+i), open=dt.hidden; dt.hidden=!open; b.setAttribute('aria-expanded',open);
+});
+$('filters').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b)return;filter=b.dataset.f;applyFilter();});
+$('rows').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches('input[type=checkbox]')){S.checks[t.dataset.id]=t.checked;t.closest('.item').classList.toggle('checked',t.checked);}
+  else if(t.dataset.k){const w=t.dataset.w,k=t.dataset.k;
+    if(k==='quiz')S.quiz[w]=t.value===''?'':Math.max(0,Math.min(100,Number(t.value)));
+    if(k==='mins')S.mins[w]=t.value; if(k==='essay')S.essay[w]=t.value;}
+  save();update();
+});
+$('rows').addEventListener('input',e=>{const t=e.target;if(t.dataset.k==='mins'){S.mins[t.dataset.w]=t.value;save();update();}});
+$('theme').addEventListener('click',()=>{const r=document.documentElement;const dark=getComputedStyle(r).getPropertyValue('--page').trim()==='#0E0B0D';r.setAttribute('data-theme',dark?'light':'dark');});
+$('reset').addEventListener('click',()=>{if(confirm('Reset all progress in this browser? This cannot be undone.')){S={checks:{},mins:{},quiz:{},essay:{}};save();filter='all';build();update();}});
+build(); update();
+</script>
+</body>
+</html>
+
+</body></html>

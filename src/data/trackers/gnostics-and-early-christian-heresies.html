@@ -1,0 +1,343 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gnostics and Early Christian Heresies</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: a descent. A thread of light runs down the page through twelve diamonds, one per week, brightest at the top.
+   The home page is the masthead and the thread. A week opens as its own page with a rail of twelve diamonds to jump between weeks.
+   Pages change instantly. No animation. No circles or dots. */
+:root{
+  --bg:#0D111F;--panel:#0D111F;--ink:#ECE4D0;--mist:#B5AE9C;--faint:#827D70;
+  --accent:#E6D49C;--accent-hi:#F0E1B0;--madder:#D77E68;
+  --line:rgba(236,228,208,.14);--line2:rgba(236,228,208,.34);--scrim:rgba(4,6,12,.72);--field:rgba(255,255,255,.05);
+  --display:"Instrument Serif",Georgia,"Times New Roman",serif;--sans:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --bg:#F2EAD7;--panel:#F2EAD7;--ink:#211A12;--mist:#5A4F41;--faint:#857A67;
+  --accent:#9A6420;--accent-hi:#7D4D12;--madder:#9C3A28;
+  --line:rgba(33,26,18,.15);--line2:rgba(33,26,18,.38);--scrim:rgba(33,26,18,.4);--field:rgba(33,26,18,.05);color-scheme:light;}}
+:root[data-theme="light"]{
+  --bg:#F2EAD7;--panel:#F2EAD7;--ink:#211A12;--mist:#5A4F41;--faint:#857A67;
+  --accent:#9A6420;--accent-hi:#7D4D12;--madder:#9C3A28;
+  --line:rgba(33,26,18,.15);--line2:rgba(33,26,18,.38);--scrim:rgba(33,26,18,.4);--field:rgba(33,26,18,.05);color-scheme:light;}
+/* ---- shared by every course app: week panel, items, forms. Theme comes from tokens set by each app. ---- */
+*{box-sizing:border-box}
+html,body{margin:0}
+a{color:var(--accent-hi);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent-hi);outline-offset:3px}
+button{font:inherit;color:inherit}
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40}
+.scrim[hidden]{display:none}
+.sheet{position:fixed;top:0;bottom:0;right:0;width:min(640px,100%);z-index:50;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-left:1px solid var(--line2)}
+.sheet[hidden]{display:none}
+.sh-in{padding:calc(env(safe-area-inset-top,0px) + 20px) max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 56px) 26px}
+.sh-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--faint);font-size:14px}
+.close{background:transparent;border:1px solid var(--line2);border-radius:999px;padding:8px 20px;cursor:pointer;font-size:14px;color:var(--ink)}
+.close:hover{border-color:var(--accent-hi)}
+.sheet .kick{margin:24px 0 0;color:var(--accent-hi);font-size:15px}
+.sheet h2{margin:2px 0 12px;font-family:var(--display);font-weight:600;font-size:clamp(32px,7vw,44px);line-height:1.05;color:var(--ink);text-wrap:balance}
+.sheet .fq{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:20px;line-height:1.4}
+.sheet .meta{margin:0;color:var(--mist);font-size:14px}
+.sheet h3{margin:34px 0 8px;font-family:var(--display);font-style:italic;font-weight:500;font-size:22px;color:var(--accent-hi);display:flex;align-items:center;gap:14px}
+.sheet h3::after{content:"";flex:1;height:1px;background:var(--line2)}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:6px 5px 0 5px;border:1.5px solid var(--line2);border-radius:1px;transform:rotate(45deg);background:transparent;display:block;cursor:pointer}
+input[type=checkbox]:hover{border-color:var(--accent-hi)}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.item .nm{font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+.item .nm a{color:var(--ink);text-decoration:none}
+.item .nm a:hover{color:var(--accent-hi);text-decoration:underline}
+.item.done .nm a{color:var(--faint);text-decoration:line-through}
+.item>div{min-width:0}
+.item .sub{color:var(--faint);font-size:13.5px;margin-top:2px}
+.kind{display:inline-block;font-size:12.5px;font-weight:500;color:var(--accent-hi);margin-right:8px}
+.opt{font-size:12.5px;color:var(--mist);margin-left:8px}
+.gq{margin:0;padding-left:20px;display:grid;gap:10px;font-family:var(--display);font-size:19px;line-height:1.4}
+.cb{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;align-items:center}
+.fld{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px;color:var(--mist);font-size:14.5px}
+.fld input[type=number]{width:88px;background:transparent;border:1px solid var(--line2);border-radius:8px;color:var(--ink);padding:7px 10px;font:inherit}
+textarea{width:100%;min-height:96px;background:var(--field);border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:12px 14px;font:inherit;resize:vertical}
+.prompt{margin:10px 0 0;font-family:var(--display);font-size:19px;line-height:1.45}
+.alt{margin:8px 0 0;color:var(--mist);font-size:15px}
+.hint{color:var(--faint);font-size:13.5px;margin:8px 0 0}
+.themebtn{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:6px 16px;font-size:14px;cursor:pointer;color:var(--ink)}
+.themebtn:hover{border-color:var(--accent-hi)}
+details.how{margin-top:64px;border-top:1px solid var(--line);padding-top:20px}
+details.how summary{cursor:pointer;color:var(--mist);font-size:15px}
+details.how div{margin-top:14px;color:var(--mist);font-size:15.5px;max-width:70ch}
+details.how h4{margin:20px 0 4px;color:var(--accent-hi);font-family:var(--display);font-style:italic;font-weight:500;font-size:21px}
+details.how ul{margin:6px 0 0;padding-left:20px}
+details.how li{margin:5px 0}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;
+  padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px));padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.page{max-width:820px;margin-inline:auto;padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+[hidden]{display:none!important}
+
+/* masthead */
+.mast h1{margin:0;font-weight:400;line-height:.86}
+.mast .t1{display:block;font-family:var(--display);font-style:italic;font-size:clamp(84px,21vw,208px);letter-spacing:-.035em;color:var(--accent-hi)}
+.mast .t2{display:block;margin-top:14px;font-family:var(--display);font-size:clamp(26px,5vw,46px);line-height:1.08;letter-spacing:-.01em}
+.mast .q{margin:28px 0 0;max-width:44ch;font-size:19px;color:var(--mist)}
+.mast .stat{margin:22px 0 0;color:var(--faint);font-size:14.5px}
+.mast .stat b{color:var(--ink);font-weight:600}
+
+/* the thread */
+.thread{position:relative;margin-top:68px;padding-left:58px}
+.thread::before{content:"";position:absolute;left:17px;top:6px;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--line) 90%)}
+.unit{margin:42px 0 0;font-family:var(--display);font-style:italic;font-size:22px;color:var(--faint)}
+.unit:first-child{margin-top:0}
+.row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);padding:22px 0 24px;cursor:pointer;color:inherit;font:inherit}
+.row:hover .tt{color:var(--accent-hi)}
+.node{position:absolute;left:-48px;top:32px;width:16px;height:16px;transform:rotate(45deg);border:1.5px solid var(--accent);background:var(--bg);overflow:hidden}
+.node i{position:absolute;left:0;right:0;bottom:0;height:var(--f,0%);background:var(--accent)}
+.row .no{font-size:13.5px;color:var(--faint);font-weight:500}
+.row .tt{grid-column:1;font-family:var(--display);font-size:clamp(28px,4.6vw,38px);line-height:1.05;letter-spacing:-.01em}
+.row .mt{grid-column:1;color:var(--mist);font-size:14.5px;margin-top:4px}
+.row .ct{grid-column:2;grid-row:1 / span 3;align-self:center;color:var(--faint);font-size:14.5px;white-space:nowrap}
+.row.full .ct{color:var(--accent-hi)}
+
+/* a week */
+.rail{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 44px}
+.rail .all{background:transparent;border:0;color:var(--mist);font:inherit;font-size:15px;cursor:pointer;padding:6px 14px 6px 0;margin-right:6px}
+.rail .all:hover{color:var(--ink)}
+.rail .d{position:relative;width:30px;height:30px;background:transparent;border:0;cursor:pointer;padding:0}
+.rail .d::before{content:"";position:absolute;left:9px;top:9px;width:11px;height:11px;transform:rotate(45deg);border:1.5px solid var(--line2);background:transparent}
+.rail .d.f::before{border-color:var(--accent);background:var(--accent)}
+.rail .d[aria-current="true"]::before{border-color:var(--accent-hi);box-shadow:0 0 0 3px var(--bg),0 0 0 4.5px var(--accent-hi)}
+.wkh .rn{margin:0;font-family:var(--display);font-style:italic;font-size:clamp(70px,16vw,128px);line-height:.9;color:var(--accent);letter-spacing:-.03em}
+.dig{max-width:62ch}
+.dig .kick{display:none}
+.dig h2{margin:6px 0 16px;font-family:var(--display);font-weight:400;font-size:clamp(40px,7vw,64px);line-height:1;letter-spacing:-.015em;text-wrap:balance}
+.dig .fq{margin:0 0 14px;font-family:var(--display);font-style:italic;font-size:clamp(23px,3.4vw,29px);line-height:1.3;color:var(--ink)}
+.dig .meta{margin:0;color:var(--mist);font-size:14.5px}
+.dig h3{margin:48px 0 10px;font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;color:var(--accent-hi)}
+.dig .gq,.dig .prompt{font-family:var(--display);font-size:22px;line-height:1.35}
+.dig .gq{gap:12px}
+.dig .kind{color:var(--accent-hi);font-weight:600;font-size:13px}
+.dig .item .nm{font-size:17.5px}
+.dig .sub{font-size:14.5px}
+.dig .alt,.dig .hint,.dig .fld{font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line)}
+.pn button{background:transparent;border:0;color:var(--ink);font-family:var(--display);font-size:24px;cursor:pointer;padding:6px 0;text-align:left}
+.pn button:hover{color:var(--accent-hi)}
+.pn button:last-child{text-align:right;margin-left:auto}
+details.how{margin-top:72px;border-top:1px solid var(--line)}
+details.how summary{color:var(--mist);padding-top:6px}
+@media (max-width:560px){
+  .thread{padding-left:48px}.thread::before{left:12px}
+  .node{left:-42px;top:30px}
+  .row .ct{grid-row:auto;grid-column:1;align-self:auto;margin-top:2px}
+  .rail .d{width:25px}.rail .d::before{left:7px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<button class="themebtn" id="themebtn" type="button">Light</button>
+<main class="page">
+  <section id="home">
+    <header class="mast">
+      <h1><span class="t1">Gnostics</span><span class="t2">and Early Christian Heresies</span></h1>
+      <p class="q" id="cq"></p>
+      <p class="stat" id="stat"></p>
+    </header>
+    <div class="thread" id="thread"></div>
+    <details class="how">
+    <summary>What you will be able to do, how it was built, and what is not confirmed</summary>
+    <div>
+      <h4>By the end you will be able to</h4>
+      <ul id="outcomes"></ul>
+      <h4>How it was built</h4>
+      <p><span id="nb"></span> required books and <span id="nv"></span> videos, about <span id="hrs"></span> of reading and watching in all, one book a week at about 10 hours. Anna’s twelve books set the plan, in her order. Each week adds videos from working scholars: Bart Ehrman’s own channel, Yale, Duke, Elaine Pagels, ESOTERICA, Mark Goodacre’s podcast and others.</p>
+      <p>If you only want a four-book path, read Burke (Week 1), Ehrman and Pleše’s <em>The Other Gospels</em> (Week 5), Pagels (Week 10) and Sabar (Week 12).</p>
+      <h4>Not confirmed</h4>
+      <ul>
+        <li>All twelve books were checked against publisher and library records. Page counts vary by edition: Denzey Lewis 305 of text (336 in some listings), Litwa’s <em>Found Christianities</em> 319 to 336, DeConick 380 to 392, <em>The Other Gospels</em> 320 to 352 (print edition January 2014), Litwa’s <em>Marcion</em> 266 (some listings say 282), BeDuhn 387 to 440. Reading hours are estimates.</li>
+        <li>Litwa’s <em>Marcion</em> (2025) is sympathetic to its subject and its claims are debated. BeDuhn’s and Patterson’s reconstructions are also contested.</li>
+        <li>Channels run by Gnostic practitioners were left out on purpose. MythVision and the Gnostic Wisdom Network are interview channels: the guests are scholars, but the hosts are not. Godless Engineer (Week 2) is a skeptic channel with a scholar as guest.</li>
+        <li>The BBC’s <em>The Lost Gospels</em> (Week 1) is a re-upload on a personal channel and could be removed. English was judged from YouTube language tags and captions, not by listening. One of Burke’s lectures has no language tag.</li>
+        <li>The course covers the Christian side of early heresy. It does not cover Manichaeism, Mandaeism or Hermetic texts, which are separate topics.</li>
+      </ul>
+      <p>Ticks, quiz scores, minutes and notes are saved in this browser only.</p>
+    </div>
+  </details>
+  </section>
+  <section id="week" hidden></section>
+</main>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" hidden></aside>
+
+<script>
+(function(){
+"use strict";
+var COURSE={"key": "gnostics-v1", "title": "Gnostics and Early Christian Heresies", "question": "Who were the early Christians that lost the argument over what Christianity was, what did they believe, and what do their books change about the story we were told?", "outcomes": ["Explain what the Nag Hammadi library is, where it was found, and why scholars argue over the word “Gnosticism”.", "Tell apart the main early Christian groups later called heretics (Valentinians, Sethians, Marcionites and others) and say what each taught.", "Read a lost gospel (Thomas, Judas, Mary, the infancy gospels) and say what kind of text it is and who may have written it.", "Explain how the New Testament canon was formed, and why Marcion and Irenaeus matter to that story.", "Judge a claim about a “forbidden” or “suppressed” gospel by its evidence, including the case of a modern forgery."]};
+var UNITS=[{"name": "Finding the texts", "weeks": [1, 2, 3]}, {"name": "Reading them", "weeks": [4, 5, 6]}, {"name": "The canon and its edges", "weeks": [7, 8, 9, 10]}, {"name": "After antiquity", "weeks": [11, 12]}];
+var W=[{"n": 1, "title": "What got left out", "q": "What are the Christian apocrypha, where did they come from, and did anyone really ban them?", "date": "", "items": [["burke", 240, "Tony Burke", "Secret Scriptures Revealed: A New Introduction to the Christian Apocrypha", "short introduction", 0, "b", "SPCK / Eerdmans, 2013 · 192 pages"], ["_mpWHxxhutc", 29, "We Are Being Transformed", "New Testament Apocrypha: An Introduction with Professor Tony Burke", "interview", 0, "v", ""], ["lL35HKPhj3s", 23, "Eerdmans", "Tony Burke & Brent Landau", "interview", 0, "v", ""], ["MD_LqF4WWs4", 44, "Gnostic Wisdom Network", "[Talk Gnosis] Apocrypha! w/Dr. Tony Burke", "interview", 0, "v", ""], ["9Rm1VJk1Qfk", 52, "Bart D. Ehrman", "Who Chose the Books of the New Testament?", "lecture", 0, "v", ""], ["861h6_UzqkM", 91, "HISTORY", "Forbidden gospels cut from the Bible", "documentary", 0, "v", ""], ["X1aii1XVEK8", 89, "JGC JGC", "BBC The Lost Gospels", "documentary", 0, "v", ""]], "gq": ["What does Burke mean by apocrypha, and how many kinds are there?", "Which noncanonical writings did ordinary Christians go on reading for centuries?", "Which of the documentaries’ claims about suppression does Burke’s book support, and which does it weaken?"], "essay": "In about 600 words explain why a writing ended up outside the Bible, using one apocryphal text as your example.", "alts": ["Argument: Was the canon decided by a council, or did it settle slowly?", "Personal myth: What were you told about books left out of the Bible?"], "final": false}, {"n": 2, "title": "The Nag Hammadi library", "q": "What was found at Nag Hammadi in 1945, and is “Gnosticism” one religion or a label?", "date": "", "items": [["denzey", 480, "Nicola Denzey Lewis", "Introduction to “Gnosticism”: Ancient Voices, Christian Worlds", "introductory textbook", 0, "b", "Oxford University Press, 2013 · 305 pages"], ["fVgu5rBXGIg", 58, "Bart D. Ehrman", "Decoding Gnosticism: Secrets of a Heretical Christian Belief", "lecture", 0, "v", ""], ["Vu39TJtIwfw", 31, "Godless Engineer", "Gospel of Judas: \"The Angriest, Most Anti-Christian Text\" ft. Dr. Nicola Denzey Lewis", "interview", 0, "v", ""], ["NOsxB-fEMVI", 12, "MythVision Podcast", "How Did We Get The Nag Hammadi Library & Are They Authentic? Dr. Elaine Pagels", "interview", 0, "v", ""]], "gq": ["Why does Denzey Lewis put “Gnosticism” in quotation marks?", "What happens in the creation myths she walks through (Sethian, Valentinian, Thomas)?", "What is the difference between the story of the find and the evidence for it?"], "essay": "In about 600 words say whether “Gnosticism” is a useful word, using Denzey Lewis and one video.", "alts": ["Argument: Are Gnostics Christians?", "Craft: How does a textbook make strange myths clear without flattening them?"], "final": false}, {"n": 3, "title": "Many Christianities", "q": "What did the competing Christian teachers of the second century actually argue about?", "date": "", "items": [["litwa1", 510, "M. David Litwa", "Found Christianities: Remaking the World of the Second Century CE", "scholarly introduction", 0, "b", "T&T Clark, 2022 · 336 pages"], ["9wi5SixWICY", 46, "ESOTERICA", "Gnosticism - Irenaeus and his Against Heresies - Catholic Orthodoxy vs the Valentinian Gnostics", "lecture", 0, "v", ""], ["JiuQkcNu-8Q", 50, "ReligionForBreakfast", "The Enduring Appeal of Gnosticism and Esoteric Christianity (Interview w/ Dr. David Litwa)", "interview", 0, "v", ""], ["6ygAsMjgnOY", 39, "ESOTERICA", "How a Gnostic Book Combined Ancient Mystery Schools - Nag Hammadi Codex VI", "lecture", 1, "v", ""]], "gq": ["Which second-century teachers does Litwa treat, and what did each want Christianity to be?", "How does he handle the fact that most of what we know about them comes from their enemies?", "Where does he disagree with older accounts of heresy?"], "essay": "In about 600 words describe two second-century Christian groups that disagreed and say what was at stake between them.", "alts": ["Argument: Was there ever one original Christianity?", "Craft: How does Litwa let the heretics speak when we only have their enemies’ reports?"], "final": false}, {"n": 4, "title": "Gnostic spirituality", "q": "What did Gnostic spirituality offer that ordinary religion did not, and why did it keep coming back?", "date": "", "items": [["deconick", 540, "April D. DeConick", "The Gnostic New Age: How a Countercultural Spirituality Revolutionized Religion from Antiquity to Today", "interpretive history", 0, "b", "Columbia University Press, 2016 · 380 pages"], ["ZAQ8DsXDxQ0", 81, "Kaufman Interfaith Institute", "Elaine Pagels - What do \"secret gospels\" suggest about Jesus and his teaching?", "lecture", 0, "v", ""], ["am_99wCMfXQ", 55, "What If Project", "Elaine Pagels and the Gnostic Gospels", "interview", 1, "v", ""]], "gq": ["What is DeConick’s claim about Gnostic spirituality as a challenge to authority?", "Which modern movements does she link to the ancient ones, and is the link convincing?", "Where does her argument ask you to take a leap?"], "essay": "In about 600 words judge DeConick’s link between an ancient Gnostic idea and a modern one.", "alts": ["Argument: Is the “Gnostic New Age” a continuation or a coincidence?", "Personal myth: Which Gnostic idea did you first meet in a film, a song or a novel?"], "final": false}, {"n": 5, "title": "The other gospels", "q": "What do the lost gospels actually say, and what kinds of writing are they?", "date": "", "items": [["otherg", 450, "Bart D. Ehrman and Zlatko Pleše", "The Other Gospels: Accounts of Jesus from Outside the New Testament", "primary sources in translation", 0, "b", "Oxford University Press, 2014 · 352 pages"], ["xzPHyAnlbYM", 55, "Bart D. Ehrman", "The Incredible Gospel of Judas (Iscariot)", "lecture", 0, "v", ""], ["p-GtA8nNMcw", 50, "Bart D. Ehrman", "He's a Very Naughty Boy: The Infancy Gospel of Thomas", "lecture", 0, "v", ""], ["dUWcX3K9lpY", 48, "Bart D. Ehrman", "Was Mary Magdalene Jesus' Wife?", "lecture", 0, "v", ""]], "gq": ["Which of the gospels you read are sayings, which are stories, and which are revelations?", "What does the Gospel of Judas say, and what do experts disagree about in it?", "What does the Gospel of Mary Magdalene claim, and what does the Wife-of-Jesus idea rest on?"], "essay": "In about 600 words choose one lost gospel and say who may have written it, for whom, and why.", "alts": ["Argument: Which of the lost gospels deserves to be read beside the four?", "Craft: How do the editors introduce a strange text without telling you what to think?"], "final": false}, {"n": 6, "title": "Thomas and the sayings", "q": "Is the Gospel of Thomas an early window on Jesus’s teaching or a later Gnostic book?", "date": "", "items": [["patterson", 360, "Stephen J. Patterson", "The Lost Way: How Two Forgotten Gospels Are Rewriting the Story of Christian Origins", "popular argument", 0, "b", "HarperOne, 2014 · 264 pages"], ["WC4gu9VuSkQ", 56, "Bart D. Ehrman", "Hidden Wisdom or Heresy? The Enigma of the Gospel of Thomas", "lecture", 0, "v", ""], ["Zujv7ZONqYk", 65, "Bart D. Ehrman", "Bart Interviews Mark Goodacre about the Gospel of Thomas", "interview", 0, "v", ""], ["Oxi5-6LdSpE", 50, "YaleCourses", "8. The Gospel of Thomas", "lecture", 0, "v", ""], ["RuV9hiNe84g", 55, "MythVision Podcast", "The Gospel of Thomas on Death Row - Elaine Pagels", "interview", 0, "v", ""]], "gq": ["What is the Q source, and what does Patterson do with it?", "Where do Ehrman and Goodacre disagree about Thomas’s date?", "What would change if Thomas were early?"], "essay": "In about 600 words weigh the case for an early Thomas against the case for a late one.", "alts": ["Argument: Is a sayings gospel evidence of a different Jesus?", "Craft: How does Patterson argue a debated reconstruction for a general reader?"], "final": false}, {"n": 7, "title": "The apocryphal gospels, catalogued", "q": "How do the lost gospels relate to the canonical four, and how did Christians treat them?", "date": "", "items": [["bockmuehl", 510, "Markus Bockmuehl", "Ancient Apocryphal Gospels", "guide for general readers", 0, "b", "Westminster John Knox Press, 2017 · 344 pages"], ["2ALK1j-v_RA", 24, "ReligionForBreakfast", "How the New Testament Canon Was Formed (Interview with Dr. Bart Ehrman)", "interview", 0, "v", ""], ["Cs_EuGLmrfU", 46, "Tony Burke", "HUMA 3423 Anti Gospels and Modern Apocrypha", "lecture", 0, "v", ""], ["3ygyNbNnZVw", 61, "Tony Burke", "HUMA3423 Apocryphal Acts", "lecture", 1, "v", ""]], "gq": ["What does Bockmuehl mean by gospels that supplement, rework or challenge the four?", "Which kind of apocryphal gospel was most popular, and why?", "What does he say about the line between canonical and not?"], "essay": "In about 600 words show how one apocryphal gospel retells or answers a canonical one.", "alts": ["Argument: Why did some gospels fail and others succeed?", "Craft: How does a survey of dozens of texts stay readable?"], "final": false}, {"n": 8, "title": "Marcion", "q": "Who was Marcion, and was he the heretic his enemies said he was?", "date": "", "items": [["litwa2", 450, "M. David Litwa", "Marcion: The Gospel of a Wholly Good God", "scholarly study", 0, "b", "Fortress Press, 2025 · 266 pages"], ["x2zEppogE5k", 43, "Bart D. Ehrman", "Meet Marcion: The First Great Christian Heretic", "lecture", 0, "v", ""], ["5F6UuYO6w7U", 64, "The Congregation at Duke Chapel", "\"Marcion, Heresy, and the Invention of the Christian Bible,\" Presented by Ian Mills", "lecture", 0, "v", ""], ["tZtHMD6AprU", 22, "M. David Litwa", "Which Marcion? Choosing Gospel Reconstructions", "lecture", 0, "v", ""]], "gq": ["What did Marcion teach about the God of the Hebrew Bible and the God of Jesus?", "How does Litwa use Marcion’s own scriptures to test what his enemies said?", "Which of Litwa’s claims about Marcion is most contested?"], "essay": "In about 600 words judge whether Marcion was a reformer, a heretic or both, using Litwa.", "alts": ["Argument: Did Marcion invent the idea of a New Testament?", "Personal myth: Which part of the Bible have you been taught to read around?"], "final": false}, {"n": 9, "title": "Marcion’s Bible", "q": "What did the first New Testament look like, and what does it show about how scripture is made?", "date": "", "items": [["beduhn", 540, "Jason D. BeDuhn", "The First New Testament: Marcion’s Scriptural Canon", "reconstructed texts in translation", 0, "b", "Polebridge Press, 2013 · 404 pages"], ["tMHz7zwHMO8", 61, "History Valley", "The First New Testament: Marcion's Scriptural Canon!", "interview", 0, "v", ""], ["xWfQEGQeaXU", 76, "Patristica", "Jason BeDuhn, Marcion & Recovering Lost Texts", "interview", 1, "v", ""]], "gq": ["How can anyone reconstruct a gospel nobody kept?", "How does Marcion’s Gospel differ from canonical Luke?", "What follows if Marcion’s Gospel came first, as Litwa argues, and what follows if it did not?"], "essay": "In about 600 words explain what a reconstruction can and cannot prove, using BeDuhn’s method.", "alts": ["Argument: Who edited whom, Marcion or Luke?", "Craft: How does BeDuhn pair translated text with technical notes?"], "final": false}, {"n": 10, "title": "Revelation and its rivals", "q": "Why does Revelation sit in the Bible while other visions were left out?", "date": "", "items": [["pagels", 330, "Elaine Pagels", "Revelations: Visions, Prophecy, and Politics in the Book of Revelation", "concise popular history", 0, "b", "Viking, 2012 · 256 pages"], ["TavH955eg8k", 77, "Trinity Church Boston", "Price Lecture: Elaine Pagels", "lecture", 0, "v", ""], ["am_99wCMfXQ", 55, "What If Project", "Elaine Pagels and the Gnostic Gospels", "interview", 0, "v", ""], ["jExBkcB0RTs", 69, "Alex O'Connor", "The Books Banned From the Bible: What Are the Gnostic Gospels?", "explainer", 0, "v", ""], ["UOev_PfYM5Y", 9, "MythVision Podcast", "What Are The Origins of Gnosticism - Dr. Elaine Pagels", "interview", 0, "v", ""], ["d1E8IL2wMms", 63, "Data Over Dogma", "Episode 94 (January 20, 2025), \"Getting to Gnow the Gnostics\"", "podcast", 0, "v", ""]], "gq": ["What was John of Patmos fighting against, and what was he for?", "Which alternative revelations does Pagels set beside his?", "How do power and politics enter the question of what counts as scripture?"], "essay": "In about 600 words say what Pagels shows about how the edges of scripture were drawn.", "alts": ["Argument: Is Revelation a protest, a threat or a vision?", "Craft: How does Pagels keep a scholarly argument short and readable?"], "final": false}, {"n": 11, "title": "The lost gospels live on", "q": "How did the stories the canon left out survive, and where do they turn up?", "date": "", "items": [["jenkins", 450, "Philip Jenkins", "The Many Faces of Christ: The Thousand-Year Story of the Survival and Influence of the Lost Gospels", "accessible narrative history", 0, "b", "Basic Books, 2015 · 326 pages"], ["sS_O2gBM-Zo", 42, "Early Christian Texts", "Karen King Discusses Mary Magdalene as a Leader in Early Christianity", "lecture", 0, "v", ""], ["qIXwSjyxe88", 52, "Bart D. Ehrman", "Lost Gospel of Judas Discussed at RSE Part 1", "lecture", 0, "v", ""], ["IJUCoX0_UiI", 50, "MythVision TV", "SIMON MAGUS Wasn’t a Magician? Dr. M. David Litwa Rewrites Early Christianity", "interview", 0, "v", ""]], "gq": ["Where did the infancy and Passion stories go after antiquity?", "How do East and West differ in what they kept?", "What does survival tell us about what ordinary Christians wanted?"], "essay": "In about 600 words trace one lost-gospel story from antiquity into later art, worship or folklore.", "alts": ["Argument: Were the lost gospels ever really lost?", "Craft: How does Jenkins cover a thousand years without losing his thread?"], "final": false}, {"n": 12, "title": "The forged gospel", "q": "What does a modern forged “lost gospel” show about why we want secret Christianities? Answer in your own words.", "date": "", "items": [["sabar", 480, "Ariel Sabar", "Veritas: A Harvard Professor, a Con Man and the Gospel of Jesus’s Wife", "investigative nonfiction", 0, "b", "Doubleday, 2020 · 416 pages"], ["lsQWpjM_-8M", 74, "Mark Goodacre", "NT Pod 95: Interview with Ariel Sabar, Author of Veritas", "interview", 0, "v", ""], ["GbgXwf91zXU", 19, "Mark Goodacre", "NT Pod 90: How was the Forgery of the Gospel of Jesus' Wife Confirmed?", "podcast", 0, "v", ""]], "gq": ["Which clues exposed the fragment as a fake?", "What did the scholars and the public want from it?", "What would you ask of any “lost gospel” claim after reading this?"], "essay": "Final project, about 2,500 words: answer the course question using at least one source from every unit. Mark each claim as documented, argued or legend.", "alts": ["Format option: a ten-minute talk script with the same evidence marking.", "Format option: a one-page field guide to ten early Christian groups and the books each used."], "final": true}];
+
+/* ---- shared engine. The app script defines renderPage(). Nothing here animates or depends on an animation finishing. ---- */
+var TAGS={documentary:"documentary",lecture:"lecture",explainer:"explainer",interview:"interview",film:"film",primary:"primary source"};
+W.forEach(function(w){
+  w.req=w.items.filter(function(i){return !i[5];});
+  w.min=w.req.reduce(function(a,i){return a+i[1];},0);
+  w.total=w.req.length+2;
+});
+var TOTAL=W.reduce(function(a,w){return a+w.total;},0);
+var TOTALMIN=W.reduce(function(a,w){return a+w.min;},0);
+var NBOOK=0,NVID=0;W.forEach(function(w){w.req.forEach(function(i){if(i[6]==="b")NBOOK++;else NVID++;});});
+var ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+var S={c:{},q:{},qs:{},e:{},m:{},n:{}};
+try{var raw=localStorage.getItem(COURSE.key);if(raw){var p0=JSON.parse(raw);if(p0&&typeof p0==="object"){for(var k0 in S){if(p0[k0]&&typeof p0[k0]==="object")S[k0]=p0[k0];}}}}catch(e){}
+function save(){try{localStorage.setItem(COURSE.key,JSON.stringify(S));}catch(e){}}
+function itemKey(w,i){return w.n+":"+i[0];}
+function weekDone(w){var d=0;w.req.forEach(function(i){if(S.c[itemKey(w,i)])d++;});if(S.q[w.n])d++;if(S.e[w.n])d++;return d;}
+function allDone(){return W.reduce(function(a,w){return a+weekDone(w);},0);}
+function minDone(){var m=0;W.forEach(function(w){w.req.forEach(function(i){if(S.c[itemKey(w,i)])m+=i[1];});});return m;}
+function fmt(min){var h=Math.floor(min/60),m=Math.round(min%60);return h?(h+"h "+(m<10?"0":"")+m+"m"):(m+"m");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function unitOf(n){for(var i=0;i<UNITS.length;i++){if(UNITS[i].weeks.indexOf(n)>-1)return UNITS[i].name;}return "";}
+function stats(){
+  var qs=[],k;for(k in S.qs){var v=parseFloat(S.qs[k]);if(!isNaN(v)&&S.q[k])qs.push(v);}
+  var logged=0;for(k in S.m){var mm=parseFloat(S.m[k]);if(!isNaN(mm))logged+=mm;}
+  return {done:allDone(),pct:Math.round(allDone()/TOTAL*100),weeks:W.filter(function(w){return weekDone(w)===w.total;}).length,
+    avg:qs.length?Math.round(qs.reduce(function(a,b){return a+b;},0)/qs.length)+"%":"none yet",logged:Math.round(logged),mdone:minDone()};
+}
+
+/* theme */
+var root=document.documentElement,themeBtn=document.getElementById("themebtn");
+function isLight(){var t=root.getAttribute("data-theme");if(t==="light")return true;if(t==="dark")return false;try{return window.matchMedia("(prefers-color-scheme: light)").matches;}catch(e){return false;}}
+function syncBtn(){if(themeBtn)themeBtn.textContent=isLight()?"Dark":"Light";}
+try{var th=localStorage.getItem(COURSE.key+"-theme");if(th==="light"||th==="dark")root.setAttribute("data-theme",th);}catch(e){}
+syncBtn();
+if(themeBtn)themeBtn.addEventListener("click",function(){var nx=isLight()?"dark":"light";root.setAttribute("data-theme",nx);try{localStorage.setItem(COURSE.key+"-theme",nx);}catch(e){}syncBtn();if(window.onTheme)onTheme();});
+try{window.matchMedia("(prefers-color-scheme: light)").addEventListener("change",syncBtn);}catch(e){}
+
+/* panel: shows and hides instantly */
+var sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim"),openN=0,lastEl=null;
+function itemHTML(w,i){
+  var on=!!S.c[itemKey(w,i)],isB=i[6]==="b";
+  var href=isB?"https://openlibrary.org/search?q="+encodeURIComponent(i[3]+" "+i[2]):"https://www.youtube.com/watch?v="+i[0];
+  var sub=isB?esc(i[2])+" · "+esc(i[7])+" · about "+fmt(i[1])+" of reading":esc(i[2])+" · "+i[1]+" min · "+esc(TAGS[i[4]]||i[4]);
+  return '<li class="item'+(on?' done':'')+'"><input type="checkbox" data-item="'+esc(itemKey(w,i))+'" aria-label="Done: '+esc(i[3])+'"'+(on?' checked':'')+'>'+
+   '<div><div class="nm"><span class="kind">'+(isB?'Read':'Watch')+'</span><a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(i[3])+'</a>'+(i[5]?'<span class="opt">optional</span>':'')+'</div><div class="sub">'+sub+'</div></div></li>';
+}
+function weekParts(w){
+  var n=w.n,req=w.req,opt=w.items.filter(function(i){return i[5];});
+  return {
+   top:'<p class="kick">Week '+ROMAN[n-1]+(w.date?' · '+esc(w.date):'')+'</p><h2 id="sheet-title">'+esc(w.title)+'</h2><p class="fq">'+esc(w.q)+'</p>'+
+    '<p class="meta">'+req.length+' items, about '+fmt(w.min)+' · quiz 15 min · '+(w.final?'final project about 4 hours':'essay about 45 min')+'</p>',
+   read:'<h3>Read and watch</h3><ul class="items">'+req.map(function(i){return itemHTML(w,i);}).join("")+'</ul>'+(opt.length?'<h3>Optional</h3><ul class="items">'+opt.map(function(i){return itemHTML(w,i);}).join("")+'</ul>':''),
+   think:'<h3>Think while you read</h3><ol class="gq">'+w.gq.map(function(q){return '<li>'+esc(q)+'</li>';}).join("")+'</ol>',
+   quiz:'<h3>Quiz</h3><label class="cb"><input type="checkbox" id="quiz-done"'+(S.q[n]?' checked':'')+'><span>Quiz taken</span></label>'+
+    '<div class="fld"><label for="quiz-score">Score (percent)</label><input type="number" id="quiz-score" min="0" max="100" inputmode="numeric" value="'+esc(S.qs[n]==null?"":S.qs[n])+'"></div>'+
+    '<p class="hint">Tell Claude "quiz week '+n+'" and it will write eight questions from this week.</p>',
+   essay:'<h3>'+(w.final?'Final project':'Essay')+'</h3><label class="cb"><input type="checkbox" id="essay-done"'+(S.e[n]?' checked':'')+'><span>'+(w.final?'Final project submitted for feedback':'Essay submitted for feedback')+'</span></label>'+
+    '<p class="prompt">'+esc(w.essay)+'</p>'+w.alts.map(function(a){return '<p class="alt">'+esc(a)+'</p>';}).join("")+'<p class="hint">Paste your draft to Claude and say "submit week '+n+'".</p>',
+   notes:'<h3>Time and notes</h3><div class="fld" style="margin-top:0"><label for="mins">Minutes logged this week</label><input type="number" id="mins" min="0" inputmode="numeric" value="'+esc(S.m[n]==null?"":S.m[n])+'"></div>'+
+    '<p class="hint" style="margin:16px 0 8px">One thing I will write, make or do:</p><textarea id="note" aria-label="Notes for week '+n+'">'+esc(S.n[n]||"")+'</textarea>'
+  };
+}
+function weekHTML(w){
+  var p=weekParts(w);
+  return '<div class="sh-in"><div class="sh-top"><span>'+esc(unitOf(w.n))+'</span><button class="close" id="close" type="button">Close</button></div>'+p.top+p.read+p.think+p.quiz+p.essay+p.notes+'</div>';
+}
+function openWeek(n,from){
+  var w=W[n-1];openN=n;lastEl=from||null;
+  sheet.innerHTML=weekHTML(w);sheet.hidden=false;scrim.hidden=false;sheet.scrollTop=0;
+  try{document.getElementById("close").focus({preventScroll:true});}catch(e){}
+}
+function closeSheet(){
+  if(!openN)return;var n=openN;openN=0;sheet.hidden=true;scrim.hidden=true;
+  var t=document.querySelector('[data-w="'+n+'"]');if(t){try{t.focus({preventScroll:true});}catch(e){}}
+}
+scrim.addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&openN)closeSheet();});
+sheet.addEventListener("click",function(e){if(e.target.id==="close")closeSheet();});
+function bindWeek(el){
+el.addEventListener("change",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.dataset&&t.dataset.item){if(t.checked)S.c[t.dataset.item]=1;else delete S.c[t.dataset.item];var li=t.closest(".item");if(li)li.classList.toggle("done",t.checked);}
+  else if(t.id==="quiz-done"){if(t.checked)S.q[n]=1;else delete S.q[n];}
+  else if(t.id==="essay-done"){if(t.checked)S.e[n]=1;else delete S.e[n];}
+  else return;
+  save();refresh();
+});
+el.addEventListener("input",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.id==="quiz-score"){var v=t.value===""?null:Math.max(0,Math.min(100,parseFloat(t.value)));if(v==null||isNaN(v))delete S.qs[n];else S.qs[n]=v;}
+  else if(t.id==="mins"){if(t.value==="")delete S.m[n];else S.m[n]=Math.max(0,parseFloat(t.value)||0);}
+  else if(t.id==="note"){if(t.value==="")delete S.n[n];else S.n[n]=t.value;}
+  else return;
+  save();if(window.renderStats)renderStats();
+});
+}
+bindWeek(sheet);
+function refresh(){renderPage();}
+
+var cur=0,home=document.getElementById("home"),wk=document.getElementById("week"),thread=document.getElementById("thread");
+document.getElementById("cq").textContent=COURSE.question;
+document.getElementById("outcomes").innerHTML=COURSE.outcomes.map(function(o){return "<li>"+esc(o)+"</li>";}).join("");
+document.getElementById("nb").textContent=NBOOK;document.getElementById("nv").textContent=NVID;document.getElementById("hrs").textContent=fmt(TOTALMIN);
+bindWeek(wk);
+function threadHTML(){
+  var h="";
+  UNITS.forEach(function(u){
+    h+='<p class="unit">'+esc(u.name)+'</p>';
+    u.weeks.forEach(function(n){
+      var w=W[n-1];
+      h+='<button class="row" type="button" data-w="'+n+'" id="r'+n+'"><span class="node"><i></i></span><span class="no">Week '+ROMAN[n-1]+'</span><span class="tt">'+esc(w.title)+'</span><span class="mt">'+esc(w.q)+'</span><span class="ct"></span></button>';
+    });
+  });
+  return h;
+}
+thread.innerHTML=threadHTML();
+function railHTML(){
+  var h='<div class="rail"><button class="all" type="button" data-w="0">‹ All weeks</button>';
+  W.forEach(function(w){var f=weekDone(w)===w.total;h+='<button class="d'+(f?' f':'')+'" type="button" data-w="'+w.n+'" aria-current="'+(cur===w.n)+'" aria-label="Week '+w.n+': '+esc(w.title)+'"></button>';});
+  return h+'</div>';
+}
+function weekPage(n){
+  var w=W[n-1],p=weekParts(w);
+  return railHTML()+'<div class="wkh"><p class="rn" aria-hidden="true">'+ROMAN[n-1]+'</p></div><div class="dig">'+p.top+p.read+p.think+p.quiz+p.essay+p.notes+
+   '<div class="pn">'+(n>1?'<button type="button" data-w="'+(n-1)+'">‹ '+esc(W[n-2].title)+'</button>':'<span></span>')+(n<12?'<button type="button" data-w="'+(n+1)+'">'+esc(W[n].title)+' ›</button>':'')+'</div></div>';
+}
+function renderStats(){
+  var s=stats();
+  document.getElementById("stat").innerHTML='<b>'+s.pct+'%</b> done · <b>'+s.weeks+' of 12</b> weeks · <b>'+fmt(s.mdone)+'</b> of '+fmt(TOTALMIN)+' read and watched · quiz average <b>'+esc(s.avg)+'</b>';
+  W.forEach(function(w){
+    var d=weekDone(w),f=Math.round(d/w.total*100),r=document.getElementById("r"+w.n);
+    r.querySelector(".node i").style.setProperty("--f",f+"%");
+    r.querySelector(".ct").textContent=d+" of "+w.total+" · "+fmt(w.min);
+    r.classList.toggle("full",d===w.total);
+    r.setAttribute("aria-label","Week "+w.n+": "+w.title+", "+d+" of "+w.total+" done");
+  });
+  if(cur>0){var rail=wk.querySelector(".rail");if(rail){W.forEach(function(x){var b=rail.querySelector('[data-w="'+x.n+'"]');if(b)b.classList.toggle("f",weekDone(x)===x.total);});}}
+}
+window.renderStats=renderStats;window.renderPage=renderStats;
+function go(n){
+  cur=n;openN=n;
+  if(n===0){wk.hidden=true;wk.innerHTML="";home.hidden=false;renderStats();window.scrollTo(0,0);}
+  else{home.hidden=true;wk.hidden=false;wk.innerHTML=weekPage(n);window.scrollTo(0,0);}
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("[data-w]");if(!b)return;
+  if(b.closest("#thread")||b.closest("#week")){var n=parseInt(b.dataset.w,10);var wasHome=cur===0;go(n);if(n===0){var r=document.getElementById("r"+(window.__last||1));if(r){r.scrollIntoView({block:"center"});}}else{window.__last=n;}}
+});
+openN=0;
+renderStats();
+})();
+</script>
+</body>
+</html>
+
+</body></html>

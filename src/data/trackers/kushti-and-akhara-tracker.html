@@ -1,0 +1,590 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+
+<title>Kushti and Akhara Tracker</title>
+<meta charset="utf-8">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&family=Hind:wght@400;500;600&display=swap">
+<style>
+/* Concept: a quiet reading room built around one image, twelve clay pillars that fill with earth as the weeks are finished.
+   Warm umber ground, red clay and marigold, Devanagari display type. The pillars are the memorable part; the week page below is calm. */
+:root {
+  --bg: #ECEDE7;
+  --panel: #F7F8F4;
+  --raise: #FFFFFF;
+  --text: #2A1B11;
+  --muted: #6F5E4F;
+  --line: rgba(42, 27, 17, .16);
+  --clay: #B84A1E;
+  --clay-deep: #8F3512;
+  --gold: #B87A00;
+  --gold-fill: #E9A81C;
+  --neem: #4C7A3B;
+  --ground: rgba(42, 27, 17, .08);
+  --font-display: "Tiro Devanagari Hindi", "Noto Serif Devanagari", Georgia, serif;
+  --font-body: "Hind", "Noto Sans Devanagari", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17100B; --panel: #21160F; --raise: #2B1D14; --text: #F4E9D6; --muted: #AC9A85; --line: rgba(244, 233, 214, .14);
+    --clay: #E0653A; --clay-deep: #A8421D; --gold: #F2B134; --gold-fill: #F2B134; --neem: #8DBB73; --ground: rgba(244, 233, 214, .07);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17100B; --panel: #21160F; --raise: #2B1D14; --text: #F4E9D6; --muted: #AC9A85; --line: rgba(244, 233, 214, .14);
+  --clay: #E0653A; --clay-deep: #A8421D; --gold: #F2B134; --gold-fill: #F2B134; --neem: #8DBB73; --ground: rgba(244, 233, 214, .07);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background:
+    radial-gradient(ellipse 80% 50% at 15% -10%, color-mix(in srgb, var(--clay) 16%, transparent), transparent 70%),
+    var(--bg);
+  color: var(--text);
+  font: 400 16px/1.6 var(--font-body);
+  padding-block: 44px 96px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--gold-fill); outline-offset: 3px; border-radius: 6px; }
+.page { max-width: 880px; margin-inline: auto; }
+
+/* masthead */
+.mast { display: grid; gap: 30px; margin-bottom: 44px; }
+@media (min-width: 760px) { .mast { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; gap: 48px; } }
+.glyph { font: 400 clamp(5rem, 17vw, 8.5rem)/.9 var(--font-display); color: var(--clay); margin: 0; }
+.mast h1 { font: 400 clamp(1.6rem, 4.6vw, 2.3rem)/1.2 var(--font-display); margin: 10px 0 8px; text-wrap: balance; }
+.mast .sub { margin: 0; color: var(--muted); max-width: 44ch; }
+.read { display: grid; gap: 16px; }
+.pct { display: flex; align-items: baseline; gap: 6px; }
+.pct b { font: 400 4rem/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.pct span { color: var(--muted); }
+.stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 24px; margin: 0; padding: 0; list-style: none; font-variant-numeric: tabular-nums; }
+.stats li { border-top: 1px solid var(--line); padding-top: 8px; color: var(--muted); font-size: .9rem; }
+.stats b { display: block; color: var(--text); font: 400 1.5rem/1.2 var(--font-display); }
+.go-on {
+  justify-self: start; font: 500 1rem/1 var(--font-body); background: var(--clay); color: #fff; border: 0; border-radius: 999px;
+  padding: 14px 22px; cursor: pointer; transition: background-color .15s, transform .1s;
+}
+.go-on:hover { background: var(--clay-deep); }
+.go-on:active { transform: scale(.97); }
+
+/* pillars */
+.pillars { margin-bottom: 40px; }
+.units { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(10px, 3vw, 26px); }
+.unit-cap { font-size: .8rem; color: var(--muted); margin: 0 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); min-height: 3.4em; display: flex; align-items: end; }
+.cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(4px, 1.2vw, 10px); }
+.pillar { background: none; border: 0; padding: 0; cursor: pointer; display: grid; gap: 8px; justify-items: center; }
+.well {
+  position: relative; width: 100%; height: clamp(110px, 22vw, 168px); background: var(--ground); border-radius: 10px 10px 4px 4px; overflow: hidden;
+  display: flex; align-items: flex-end; outline: 2px solid transparent; outline-offset: 2px; transition: outline-color .15s;
+}
+.soil { width: 100%; height: 0; background: linear-gradient(to top, var(--clay-deep), var(--clay)); transition: height .6s cubic-bezier(.2,.8,.2,1); position: relative; }
+.pillar.done .soil::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--gold-fill); }
+.pillar .n { font: 400 1.15rem/1 var(--font-display); color: var(--muted); font-variant-numeric: tabular-nums; }
+.pillar:hover .well { outline-color: var(--line); }
+.pillar[aria-current="true"] .well { outline-color: var(--gold-fill); }
+.pillar[aria-current="true"] .n { color: var(--text); }
+.pillar.just .soil { animation: settle .6s ease-out; }
+@keyframes settle { 0% { filter: brightness(1.6); } 100% { filter: none; } }
+
+/* reader */
+.reader { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: clamp(18px, 4vw, 34px); scroll-margin-top: 16px; }
+.rhead { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px clamp(14px, 3vw, 26px); align-items: center; margin-bottom: 20px; }
+.rnum { font: 400 clamp(3.4rem, 10vw, 5rem)/.9 var(--font-display); color: var(--clay); font-variant-numeric: tabular-nums; grid-row: span 2; }
+.rhead h2 { font: 400 clamp(1.4rem, 4vw, 2rem)/1.2 var(--font-display); margin: 0; text-wrap: balance; }
+.rmeta { color: var(--muted); font-size: .9rem; margin: 0; }
+.focus { margin: 0 0 28px; padding: 2px 0 2px 18px; border-left: 3px solid var(--gold-fill); font: italic 400 1.2rem/1.5 var(--font-display); max-width: 54ch; }
+.grp { margin-bottom: 26px; }
+.grp h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font: 400 1.1rem/1.3 var(--font-display); margin: 0 0 6px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.grp h3 span { font: 400 .85rem var(--font-body); color: var(--muted); font-variant-numeric: tabular-nums; }
+.items { list-style: none; margin: 0; padding: 0; }
+.item { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 14px; align-items: start; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.item:last-child { border-bottom: 0; }
+.item input[type="checkbox"] {
+  appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 1px 0 0; border-radius: 8px; border: 1.5px solid var(--muted);
+  background: transparent; cursor: pointer; transition: background-color .15s, border-color .15s;
+}
+.item input[type="checkbox"]:hover { border-color: var(--clay); }
+.item input[type="checkbox"]:checked {
+  background-color: var(--clay); border-color: var(--clay);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+.item label { cursor: pointer; overflow-wrap: anywhere; line-height: 1.5; }
+.item input:checked + label { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 50%, transparent); }
+.open { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--muted); margin: -4px -6px 0 0; }
+.open:hover { background: var(--ground); color: var(--clay); }
+.open svg { width: 17px; height: 17px; }
+
+.log { display: grid; gap: 14px; margin-top: 6px; padding-top: 22px; border-top: 1px solid var(--line); }
+@media (min-width: 540px) { .log { grid-template-columns: 1fr 1fr; } .log .wide { grid-column: 1 / -1; } }
+.log h3 { grid-column: 1 / -1; font: 400 1.1rem/1.3 var(--font-display); margin: 0; }
+.log label { display: grid; gap: 6px; font-size: .88rem; color: var(--muted); font-weight: 500; }
+.log input, .log select, .log textarea { background: var(--raise); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; width: 100%; color: var(--text); }
+.log textarea { min-height: 96px; resize: vertical; }
+.rnav { display: flex; justify-content: space-between; gap: 10px; margin-top: 26px; }
+.rnav button { background: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; cursor: pointer; font-weight: 500; }
+.rnav button:hover:not(:disabled) { border-color: var(--clay); color: var(--clay); }
+.rnav button:disabled { opacity: .35; cursor: default; }
+
+[hidden] { display: none !important; }
+.switch { display: flex; gap: 6px; margin-bottom: 30px; flex-wrap: wrap; }
+.switch button { font: 500 .92rem/1 var(--font-body); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer; color: var(--muted); }
+.switch button:hover { color: var(--text); border-color: var(--clay); }
+.switch button[aria-selected="true"] { background: var(--clay); color: #fff; border-color: var(--clay); }
+.tag { display: inline-block; font-size: .68rem; font-weight: 600; padding: 1px 7px; margin-right: 8px; border-radius: 999px; border: 1px solid currentColor; vertical-align: 1px; }
+.tag-b { color: var(--clay); } .tag-p { color: var(--gold); } .tag-t { color: var(--neem); } .tag-v { color: var(--muted); } .tag-a { color: var(--text); } .tag-o { color: var(--muted); border-style: dashed; }
+.lib h2 { font: 400 1.5rem/1.2 var(--font-display); margin: 34px 0 6px; }
+.lib h2:first-of-type { margin-top: 0; }
+.lib .lead { color: var(--muted); margin: 0 0 12px; font-size: .92rem; max-width: 62ch; }
+.tbl { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.tbl table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+.tbl th { text-align: left; font-weight: 600; color: var(--muted); font-size: .78rem; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.tbl td { padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl tr:last-child td { border-bottom: 0; }
+.tbl td.n { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--muted); }
+.tbl a { color: var(--text); text-decoration-color: var(--line); text-underline-offset: 3px; }
+.tbl a:hover { color: var(--clay); }
+.bottom { margin-top: 48px; display: grid; gap: 12px; color: var(--muted); font-size: .88rem; max-width: 62ch; }
+.bottom p { margin: 0; }
+.reset { justify-self: start; background: none; border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; cursor: pointer; color: var(--muted); }
+.reset:hover { color: var(--clay); border-color: var(--clay); }
+.reset.armed { background: var(--clay); color: #fff; border-color: var(--clay); }
+
+@media (prefers-reduced-motion: reduce) { .soil { transition: none; } .pillar.just .soil { animation: none; } }
+</style>
+
+<div class="page">
+  <header class="mast">
+    <div>
+      <p class="glyph" lang="hi">अखाड़ा</p>
+      <h1>Kushti and the akhara</h1>
+      <p class="sub">Wrestling, devotion and the Indian body. Twelve weeks, Nov 9, 2026 to Jan 31, 2027.</p>
+    </div>
+    <div class="read">
+      <div class="pct"><b id="pct">0%</b><span>of the course read, watched and written</span></div>
+      <ul class="stats" id="stats"></ul>
+      <button class="go-on" id="next" type="button"></button>
+    </div>
+  </header>
+
+  <div class="switch" role="tablist" aria-label="View">
+    <button type="button" role="tab" id="tab-weeks" aria-selected="true">Week by week</button>
+    <button type="button" role="tab" id="tab-lib" aria-selected="false">Library: exactly what you will read and watch</button>
+  </div>
+
+  <section class="pillars" id="pillars" aria-label="The twelve weeks">
+    <div class="units" id="units"></div>
+  </section>
+
+  <main class="reader" id="reader" aria-live="polite"></main>
+  <section class="lib" id="lib" hidden></section>
+
+  <footer class="bottom">
+    <p id="save" role="status"></p>
+    <p>Video titles and channels were confirmed but the videos were not watched, so check each against the written sources. The books and articles are assigned in full; page counts are approximate. The Mahabharata link and some articles blocked my checks, so confirm they open. Full detail for every week is on the course page in Notion.</p>
+    <button class="reset" id="reset" type="button">Reset all progress</button>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var GROUPS = [
+    ["b", "Books and articles, read in full"],
+    ["r", "Shorter readings"],
+    ["v", "Watch"],
+    ["w", "Write and review"]
+  ];
+  var UNITS = [
+    { name: "The akhara", weeks: [1, 2, 3, 4] },
+    { name: "Body, devotion and nation", weeks: [5, 6, 7, 8] },
+    { name: "Heroes, patrons, women and power", weeks: [9, 10, 11, 12] }
+  ];
+  var YT = "https://www.youtube.com/watch?v=";
+  var ALTER = "https://publishing.cdlib.org/ucpressebooks/view?docId=ft6n39p104&brand=ucpress";
+  var ETD = "https://www.goodreads.com/book/show/31617019-enter-the-dangal";
+  var WY = "https://www.goodreads.com/book/show/60583051-waryoga";
+  var GB = "https://wellcomecollection.org/works/bv4ctynb";
+  var PARI = "https://ruralindiaonline.org/article/kushti-the-secular-the-syncretic";
+  var SAHA = "https://www.sahapedia.org/taleems-of-kolhapur-legacy-wrestling";
+  var BIF = "https://birdinflight.com/en/inspiration/project/20170113-guru-hanuman-akhara.html";
+  var W = {
+    1: ["What is an akhara?", "What is an akhara (or taleem) for, and who goes there?", "About 80 pages of reading", [
+      ["b", "Rudraneil Sengupta, Enter the Dangal (HarperCollins India, 2016): the first quarter, about 70 pages", ETD],
+      ["b", "The Mahabharata, Sabha Parva: the whole duel of Bhima and Jarasandha (Ganguli, Sacred Texts)", "https://sacred-texts.com/hin/m02/m02023.htm"],
+      ["r", "Wikipedia: Pehlwani, the whole article", "https://en.wikipedia.org/wiki/Pehlwani"],
+      ["r", "P. Sainath, PARI: Kushti, the secular, the syncretic", PARI],
+      ["r", "Indrajit Khambe, Sahapedia: Taleems of Kolhapur", SAHA],
+      ["v", "WildFilmsIndia: A day with Kushti pehalwans of India", YT + "h1nhySdnZgg"],
+      ["v", "WildFilmsIndia: Kushti, India's traditional wrestling on soil", YT + "c_NprtdK9C8"],
+      ["v", "WildFilmsIndia: Pehlwani, the traditional form of Indian wrestling", YT + "1OaQf2NQH5I"],
+      ["v", "EmMorayShow: A KUSHTI Documentary, The Spirit of Indian Wrestling", YT + "Em2cp3cz4vw"],
+      ["v", "Slang: Sultans of Strength, Wrestling Culture in India", YT + "TYbwv6cEHqs"],
+      ["w", "Essay, 600 words. Question: What is an akhara for? Is it a gym, a shrine or a school, and how can it be all three at once? Read for it: The Wikipedia article on Pehlwani, the PARI piece, the first quarter of Enter the Dangal, and one video. Your essay must: Define 'akhara' in your own words. Give two things it teaches besides wrestling technique. Say what you would have to see to prove your definition wrong. Easier alternative, 300 words: Describe the room in one of the videos as if you were standing in it."]]],
+    2: ["The Wrestler's Body, A: the field and the akhara", "How does Alter describe the akhara, the guru and the chela, and how did he come to the study?", "About 100 pages of reading", [
+      ["b", "Joseph Alter, The Wrestler's Body (UC Press, 1992): the Note on Translation, the Preface, and chapters 1 to 3 in full (Search and Research; The Akhara: Where Earth Is Turned Into Gold; Gurus and Chelas)", ALTER],
+      ["v", "The Flowing Dutchman: Swaminathan Akhada Documentary, Varanasi", YT + "owB6yFgKDc4"],
+      ["v", "The Flowing Dutchman: Traditional Wrestling Training in Bangalore", YT + "U7Oz0Ugy6-w"],
+      ["v", "The Flowing Dutchman: Ancient Indian Wrestling Gym Akhada, Kushti Documentary", YT + "ECs2sEiM5M0"],
+      ["v", "Sankat Mochan Mandir: Akhara Swaminath, the legacy of India's oldest wrestling tradition", YT + "Jey7tz5VjBY"],
+      ["v", "Ohh Human: Inside India's 103-Year-Old Wrestling Akhada", YT + "CY6O6y2kqVc"],
+      ["v", "Joao Canziani: Pehelwani, a short film about the Bhuteshwar Akhara in Mathura (no watch link found)", "https://www.giantartists.com/news/75742/pehelwani-a-short-film-by-joao-canziani"],
+      ["w", "Essay, 700 words. Question: What does the guru-chela (teacher and student) relationship teach besides wrestling? Read for it: Alter's chapters 1 to 3 and two of the akhara videos. Your essay must: Pick one claim from chapter 3 that the videos support and one that they complicate. Say what Alter gains and loses as an observer from having joined an akhara himself. Easier alternative, 400 words: Explain the guru-chela bond to someone who has only played team sports."]]],
+    3: ["The Wrestler's Body, B, and the Kolkata pits", "Who patronizes wrestlers, how does the body get disciplined, and how does that look in a city like Kolkata?", "About 110 pages of reading", [
+      ["b", "Joseph Alter, The Wrestler's Body: chapters 4 to 6 in full (The Patron and the Wrestler; The Discipline of the Wrestler's Body; Nag Panchami: Snakes, Sex, and Semen)", ALTER],
+      ["b", "Wriddhibrata Saha, Pit-Falls and Mud-Slinging: a study of the mud-wrestling pits of Kolkata, the whole dissertation (31 pages)", "https://www.academia.edu/34397442/PIT_FALLS_AND_MUD_SLINGING_A_study_of_the_mud_wrestling_pits_of_Kolkata"],
+      ["r", "Philippe Lazaro: My time with the Kolkata pehlwani", "https://philippelazaro.substack.com/p/meeting-the-mud-wrestlers-of-kolkata"],
+      ["v", "The Flowing Dutchman: Foreigner challenges guru, Indian mud wrestling", YT + "BsOIG-o46m4"],
+      ["v", "Forked: Inside India's 7,000 Calorie Wrestling Diet", YT + "2b9Xl1onus4"],
+      ["v", "kushtiwrestling: Wrestling Practice at Guru Hanuman Akhara", YT + "9iAy2tqR39k"],
+      ["v", "kushtiwrestling: Wrestlers Training at Hanuman Akahara", YT + "C1oVKNeknvA"],
+      ["v", "Sofie: I trained like an Indian wrestler", YT + "umqEcJuRGsw"],
+      ["w", "Essay, 700 words. Question: When people say the pehlwan's (wrestler's) body is disciplined, who does the disciplining: the guru, the patron, the wrestler, or the community? Read for it: Alter's chapters 4 to 6 and Saha's dissertation on the Kolkata pits. Your essay must: Compare north India and Kolkata on patronage, diet and celibacy. Separate differences of place from differences of method. Remember that Saha's work is an unpublished student dissertation and weigh it accordingly. Easier alternative, 400 words: Describe one rule of the pehlwan's daily life and explain what it is meant to do."]]],
+    4: ["Enter the Dangal, II, and the Unit 1 review", "What does a working journalist see in the akharas that an ethnographer missed, and the reverse?", "About 70 pages of reading", [
+      ["b", "Rudraneil Sengupta, Enter the Dangal: the second quarter, about 70 pages", ETD],
+      ["r", "Sanket Jain, PARI: In Kolhapur, wrestlers' diets, weighty problems", "https://ruralindiaonline.org/article/in-kolhapur-wrestlers-diets-weighty-problems"],
+      ["r", "Olga Osipova, Bird in Flight: Guru Hanuman Akhara", BIF],
+      ["v", "kushtiwrestling: Indian Wrestling, Training at Akhara in Kolhapur", YT + "NWo8mWgtHhY"],
+      ["v", "The KushtiWrestling Village: Alamgeer Akhada, Ludhiana", YT + "BIb_pbxMFhM"],
+      ["v", "The News Minute: Bengaluru's 120-year-old Kushti Akhada which is free for all", YT + "OLzGRaqRcyI"],
+      ["v", "WarYoga channel: Kushti wrestling in Lucknow, 1927 (source of the footage not stated)", YT + "W-_xCvJQUcc"],
+      ["w", "Review quiz taken"],
+      ["w", "Synthesis essay, 1,200 words. Question: What is an akhara? Compare Alter's account, Sengupta's, the Kolkata study and the videos, and say where they disagree. Read for it: At least four sources from Weeks 1 to 3. Your essay must: Name where the sources disagree (for example soil versus mat, Hindu and Muslim wrestlers, or who pays). Then revise the definition you wrote in Week 1 in light of what you found. Easier alternative, 600 words: Write about which source changed your mind most, and why."]]],
+    5: ["The Wrestler's Body, C: tournaments, Hanuman, the sannyasi", "Why is Hanuman the patron of wrestlers, and why does Alter compare the wrestler to a renunciant?", "About 100 pages of reading", [
+      ["b", "Joseph Alter, The Wrestler's Body: chapters 7 to 9 in full (Wrestling Tournaments and the Body's Recreation; Hanuman: Shakti, Bhakti, and Brahmacharya; The Sannyasi and the Wrestler)", ALTER],
+      ["b", "Joseph Alter, The Sannyasi and the Indian Wrestler: The Anatomy of a Relationship, American Ethnologist 19(2), 1992, the whole article (21 pages)", "https://www.academia.edu/19954812/_The_Sannyasi_and_the_Indian_Wrestler_The_Anatomy_of_a_Relationship_American_Ethnologist_19_2_317_336"],
+      ["r", "Optional: Philip Lutgendorf, Hanuman's Tale (Oxford, 2007): the introduction and chapters on devotees", "https://asianethnology.org/article/382/download"],
+      ["v", "Pen Bhakti Telugu: How Bheem Killed Jarasandh? (B. R. Chopra's Mahabharat; a TV version)", YT + "6h3BWxSOOXw"],
+      ["v", "kushtiwrestling: Wrestling Practice at Guru Hanuman Akhara, revisit for the shrine", YT + "9iAy2tqR39k"],
+      ["w", "Essay, 700 words. Question: Is Alter's wrestler an athlete or a kind of monk? Read for it: Alter's chapters 7 to 9, the Sannyasi article, and the Asian Ethnology review if you read it. Your essay must: Explain what brahmacharya (celibacy and self-control) does for Alter's argument. Give the strongest criticism of relying on wrestlers' own accounts of themselves. Say what Hanuman adds to the picture. Easier alternative, 400 words: Explain why a wrestler might admire a monk."]]],
+    6: ["The Wrestler's Body, D, and WarYoga I", "How did a wrestler's discipline become a vision of the nation, and what happens when a modern author sells it back as a system?", "About 135 pages of reading", [
+      ["b", "Joseph Alter, The Wrestler's Body: chapters 10 and 11, the appendix on wrestling nationalism, and the glossary in full (Utopian Somatics and Nationalist Discourse; The Individual Re-Formed)", ALTER],
+      ["b", "Tom Billinge, WarYoga (WarYogin Mastery, Book 1, 2022): the first quarter, about 75 pages", WY],
+      ["v", "Keen on Yoga: Joseph S. Alter, The History of Modern Yoga, Part 1", YT + "V3emxqGp3GY"],
+      ["w", "Essay, 700 words. Question: Compare Alter's wrestler with Billinge's 'WarYogin'. Does WarYoga continue kushti, translate it, or take from it? Read for it: Alter's chapters 10 and 11 and appendix, the first quarter of WarYoga, and Billinge's Goodreads bio. Your essay must: Define the three terms before you argue. Say what WarYoga keeps and what it adds. Say who the book is written for. Note that a seller's pitch is weaker evidence than a scholar's research. Easier alternative, 400 words: Write about what you would want to ask Billinge."]]],
+    7: ["Gandhi's Body, I, and the body of one color", "Why did nationalists care about the body?", "About 130 pages of reading", [
+      ["b", "Joseph Alter, Gandhi's Body: Sex, Diet, and the Politics of Nationalism (Penn Press, 2000): the first half, about 105 of 207 pages", GB],
+      ["b", "Joseph Alter, The Body of One Color: Indian Wrestling, the Indian State and Utopian Somatics, Cultural Anthropology 8(1), 1993, the whole article (25 pages)", "https://www.academia.edu/19954806/_The_Body_of_One_Color_Indian_Wrestling_the_Indian_State_and_Utopian_Somatics_Cultural_Anthropology_8_1_49_72"],
+      ["v", "Akshaya Kapoor: The Story of Indian Wrestling and Best Indian Wrestlers (Gama, Gobar Goho, Dara Singh)", YT + "f82qEZDuxsA"],
+      ["v", "Vitor Caldeira: The Great Gama, one of the strongest men who ever lived (fan content)", YT + "ptScC_UvhYQ"],
+      ["w", "Essay, 700 words. Question: Gandhi and the wrestler both made the body a political project. Were they allies or rivals? Read for it: The first half of Gandhi's Body and Alter's One Color article. Your essay must: Name the problem both were answering (the colonial charge that Indians were weak). Give one real agreement and one real conflict, such as diet, sex or violence. Say who the phrase 'one color' leaves out. Easier alternative, 400 words: Explain in plain language why nationalists cared about the body."]]],
+    8: ["Gandhi's Body, II, Gama, and the Unit 2 review", "What is documented about Gama, and what is legend?", "About 110 pages of reading", [
+      ["b", "Joseph Alter, Gandhi's Body: the second half, about 102 pages, including the chapter on Gama", GB],
+      ["r", "David Arnold, Times Higher Education: review of Gandhi's Body (the critic)", "https://www.timeshighereducation.com/node/91415"],
+      ["r", "Wikipedia: The Great Gama", "https://en.wikipedia.org/wiki/The_Great_Gama"],
+      ["r", "Wikipedia: Stanislaus Zbyszko", "https://en.wikipedia.org/wiki/Stanislaus_Zbyszko"],
+      ["r", "Arab News: Great Gama's two-decade wait to avenge 'wrestling farce'", "https://www.arabnews.com/node/1663256/amp"],
+      ["v", "Arav Chowdharry: Kushti practice at Gama's akhada in Patiala", YT + "gBR2zgLnvlA"],
+      ["v", "Optional: Karthick's View (Tamil): The Great Gama", YT + "KA8Y2pxefQg"],
+      ["w", "Review quiz taken"],
+      ["w", "Synthesis essay, 1,200 words. Question: What did the wrestler's body mean to nationalists, and how far does Alter's account carry it? Read for it: At least four sources from Weeks 5 to 7, including Arnold's critique of Gandhi's Body. Your essay must: Test one concrete claim of Alter's against Arnold. Separate what is documented about Gama from legend. Say what kind of evidence would settle the question. Easier alternative, 600 words: Write about the claim from Alter you find hardest to believe, and why."]]],
+    9: ["Enter the Dangal, III, patrons, and WarYoga II", "How did a prince's patronage build a wrestling culture, and what does a star's image sell?", "About 145 pages of reading", [
+      ["b", "Rudraneil Sengupta, Enter the Dangal: the third quarter, about 70 pages", ETD],
+      ["b", "Tom Billinge, WarYoga: the second quarter, about 75 pages", WY],
+      ["r", "Wikipedia: Shahu of Kolhapur", "https://en.wikipedia.org/wiki/Shahu_of_Kolhapur"],
+      ["r", "The Better India: Kolhapur wrestling and India's first individual Olympic medal", "https://thebetterindia.com/182728/kolhapur-wrestling-khara-culture-first-olympic-medal-india"],
+      ["r", "Gulf News: Kushti, a sport of power, pride and identity", "https://gulfnews.com/amp/story/lifestyle%2Fkushti-a-sport-of-power-pride-and-identity-1.1861587"],
+      ["r", "Wikipedia: Dara Singh (sources conflict on when he won Rustam-e-Hind)", "https://en.wikipedia.org/wiki/Dara_Singh"],
+      ["r", "Scroll.in piece on Dara Singh (title and date not seen)", "https://thereel.scroll.in/820772/scroll_in"],
+      ["v", "Historic Hindi: Indian Wrestling History in Hindi (in Hindi)", YT + "nkWbkFSSREU"],
+      ["w", "Essay, 700 words. Question: What do patrons and wrestlers each get from the other, and what does a film star's image add? Read for it: The Shahu of Kolhapur sources, the PARI and Gulf News pieces, the third quarter of Enter the Dangal, and the Dara Singh sources. Your essay must: Say what each side of a patron relationship gets. Say what Dara Singh's image sells, and to whom. Note that sources conflict on when he won the Rustam-e-Hind title. Easier alternative, 400 words: Tell the story of one patron and one wrestler in your own words."]]],
+    10: ["Enter the Dangal, IV, the Olympics, and WarYoga III", "What changes when the akhara feeds the Olympic team?", "About 145 pages of reading", [
+      ["b", "Rudraneil Sengupta, Enter the Dangal: the final quarter, about 70 pages", ETD],
+      ["b", "Tom Billinge, WarYoga: the third quarter, about 75 pages", WY],
+      ["r", "Wikipedia: Guru Hanuman (the award year differs by source)", "https://en.wikipedia.org/wiki/Guru_Hanuman"],
+      ["r", "Olympics.com: Who is Satpal Singh, Indian wrestling coach", "https://olympics.com/en/news/who-is-satpal-singh-indian-wrestling-coach"],
+      ["r", "Optional: Wrestling with Tradition, a sociological study of akharas in Amritsar", "https://www.researchgate.net/publication/394036394_WRESTLING_WITH_TRADITION_A_SOCIOLOGICAL_STUDY_OF_AKHARAS_IN_AMRITSAR_PUNJAB"],
+      ["v", "kushtiwrestling: Kushti Wrestlers Training at Railway Akhara in Delhi", YT + "8QAZkWLSgJA"],
+      ["w", "Essay, 700 words. Question: Is the Olympic akhara still an akhara? Read for it: The final quarter of Enter the Dangal, the Guru Hanuman and Satpal sources, and the Bird in Flight article. Your essay must: Set out three criteria for what makes an akhara still an akhara. Say what moves from soil to mat. Compare this with how WarYoga turns the same practices into a product. Easier alternative, 400 words: Write about what you would miss if you were a wrestler who moved from soil to mat."]]],
+    11: ["Women in kushti, the 2023 protest, and WarYoga IV", "Who is allowed in the akhara, and what happened when wrestlers took on their federation? Content note: harassment allegations, which the accused denied.", "About 75 pages of reading", [
+      ["b", "Tom Billinge, WarYoga: the final quarter, about 75 pages", WY],
+      ["r", "Rudraneil Sengupta, United World Wrestling: Six ways to break the shackles", "https://uww.org/article/six-ways-break-shackles"],
+      ["r", "Sabrang India: Dangal and the Phogat Sisters, a tale of many struggles", "https://sabrangindia.in/dangal-and-phogat-sisters-tale-many-struggles/"],
+      ["r", "ESPN: Wrestlers vs WFI protests, the complete timeline (check dates)", "https://africa.espn.com/wrestling/story/_/id/36303924/wrestlers-vs-wfi-protests-complete-line-all-need-know-pavement-sit-court-petition"],
+      ["v", "Netflix, Home Game: the episode Pehlwani (two girls training in Varanasi; needs a Netflix subscription)", "https://thebridge.in/featured/mud-mat-madness-varanasis-wrestling-sisterhood-netflix-documentary"],
+      ["v", "Dangal (2016), a dramatization; trailer (Viralbollywood upload)", YT + "BM-gr6PQO5w"],
+      ["v", "Mojo Story: Why are India's top wrestlers protesting at Jantar Mantar?", YT + "TnrbpGIyYZo"],
+      ["v", "Indiatimes: Why are the wrestlers protesting against the WFI?", YT + "IxNNx7lTA-E"],
+      ["w", "Essay, 700 words. Question: What does the Phogat story show that the older akhara histories leave out? Read for it: The final quarter of WarYoga, Sengupta's UWW article, Dangal, Home Game and the protest coverage. (Content note: allegations of sexual harassment.) Your essay must: Say what the film changes from the reporting. Give the strongest criticism of the film. Say which sources take a side. Explain how the women in these accounts use the akhara's own language of discipline. Easier alternative, 400 words: Write about what the older histories would look like if the Phogat sisters had been in them."]]],
+    12: ["Final project", "What is kushti, and what does it carry, in your own words?", "Reading leads, all optional", [
+      ["r", "Lead: Joseph Alter, Somatic Nationalism: Indian Wrestling and Militant Hinduism, Modern Asian Studies, 1994 (title cited; article not found)"],
+      ["r", "Lead, unverified: Balbir Singh, Bharat de Pahalwan, 1635 to 1935 (1964, Punjabi), and Barkat Ali, Pahalwano ki duniya (1984)"],
+      ["r", "Lead: Bharatiya Kushti Patrika, a Hindi monthly founded in 1962 in Indore", "https://en.wikipedia.org/wiki/Bharatiya_Kushti_Patrika"],
+      ["r", "Lead: Douglas Irvine, Kushti (2021), a photo book of Varanasi akharas (listed out of stock)", "https://donlonbooks.com/products/kushti-by-douglas-irvine"],
+      ["r", "Lead: Aditya Singh, Jor (2015), a 41-minute documentary; listed on the Digitalia library, which needs a login", "https://www.digitaliafilmlibrary.com/film/1140/jor"],
+      ["r", "Lead: Mrinalini Sinha, Colonial Masculinity (1995), for the colonial background"],
+      ["w", "Choose: a narrative history, a profile of one wrestler against the evidence, or a comparison with puroresu or lucha"],
+      ["w", "Draft the project, 2,500 to 3,000 words, with sources from every unit"],
+      ["w", "Revise and check every claim against a source"],
+      ["w", "Submit to Claude for feedback and your certificate"],
+      ["w", "Write one question for your next course"]]]
+  };
+
+  function tagOf(it) {
+    var u = it[2] || "", g = it[0], t = it[1];
+    if (g === "w") return ["Write", "a"];
+    if (g === "v") return ["Video", "v"];
+    if (/academia\.edu/.test(u)) return ["Paper", "p"];
+    if (g === "b" && /sacred-texts/.test(u)) return ["Text", "t"];
+    if (g === "b") return ["Book", "b"];
+    return /^(Optional|Lead)/.test(t) ? ["Optional", "o"] : ["Article", "a"];
+  }
+  var LIB_BOOKS = [
+    ["Enter the Dangal: Travels through India's Wrestling Landscape (HarperCollins India, 2016)", "Rudraneil Sengupta", "274 (276 to 323 by edition)", "1, 4, 9, 10", "The whole book, in four quarters"],
+    ["The Wrestler's Body: Identity and Ideology in North India (University of California Press, 1992)", "Joseph S. Alter", "about 300", "2, 3, 5, 6", "The whole book, in four blocks of chapters (free e-book at UC Press)"],
+    ["Gandhi's Body: Sex, Diet, and the Politics of Nationalism (University of Pennsylvania Press, 2000)", "Joseph S. Alter", "207", "7, 8", "The whole book, in two halves"],
+    ["WarYoga (WarYogin Mastery, Book 1, 2022)", "Tom Billinge", "about 300", "6, 9, 10, 11", "The whole book, in four quarters"]
+  ];
+  function buildLib() {
+    var lib = document.getElementById("lib"), papers = [], arts = [], vids = [], texts = [];
+    for (var n = 1; n <= 12; n++) W[n][3].forEach(function (it) {
+      var tg = tagOf(it), row = [it[1], n, it[2]];
+      if (tg[1] === "p") papers.push(row); else if (tg[1] === "t") texts.push(row);
+      else if (tg[1] === "v") vids.push(row); else if (it[0] === "r") arts.push(row);
+    });
+    function table(heads, rows) {
+      var wrap = el("div", "tbl"), t = el("table"), th = el("tr");
+      heads.forEach(function (h) { th.appendChild(el("th", null, h)); }); t.appendChild(th);
+      rows.forEach(function (r) {
+        var tr = el("tr");
+        r.forEach(function (c) {
+          var td = el("td"); if (typeof c === "string" && /^\d/.test(c) && c.length < 14) td.className = "n";
+          if (c && typeof c === "object") { var a = el("a", null, c.t); if (c.u) { a.href = c.u; a.target = "_blank"; a.rel = "noopener"; td.appendChild(a); } else td.textContent = c.t; }
+          else td.textContent = c;
+          tr.appendChild(td);
+        }); t.appendChild(tr);
+      });
+      wrap.appendChild(t); return wrap;
+    }
+    function sec(title, lead) { lib.appendChild(el("h2", null, title)); if (lead) lib.appendChild(el("p", "lead", lead)); }
+    sec("At a glance", "4 books, " + papers.length + " papers, " + texts.length + " primary text, " + arts.length + " shorter readings and " + vids.length + " videos. Each item appears in its week with a tick box.");
+    sec("The 4 books", "Each is assigned in full. Where a book is split, the week-by-week view names the part. Chapter breaks for Enter the Dangal, WarYoga and Gandhi's Body were not confirmed, so the splits are equal parts.");
+    lib.appendChild(table(["#", "Book", "Author", "Pages", "Weeks", "How much"], LIB_BOOKS.map(function (b, i) { return [String(i + 1), b[0], b[1], b[2], b[3], b[4]]; })));
+    sec(papers.length + " papers (Academia.edu, free account needed)");
+    lib.appendChild(table(["Paper", "Week"], papers.map(function (p) { return [{ t: p[0].replace(/, the whole (dissertation|article).*$/, ""), u: p[2] }, String(p[1])]; })));
+    sec("Primary text");
+    lib.appendChild(table(["Text", "Week"], texts.map(function (p) { return [{ t: p[0], u: p[2] }, String(p[1])]; })));
+    sec("Shorter readings (" + arts.length + ")", "Articles, encyclopedia pages and optional leads.");
+    lib.appendChild(table(["Week", "Reading"], arts.map(function (a) { return [String(a[1]), { t: a[0], u: a[2] }]; })));
+    sec("Every video (" + vids.length + ")", "Titles and channels were confirmed; none were watched.");
+    lib.appendChild(table(["Week", "Video"], vids.map(function (v) { return [String(v[1]), { t: v[0], u: v[2] }]; })));
+  }
+
+  var START = new Date(2026, 10, 9);
+  var today = new Date();
+  var currentWeek = Math.min(12, Math.max(1, Math.floor((today - START) / (7 * 864e5)) + 1));
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function weekRange(n) {
+    var a = new Date(START.getTime() + (n - 1) * 7 * 864e5), b = new Date(a.getTime() + 6 * 864e5);
+    return MON[a.getMonth()] + " " + a.getDate() + " to " + MON[b.getMonth()] + " " + b.getDate();
+  }
+  var ESSAY = ["Not started", "Submitted", "Revised"];
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+
+  var S = { done: {}, quiz: {}, essay: {}, notes: {} };
+  var all = [], weeks = [], byN = {}, sel = currentWeek;
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function norm(x) {
+    x = x && typeof x === "object" ? x : {};
+    return { done: Object.assign({}, x.done || {}), quiz: Object.assign({}, x.quiz || {}), essay: Object.assign({}, x.essay || {}), notes: Object.assign({}, x.notes || {}) };
+  }
+
+  /* build pillars and week pages */
+  var unitsEl = document.getElementById("units");
+  UNITS.forEach(function (u) {
+    var group = el("div");
+    group.appendChild(el("p", "unit-cap", u.name));
+    var cols = el("div", "cols");
+    u.weeks.forEach(function (n) {
+      var d = W[n];
+      var pil = el("button", "pillar"); pil.type = "button";
+      var well = el("span", "well"); var soil = el("span", "soil"); well.appendChild(soil);
+      pil.appendChild(well); pil.appendChild(el("span", "n", String(n)));
+      cols.appendChild(pil);
+
+      var page = el("div");
+      var week = { n: n, pil: pil, soil: soil, page: page, items: [], groups: [] };
+      page.appendChild(el("p", "focus", d[1]));
+      GROUPS.forEach(function (g) {
+        var its = d[3].filter(function (it) { return it[0] === g[0]; });
+        if (!its.length) return;
+        var sec = el("section", "grp");
+        var h = el("h3", null, g[1]); var cnt = el("span"); h.appendChild(cnt); sec.appendChild(h);
+        var ul = el("ul", "items");
+        var grp = { cnt: cnt, items: [] };
+        its.forEach(function (it) {
+          var idx = d[3].indexOf(it), id = "w" + n + "-" + idx;
+          var row = el("li", "item");
+          var cb = el("input"); cb.type = "checkbox"; cb.id = id;
+          var lab = el("label"); lab.setAttribute("for", id);
+          var tg = tagOf(it); lab.appendChild(el("span", "tag tag-" + tg[1], tg[0])); lab.appendChild(document.createTextNode(it[1]));
+          row.appendChild(cb); row.appendChild(lab);
+          if (it[2]) { var a = el("a", "open"); a.href = it[2]; a.target = "_blank"; a.rel = "noopener"; a.setAttribute("aria-label", "Open: " + it[1]); a.innerHTML = ICON; row.appendChild(a); }
+          else row.appendChild(el("span"));
+          ul.appendChild(row);
+          var rec = { id: id, cb: cb, row: row, week: week };
+          cb.addEventListener("change", function () { if (cb.checked) S.done[id] = true; else delete S.done[id]; render(week); save(); });
+          grp.items.push(rec); week.items.push(rec); all.push(rec);
+        });
+        sec.appendChild(ul); page.appendChild(sec); week.groups.push(grp);
+      });
+
+      var log = el("div", "log");
+      log.appendChild(el("h3", null, "Your log"));
+      var l1 = el("label", null, "Quiz score (%)"); var q = el("input"); q.type = "number"; q.min = 0; q.max = 100; q.id = "quiz-" + n; l1.appendChild(q);
+      var l2 = el("label", null, "Essay"); var es = el("select"); es.id = "essay-" + n;
+      ESSAY.forEach(function (o) { var op = el("option", null, o); op.value = o; es.appendChild(op); }); l2.appendChild(es);
+      var l3 = el("label", "wide", "Notes"); var ta = el("textarea"); ta.id = "notes-" + n; ta.placeholder = "What stood out, what to revisit"; l3.appendChild(ta);
+      log.appendChild(l1); log.appendChild(l2); log.appendChild(l3); page.appendChild(log);
+      week.q = q; week.es = es; week.ta = ta;
+      q.addEventListener("input", function () {
+        var v = q.value === "" ? null : Math.max(0, Math.min(100, Number(q.value)));
+        if (v == null || isNaN(v)) delete S.quiz[n]; else S.quiz[n] = v;
+        render(null); save(true);
+      });
+      es.addEventListener("change", function () { if (es.value === ESSAY[0]) delete S.essay[n]; else S.essay[n] = es.value; render(null); save(); });
+      ta.addEventListener("input", function () { if (ta.value) S.notes[n] = ta.value; else delete S.notes[n]; save(true); });
+
+      pil.addEventListener("click", function () { select(n, false); });
+      pil.addEventListener("keydown", function (e) {
+        var to = e.key === "ArrowRight" ? n + 1 : e.key === "ArrowLeft" ? n - 1 : 0;
+        if (to >= 1 && to <= 12) { e.preventDefault(); select(to, false); byN[to].pil.focus(); }
+      });
+      weeks.push(week); byN[n] = week;
+    });
+    group.appendChild(cols); unitsEl.appendChild(group);
+  });
+
+  /* reader */
+  var reader = document.getElementById("reader");
+  function select(n, scroll) {
+    var w = byN[n]; if (!w) return;
+    sel = n;
+    try { localStorage.setItem("kushti-sel", String(n)); } catch (e) {}
+    var d = W[n], ui = 0;
+    UNITS.forEach(function (u, i) { if (u.weeks.indexOf(n) > -1) ui = i; });
+    reader.textContent = "";
+    var head = el("div", "rhead");
+    head.appendChild(el("span", "rnum", String(n)));
+    head.appendChild(el("h2", null, d[0]));
+    head.appendChild(el("p", "rmeta", UNITS[ui].name + " · " + weekRange(n) + " · " + d[2]));
+    reader.appendChild(head);
+    reader.appendChild(w.page);
+    var nav = el("div", "rnav");
+    var pv = el("button", null, "Previous week"); pv.type = "button"; pv.disabled = n === 1; pv.addEventListener("click", function () { select(n - 1, true); });
+    var nx = el("button", null, "Next week"); nx.type = "button"; nx.disabled = n === 12; nx.addEventListener("click", function () { select(n + 1, true); });
+    nav.appendChild(pv); nav.appendChild(nx); reader.appendChild(nav);
+    weeks.forEach(function (x) { x.pil.setAttribute("aria-current", x.n === n ? "true" : "false"); });
+    render(null);
+    if (scroll) reader.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  }
+
+  buildLib();
+  var tabW = document.getElementById("tab-weeks"), tabL = document.getElementById("tab-lib");
+  function view(lib) {
+    document.getElementById("pillars").hidden = lib; document.getElementById("reader").hidden = lib; document.getElementById("lib").hidden = !lib;
+    tabW.setAttribute("aria-selected", lib ? "false" : "true"); tabL.setAttribute("aria-selected", lib ? "true" : "false");
+  }
+  tabW.addEventListener("click", function () { view(false); });
+  tabL.addEventListener("click", function () { view(true); });
+
+  var nextBtn = document.getElementById("next");
+  nextBtn.addEventListener("click", function () {
+    var rec = all.filter(function (r) { return !S.done[r.id]; })[0];
+    if (!rec) return;
+    select(rec.week.n, false);
+    rec.row.scrollIntoView({ block: "center" });
+    rec.cb.focus({ preventScroll: true });
+  });
+
+  var resetBtn = document.getElementById("reset"), armTimer = null;
+  resetBtn.addEventListener("click", function () {
+    if (!resetBtn.classList.contains("armed")) {
+      resetBtn.classList.add("armed"); resetBtn.textContent = "Tap again to erase everything";
+      armTimer = setTimeout(disarm, 4000); return;
+    }
+    disarm(); S = norm(null); render(null); save();
+  });
+  function disarm() { clearTimeout(armTimer); resetBtn.classList.remove("armed"); resetBtn.textContent = "Reset all progress"; }
+
+  /* render */
+  function setVal(inp, v) { if (document.activeElement !== inp && inp.value !== v) inp.value = v; }
+  function render(justWeek) {
+    var tot = all.length, got = 0;
+    all.forEach(function (r) { var on = !!S.done[r.id]; r.cb.checked = on; if (on) got++; });
+    document.getElementById("pct").textContent = (tot ? Math.round(got / tot * 100) : 0) + "%";
+    var wdone = 0, scores = [];
+    weeks.forEach(function (w) {
+      var c = w.items.filter(function (r) { return S.done[r.id]; }).length, comp = c === w.items.length;
+      if (comp) wdone++;
+      if (S.quiz[w.n] != null) scores.push(S.quiz[w.n]);
+      w.soil.style.height = (w.items.length ? c / w.items.length * 100 : 0) + "%";
+      w.pil.classList.toggle("done", comp);
+      w.pil.classList.remove("just"); if (w === justWeek && comp) { void w.pil.offsetWidth; w.pil.classList.add("just"); }
+      w.pil.setAttribute("aria-label", "Week " + w.n + ", " + W[w.n][0] + ", " + c + " of " + w.items.length + " done");
+      w.pil.title = "Week " + w.n + ": " + W[w.n][0];
+      w.groups.forEach(function (g) { g.cnt.textContent = g.items.filter(function (r) { return S.done[r.id]; }).length + " of " + g.items.length; });
+      setVal(w.q, S.quiz[w.n] != null ? String(S.quiz[w.n]) : "");
+      w.es.value = S.essay[w.n] || ESSAY[0];
+      setVal(w.ta, S.notes[w.n] || "");
+    });
+    var avg = scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length) : null;
+    var st = document.getElementById("stats"); st.textContent = "";
+    [[got + " of " + tot, "items done"], [wdone + " of 12", "weeks complete"], [avg == null ? "–" : avg + "%", "quiz average"], [String(Object.keys(S.essay).length), "essays handed in"]].forEach(function (x) {
+      var li = el("li"); li.appendChild(el("b", null, x[0])); li.appendChild(document.createTextNode(x[1])); st.appendChild(li);
+    });
+    var nx = all.filter(function (r) { return !S.done[r.id]; })[0];
+    nextBtn.hidden = !nx;
+    if (nx) nextBtn.textContent = got ? "Continue with week " + nx.week.n : "Begin with week 1";
+  }
+
+  /* saving */
+  var KEY = "kushti-tracker-v3";
+  var saveEl = document.getElementById("save");
+  function say(t) { saveEl.textContent = t; }
+  try { var raw = localStorage.getItem(KEY); if (raw) S = norm(JSON.parse(raw)); } catch (e) {}
+  /* every week starts closed: no week is selected until the viewer taps one */
+  reader.textContent = ""; var hint = el("p", "rmeta", "Choose a week above to open it."); reader.appendChild(hint);
+  render(null);
+
+  var ref = null, writing = false, dirty = false, firstSnap = true, timer = null;
+  function save(slow) {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) { say("Saved on this device"); return; }
+    dirty = true; clearTimeout(timer); timer = setTimeout(flush, slow ? 600 : 50);
+  }
+  function flush() {
+    if (writing || !dirty) return;
+    writing = true; dirty = false; say("Saving…");
+    ref.set(JSON.parse(JSON.stringify(S))).then(function () {
+      writing = false; say(dirty ? "Saving…" : "Saved"); if (dirty) flush();
+    }, function () { writing = false; say("Saved on this device only"); });
+  }
+  try {
+    if (window.claude && window.claude.use) {
+      window.claude.use("db").then(function (db) {
+        if (!db) { say("Saved on this device"); return; }
+        ref = db.doc("progress/v3");
+        ref.onSnapshot(function (snap) {
+          if (writing || dirty) return;
+          var first = firstSnap; firstSnap = false;
+          if (snap.exists) {
+            S = norm(snap.data());
+            try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+            render(null); say("Saved");
+          } else if (first && Object.keys(S.done).length) { dirty = true; flush(); }
+          else say("Saved");
+        }, function () { ref = null; say("Saved on this device only"); });
+      }, function () { say("Saved on this device"); });
+    } else say("Saved on this device");
+  } catch (e) { say("Saved on this device"); }
+})();
+</script>
+
+</body></html>

@@ -1,0 +1,452 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>The Science of Statecraft</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Martel+Sans:wght@400;600;700&display=swap">
+<style>
+/* Layout: a night council. The hero is the saptanga, the Arthashastra's seven limbs of the state, drawn as a star
+   mandala: seven seals on a heptagram around the state, inside a ring of thirteen stars, one per week. Below, the
+   weeks are sealed folios under five chapters. One committed dark look. */
+:root {
+  --void: #08070F;        /* the night ground */
+  --night: #110F22;       /* folio panels */
+  --veil: #1B1834;        /* raised surfaces, inputs */
+  --rule: #3A3360;        /* hairlines */
+  --ink: #ECE5D3;         /* moonlit text */
+  --dim: #A79FC2;         /* secondary text */
+  --gold: #D2AE62;        /* lamp gold: what you have done */
+  --gold-hi: #F0D58F;
+  --gold-fog: rgba(210, 174, 98, .16);
+  --sindoor: #C8553D;     /* one warm mark: heavy weeks, the centre */
+  --on-gold: #1A1308;
+  --display: 'Rozha One', 'Martel Sans', Georgia, serif;
+  --body: 'Alegreya', Georgia, 'Times New Roman', serif;
+  --label: 'Martel Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { background: var(--void); }
+body {
+  margin: 0; color: var(--ink); font-family: var(--body); font-size: 19px; line-height: 1.6;
+  background-color: var(--void);
+  background-image:
+    radial-gradient(1200px 700px at 78% -10%, rgba(90, 70, 170, .28), transparent 65%),
+    radial-gradient(900px 600px at 5% 30%, rgba(200, 85, 61, .07), transparent 70%),
+    radial-gradient(1px 1px at 23px 41px, rgba(240, 213, 143, .55), transparent 60%),
+    radial-gradient(1px 1px at 141px 97px, rgba(236, 229, 211, .45), transparent 60%),
+    radial-gradient(1.5px 1.5px at 201px 173px, rgba(240, 213, 143, .4), transparent 60%),
+    radial-gradient(1px 1px at 77px 233px, rgba(167, 159, 194, .5), transparent 60%);
+  background-size: auto, auto, 260px 260px, 310px 310px, 390px 390px, 280px 280px;
+  background-attachment: fixed, fixed, scroll, scroll, scroll, scroll;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 96px;
+}
+.wrap { max-width: 1040px; margin: 0 auto; }
+h1, h2, h3 { margin: 0; font-weight: 400; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--gold-hi); text-decoration-color: rgba(240, 213, 143, .45); text-underline-offset: 3px; }
+a:hover { color: #fff; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--gold); color: var(--on-gold); }
+:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+
+/* ---------- hero ---------- */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 28px 40px; align-items: center; padding-block: clamp(36px, 6vw, 72px) 8px; }
+.hero-text { min-width: 0; }
+.kicker { font-family: var(--label); font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 12px; }
+.kicker::before { content: ""; width: 34px; height: 1px; background: var(--gold); }
+.kicker span { font-family: var(--display); letter-spacing: 0; text-transform: none; font-size: 18px; color: var(--gold-hi); }
+h1 { font-family: var(--display); font-size: clamp(50px, 8vw, 92px); line-height: .98; margin-top: 18px; color: var(--ink); letter-spacing: -.01em; }
+h1 em { font-style: normal; color: var(--gold-hi); display: block; }
+.question { font-style: italic; font-size: clamp(19px, 2vw, 22px); line-height: 1.55; color: var(--ink); margin-top: 22px; max-width: 46ch; }
+.facts { font-family: var(--label); font-size: 14px; color: var(--dim); margin-top: 16px; letter-spacing: .02em; }
+
+/* the mandala */
+.mandala { --size: min(440px, 88vw); position: relative; width: var(--size); height: var(--size); max-width: 100%; justify-self: center; }
+.mandala > svg.field { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.field .ring { fill: none; stroke: var(--rule); stroke-width: 1; }
+.field .ring.fine { stroke-dasharray: 1 5; stroke: var(--dim); opacity: .45; }
+.field .star7 { fill: none; stroke: var(--gold); stroke-width: 1; opacity: .45; }
+.field .wkstar { fill: var(--void); stroke: var(--dim); stroke-width: 1.2; transition: fill .4s ease, stroke .4s ease; }
+.field .wkstar.lit { fill: var(--gold-hi); stroke: var(--gold-hi); filter: drop-shadow(0 0 5px rgba(240, 213, 143, .8)); }
+.field .wknum { font-family: var(--label); font-size: 9px; fill: var(--dim); text-anchor: middle; dominant-baseline: central; }
+.field .spin { transform-origin: 200px 200px; animation: turn 240s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+.core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 30%; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center;
+  background: radial-gradient(circle, rgba(200, 85, 61, .28), rgba(17, 15, 34, .95) 70%); border: 1px solid var(--sindoor); box-shadow: 0 0 40px rgba(200, 85, 61, .25); }
+.core b { font-family: var(--display); font-size: clamp(18px, 3.4vw, 26px); color: var(--gold-hi); line-height: 1; }
+.core span { font-family: var(--label); font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-top: 6px; }
+
+.limbs { position: absolute; inset: 0; }
+.limb { --a: 0deg; position: absolute; left: 50%; top: 50%; width: 23%; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center;
+  transform: translate(-50%, -50%) rotate(var(--a)) translateY(calc(var(--size) * -.36)) rotate(calc(-1 * var(--a)));
+  background: radial-gradient(circle at 50% 35%, var(--veil), var(--night) 75%); border: 1px solid var(--rule); color: var(--dim);
+  transition: border-color .4s ease, box-shadow .4s ease, color .4s ease; }
+.limb:nth-child(1) { --a: 0deg; } .limb:nth-child(2) { --a: 51.43deg; } .limb:nth-child(3) { --a: 102.86deg; }
+.limb:nth-child(4) { --a: 154.29deg; } .limb:nth-child(5) { --a: 205.71deg; } .limb:nth-child(6) { --a: 257.14deg; } .limb:nth-child(7) { --a: 308.57deg; }
+.limb::before { font-family: var(--display); font-size: clamp(12px, 2.3vw, 17px); line-height: 1; color: var(--ink); opacity: .7; }
+.limb:nth-child(1)::before { content: "स्वामी"; } .limb:nth-child(2)::before { content: "अमात्य"; } .limb:nth-child(3)::before { content: "जनपद"; }
+.limb:nth-child(4)::before { content: "दुर्ग"; } .limb:nth-child(5)::before { content: "कोश"; } .limb:nth-child(6)::before { content: "दण्ड"; } .limb:nth-child(7)::before { content: "मित्र"; }
+.limb svg { display: none; }
+.limb b { font-family: var(--label); font-weight: 700; font-size: clamp(8.5px, 1.6vw, 11px); letter-spacing: .12em; text-transform: uppercase; margin-top: 5px; }
+.limb span { font-size: clamp(9.5px, 1.7vw, 12px); font-style: italic; line-height: 1.1; }
+.limb.on { border-color: var(--gold); color: var(--gold-hi); box-shadow: 0 0 0 4px var(--gold-fog), 0 0 28px rgba(210, 174, 98, .35); }
+.limb.on::before { color: var(--gold-hi); opacity: 1; }
+.lcap { grid-column: 1 / -1; text-align: center; font-style: italic; color: var(--dim); font-size: 17px; }
+.lcap b { font-style: normal; font-family: var(--label); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); margin-right: 10px; }
+
+/* ledger */
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 34px; border-block: 1px solid var(--rule); }
+.stat { padding: 18px 14px; text-align: center; }
+.stat + .stat { border-left: 1px solid var(--rule); }
+.stat b { display: block; font-family: var(--display); font-size: clamp(26px, 4vw, 38px); line-height: 1.05; color: var(--gold-hi); font-variant-numeric: tabular-nums; }
+.stat span { font-family: var(--label); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
+.savenote { font-family: var(--label); font-size: 14px; color: var(--sindoor); text-align: center; margin-top: 10px; }
+
+/* ---------- chapters and folios ---------- */
+.unit-head { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 20px; align-items: end; padding-block: 64px 16px; border-bottom: 1px solid var(--rule); }
+.unit-head .roman { grid-row: span 2; font-family: var(--display); font-size: clamp(54px, 8vw, 84px); line-height: .8; color: transparent; -webkit-text-stroke: 1px var(--gold); }
+.unit-head h2 { font-family: var(--display); font-size: clamp(28px, 4vw, 40px); line-height: 1.1; color: var(--ink); }
+.unit-head p { font-style: italic; color: var(--dim); font-size: 17.5px; }
+
+.wk { position: relative; margin-top: 14px; background: linear-gradient(180deg, rgba(27, 24, 52, .82), rgba(17, 15, 34, .9)); border: 1px solid var(--rule); border-radius: 2px; }
+.wk::before, .wk::after { content: ""; position: absolute; width: 9px; height: 9px; border: 1px solid var(--gold); transform: rotate(45deg); background: var(--void); top: -5px; }
+.wk::before { left: 22px; } .wk::after { right: 22px; }
+.wk.done { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold-fog), 0 0 34px -10px rgba(210, 174, 98, .5); }
+.wk-head { width: 100%; display: grid; grid-template-columns: 58px minmax(0, 1fr) auto 18px; gap: 0 18px; align-items: start; text-align: left; background: none; border: 0; padding: 22px 24px 18px; cursor: pointer; }
+.wk-head:hover .ttl { color: var(--gold-hi); }
+.badge { width: 52px; height: 52px; position: relative; display: block; }
+.badge::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--gold); background: radial-gradient(circle, var(--veil), var(--night)); box-shadow: inset 0 0 0 4px var(--night), inset 0 0 0 5px rgba(210, 174, 98, .35); }
+.wk.done .badge::before { background: radial-gradient(circle, var(--gold-hi), var(--gold)); box-shadow: inset 0 0 0 4px var(--gold), inset 0 0 0 5px var(--on-gold), 0 0 18px rgba(240, 213, 143, .55); }
+.badge b { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-size: 22px; color: var(--gold-hi); }
+.wk.done .badge b { color: var(--on-gold); }
+.ttl { display: block; font-family: var(--display); font-size: clamp(22px, 2.6vw, 27px); line-height: 1.15; color: var(--ink); transition: color .2s ease; }
+.foc { display: block; font-style: italic; color: var(--dim); font-size: 17px; line-height: 1.5; margin-top: 6px; max-width: 58ch; }
+.prog { font-family: var(--label); font-size: 13px; letter-spacing: .08em; color: var(--dim); white-space: nowrap; padding-top: 8px; font-variant-numeric: tabular-nums; }
+.wk.done .prog { color: var(--gold-hi); text-transform: uppercase; letter-spacing: .2em; }
+.chev { width: 9px; height: 9px; border: solid var(--gold); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); justify-self: end; margin-top: 14px; transition: transform .2s ease; }
+.wk-head[aria-expanded="true"] .chev { transform: rotate(-135deg); margin-top: 19px; }
+.bar { height: 2px; margin: 0 24px 0 100px; background: var(--rule); }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--sindoor), var(--gold-hi)); box-shadow: 0 0 8px rgba(240, 213, 143, .6); transition: width .3s ease; }
+
+.panel { padding: 10px 28px 34px 100px; }
+.panel .meta { font-family: var(--label); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--sindoor); }
+.grp { margin-top: 26px; }
+.grp h3 { font-family: var(--label); font-size: 12.5px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--gold); padding-bottom: 8px; }
+.item { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-top: 1px solid var(--rule); cursor: pointer; }
+.itemtext { min-width: 0; }
+.boxwrap { position: relative; width: 22px; height: 22px; margin-top: 4px; }
+.item input { position: absolute; inset: 0; width: 22px; height: 22px; margin: 0; opacity: 0; cursor: pointer; }
+.item .check { display: block; width: 18px; height: 18px; margin: 2px; border: 1px solid var(--gold); transform: rotate(45deg); background: transparent; transition: background .2s ease, box-shadow .2s ease; }
+.item input:checked + .check { background: var(--gold-hi); box-shadow: 0 0 12px rgba(240, 213, 143, .7); }
+.item input:focus-visible + .check { outline: 2px solid var(--gold-hi); outline-offset: 4px; }
+.item .t { display: block; font-size: 19.5px; line-height: 1.35; font-weight: 500; overflow-wrap: anywhere; }
+.item .t a { color: var(--ink); text-decoration-color: rgba(210, 174, 98, .5); }
+.item .t a:hover { color: var(--gold-hi); }
+.item input:checked ~ .itemtext .t, .item:has(input:checked) .t { opacity: .5; }
+.item .m { display: block; font-family: var(--label); font-size: 13px; color: var(--dim); margin-top: 4px; letter-spacing: .02em; overflow-wrap: anywhere; }
+.item .nn { display: block; font-size: 16.5px; color: var(--dim); margin-top: 6px; line-height: 1.5; }
+.opt { font-family: var(--label); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid var(--dim); color: var(--dim); padding: 1px 7px; margin-left: 10px; white-space: nowrap; vertical-align: 2px; }
+
+.card { margin-top: 28px; padding: 20px 22px; background: rgba(8, 7, 15, .55); border-left: 1px solid var(--gold); }
+.card h3 { font-family: var(--display); font-size: 23px; color: var(--gold-hi); margin-bottom: 8px; }
+.card ol { margin: 6px 0 0; padding-left: 1.3em; }
+.card li { margin-bottom: 8px; }
+.card li::marker { color: var(--gold); font-family: var(--label); }
+.card .sub2 { font-family: var(--label); font-size: 13px; color: var(--dim); }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+.fields label { display: grid; gap: 6px; font-family: var(--label); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.fields .wide { grid-column: 1 / -1; }
+.fields input, .fields select, .fields textarea { font: inherit; font-family: var(--body); font-size: 17px; letter-spacing: 0; text-transform: none; color: var(--ink); background: var(--veil); border: 1px solid var(--rule); border-radius: 2px; padding: 9px 11px; width: 100%; }
+.fields textarea { min-height: 120px; resize: vertical; }
+.fields input:focus, .fields select:focus, .fields textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-fog); }
+
+.more { margin-top: 64px; }
+details.fold { border-top: 1px solid var(--rule); padding: 16px 0 8px; }
+details.fold summary { cursor: pointer; font-family: var(--display); font-size: 24px; color: var(--ink); padding-bottom: 8px; }
+details.fold summary::marker { color: var(--gold); }
+details.fold > :not(summary) { max-width: 68ch; color: var(--dim); }
+details.fold ul { padding-left: 1.2em; margin: 6px 0 14px; }
+details.fold li { margin-bottom: 8px; }
+.colophon { margin-top: 40px; text-align: center; font-family: var(--display); color: var(--gold); opacity: .7; font-size: 20px; }
+
+@media (prefers-reduced-motion: reduce) { .field .spin { animation: none; } .bar i, .chev, .limb, .wkstar { transition: none; } }
+@media (max-width: 820px) {
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .mandala { --size: min(420px, calc(100vw - 40px)); }
+}
+@media (max-width: 640px) {
+  body { font-size: 18px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .wk-head { grid-template-columns: 44px minmax(0, 1fr) 16px; gap: 0 12px; padding: 20px 14px 16px; }
+  .wk-head .prog { display: none; }
+  .badge { width: 42px; height: 42px; } .badge b { font-size: 18px; }
+  .bar { margin: 0 14px 0 70px; }
+  .panel { padding: 8px 16px 28px; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .limb span { display: none; }
+}
+</style>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="hero-text">
+      <p class="kicker">Kautilya to the foreign ministry <span>अर्थशास्त्र</span></p>
+      <h1>The Science <em>of Statecraft</em></h1>
+      <p class="question" id="question"></p>
+      <p class="facts" id="facts"></p>
+    </div>
+    <div class="mandala" aria-label="The seven limbs of the state, lit by your progress, inside a ring of one star per week">
+      <svg class="field" id="field" viewBox="0 0 400 400" aria-hidden="true"></svg>
+      <div class="limbs" id="limbs"></div>
+      <div class="core"><b>राज्य</b><span>the state</span></div>
+    </div>
+    <p class="lcap"><b>Saptanga</b><span id="lcap"></span></p>
+  </header>
+
+  <div class="stats" id="stats"></div>
+  <p class="savenote" id="savenote" hidden></p>
+
+  <section class="weeks" id="weeks" aria-label="The thirteen weeks"></section>
+  <div class="more" id="more"></div>
+  <p class="colophon" aria-hidden="true">॥ इति ॥</p>
+</main>
+
+<script id="data" type="application/json">{"title":"The Science of Statecraft","question":"What does Indian statecraft, from the Arthashastra to India’s foreign ministers, say about how a state is built, ruled and defended, and how much of the ancient text really shapes India today?","outcomes":["Explain the seven limbs of the state, the circle of states and the six measures of foreign policy.","Say what the evidence supports about Kautilya, Ashoka and the dating of the text.","Weigh the dharma tradition against the realist reading of Indian statecraft.","Explain how Shivaji built and ran a state, and compare the Maratha court’s Ajnapatra with the Arthashastra.","Tell how Chanakya is remembered in fiction and in foreign policy, and what counts as evidence of continuity.","Compare modern Indian strategy (Menon, Jaishankar) with the classical texts, and write your own answer to the course question."],"respect":"","units":[{"id":1,"name":"The text","blurb":"The full translation, and a short modern selection."},{"id":2,"name":"Ashoka and authorship","blurb":"The emperor of the inscriptions, and who wrote the text."},{"id":3,"name":"Dharma, realism and a warrior king","blurb":"The epic’s moral politics, the realist reading, and Shivaji’s state."},{"id":4,"name":"Chanakya remembered","blurb":"A novel, and the claim of a Kautilyan foreign policy."},{"id":5,"name":"India in the world now","blurb":"China, geopolitics and two books by India’s foreign minister."}],"weeks":[{"n":1,"unit":1,"title":"The text itself","heavy":true,"focus":"What does the Arthashastra describe: the seven limbs of the state, the circle of states and the six measures?","items":[{"id":"w1-b","kind":"book","title":"King, Governance, and Law in Ancient India: Kauṭilya's Arthaśāstra","by":"Patrick Olivelle (translator)","meta":"Oxford University Press, 2013","url":"https://academic.oup.com/book/8486","hrs":14,"note":"A complete English translation with endnotes and a long introduction. It is the foundation of the course and a long read, so week 1 is heavy. Confirmed via Open Library (the OUP page blocks automated checks). Page count not checked."},{"id":"w1-v1","kind":"video","title":"The Kautilyan Concepts of the Circle of States and the Six-Fold Policy of Inter-State Relation","by":"Manohar Parrikar IDSA","meta":"23:06","url":"https://www.youtube.com/watch?v=v-ASBmrOFng","hrs":0.4,"note":"Rananbir Chakravarti on the mandala and the six measures (2012). A lecture at an Indian government-funded defence and strategy institute. Read it as that institute's view of the text.","optional":false},{"id":"w1-v2","kind":"video","title":"Varieties of Sandhis and Varieties of Mitras: An Understanding Through Text","by":"Manohar Parrikar IDSA","meta":"20:32","url":"https://www.youtube.com/watch?v=PRSJX-5uxpQ","hrs":0.35,"note":"Krishnendu Ray on treaties and allies (2012). A lecture at an Indian government-funded defence and strategy institute. Read it as that institute's view of the text.","optional":false},{"id":"w1-a1","kind":"article","title":"Social, Political & Economic Landscapes in Kautilya's Arthashastra","by":"Disha Ray","meta":"World History Encyclopedia, 4 June 2020","url":"https://www.worldhistory.org/article/1561/social-political--economic-landscapes-in-kautilyas/","hrs":0.4,"note":"A free introductory overview by a history student. Orientation only, not a specialist authority on dating or disputed history.","optional":false},{"id":"w1-a2","kind":"article","title":"Theorizing Kautilya's Perception of State: The Saptanga Theory and State Formation","by":"Prabira Sethy and Pramod Kumar Ray","meta":"Journal of Asiatic Society for Social Science Research, 2(2), 31 December 2020","url":"https://www.asssr.in/index.php/jasssr/article/view/36","hrs":0.75,"note":"Open access. A secondary analysis in a less established journal, so use it cautiously.","optional":false},{"id":"w1-a3","kind":"article","title":"The Concept of 'Order' in Arthashastra: Re-engaging the Text","by":"Medha Bisht","meta":"South Asian Survey, 21(1-2), 2014","url":"https://doi.org/10.1177/0971523115592525","hrs":1,"note":"A political-theory reading of 'order' in the text. A contextual reading, not a neutral summary.","optional":false},{"id":"w8-b","kind":"book","title":"Kauṭilya's Arthaśāstra","by":"R. Shama Sastri (translator)","meta":"Government Branch Press, Mysore, 1909 (many reprints)","url":"https://openlibrary.org/search?q=Kautilya%27s+Arthasastra+Shama+Sastri","hrs":10,"note":"The first widely used English translation. It replaces the taxation book on your list (Sharma, Cambridge Scholars), which I could not confirm. Dated in language and notes; read it to compare with Olivelle, especially Book 2 on revenue and the superintendents. Page count not checked. Optional now: it was a weekly book before 2026-11-25.","optional":true},{"id":"w1-q","kind":"quiz","title":"Quiz for week 1","hrs":0.3},{"id":"w1-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["What is each of the seven limbs of the state, and why is the king only one of them?","How does the circle of states turn neighbours into enemies and allies, and what are the six measures for?","Where do the lectures and the translation's own notes disagree on what a passage means?"],"essay":{"words":800,"main":"Explain the seven limbs and the circle of states, and say which of the two tells you more about how the text sees power.","alt":["Craft: summarise Book 1's picture of the king's day in 200 words with chapter references.","Personal myth: which of the seven limbs is your own weakest, in your work or life?"]},"hrs":18.7},{"n":2,"unit":1,"title":"The text for modern readers","focus":"What does an abridged modern selection keep from the Arthashastra, and what does the full text say about spies, force and revenue?","items":[{"id":"n-ram","kind":"book","title":"Essentials of Indian Statecraft: Kautilya’s Arthasastra for Contemporary Readers","by":"T. N. Ramaswamy (editor and translator)","meta":"Asia Publishing House, 1962, xi + 152 pp","url":"https://archive.org/details/essentialsofindi0000kaua","hrs":6,"note":"An abridged selection of the text with commentary. Short and dated; compare its choices with Olivelle. Borrowable on the Internet Archive. Read the whole book this week."},{"id":"w2-v1","kind":"video","title":"Intelligence System as Described in Arthasastra of Kautilya","by":"Manohar Parrikar IDSA","meta":"24:44","url":"https://www.youtube.com/watch?v=fceO02VCTKE","hrs":0.42,"note":"Amalesh Kumar Mishra on the text's spy network (2012). A lecture at an Indian government-funded defence and strategy institute. Read it as that institute's view of the text.","optional":false},{"id":"w2-a","kind":"article","title":"Wielding the Rod of Punishment: War and Violence in the Political Science of Kautilya","by":"Torkel Brekke","meta":"Journal of Military Ethics, 3(1), 2004","url":"https://doi.org/10.1080/15027570410005210","hrs":1,"note":"An interpretive discussion of coercion, war and order in the text.","optional":false},{"id":"w8-a","kind":"article","title":"The Kauṭilyan Market Tax","by":"Harald Wiese","meta":"Journal of the American Oriental Society, 134(4), 2014","url":"https://doi.org/10.7817/jameroriesoci.134.4.699","hrs":1,"note":"A close reading of a narrow tax passage. The journal is now titled the Journal of the American Society for Premodern Asia.","optional":false},{"id":"w9-a","kind":"article","title":"Agency Theoretic Ideas in Ancient India: The Arthaśāstra of Kautilya","by":"Klaus K. L. Brockhoff","meta":"Management & Organizational History, 10(1), 2015","url":"https://doi.org/10.1080/17449359.2014.980268","hrs":1,"note":"A modern analytical analogy. It does not show the text anticipated modern management theory.","optional":false},{"id":"w2-b","kind":"book","title":"Mauryan India","by":"Irfan Habib and Vivekanand Jha","meta":"Tulika Books, 2004","url":"https://books.google.com/books/about/Mauryan_India.html?id=nUvGQgAACAAJ","hrs":3,"note":"A concise political, social and economic history from inscriptions. Read it beside the Arthashastra; it does not claim the text describes Maurya government directly. A short book. Page count not checked. Optional now: it was a weekly book before 2026-11-25.","optional":true},{"id":"w9-b","kind":"book","title":"Mauryan Public Finance","by":"M. H. Gopal","meta":"George Allen & Unwin, 1935 (Routledge reissue)","url":"https://www.routledge.com/Mauryan-Public-Finance/Gopal/p/book/9781041381532","hrs":6,"note":"A focused study of revenue and expenditure, 238 pages per the publisher. Very dated in method and context. Valuable partly as historiography. Optional now: it was a weekly book before 2026-11-25.","optional":true},{"id":"w2-q","kind":"quiz","title":"Quiz for week 2","hrs":0.3},{"id":"w2-s","kind":"essay","title":"Unit synthesis essay (about 1,000 words)","hrs":2}],"guiding":["What does Ramaswamy choose to keep, and what does he leave out compared with Olivelle?","What does the text say about spies, and what does Mishra add to it?","What do the tax and agency readings show about how the state was meant to pay for itself?"],"synth":{"words":1000,"prompt":"Unit 1 essay. Using weeks 1 and 2, explain the Arthashastra’s state and what an abridged modern version changes about how a reader sees it."},"essay":{"words":1000,"main":"Argue whether the Arthashastra describes the Maurya state, an ideal state, or a handbook.","alt":["Craft: compare one passage in Ramaswamy and Olivelle in 200 words.","Personal myth: when have you mistaken a manual for how something really works?"]},"hrs":11.7},{"n":3,"unit":2,"title":"Ashoka in the inscriptions","focus":"Who was Ashoka, as the inscriptions and archaeology show him, and how does that differ from later legend?","items":[{"id":"w3-b","kind":"book","title":"Ashoka in Ancient India","by":"Nayanjot Lahiri","meta":"Harvard University Press, 2015","url":"https://www.degruyterbrill.com/document/doi/10.4159/9780674915237/html","hrs":9,"note":"An evidence-led biography drawing on inscriptions and archaeology. Confirmed via Open Library. Page count not checked."},{"id":"w3-v1","kind":"video","title":"HI121: The Lion of India: Ashoka and the Maurya Empire","by":"Alicia McKenzie","meta":"24:04","url":"https://www.youtube.com/watch?v=tmjnguu32jE","hrs":0.4,"note":"A college lecture on Ashoka and the Mauryas. An individual lecturer's course video, so check it against Lahiri.","optional":false},{"id":"w3-v2","kind":"video","title":"Cultural Explanation of Statecraft: Aśoka and Akbar","by":"Manohar Parrikar IDSA","meta":"12:52","url":"https://www.youtube.com/watch?v=FG9XAbIRXRM","hrs":0.22,"note":"Nazir Ahmad Mir compares two rulers (2017). The comparison is interpretive. A lecture at an Indian government-funded defence and strategy institute. Read it as that institute's view of the text.","optional":false},{"id":"w3-a1","kind":"article","title":"Governing the State and the Self: Political Philosophy and Practice in the Edicts of Aśoka","by":"Upinder Singh","meta":"South Asian Studies, 28(2), September 2012","url":"https://doi.org/10.1080/02666030.2012.725581","hrs":1,"note":"Grounded in the inscriptions. The political-philosophy reading is interpretation.","optional":false},{"id":"w3-a2","kind":"article","title":"Finding History: The Locational Geography of Ashokan Inscriptions in the Indian Subcontinent","by":"Monica L. Smith, Thomas W. Gillespie, Scott Barron, Kanika Kalra and Corey Rovzar","meta":"Antiquity, 90(350), April 2016","url":"https://escholarship.org/uc/item/2m66x8f3","hrs":1,"note":"An archaeological and geographical model of where inscriptions stand. Its predicted sites are model outputs, not discoveries.","optional":false},{"id":"w4-v1","kind":"video","title":"L14: Asoka's Dhamma","by":"EMRC, University of Kashmir MOOCs","meta":"27:53","url":"https://www.youtube.com/watch?v=m7waYltakaU","hrs":0.47,"note":"A university lecture on Ashoka's dhamma, from a media research centre's online course.","optional":false},{"id":"w4-b","kind":"book","title":"Aśoka and the Decline of the Mauryas, 3rd edition","by":"Romila Thapar","meta":"Oxford University Press, 2012 (first published 1961)","url":"https://academic.oup.com/book/33066","hrs":9,"note":"A classic study of Ashoka, the administration and the decline. Read its interpretations beside Lahiri's evidence-led biography. Confirmed via Open Library (the OUP page blocks checks). Page count not checked. Optional now: it was a weekly book before 2026-11-25.","optional":true},{"id":"w3-q","kind":"quiz","title":"Quiz for week 3","hrs":0.3},{"id":"w3-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["What does Ashoka say about himself in the edicts, and what do later Buddhist legends add?","Where were the inscriptions placed, and what does that suggest about who they were meant for?","How does 'dhamma' work as a tool of rule and not only a creed?"],"essay":{"words":800,"main":"Argue what the inscriptions show about Ashoka as a ruler, and what they cannot show.","alt":["Craft: rewrite one Ashokan edict as a 150-word press release, then note what you invented.","Personal myth: what would you carve in stone if you had to explain how you try to act?"]},"hrs":13.9},{"n":4,"unit":2,"title":"Who wrote it, and when","heavy":false,"focus":"How was the Arthashastra put together, and is it one man's work, a school's, or a text built up over centuries?","items":[{"id":"w5-b","kind":"book","title":"The History of the Arthaśāstra: Sovereignty and Sacred Law in Ancient India","by":"Mark McClish","meta":"Cambridge University Press, 2019","url":"https://www.cambridge.org/core/books/history-of-the-arthasastra/051E3A722C5339D78EC9B57897827BCD","hrs":7,"note":"The central modern study of the text's composition. McClish's dating and redaction thesis is a substantial argument, not settled consensus. Page count not checked."},{"id":"w5-v1","kind":"video","title":"Did Chanakya Really Write the Arthashastra? The Truth Revealed","by":"The Explainer","meta":"9:42","url":"https://www.youtube.com/watch?v=Ynbj4wBQFfM","hrs":0.16,"note":"A short explainer from an independent channel. Check it against McClish.","optional":false},{"id":"w5-a1","kind":"article","title":"Kautilya on Administration of Justice During the Fourth Century B.C.","by":"Balbir S. Sihag","meta":"Journal of the History of Economic Thought, 29(3), September 2007","url":"https://doi.org/10.1080/10427710701514760","hrs":1,"note":"A study of the text's treatment of justice. Its fourth-century dating assumption is disputed.","optional":false},{"id":"w5-a2","kind":"article","title":"C.H. Alexandrowicz's India and the Kautilyan Moment","by":"Carl Landauer","meta":"Asian Journal of International Law, 15(1), 2025","url":"https://doi.org/10.1017/S2044251324000079","hrs":1,"note":"A study of how the text entered international-law history, including the dating debates and nationalism.","optional":false},{"id":"w6-v1","kind":"video","title":"The Use of Force and War in the Arthaśāstra","by":"Manohar Parrikar IDSA","meta":"29:38","url":"https://www.youtube.com/watch?v=cnpOYcL3gu8","hrs":0.5,"note":"Saurabh Mishra on war and the state (2017). A lecture at an Indian government-funded defence and strategy institute. Read it as that institute's view of the text.","optional":false},{"id":"w6-b","kind":"book","title":"Kauṭilya and the Arthaśāstra: A Statistical Investigation of the Authorship and Evolution of the Text","by":"Thomas R. Trautmann","meta":"E. J. Brill, 1971","url":"https://openlibrary.org/books/OL5398029M/Kaut%CC%A3ilya_and_the_Arthas%CC%81a%CC%84stra","hrs":6,"note":"A landmark in the authorship debate. Dated, so read it to see how an influential statistical argument was made, not as the final word. The Open Library page blocks automated checks; the book is confirmed by a search record. Optional now: it was a weekly book before 2026-11-25.","optional":true},{"id":"w4-q","kind":"quiz","title":"Quiz for week 4","hrs":0.3},{"id":"w4-s","kind":"essay","title":"Unit synthesis essay (about 1,000 words)","hrs":2}],"guiding":["What are McClish's main reasons for thinking the text was revised over time?","What does 'sacred law' mean in his title, and how does it change how one reads the text?","How does dating the text change what it can tell you about the Mauryas?"],"synth":{"words":1000,"prompt":"Unit 2 essay. Using Lahiri and McClish, write about the gap between a statecraft text and an actual empire, and how dating the text changes what it can tell you."},"essay":{"words":800,"main":"Argue how much of the Arthashastra can be attributed to Kautilya, using McClish and one article.","alt":["Craft: explain the redaction thesis in 200 words to someone who has never read the text.","Personal myth: what have you inherited that many hands wrote?"]},"hrs":12},{"n":5,"unit":3,"title":"Dharma and the difficulty of being good","heavy":true,"focus":"What does the Mahabharata say about doing right in politics, and how does that sit against the Arthashastra’s advice?","items":[{"id":"n-das","kind":"book","title":"The Difficulty of Being Good: On the Subtle Art of Dharma","by":"Gurcharan Das","meta":"Penguin / Allen Lane, 2009; Oxford University Press (US), 2010; about 434 to 488 pp by edition","url":"https://search.worldcat.org/search?q=Gurcharan%20Das%20The%20Difficulty%20of%20Being%20Good%20On%20the%20Subtle%20Art%20of%20Dharma","hrs":17,"note":"A former business executive reads the Mahabharata for moral dilemmas. Long; one of the heaviest weeks. A popular book, not a scholarly edition. Read the whole book this week."},{"id":"w7-v1","kind":"video","title":"A Post-Kautilya View of Diplomacy: The Nitisara of Kamandaki","by":"Manohar Parrikar IDSA","meta":"20:15","url":"https://www.youtube.com/watch?v=RGPQ3j5Ig9A","hrs":0.34,"note":"A. N. D. Haksar on a later statecraft text (2012). A lecture at an Indian government-funded defence and strategy institute. Read it as that institute's view of the text.","optional":false},{"id":"w7-a","kind":"article","title":"Institutions, Social Order and Wealth in Ancient India","by":"Jim Rooney and Vijaya Murthy","meta":"Journal of Institutional Economics, 17(1), 2021","url":"https://doi.org/10.1017/S1744137420000296","hrs":1,"note":"Applies institutional economics to textual and comparative evidence. It cannot establish precise Maurya outcomes.","optional":false},{"id":"w7-b","kind":"book","title":"Foundations of Indian Political Thought: An Interpretation, from Manu to the Present Day","by":"V. R. Mehta","meta":"Manohar, 1992 (reissued 1996)","url":"https://www.manoharbooks.com/BookDetails/65447/Foundations-of-Indian-Political-Thought-An-Interpretation-From-Manu-to-the-Present-Day","hrs":7,"note":"A broad older synthesis. Use it for orientation, not for current dating debates. Page count not checked. Optional now: it was a weekly book before 2026-11-25.","optional":true},{"id":"w5-q","kind":"quiz","title":"Quiz for week 5","hrs":0.3},{"id":"w5-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["Which Mahabharata dilemmas does Das use, and what does each say about power?","Where does dharma pull against artha (advantage) in the Arthashastra and in the epic?","What does Kamandaki change from Kautilya?"],"essay":{"words":800,"main":"Argue how the Arthashastra differs from the dharma tradition of political thought, using Das.","alt":["Craft: write a 200-word map of Indian political texts and their relations.","Personal myth: what duty and what advantage pull against each other in your life?"]},"hrs":20.1},{"n":6,"unit":3,"title":"The first political realist?","focus":"Is Kautilya a realist, a Machiavelli or something else, and what does the comparison assume?","items":[{"id":"w10-b","kind":"book","title":"The First Great Political Realist: Kautilya and His Arthashastra","by":"Roger Boesche","meta":"Lexington Books, 2002","url":"https://www.bloomsbury.com/us/first-great-political-realist-9780739155028/","hrs":7,"note":"A readable comparison with Western realism. The 'first great political realist' framing is interpretive and risks anachronism."},{"id":"w10-v1","kind":"video","title":"Does Indian IR Have a History? Seeking Answers in the Arthashastra","by":"Manohar Parrikar IDSA","meta":"14:54","url":"https://www.youtube.com/watch?v=RG8CDypWS38","hrs":0.25,"note":"Jayashree Vivekanandan on historical approaches to international relations (2014). A lecture at an Indian government-funded defence and strategy institute. Read it as that institute's view of the text.","optional":false},{"id":"w10-v2","kind":"video","title":"Is There Any Evidence of the Arthasastra in Political Behaviour?","by":"Manohar Parrikar IDSA","meta":"26:42","url":"https://www.youtube.com/watch?v=P7KFyKqFtz4","hrs":0.45,"note":"Rashed-uz-Zaman asks how texts relate to political practice (2014). A useful caution against assuming influence. A lecture at an Indian government-funded defence and strategy institute. Read it as that institute's view of the text.","optional":false},{"id":"w10-a1","kind":"article","title":"Reexamining Kautilya and Machiavelli: Flexibility and the Problem of Legitimacy in Brahmanical and Secular Realism","by":"Stuart Gray","meta":"Political Theory, 42(6), 2014","url":"https://doi.org/10.1177/0090591713505094","hrs":1,"note":"Strong comparative political theory. Comparison is not equivalence.","optional":false},{"id":"w10-a2","kind":"article","title":"Mandala of Power","by":"Cristiana Budac","meta":"Procedia: Social and Behavioral Sciences, 183, May 2015","url":"https://doi.org/10.1016/j.sbspro.2015.04.855","hrs":0.75,"note":"Open access. Calling the mandala a 'realist model' is interpretive.","optional":false},{"id":"w10-a3","kind":"article","title":"Inter-state Relations in Kautilya's Arthashastra","by":"Rajeev Kumar","meta":"Karatoya: North Bengal University Journal of History, 14, March 2021","url":"https://ir.nbu.ac.in/items/407c2958-7155-406a-b76e-f25d5e9afe4c/full","hrs":1,"note":"A university-repository article. The page was not reachable when checked, so its details are unconfirmed, and it is optional.","optional":true},{"id":"w6-q","kind":"quiz","title":"Quiz for week 6","hrs":0.3},{"id":"w6-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["What does 'realism' mean in Boesche and in Gray, and does each use it the same way?","What would a historian of political behaviour say to the comparison with Machiavelli?","How does the mandala look when read as realism and when read as a map of alliances?"],"essay":{"words":800,"main":"Argue whether Kautilya was a realist, using Boesche and Gray.","alt":["Craft: write a 200-word entry on 'realism' in the Arthashastra for a reference work.","Personal myth: where do your ideals and your interests part ways?"]},"hrs":11.3},{"n":7,"unit":3,"title":"Shivaji: statecraft in practice","heavy":false,"focus":"How did Shivaji build a state against the Mughals and the Deccan sultanates, and what did his court write down about ruling?","items":[{"id":"n-bha","kind":"book","title":"Challenging Destiny: A Biography of Chhatrapati Shivaji","by":"Medha Deshmukh Bhaskaran","meta":"The Write Place, 2016, about 292 to 311 pp","url":"https://www.crossword.in/products/challenging-destiny-a-biography-of-chhatrapati-shivaji-paperback-medha-deshmukh-bhaskaran","hrs":12,"note":"A full biography in about 300 pages. The author is the historian in this week’s PG Radio episode. Read the whole book this week.","optional":false},{"id":"n-meh","kind":"book","title":"Shivaji: His Life and Times","by":"Gajanan Bhaskar Mehendale","meta":"Param Mitra Publications, 2011, about 934 to 972 pp","url":"https://www.ibpbooks.com/shivaji-his-life-and-times/p/38607","hrs":38,"note":"The longest and most detailed English biography, built from the sources. About 950 pages, so it is optional: read it as a deep dive alongside or after the course.","optional":true},{"id":"s-a1","kind":"article","title":"A ‘Regional’ Intervention in the Debate on India’s Strategic Culture: Maratha Statecraft in Agyapatra","by":"Journal of Defence Studies (Manohar Parrikar IDSA)","meta":"Journal article","url":"https://idsa.in/publisher/journal-of-defence-studies/a-regional-intervention-in-the-debate-on-indias-strategic-culture-maratha-statecraft-in-agyapatra","hrs":1,"note":"Reads the Ajnapatra, the Maratha court’s own rulebook, on force, merit, morality and accountability. The bridge from Kautilya to Shivaji. Published by the same government-funded institute as many of the course videos.","optional":false},{"id":"s-a2","kind":"article","title":"Ashta Pradhan","by":"Encyclopaedia Britannica","meta":"Reference","url":"https://www.britannica.com/topic/Ashta-Pradhan","hrs":0.2,"note":"Shivaji’s council of eight ministers, formalised at his 1674 coronation. Compare it with the Arthashastra’s ministers.","optional":false},{"id":"s-a3","kind":"article","title":"Adnyapatra (Ajnapatra)","by":"Wikipedia","meta":"Reference","url":"https://en.wikipedia.org/wiki/Adnyapatra","hrs":0.2,"note":"Background on the text, written by Ramchandra Pant Amatya for Shivaji’s grandson. Reference only.","optional":false},{"id":"s-p1","kind":"video","title":"PG Radio, episode 176: The Complete Life Story of Chhatrapati Shivaji Maharaj, with Medha Bhaskaran","by":"PG Radio (podcast)","meta":"about 1 h 10 min, audio","url":"https://no.player.fm/series/pg-radio-2813230/the-complete-life-story-of-chhatrapati-shivaji-maharaj","hrs":1.2,"note":"A historian and Shivaji biographer on his rise, governance and navy. Audio, not video.","optional":false},{"id":"s-p2","kind":"video","title":"The Ranveer Show हिंदी 191: Chhatrapati Shivaji Maharaj Ke Swarajya Ki Kahaani, with Vaibhav Purandare","by":"The Ranveer Show (podcast)","meta":"1 h 33 min, in Hindi, 26 August 2023","url":"https://podwise.ai/episodes/105361","hrs":1.55,"note":"The author of Shivaji: India’s Great Warrior King on swarajya. In Hindi. A popular interview show; also on YouTube under the same title.","optional":false},{"id":"s-v1","kind":"video","title":"Chhatrapati Shivaji Maharaj & Guerrilla Warfare","by":"YouTube (creator channel)","meta":"Runtime not checked","url":"https://www.youtube.com/watch?v=p3-GusxZjXY","hrs":0.3,"note":"On the raiding war against the Mughals. Popular, not by a historian; check it against Bhaskaran.","optional":false},{"id":"s-v2","kind":"video","title":"Shivaji Maharaj: The Maratha King Who Built an Empire on Forts","by":"YouTube (creator channel)","meta":"Runtime not checked","url":"https://www.youtube.com/watch?v=30LKN5qB860","hrs":0.3,"note":"Hill forts, fast campaigns and the navy. Popular, not by a historian; check it against Bhaskaran.","optional":false},{"id":"s-v3","kind":"video","title":"How the Marathas built an unmatched navy","by":"YouTube (creator channel)","meta":"Runtime not checked","url":"https://www.youtube.com/watch?v=o1VL9gzgNfs","hrs":0.3,"note":"The Konkan coast fleet. Popular, not by a historian; check it against Bhaskaran.","optional":false},{"id":"s-v4","kind":"video","title":"Shivaji to Bajirao: The Rise of Hindavi Swarajya","by":"YouTube (creator channel)","meta":"Runtime not checked","url":"https://www.youtube.com/watch?v=zUIyq3gJI6k","hrs":0.4,"note":"What came after Shivaji. Popular, not by a historian; check it against Bhaskaran.","optional":false},{"id":"s-p3","kind":"video","title":"Shivaji Maharaj: The Warrior King Who Changed Indian History","by":"Fexingo History (podcast series)","meta":"Short episodes, audio","url":"https://podcasts.apple.com/podcast/id1895325253","hrs":0.5,"note":"A narrative podcast series, including his coronation and naval power. Audio, not video. No credentialed historian named.","optional":true},{"id":"w7-q","kind":"quiz","title":"Quiz for week 7","hrs":0.3},{"id":"w7-s","kind":"essay","title":"Unit synthesis essay (about 1,000 words)","hrs":2}],"guiding":["What did Shivaji have to do to turn a jagir into a kingdom, and what does Bhaskaran say made it work?","How does the Ajnapatra’s advice on force, merit and accountability compare with the Arthashastra’s?","Why did Shivaji hold a formal coronation in 1674, and what did the Ashta Pradhan council add to his authority?"],"synth":{"words":1000,"prompt":"Unit 3 essay. Using Das, Boesche and Bhaskaran, argue whether Shivaji ruled more like Kautilya’s realist king or the Mahabharata’s struggle with dharma."},"essay":{"words":1000,"main":"Argue what Shivaji’s state shows about putting statecraft into practice.","alt":["Craft: write a 200-word entry on the Ashta Pradhan for a reference work.","Personal myth: what have you built from nothing against bigger rivals?"]},"hrs":19.8},{"n":8,"unit":4,"title":"Chanakya in fiction","focus":"How does a bestselling novel remake Chanakya, and what does the myth keep from the text?","items":[{"id":"n-san","kind":"book","title":"Chanakya’s Chant","by":"Ashwin Sanghi","meta":"Westland, 2010, about 448 pp","url":"https://search.worldcat.org/search?q=Ashwin%20Sanghi%20Chanakyas%20Chant%20Westland%202010","hrs":9,"note":"A thriller that runs Chanakya’s story beside a modern political plot. Fiction: read it as how Chanakya is remembered, not as history. Read the whole book this week."},{"id":"w11-a","kind":"article","title":"The Indian Machiavelli: Pragmatism versus Morality, and the Reception of the Arthasastra in India, 1905-2014","by":"Maria Misra","meta":"Modern Asian Studies, first published online 2015","url":"https://www.cambridge.org/core/journals/modern-asian-studies/article/indian-machiavelli-pragmatism-versus-morality-and-the-reception-of-the-arthasastra-in-india-19052014/70B3DDED7317A5F6CA3506EE44E1B680","hrs":1,"note":"Strong on modern reception. The 'Machiavellian' label is treated as a contested political framing.","optional":false},{"id":"w11-b","kind":"book","title":"Corporate Chanakya on Leadership","by":"Radhakrishnan Pillai","meta":"Jaico Publishing House, 2012, 176 pp","url":"https://www.jaicobooks.com/shop/business/general-management/corporate-chanakya-on-leadership-with-cd/","hrs":4,"note":"A modern leadership adaptation. It is a reception document, not a historical or scholarly guide to the ancient state. Optional now: it was a weekly book before 2026-11-25.","optional":true},{"id":"w8-q","kind":"quiz","title":"Quiz for week 8","hrs":0.3},{"id":"w8-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["What does Sanghi’s Chanakya do that the Arthashastra never describes?","What does Misra say the text was used for between 1905 and 2014, and where does the novel fit?","Why might a modern reader want a cunning Chanakya?"],"essay":{"words":800,"main":"Argue what the novel gets right and wrong about Kautilya, using Olivelle and Misra as checks.","alt":["Craft: rewrite one scene of the novel as a paragraph of the ancient text’s own advice, and note the gap.","Personal myth: what story about a strategist have you modelled yourself on?"]},"hrs":11.8},{"n":9,"unit":4,"title":"From Chanakya to Modi","focus":"Does Indian foreign policy carry ideas from Kautilya, and what would count as evidence?","items":[{"id":"n-pan","kind":"book","title":"From Chanakya to Modi: The Evolution of India’s Foreign Policy","by":"Aparna Pande","meta":"HarperCollins India, 2017, about 212 to 236 pp","url":"https://search.worldcat.org/search?q=Aparna%20Pande%20From%20Chanakya%20to%20Modi%20Evolution%20of%20Indias%20Foreign%20Policy","hrs":8,"note":"A Hudson Institute scholar on the threads that run through Indian foreign policy. Read the whole book this week."},{"id":"w11-v2","kind":"video","title":"The Kautilyan Roots of Intelligence Culture in South Asia","by":"Manohar Parrikar IDSA","meta":"25:56","url":"https://www.youtube.com/watch?v=AJxKO23Akn4","hrs":0.43,"note":"Michael Liebig on modern intelligence culture and claimed roots (2017). Treat continuity claims cautiously. A lecture at an Indian government-funded defence and strategy institute. Read it as that institute's view of the text.","optional":false},{"id":"w12-v1","kind":"video","title":"Indian Strategic Culture, Dr. Kajari Kamal","by":"Manohar Parrikar IDSA","meta":"17:07","url":"https://www.youtube.com/watch?v=sHrAgTX5Sgc","hrs":0.28,"note":"Interpretation of strategic culture (2017), not a reconstruction of Maurya practice. A lecture at an Indian government-funded defence and strategy institute. Read it as that institute's view of the text.","optional":false},{"id":"w9-q","kind":"quiz","title":"Quiz for week 9","hrs":0.3},{"id":"w9-s","kind":"essay","title":"Unit synthesis essay (about 1,000 words)","hrs":2}],"guiding":["What threads does Pande trace from ancient ideas to modern policy?","What would count as evidence that Kautilya shaped modern policy, rather than being quoted by it?","How do Liebig and Kamal use the idea of strategic culture?"],"synth":{"words":1000,"prompt":"Unit 4 essay. Using Sanghi and Pande, write about how Chanakya is remembered in fiction and in foreign policy, and what each memory leaves out."},"essay":{"words":1000,"main":"Argue whether modern India has a Kautilyan foreign policy.","alt":["Craft: write a 200-word note on one continuity claim and the evidence for it.","Personal myth: what old habit of thought do you carry without noticing?"]},"hrs":11},{"n":10,"unit":5,"title":"India and China compared","focus":"What do classical Indian and Chinese statecraft traditions share, and what can comparison show without claiming influence?","items":[{"id":"w12-b","kind":"book","title":"Bridging Two Worlds: Comparing Classical Political Thought and Statecraft in India and China","by":"Edited by Amitav Acharya, Daniel A. Bell, Rajeev Bhargava and Yan Xuetong","meta":"University of California Press, 2023, 334 pp (open access)","url":"https://www.ucpress.edu/books/bridging-two-worlds/paper","hrs":8,"note":"A cross-cultural comparison of classical political thought. It supports comparison, not claims of direct influence."},{"id":"w10-q","kind":"quiz","title":"Quiz for week 10","hrs":0.3},{"id":"w10-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["Which traditions in the book share an idea of the state, and which differ on the point?","What would show direct influence between Indian and Chinese statecraft, and why does the book not claim it?"],"essay":{"words":800,"main":"Argue what Indian and Chinese classical statecraft share, and what comparison cannot show.","alt":["Craft: set one Indian and one Chinese idea of the state side by side in 200 words.","Personal myth: what have you learned from a tradition not your own?"]},"hrs":9.8},{"n":11,"unit":5,"title":"India and Asian geopolitics","focus":"How has independent India answered the rise of China and other Asian powers?","items":[{"id":"n-men","kind":"book","title":"India and Asian Geopolitics: The Past, Present","by":"Shivshankar Menon","meta":"Brookings Institution Press, 2021, 416 pp","url":"https://www.brookings.edu/book/india-and-asian-geopolitics/","hrs":15,"note":"A former foreign secretary and national security adviser on India’s choices since independence. Long; read the whole book this week."},{"id":"w11-v1","kind":"video","title":"Kautilya Today, Shivshankar Menon","by":"Manohar Parrikar IDSA","meta":"13:03","url":"https://www.youtube.com/watch?v=jorov4MYvys","hrs":0.22,"note":"A former National Security Adviser on the text's modern reception (2012). Not evidence of uninterrupted continuity. A lecture at an Indian government-funded defence and strategy institute. Read it as that institute's view of the text.","optional":false},{"id":"w11-q","kind":"quiz","title":"Quiz for week 11","hrs":0.3},{"id":"w11-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["What does Menon see as India’s main choices since 1947?","In his IDSA talk, what does Menon say Kautilya offers today, and what does he not claim?","How does his account of China compare with the classical comparison in week 9?"],"essay":{"words":800,"main":"Argue what Menon thinks India should do about China, and whether you agree.","alt":["Craft: summarise one of his chapters in 200 words.","Personal myth: where in your life are you managing a stronger neighbour?"]},"hrs":17},{"n":12,"unit":5,"title":"The India Way","focus":"What strategy does India’s foreign minister set out for an uncertain world?","items":[{"id":"n-iw","kind":"book","title":"The India Way: Strategies for an Uncertain World","by":"S. Jaishankar","meta":"HarperCollins India, 2020, about 240 pp","url":"https://openlibrary.org/works/OL23079071W/The_India_Way","hrs":9,"note":"A sitting minister’s case for India’s foreign policy. Read it as a statement of government strategy, not neutral analysis. Read the whole book this week."},{"id":"w12-v2","kind":"video","title":"Hybrid Warfare: The Kautilyan Construct","by":"Manohar Parrikar IDSA","meta":"23:48","url":"https://www.youtube.com/watch?v=dhEHLUNuqBU","hrs":0.4,"note":"Vikrant Deshpande applies a modern military concept to the text (2017). Explicitly an analogy, not an ancient category. A lecture at an Indian government-funded defence and strategy institute. Read it as that institute's view of the text.","optional":false},{"id":"w12-q","kind":"quiz","title":"Quiz for week 12","hrs":0.3},{"id":"w12-e","kind":"essay","title":"Essay (about 800 words)","hrs":1.5}],"guiding":["What does Jaishankar borrow from the Mahabharata, and what does he use it for?","How does his strategy compare with Menon’s?","Is \"hybrid warfare\" a useful lens on the Arthashastra, or an anachronism?"],"essay":{"words":800,"main":"Argue whether The India Way is closer to Kautilya, to the Mahabharata, or to neither.","alt":["Craft: write a 200-word briefing on his main idea.","Personal myth: when have you hedged instead of choosing a side?"]},"hrs":11.2},{"n":13,"unit":5,"title":"Why Bharat matters","final":true,"focus":"How does India’s foreign minister describe India’s place in the world now, and what is your answer to the course question?","items":[{"id":"n-wbm","kind":"book","title":"Why Bharat Matters","by":"S. Jaishankar","meta":"Rupa Publications, 2024, about 256 pp","url":"https://rupapublications.co.in/book/why-bharat-matters","hrs":9.5,"note":"A sequel to The India Way, written before the 2024 election. Read it as a government statement. Read the whole book this week."},{"id":"w13-q","kind":"quiz","title":"Quiz for week 13","hrs":0.3},{"id":"w13-e","kind":"essay","title":"Final project (about 2,500 words)","hrs":4}],"guiding":["What does Jaishankar mean by \"Bharat\" rather than \"India\", and why does it matter to his argument?","What does the course’s ancient material help you see in a modern minister’s book?","What is the strongest claim in your final answer, and what would overturn it?"],"essay":{"words":2500,"main":"Final project. Answer the course question in 2,000 to 2,500 words, drawing on sources from at least four of the five units.","alt":["Craft: write a one-page version for a general reader.","Personal myth: what has this course changed about how you think about power and rule?"]},"hrs":13.8}],"unconfirmed":["Week 7 added on 2026-11-25: Shivaji. The weekly book is Medha Deshmukh Bhaskaran’s Challenging Destiny (The Write Place, 2016, about 292 to 311 pages by listing). Mehendale’s Shivaji: His Life and Times (Param Mitra, 2011, about 934 to 972 pages) is an optional deep read. Purandare’s Shivaji: India’s Great Warrior King was left out. The course now runs 13 weeks.","Rebuilt on 2026-11-25. Your seven new books are the weekly books in weeks 2, 5, 7, 8, 10, 11 and 12. Olivelle, Lahiri, McClish, Boesche and Bridging Two Worlds stay as weekly books. The other seven earlier books (Shama Sastri, Habib and Jha, Gopal, Thapar, Trautmann, Mehta, Pillai) are now optional in the week they fit best.","Not found as a book: The Arthashastra Advantage. That title belongs to an online review of Deepak Choudhary’s Chanakya Niti and the New Bharat, so it was left out.","Chanakya’s Chant is a novel. It is in the course as reception, not history.","Why Bharat Matters, The India Way, Menon, Pande and Das were matched to publisher or library records; page counts differ between listings and editions, so book hours are estimates at about 2.4 minutes a page (faster for the novel).","Ramaswamy’s Essentials of Indian Statecraft (Asia Publishing House, 1962, xi + 152 pp) is confirmed in HathiTrust, WorldCat and the Internet Archive; the place of publication differs by printing.","Twelve of the videos are lectures from one Indian government-funded strategy institute (Manohar Parrikar IDSA), so they share a viewpoint. Jaishankar’s two books are by a sitting minister and should be read the same way.","Rajeev Kumar’s Karatoya article: the repository page could not be reached, so its details are unconfirmed. It is optional.","Nothing has been read or watched."],"avgHours":"14"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'statecraft-v2';
+  var S = blank();
+  var open = {};
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    return b;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  function wk(n) { return D.weeks.filter(function (w) { return w.n === n; })[0]; }
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function totals() {
+    var d = 0, n = 0, wkd = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wkd++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    return { d: d, n: n, wk: wkd, mins: mins, avg: qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null, p: n ? d / n : 0 };
+  }
+
+  /* ---------- the seven limbs ---------- */
+  var LIMBS = [
+    { n: 'Svamin', m: 'the king', g: '<path class="g" d="M10 44 L10 22 L22 32 L32 14 L42 32 L54 22 L54 44 Z"/><path class="g" d="M10 50 H54"/>' },
+    { n: 'Amatya', m: 'the minister', g: '<path class="g" d="M16 12 H44 V48 H16 Z"/><path class="g" d="M22 22 H38 M22 30 H38 M22 38 H32"/><path class="g" d="M44 18 L52 12 M44 44 L52 50"/>' },
+    { n: 'Janapada', m: 'the territory', g: '<path class="g" d="M6 48 L24 16 L38 40 L46 28 L58 48 Z"/><path class="g" d="M20 24 L28 24"/>' },
+    { n: 'Durga', m: 'the fort', g: '<path class="g" d="M10 50 V20 H18 V26 H26 V20 H38 V26 H46 V20 H54 V50 Z"/><path class="g" d="M26 50 V38 C26 32 38 32 38 38 V50"/>' },
+    { n: 'Kosha', m: 'the treasury', g: '<path class="g" d="M10 28 H54 V50 H10 Z"/><path class="g" d="M10 28 C10 14 54 14 54 28"/><path class="g" d="M32 34 L37 39 L32 44 L27 39 Z"/>' },
+    { n: 'Danda', m: 'the army', g: '<path class="g" d="M14 52 L44 12 M50 52 L20 12"/><path class="g" d="M40 8 L50 8 L46 18 Z M24 8 L14 8 L18 18 Z"/>' },
+    { n: 'Mitra', m: 'the ally', g: '<path class="g" d="M6 40 L28 22 V50 Z"/><path class="g" d="M58 40 L36 22 V50 Z"/><path class="g" d="M28 36 H36"/>' }
+  ];
+  function buildLimbs() {
+    var h = '';
+    LIMBS.forEach(function (l, i) {
+      h += '<div class="limb" id="limb' + i + '"><svg viewBox="0 0 64 64" aria-hidden="true">' + l.g + '</svg><b>' + l.n + '</b><span>' + l.m + '</span></div>';
+    });
+    $('limbs').innerHTML = h;
+  }
+  function updateLimbs(p) {
+    var lit = Math.min(7, Math.floor(p * 7 + 1e-9));
+    for (var i = 0; i < 7; i++) $('limb' + i).classList.toggle('on', i < lit);
+    $('lcap').textContent = lit === 0 ? 'None are strong yet. Each lights up as your reading passes another seventh of the course.' :
+      lit < 7 ? lit + ' of 7 limbs are strong. The state is still being built.' : 'All seven limbs are strong. The state is complete.';
+  }
+
+  function renderTop() {
+    $('question').textContent = D.question;
+    var nb = 0, nv = 0, na = 0;
+    D.weeks.forEach(function (w) { w.items.forEach(function (i) { if (i.kind === 'book') nb++; if (i.kind === 'video') nv++; if (i.kind === 'article') na++; }); });
+    $('facts').textContent = D.weeks.length + ' weeks, ' + nb + ' books, ' + nv + ' videos, ' + na + ' articles. About ' + D.avgHours + ' hours a week on average.';
+    buildLimbs(); updateTop();
+  }
+  function updateTop() {
+    var t = totals();
+    updateLimbs(t.p);
+    $('stats').innerHTML =
+      '<div class="stat"><b>' + t.d + ' of ' + t.n + '</b><span>items done</span></div>' +
+      '<div class="stat"><b>' + t.wk + ' of ' + D.weeks.length + '</b><span>weeks finished</span></div>' +
+      '<div class="stat"><b>' + (Math.round(t.mins / 6) / 10) + '</b><span>hours logged</span></div>' +
+      '<div class="stat"><b>' + (t.avg === null ? '–' : t.avg + '%') + '</b><span>average quiz score</span></div>';
+  }
+
+  /* ---------- the weeks ---------- */
+  function itemHTML(i) {
+    var meta = [i.by, i.meta].filter(Boolean).join(' · ');
+    var hrs = i.hrs ? (meta ? ' · ' : '') + 'about ' + (i.hrs < 1 ? Math.max(1, Math.round(i.hrs * 60)) + ' min' : i.hrs + ' h') : '';
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="item"><span class="boxwrap"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="check"></span></span>' +
+      '<span class="itemtext"><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      ((meta || hrs) ? '<span class="m">' + esc(meta) + esc(hrs) + '</span>' : '') +
+      (i.note ? '<span class="nn">' + esc(i.note) + '</span>' : '') + '</span></label>';
+  }
+  function group(title, items) { return items.length ? '<div class="grp"><h3>' + title + '</h3>' + items.map(itemHTML).join('') + '</div>' : ''; }
+  function panelHTML(w) {
+    var books = w.items.filter(function (i) { return i.kind === 'book'; });
+    var vids = w.items.filter(function (i) { return i.kind === 'video'; });
+    var arts = w.items.filter(function (i) { return i.kind === 'article'; });
+    var work = w.items.filter(function (i) { return i.kind === 'quiz' || i.kind === 'essay'; });
+    var h = '<p class="meta">About ' + w.hrs + ' hours' + (w.heavy ? ' · a heavy week' : '') + '</p>';
+    h += group('The book', books) + group('Videos', vids) + group('Articles', arts) + group('Quiz and writing', work);
+    h += '<div class="card"><h3>Questions to hold</h3><ol>' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol></div>';
+    if (w.synth) {
+      h += '<div class="card"><h3>Unit synthesis essay</h3><p><b>About ' + w.synth.words + ' words. This replaces the weekly essay.</b> ' + esc(w.synth.prompt) + '</p>' +
+        '<p class="sub2" style="margin-top:10px">Or answer one of these at the same length:</p><p style="margin-top:6px">' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p style="margin-top:8px">' + esc(a) + '</p>'; }).join('') + '</div>';
+    } else {
+      h += '<div class="card"><h3>' + (w.final ? 'Final project' : 'Essay prompts') + '</h3><p><b>' + (w.final ? 'About ' : 'Main, about ') + w.essay.words + ' words.</b> ' + esc(w.essay.main) + '</p>' +
+        w.essay.alt.map(function (a) { return '<p style="margin-top:8px">' + esc(a) + '</p>'; }).join('') + '</div>';
+    }
+    h += '<div class="card"><h3>Your record</h3><div class="fields">' +
+      '<label for="qs' + w.n + '">Quiz score, percent<input id="qs' + w.n + '" data-f="q" data-w="' + w.n + '" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es' + w.n + '">Essay status<select id="es' + w.n + '" data-f="e" data-w="' + w.n + '">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ms' + w.n + '">Minutes spent<input id="ms' + w.n + '" data-f="m" data-w="' + w.n + '" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label class="wide" for="ns' + w.n + '">Notes<textarea id="ns' + w.n + '" data-f="t" data-w="' + w.n + '">' + esc(S.t[w.n] || '') + '</textarea></label></div></div>';
+    return h;
+  }
+  function renderWeeks() {
+    var h = '';
+    D.units.forEach(function (u) {
+      h += '<div class="unit-head"><span class="roman">' + ['I','II','III','IV','V','VI'][u.id - 1] + '</span><h2>' + esc(u.name) + '</h2><p>' + esc(u.blurb) + '</p></div>';
+      D.weeks.filter(function (w) { return w.unit === u.id; }).forEach(function (w) {
+        var p = wp(w), isOpen = !!open[w.n];
+        h += '<div class="wk' + (p.p >= 1 ? ' done' : '') + '" id="wk' + w.n + '" data-week="' + w.n + '">' +
+          '<button class="wk-head" aria-expanded="' + isOpen + '" aria-controls="p' + w.n + '">' +
+          '<span class="badge"><b>' + w.n + '</b></span>' +
+          '<span><span class="ttl">' + esc(w.title) + '</span><span class="foc">' + esc(w.focus) + '</span></span>' +
+          '<span class="prog">' + (p.p >= 1 ? 'done' : p.d + ' of ' + p.n) + '</span><span class="chev" aria-hidden="true"></span></button>' +
+          '<div class="bar"><i style="width:' + Math.round(p.p * 100) + '%"></i></div>' +
+          '<div class="panel" id="p' + w.n + '"' + (isOpen ? '' : ' hidden') + '>' + (isOpen ? panelHTML(w) : '') + '</div></div>';
+      });
+    });
+    $('weeks').innerHTML = h;
+  }
+  function updateWeek(n) {
+    var w = wk(n), p = wp(w), el = $('wk' + n);
+    el.classList.toggle('done', p.p >= 1);
+    el.querySelector('.prog').textContent = p.p >= 1 ? 'done' : p.d + ' of ' + p.n;
+    el.querySelector('.bar i').style.width = Math.round(p.p * 100) + '%';
+  }
+  function renderMore() {
+    var m = '';
+    m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>How to run the course</summary><p>One whole book a week. Open a week, tick each item as you finish it, and log your quiz score, essay status and minutes. Each seventh of your progress lights another limb of the state. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Optional items do not count toward finishing a week. Weeks 2, 4, 7 and 9 end a unit and carry a synthesis essay in place of the weekly essay; week 13 is the final project.</p></details>';
+    m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    $('more').innerHTML = m;
+  }
+  function fullRender() { renderTop(); renderWeeks(); }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var hd = e.target.closest ? e.target.closest('.wk-head') : null;
+    if (!hd) return;
+    var n = Number(hd.closest('.wk').getAttribute('data-week')), p = $('p' + n), now = hd.getAttribute('aria-expanded') !== 'true';
+    open[n] = now; hd.setAttribute('aria-expanded', now ? 'true' : 'false');
+    if (now) { p.innerHTML = panelHTML(wk(n)); p.hidden = false; } else { p.hidden = true; p.innerHTML = ''; }
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id'), n = (D.weeks.filter(function (w) { return w.items.some(function (i) { return i.id === id; }); })[0] || {}).n;
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      updateWeek(n); updateTop(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e') { S.e[t.getAttribute('data-w')] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t.getAttribute && t.getAttribute('data-f'), n = t.getAttribute && t.getAttribute('data-w');
+    if (!f || f === 'e') return;
+    if (f === 'q') { if (t.value === '') delete S.q[n]; else S.q[n] = Math.max(0, Math.min(100, Number(t.value))); updateTop(); }
+    else if (f === 'm') { if (t.value === '') delete S.m[n]; else S.m[n] = Math.max(0, Number(t.value)); updateTop(); }
+    else if (f === 't') { if (t.value === '') delete S.t[n]; else S.t[n] = t.value; }
+    queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    fullRender(); renderMore();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        if (!(document.activeElement && $('weeks').contains(document.activeElement))) fullRender(); else updateTop();
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+<script>
+/* The star field behind the seven limbs: rings, a heptagram through the limb seals, and one star per week. */
+(function () {
+  var svg = document.getElementById('field'), C = 200, NS = 'http://www.w3.org/2000/svg';
+  var N = (function () { try { return JSON.parse(document.getElementById('data').textContent).weeks.length; } catch (e) { return 13; } })();
+  function el(tag, a, parent) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); (parent || svg).appendChild(e); return e; }
+  var spin = el('g', { 'class': 'spin' });
+  el('circle', { cx: C, cy: C, r: 196, 'class': 'ring' }, spin);
+  el('circle', { cx: C, cy: C, r: 186, 'class': 'ring fine' }, spin);
+  for (var t = 0; t < 52; t++) { var a = t / 52 * 2 * Math.PI; el('line', { x1: C + 190 * Math.cos(a), y1: C + 190 * Math.sin(a), x2: C + (t % 4 ? 193 : 196) * Math.cos(a), y2: C + (t % 4 ? 193 : 196) * Math.sin(a), 'class': 'ring' }, spin); }
+  el('circle', { cx: C, cy: C, r: 144, 'class': 'ring' });
+  el('circle', { cx: C, cy: C, r: 70, 'class': 'ring fine' });
+  var pts = []; for (var i = 0; i < 7; i++) { var b = -Math.PI / 2 + i * 2 * Math.PI / 7; pts.push([C + 144 * Math.cos(b), C + 144 * Math.sin(b)]); }
+  var d = ''; for (var j = 0; j < 7; j++) { var p = pts[(j * 3) % 7]; d += (j ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); } d += 'Z';
+  el('path', { d: d, 'class': 'star7' });
+  var stars = [];
+  for (var w = 0; w < N; w++) {
+    var g = -Math.PI / 2 + w * 2 * Math.PI / N, x = C + 172 * Math.cos(g), y = C + 172 * Math.sin(g), s = 6;
+    stars.push(el('path', { d: 'M' + x + ' ' + (y - s) + 'L' + (x + s * .45) + ' ' + y + 'L' + x + ' ' + (y + s) + 'L' + (x - s * .45) + ' ' + y + 'Z', 'class': 'wkstar' }));
+  }
+  function light() {
+    for (var k = 0; k < N; k++) { var wk = document.getElementById('wk' + (k + 1)); stars[k].classList.toggle('lit', !!(wk && wk.classList.contains('done'))); }
+  }
+  window.__lightStars = light;
+  (function () {
+    var target = document.getElementById('stats');
+    if (window.MutationObserver && target) new MutationObserver(light).observe(target, { childList: true });
+    light();
+  })();
+})();
+</script>
+
+</body></html>
+</body></html>

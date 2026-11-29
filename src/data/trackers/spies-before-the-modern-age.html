@@ -1,0 +1,345 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Spies Before the Modern Age</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&display=swap">
+<style>
+:root {
+  --desk: #eceee9;
+  --manila: #ebe0c7; --manila-dk: #e0d2b2; --manila-ln: #d3c19c;
+  --paper: #fbfaf6; --paper2: #f4f1e8; --ink: #34383e; --dim: #6c6f73; --line: #e4ddcd;
+  --red: #a8655a; --char: #c9c1b0; --green: #5d7f6a;
+  --type: 'Cormorant Garamond', Georgia, serif; --read: 'Literata', Georgia, serif;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--desk); color: var(--ink); font-family: var(--read); font-size: 18px; line-height: 1.7; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid #2f4f8f; outline-offset: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 34px 24px 70px; }
+
+/* the folder and its tabs */
+.file { display: grid; grid-template-columns: minmax(0, 1fr) 176px; align-items: start; }
+.folder { background: var(--manila); border-radius: 4px 0 4px 4px; padding: 22px; box-shadow: 0 1px 0 var(--manila-ln), 0 20px 40px rgba(60,65,55,.08); position: relative; min-height: 760px; }
+.folder::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--manila-dk); border-radius: 4px 0 0 0; }
+.tabs { display: flex; flex-direction: column; gap: 4px; padding-top: 18px; }
+.tab { all: unset; box-sizing: border-box; cursor: pointer; display: block; background: var(--manila-dk); border-radius: 0 6px 6px 0; padding: 8px 12px 8px 10px; font-family: var(--type); font-weight: 600; font-size: 18px; line-height: 1.2; color: var(--ink); box-shadow: inset 5px 0 5px -4px rgba(0,0,0,.06); position: relative; }
+.tab:nth-child(even) { margin-left: 10px; }
+.tab:hover { background: #e6dbc0; }
+.tab:focus-visible { outline: 2px solid #2f4f8f; outline-offset: 1px; }
+.tab .no { font-size: 14px; color: var(--dim); display: block; font-style: italic; font-weight: 500; }
+.tab .tally { display: block; font-family: var(--read); font-weight: 400; font-size: 12px; color: var(--dim); margin-top: 2px; }
+.tab.done .tally { color: var(--red); }
+.tab.sel { background: var(--manila); box-shadow: none; margin-left: -2px; }
+.tab.sel:nth-child(even) { margin-left: 8px; }
+.cover-tab { background: #e4d8bb; }
+
+/* the cover */
+.cover { background: var(--manila); padding: 26px 34px 30px; position: relative; }
+.label { background: var(--paper); display: inline-block; padding: 14px 22px 16px; border: 1px solid var(--manila-ln); box-shadow: 0 1px 0 var(--line); max-width: calc(100% - 200px); }
+.label small { font-family: var(--type); font-style: italic; font-size: 18px; color: var(--dim); display: block; }
+.label h1 { font-family: var(--type); font-weight: 600; font-size: clamp(38px, 6vw, 68px); line-height: 1.02; margin: 2px 0 0; letter-spacing: -.005em; }
+.stamp { font-family: var(--type); font-style: italic; font-weight: 600; color: var(--red); border: 1.5px solid var(--red); border-radius: 3px; padding: 2px 16px; font-size: 26px; display: inline-block; transform: rotate(-3deg); opacity: .85; }
+.cover .stamp { position: absolute; right: 40px; top: 34px; }
+.summary { background: var(--paper); margin-top: 26px; padding: 26px 30px; border: 1px solid var(--line); position: relative; }
+.summary h2 { font-family: var(--type); font-weight: 600; font-size: 26px; margin: 0 0 8px; }
+.redact { font-size: 19px; line-height: 1.85; margin: 0; max-width: 40em; }
+.redact .w { transition: color .8s ease; }
+.redact .w.hid { color: var(--char); }
+.reveal { font-style: italic; font-size: 15px; color: var(--dim); margin: 14px 0 0; }
+.slip { margin-top: 22px; background: var(--paper); border: 1px solid var(--line); padding: 18px 24px 16px; }
+.slip h2 { font-family: var(--type); font-weight: 600; font-size: 26px; margin: 0 0 8px; }
+.slip table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.slip td { padding: 6px 8px 6px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.slip td.n { font-family: var(--type); font-weight: 600; font-size: 18px; width: 38px; color: var(--dim); }
+.slip td.s { font-style: italic; font-size: 15px; text-align: right; white-space: nowrap; color: var(--dim); }
+.slip td.s.c { color: var(--red); }
+.slip button { all: unset; cursor: pointer; text-decoration: underline; text-decoration-color: var(--manila-ln); text-underline-offset: 4px; }
+.slip button:focus-visible { outline: 2px solid #2f4f8f; outline-offset: 2px; }
+.how { font-size: 16px; color: var(--dim); margin: 16px 0 0; max-width: 46em; }
+.savenote { margin: 14px 0 0; padding: 10px 14px; background: #efe4c8; color: #4a3d1c; font-size: 16px; }
+
+/* an open file */
+.open { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 18px; align-items: start; }
+.sheet { background: var(--paper); border: 1px solid var(--line); padding: 26px 28px 28px; position: relative; box-shadow: 0 1px 0 var(--line); }
+.memo-h { font-family: var(--type); font-weight: 600; font-style: italic; font-size: 28px; margin: 0 0 12px; }
+.memo { display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 3px 12px; font-size: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--manila-ln); margin: 0 0 16px; }
+.memo dt { font-style: italic; color: var(--dim); }
+.memo dd { margin: 0; }
+.memo dd.re { font-family: var(--type); font-weight: 700; font-size: 30px; line-height: 1.15; }
+.lede { font-style: italic; font-size: 19px; margin: 0 0 16px; }
+.closed { position: absolute; right: 22px; top: 20px; font-size: 21px; padding: 1px 12px; }
+.prog { font-style: italic; font-size: 15px; color: var(--dim); margin: 0 0 18px; }
+.prog .bar { display: block; height: 6px; background: var(--paper2); margin-top: 5px; max-width: 280px; }
+.prog .bar i { display: block; height: 100%; background: var(--green); }
+.sheet h3 { font-family: var(--type); font-weight: 700; font-size: 23px; margin: 22px 0 6px; }
+.sheet p, .sheet ol { margin: 0 0 10px; }
+.sheet ol { padding-left: 22px; }
+.sub2 { font-size: 15px; color: var(--dim); }
+.clip { position: absolute; top: -16px; right: 46px; width: 22px; height: 58px; border: 2.5px solid #b3b5b1; border-radius: 11px; }
+.clip::after { content: ""; position: absolute; left: 3px; right: 3px; top: 10px; bottom: 6px; border: 2px solid #b3b5b1; border-top: 0; border-radius: 0 0 8px 8px; }
+.inv-h { font-family: var(--type); font-weight: 600; font-style: italic; font-size: 28px; margin: 4px 0 4px; }
+.inv-sub { font-size: 15px; color: var(--dim); margin: 0 0 10px; }
+.ex { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 13px 0; border-top: 1px solid var(--line); cursor: pointer; align-items: start; }
+.ex:last-of-type { border-bottom: 1px solid var(--line); }
+.bw { position: relative; display: inline-block; }
+.bw input { position: absolute; opacity: 0; width: 28px; height: 28px; margin: 0; }
+.bx { display: grid; place-items: center; width: 24px; height: 24px; border: 1.5px solid #8d8a83; border-radius: 4px; background: #fff; margin-top: 3px; }
+.bw input:checked + .bx { border-color: var(--green); background: var(--green); }
+.bw input:checked + .bx::after { content: ""; width: 6px; height: 12px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg) translate(-1px, -1px); }
+.bw input:focus-visible + .bx { outline: 2px solid #2f4f8f; outline-offset: 2px; }
+.ex .tag { font-style: italic; font-size: 13.5px; color: var(--dim); display: block; }
+.ex .t { font-weight: 700; display: block; line-height: 1.3; font-size: 17.5px; }
+.ex .t a { text-decoration-color: var(--manila-ln); text-underline-offset: 4px; }
+.ex .t a:hover { text-decoration-color: var(--red); }
+.ex .m { display: block; font-size: 14.5px; color: var(--dim); line-height: 1.4; margin-top: 2px; }
+.ex .nn { display: block; font-size: 15px; font-style: italic; color: var(--dim); line-height: 1.45; margin-top: 3px; }
+.ex.book { background: var(--paper2); padding: 14px 12px; border-top: 0; margin-bottom: 6px; }
+.ex.book .t { font-size: 21px; }
+.opt { font-style: italic; font-size: 12px; border-radius: 3px; border: 1px solid var(--dim); padding: 0 5px; margin-left: 8px; color: var(--dim); font-weight: 400; }
+.ex input:checked ~ .tx .t { text-decoration: line-through; text-decoration-color: var(--green); text-decoration-thickness: 1.5px; }
+.logbook { margin-top: 18px; }
+.fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 14px; }
+.fields label { font-style: italic; font-size: 14px; color: var(--dim); display: block; }
+.fields input, .fields select, .fields textarea { display: block; width: 100%; margin-top: 3px; font-family: var(--read); font-size: 17px; color: var(--ink); background: #fbf9f3; border: 1px solid #cfc7b5; border-radius: 4px; padding: 7px 9px; }
+.fields .wide { grid-column: 1 / -1; }
+.fields textarea { min-height: 90px; resize: vertical; line-height: 1.5; }
+.nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+.nav button { font-family: var(--read); font-size: 15px; border-radius: 4px; background: var(--paper); color: var(--ink); border: 1px solid var(--manila-ln); padding: 10px 16px; cursor: pointer; min-height: 44px; }
+.nav button[disabled] { opacity: .4; cursor: default; }
+.more { margin-top: 30px; }
+.fold { background: var(--paper); border: 1px solid var(--line); margin-bottom: 8px; }
+.fold summary { cursor: pointer; padding: 13px 18px; font-family: var(--type); font-weight: 600; font-size: 22px; }
+.fold > :not(summary) { margin: 0 18px 16px 38px; max-width: 44em; }
+.fold li { margin-bottom: 8px; }
+
+@media (max-width: 900px) {
+  .wrap { padding: 18px 12px 50px; }
+  .file { grid-template-columns: minmax(0, 1fr); }
+  .tabs { order: -1; flex-direction: row; flex-wrap: wrap; gap: 4px; padding: 0 0 0 6px; }
+  .tab, .tab:nth-child(even), .tab.sel, .tab.sel:nth-child(even) { margin-left: 0; border-radius: 6px 6px 0 0; width: calc((100% - 30px) / 7); padding: 7px 2px; text-align: center; font-size: 13px; }
+  .tab .lab { display: none; }
+  .tab .no { font-size: 17px; color: var(--ink); font-style: normal; }
+  .tab .tally { font-size: 11px; }
+  .tab .fw { display: none; }
+  .folder { padding: 10px; border-radius: 0 0 4px 4px; min-height: 0; }
+  .cover { padding: 16px 12px 20px; }
+  .label { max-width: 100%; }
+  .cover .stamp { position: static; display: inline-block; margin: 14px 0 0; font-size: 22px; }
+  .summary { padding: 18px 16px; }
+  .redact { font-size: 18px; }
+  .open { grid-template-columns: minmax(0, 1fr); }
+  .sheet { padding: 20px 16px; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .slip { padding: 14px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .redact .w { transition: none; } }
+</style>
+
+<main class="wrap">
+  <div class="file">
+    <section class="folder" id="folder" aria-live="polite"></section>
+    <nav class="tabs" id="tabs" aria-label="File tabs, one for each week"></nav>
+  </div>
+  <p class="savenote" id="savenote" hidden></p>
+  <div class="more" id="more"></div>
+</main>
+
+<script id="data" type="application/json">{"title": "Spies Before the Modern Age", "question": "How did rulers, generals and spymasters gather secrets before the twentieth century, and what changed, and what stayed the same, between ancient espionage and nineteenth-century intelligence?", "outcomes": ["Trace intelligence work from Egypt, Persia, China and India through Greece, Rome, Byzantium, the Islamic world and Venice to Walsingham, Richelieu, Washington, Napoleon's wars and the American Civil War.", "Explain the old tradecraft: agents and their types, disguises, couriers, codes and ciphers, invisible ink, intercepted letters, double agents and counterintelligence.", "Tell the difference between an agent's report, an intercepted message and a scout's sighting, and say how each became usable intelligence.", "Compare personal spy networks run by one patron with permanent state services such as Venice's Council of Ten.", "Answer, with evidence, what changed between ancient espionage and nineteenth-century intelligence, and what remained the same."], "respect": "", "units": [{"id": 1, "name": "Ancient intelligence", "blurb": "States, agents and betrayal: Egypt, Persia, China, India, Greece and Hannibal's war with Rome."}, {"id": 2, "name": "Secret writing and hidden networks", "blurb": "Roman intelligence, codes and ciphers, the Assassins and Venice, and Walsingham's network."}, {"id": 3, "name": "Spymasters of the early modern age", "blurb": "Richelieu and Father Joseph, Washington's spies, Napoleon's codes and the Civil War."}], "weeks": [{"n": 1, "unit": 1, "short": "First spies", "title": "The first intelligence services", "focus": "Where does espionage begin, and what did Egypt, Persia and Sun Tzu already know about agents?", "practice": "List Sun Tzu's five types of spy. Next to each, write one modern job or role that does the same thing.", "items": [{"id": "w1-b", "kind": "book", "title": "Origins of Intelligence Services", "by": "Francis Dvornik", "meta": "Rutgers University Press, 1974, about 334 pp", "url": "https://www.goodreads.com/book/show/3177569-origins-of-intelligence-services", "hrs": 7.5, "note": "A comparative history from the ancient Near East, Persia, Greece, Rome and Byzantium to the Arab empires, the Mongols, China and Muscovy. Replaces The Art of War, as in your revised plan. Confirmed via Crossref reviews (1974, 334 pp)."}, {"id": "w1-v1", "kind": "video", "title": "How To Use Sun Tzu's Five Types of Spy, Correctly", "by": "Antony Cummins", "meta": "50:10", "url": "https://www.youtube.com/watch?v=vXR18zwtAJo", "hrs": 0.84, "note": "Sun Tzu's categories of agents, from a historian of espionage manuals. This is how the course covers The Art of War.", "optional": false}, {"id": "w1-v2", "kind": "video", "title": "The Secret World: A History of Intelligence and Espionage", "by": "International Spy Museum", "meta": "1:00:01", "url": "https://www.youtube.com/watch?v=X9q8Dx9JxA4", "hrs": 1.0, "note": "A talk on the whole history of spying, from the Spy Museum. Optional orientation, in place of the 'Spies through the ages' podcast on your list.", "optional": true}, {"id": "w1-a1", "kind": "article", "title": "Espionage and Intelligence, Early Historical Foundations", "by": "Encyclopedia of Espionage, Intelligence, and Security, via Encyclopedia.com", "meta": "Encyclopedia.com", "url": "https://www.encyclopedia.com/politics/encyclopedias-almanacs-transcripts-and-maps/espionage-and-intelligence-early-historical-foundations", "hrs": 0.4, "note": "A readable overview of ancient and medieval espionage. You will come back to it in weeks 4, 5 and 12.", "optional": false}, {"id": "w1-q", "kind": "quiz", "title": "Quiz for week 1", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 1' to Claude. Record your score in Your record."}, {"id": "w1-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did the earliest states need to know, and who did they send to find out?", "Which of Sun Tzu's five spies is the most dangerous to use, and why?", "What does Dvornik think the first intelligence services had in common?"], "essay": {"words": 800, "main": "Argue what the earliest intelligence services had in common, using Dvornik and Sun Tzu's types of spy.", "alt": ["Craft: write a short report from an Egyptian or Persian agent to the king, in 150 words.", "Personal myth: when did you last gather information quietly before making a move?"]}, "hrs": 10.5}, {"n": 2, "unit": 1, "short": "Kautilya", "title": "Kautilya's spies", "focus": "How did the Arthashastra organise spies: recruits, disguises, fixed and wandering agents, and checking one report against another?", "practice": "Design a three-person spy cell from the Arthashastra: give each a disguise and a cover story, and say how you would check their reports against each other.", "items": [{"id": "w2-b", "kind": "book", "title": "The First Great Political Realist: Kautilya and His Arthashastra", "by": "Roger Boesche", "meta": "Lexington Books, 2002, about 135 pp", "url": "https://www.goodreads.com/search?q=The+First+Great+Political+Realist+Boesche", "hrs": 3.5, "note": "A short, readable guide to Kautilya's statecraft, including his spy system. Confirmed via Open Library (2002)."}, {"id": "w2-v1", "kind": "video", "title": "Spies of Ancient India", "by": "Jay Vardhan Singh", "meta": "9:49", "url": "https://www.youtube.com/watch?v=w6q3v0y9Wlw", "hrs": 0.16, "note": "A short popular explainer from an Indian history channel (2024).", "optional": false}, {"id": "w2-q", "kind": "quiz", "title": "Quiz for week 2", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 2' to Claude. Record your score in Your record."}, {"id": "w2-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What disguises did Kautilya's spies use, and why those ones?", "How did a king check whether a spy was lying?", "Why did Kautilya spend so much effort spying on his own subjects?"], "essay": {"words": 800, "main": "Argue whether Kautilya's spy system served the state or the king, using Boesche.", "alt": ["Craft: write a wandering spy's report to the king, in the style of the Arthashastra.", "Personal myth: who in your life checks your reports against someone else's?"]}, "hrs": 5.5}, {"n": 3, "unit": 1, "short": "Greek spies", "title": "Espionage and treason in classical Greece", "focus": "How did Greek city-states gather intelligence through diplomats, friends and traitors, and what made betrayal so common?", "practice": "Pick one Greek case of betrayal from the book and draw the chain of people the information passed through.", "items": [{"id": "w3-b", "kind": "book", "title": "Espionage and Treason in Classical Greece: Ancient Spies and Lies", "by": "Andre Gerolymatos", "meta": "Hamilton Books (Rowman and Littlefield), 2020, a short book", "url": "https://www.goodreads.com/book/show/51997465-espionage-and-treason-in-classical-greece", "hrs": 3.5, "note": "Intelligence through diplomatic and personal relationships, loyalty and betrayal. Replaces The Lost World of Byzantium, as in your revised plan. Confirmed via Open Library (2020)."}, {"id": "w3-v1", "kind": "video", "title": "Part VIII: Cyber Security in the Ancient World", "by": "planksip", "meta": "19:25", "url": "https://www.youtube.com/watch?v=Ng0hHY1J0-E", "hrs": 0.32, "note": "Part of a series on secret communication in antiquity. From a small channel.", "optional": false}, {"id": "w3-a1", "kind": "article", "title": "Spies in Ancient Greece", "by": "J. A. Richmond", "meta": "Greece and Rome, 45(1), 1998", "url": "https://doi.org/10.1093/gr/45.1.1", "hrs": 0.8, "note": "A classic scholarly article on Greek spies. Your list had 'Espionage in Ancient Civilizations' here, which I could not find; this replaces it. May need library access.", "optional": false}, {"id": "w3-q", "kind": "quiz", "title": "Quiz for week 3", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 3' to Claude. Record your score in Your record."}, {"id": "w3-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Why were Greek diplomats (proxenoi) so useful as sources?", "What made treason so tempting in the Greek world?", "How did the Greeks talk about spies, and why did they distrust them?"], "essay": {"words": 800, "main": "Argue why personal relationships mattered more than spies in Greek intelligence, using Gerolymatos.", "alt": ["Craft: write a letter from a Greek traitor offering secrets to Persia.", "Personal myth: when has a friendship given you information you were not meant to have?"]}, "hrs": 6.4}, {"n": 4, "unit": 1, "short": "Hannibal", "title": "Hannibal's war of deception", "focus": "How did Hannibal use scouts, spies and deception against Rome, and how did he read his enemy's intentions?", "practice": "Pick one Hannibal battle and write what each side knew and did not know about the other the night before.", "items": [{"id": "w4-b", "kind": "book", "title": "Hannibal: Rome's Greatest Enemy", "by": "Philip Freeman", "meta": "about 2022 (publisher and year not confirmed)", "url": "https://www.goodreads.com/search?q=Hannibal+Rome%27s+Greatest+Enemy+Freeman", "hrs": 6.0, "note": "A readable military biography; apply the intelligence questions to a continuous narrative. A 2021 review of the book is listed in Crossref; the publisher could not be confirmed."}, {"id": "w4-v1", "kind": "video", "title": "Units of History: The Speculatores, Spies of the Roman Army", "by": "Invicta", "meta": "20:33", "url": "https://www.youtube.com/watch?v=xpPY5yU9w7I", "hrs": 0.34, "note": "A documentary on Rome's military scouts and spies. You will come back to it in week 5.", "optional": false}, {"id": "w4-a1", "kind": "article", "title": "How the Speculatores Became the Secret Spies of the Roman Empire", "by": "TheCollector", "meta": "TheCollector", "url": "https://www.thecollector.com/roman-speculatores-secret-spies-empire/", "hrs": 0.3, "note": "A popular article to pair with the video.", "optional": false}, {"id": "w4-q", "kind": "quiz", "title": "Quiz for week 4", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 4' to Claude. Record your score in Your record."}, {"id": "w4-s", "kind": "essay", "title": "Unit essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Ancient intelligence essay. Using weeks 1 to 4, write about what ancient states and generals needed to know, and how they found it out, with one example from Asia and one from the Mediterranean."}, "guiding": ["When did Hannibal know more than the Romans, and how?", "How did deception work as the other side of intelligence?", "What did Rome learn from losing to him?"], "essay": {"words": 800, "main": "Argue how far Hannibal's victories depended on intelligence and deception, using Freeman.", "alt": ["Craft: write a Roman scout's report before Cannae.", "Personal myth: when did you read someone's intentions correctly, and how?"]}, "hrs": 8.9}, {"n": 5, "unit": 2, "short": "Roman intelligence", "title": "Intelligence in ancient Rome", "focus": "How did Rome gather intelligence, counter enemy spies, run clandestine operations and link intelligence to command?", "practice": "Draw the Roman chain from scout to general to emperor, and mark where information could be lost or twisted.", "items": [{"id": "w5-b", "kind": "book", "title": "Intelligence Activities in Ancient Rome: Trust in the Gods, But Verify", "by": "Rose Mary Sheldon", "meta": "Routledge, 2005, about 360 pp", "url": "https://www.goodreads.com/en/book/show/387548.Intelligence_Activities_in_Ancient_Rome", "hrs": 8.0, "note": "The operational detail: collection, counterintelligence, covert action, scouts and communications. Replaces The Venetian Empire, as in your revised plan. Confirmed via Crossref (Routledge, 2004 to 2005)."}, {"id": "w5-p1", "kind": "podcast", "title": "Episode 81: Espionage in Ancient Rome with Colonel Rose Mary Sheldon", "by": "Spycraft 101 podcast", "meta": "1:01:50", "url": "https://www.youtube.com/watch?v=X46uK37d4pc", "hrs": 1.03, "note": "An interview with the author of this week's book. New, not on your list.", "optional": false}, {"id": "w5-p2", "kind": "podcast", "title": "Did Roman Emperors Employ Spies?", "by": "The Pax Romana Podcast, Professor Colin Elliott", "meta": "15:38", "url": "https://www.youtube.com/watch?v=AjY8SW88zug", "hrs": 0.26, "note": "A short podcast episode by a Roman historian. New, not on your list.", "optional": false}, {"id": "w5-a1", "kind": "article", "title": "The Secret Service of Ancient Rome (Frumentarii and Agentes in Rebus)", "by": "TheCollector", "meta": "TheCollector", "url": "https://www.thecollector.com/ancient-roman-secret-service-frumentarii-agentes-rebus/", "hrs": 0.3, "note": "How grain officers became Rome's secret police. New, not on your list.", "optional": false}, {"id": "w5-q", "kind": "quiz", "title": "Quiz for week 5", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 5' to Claude. Record your score in Your record."}, {"id": "w5-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What were the speculatores and frumentarii, and how did they differ?", "Why does Sheldon say Rome was slow to build a real intelligence service?", "How did the emperors use spies against their own people?"], "essay": {"words": 800, "main": "Argue why Rome, with all its power, so often lacked good intelligence, using Sheldon.", "alt": ["Craft: write a frumentarius's report on a suspicious senator.", "Personal myth: what do you trust, and what do you verify?"]}, "hrs": 11.4}, {"n": 6, "unit": 2, "short": "Ciphers", "title": "Codes, ciphers and secret writing", "focus": "How do substitution, transposition, hidden writing and invisible ink work, and how are they broken?", "practice": "Write a short message in a substitution cipher and one in invisible ink (lemon juice), swap with someone, and break each other's.", "items": [{"id": "w6-b", "kind": "book", "title": "Codes, Ciphers and Secret Writing", "by": "Martin Gardner", "meta": "Simon and Schuster, 1972 (Dover reprint), about 105 pp", "url": "https://www.goodreads.com/search?q=Codes+Ciphers+and+Secret+Writing+Gardner", "hrs": 3.0, "note": "A short, hands-on guide to the main kinds of cipher. Confirmed via Open Library (1972)."}, {"id": "w6-v1", "kind": "video", "title": "History of Crypto: 500 BC to Quantum Computing", "by": "Luke Crouch, ThunderPlains 2019 (via Quantom Codes)", "meta": "44:57", "url": "https://www.youtube.com/watch?v=BXiTo07mCNc", "hrs": 0.75, "note": "A conference talk. Watch the historical opening; the modern half is optional.", "optional": false}, {"id": "w6-v2", "kind": "video", "title": "Mary, Queen of Scots: The Secret Code That Cost Her Head", "by": "Cipher Cabinet", "meta": "13:46", "url": "https://www.youtube.com/watch?v=AN2LA_FZC0I", "hrs": 0.23, "note": "A short explainer on the Babington cipher. A brand-new small channel (2026). New, not on your list.", "optional": true}, {"id": "w6-a1", "kind": "article", "title": "Deciphering Mary Stuart's lost letters from 1578-1584", "by": "George Lasry, Norbert Biermann and Satoshi Tomokiyo", "meta": "Cryptologia, 47(2), 2023", "url": "https://doi.org/10.1080/01611194.2022.2160677", "hrs": 1.0, "note": "How codebreakers in 2023 read 57 of Mary's ciphered letters. Open access.", "optional": false}, {"id": "w6-q", "kind": "quiz", "title": "Quiz for week 6", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 6' to Claude. Record your score in Your record."}, {"id": "w6-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["Which kind of cipher is easiest to break, and why?", "How did the codebreakers read Mary's lost letters?", "Why did people keep using weak ciphers when stronger ones existed?"], "essay": {"words": 800, "main": "Argue why secret writing so often failed the people who trusted it, using Gardner and the Mary Stuart article.", "alt": ["Craft: write and encipher a short historical message, then explain how someone would break it.", "Personal myth: what secret have you written down, and where did you hide it?"]}, "hrs": 6.5}, {"n": 7, "unit": 2, "short": "Assassins and Venice", "title": "The Assassins, the Fatimid court and Venice", "focus": "How did a hidden sect, a royal court and a merchant republic each organise secrets, and what makes a network last?", "practice": "Compare three networks (the Assassins, a court, Venice) in a table: who ran it, how members were recruited, and how secrets moved.", "items": [{"id": "w7-b", "kind": "book", "title": "The Assassins: A Radical Sect in Islam", "by": "Bernard Lewis", "meta": "Weidenfeld and Nicolson, 1967, about 170 to 230 pp", "url": "https://www.goodreads.com/search?q=The+Assassins+A+Radical+Sect+in+Islam+Lewis", "hrs": 4.5, "note": "A short classic history of the Nizari Ismailis. Confirmed via Open Library (1967)."}, {"id": "w7-v1", "kind": "video", "title": "Hashashins: Origins of the Order of Assassins", "by": "Kings and Generals", "meta": "20:50", "url": "https://www.youtube.com/watch?v=vG8qmlKdRjs", "hrs": 0.35, "note": "A well-made animated history. New, not on your list.", "optional": false}, {"id": "w7-v2", "kind": "video", "title": "Eastern Roman Empire: Diplomacy and Espionage", "by": "Kings and Generals", "meta": "18:34", "url": "https://www.youtube.com/watch?v=ESjMCqQzd0M", "hrs": 0.31, "note": "Byzantine intelligence, to go with Dvornik's Byzantine chapters. New, not on your list.", "optional": true}, {"id": "w7-v3", "kind": "video", "title": "The Hidden Government That Ruled Venice", "by": "Lore and Ruin", "meta": "19:56", "url": "https://www.youtube.com/watch?v=2qs6lLG83Bc", "hrs": 0.33, "note": "The Council of Ten. A small new channel (2026). New, not on your list.", "optional": true}, {"id": "w7-p1", "kind": "podcast", "title": "Venice's Secret Service, with Ioanna Iordanou", "by": "SpyCast, International Spy Museum", "meta": "runtime not confirmed (about an hour)", "url": "https://thecyberwire.com/podcasts/spycast/592/notes", "hrs": 1.0, "note": "The leading historian of Venetian intelligence on the Council of Ten (June 2023). New, not on your list.", "optional": false}, {"id": "w7-a1", "kind": "article", "title": "The Assassins", "by": "World History Encyclopedia", "meta": "World History Encyclopedia", "url": "https://www.worldhistory.org/The_Assassins/", "hrs": 0.3, "note": "A short overview. New, not on your list. The site blocks automated checks.", "optional": false}, {"id": "w7-a2", "kind": "article", "title": "A petition to a woman at the Fatimid court (413-414 AH / 1022-23 CE)", "by": "Marina Rustow", "meta": "Bulletin of the School of Oriental and African Studies, 73(1), 2010", "url": "https://doi.org/10.1017/s0041977x09990322", "hrs": 1.0, "note": "Court access and information brokering through a woman at court. Scholarly.", "optional": true}, {"id": "w7-a3", "kind": "article", "title": "The secret service of Renaissance Venice: intelligence organisation in the sixteenth century", "by": "Ioanna Iordanou", "meta": "Journal of Intelligence History, 21(3), 2022", "url": "https://radar.brookes.ac.uk/radar/file/3d669bd8-c10c-4436-9964-30144f90502e/1/The%20secret%20service%20of%20Renaissance%20Venice%20intelligence%20organisation%20in%20the%20sixteenth%20century.pdf", "hrs": 1.0, "note": "The bridge to week 8. The link is the author's open copy at Oxford Brookes.", "optional": false}, {"id": "w7-q", "kind": "quiz", "title": "Quiz for week 7", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 7' to Claude. Record your score in Your record."}, {"id": "w7-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How did the Assassins use secrecy, and what did their enemies imagine about them?", "What made Venice's service the first truly state-run one?", "What does access to a court give a spy that a hidden cell cannot?"], "essay": {"words": 800, "main": "Argue what made one of these networks (the Assassins or Venice) last, using Lewis or Iordanou.", "alt": ["Craft: write the Council of Ten's orders to a new informer.", "Personal myth: what group have you belonged to that kept secrets?"]}, "hrs": 8.9}, {"n": 8, "unit": 2, "short": "Walsingham", "title": "Walsingham, Elizabeth's spymaster", "focus": "How did Walsingham build his network of agents, double agents and intercepted letters, and how did intermediaries gain trust?", "practice": "Map Walsingham's network from the book: write down five agents, what each one could reach, and who they reported to.", "items": [{"id": "w8-b", "kind": "book", "title": "Her Majesty's Spymaster: Elizabeth I, Sir Francis Walsingham, and the Birth of Modern Espionage", "by": "Stephen Budiansky", "meta": "Viking, 2005, about 235 pp", "url": "https://www.goodreads.com/search?q=Her+Majesty%27s+Spymaster+Budiansky", "hrs": 5.5, "note": "A lively narrative history. Confirmed via Open Library (2005)."}, {"id": "w8-v1", "kind": "video", "title": "Francis Walsingham: Elizabethan Spymaster", "by": "Extra History", "meta": "9:46", "url": "https://www.youtube.com/watch?v=pQMXqmuj2Zw", "hrs": 0.16, "note": "A clear animated overview. New, not on your list.", "optional": false}, {"id": "w8-v2", "kind": "video", "title": "Sir Francis Walsingham: Elizabeth I's Most Dangerous Servant (documentary)", "by": "The People Profiles", "meta": "1:09:58", "url": "https://www.youtube.com/watch?v=ws2fklEne5U", "hrs": 1.17, "note": "The long documentary on your list. Optional, since the Extra History video covers the same ground.", "optional": true}, {"id": "w8-p1", "kind": "podcast", "title": "The Spies Are Coming: Francis Walsingham", "by": "The Lion and The Rose podcast", "meta": "19:00", "url": "https://www.youtube.com/watch?v=Pleii8l79t0", "hrs": 0.32, "note": "A Tudor-history podcast episode. New, not on your list.", "optional": false}, {"id": "w8-a1", "kind": "article", "title": "The Ruthless 16th-Century Spy Network That Kept Queen Elizabeth I Safe", "by": "Andrew Knighton", "meta": "History.com", "url": "https://www.history.com/articles/queen-elizabeth-spy-network-england", "hrs": 0.3, "note": "A readable overview. Your list's Venetian chancery, Anna Laminit and La Malinche articles could not be found from their titles alone; this and the next replace them.", "optional": false}, {"id": "w8-a2", "kind": "article", "title": "How a Web of Spies Protected Elizabethan England", "by": "TheCollector", "meta": "TheCollector", "url": "https://www.thecollector.com/elizabethan-spies/", "hrs": 0.3, "note": "A popular overview.", "optional": true}, {"id": "w8-q", "kind": "quiz", "title": "Quiz for week 8", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 8' to Claude. Record your score in Your record."}, {"id": "w8-s", "kind": "essay", "title": "Unit essay (about 1000 words)", "by": "", "meta": "", "url": "", "hrs": 2.0, "note": "This replaces the weekly essay. Paste it to Claude and say 'submit' for feedback."}], "synth": {"words": 1000, "prompt": "Secret writing and hidden networks essay. Using weeks 5 to 8, write about how secrets travelled (by agent, by courier, by cipher) and how they were caught, with one example from Rome and one from Walsingham."}, "guiding": ["How did Walsingham pay, recruit and protect his agents?", "How did the Babington plot show both his methods and their dark side?", "Why did his network fall apart after he died?"], "essay": {"words": 800, "main": "Argue whether Walsingham built a state service or a private network, using Budiansky.", "alt": ["Craft: write an intercepted letter and Walsingham's note in the margin.", "Personal myth: who has been your most useful go-between?"]}, "hrs": 8.6}, {"n": 9, "unit": 3, "short": "Richelieu", "title": "Richelieu and the Grey Eminence", "focus": "How did Cardinal Richelieu and Father Joseph use confidential diplomacy and personal networks, and how did that differ from a permanent service?", "practice": "Write down the difference between a personal network and a government institution, using Richelieu and Venice as your two examples.", "items": [{"id": "w9-b", "kind": "book", "title": "Grey Eminence: A Study in Religion and Politics", "by": "Aldous Huxley", "meta": "1941, about 300 pp", "url": "https://www.goodreads.com/search?q=Grey+Eminence+Huxley", "hrs": 7.0, "note": "A biography of Father Joseph, Richelieu's agent and confidant. Literary and opinionated; Huxley writes as a moralist as well as a historian. Confirmed via Open Library (1941)."}, {"id": "w9-v1", "kind": "video", "title": "Richelieu's Spy Network: Treason, Codes, Spies and Conspiracies", "by": "Banijay History", "meta": "43:33", "url": "https://www.youtube.com/watch?v=lpaYPrOnQLc", "hrs": 0.73, "note": "The Richelieu episode of the Treason series, posted on its own (your list used a chapter of a long compilation).", "optional": false}, {"id": "w9-a1", "kind": "article", "title": "Cardinal Richelieu: a clever power politician", "by": "University of Wuppertal (with historian Georg Eckert)", "meta": "University of Wuppertal, 2025", "url": "https://www.uni-wuppertal.de/en/transfer/science-communication/transfer-stories/2025/dr-georg-eckert/", "hrs": 0.3, "note": "Argues Richelieu's network was more an early warning system than a sinister secret service. New, not on your list.", "optional": false}, {"id": "w9-a2", "kind": "article", "title": "Father Joseph", "by": "Encyclopaedia Britannica", "meta": "Britannica", "url": "https://www.britannica.com/biography/Father-Joseph", "hrs": 0.2, "note": "A short biography. The site blocks automated checks.", "optional": true}, {"id": "w9-q", "kind": "quiz", "title": "Quiz for week 9", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 9' to Claude. Record your score in Your record."}, {"id": "w9-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["What did Father Joseph do for Richelieu that no official could?", "How did religion and politics mix in their intelligence work?", "Is Huxley fair to Father Joseph?"], "essay": {"words": 800, "main": "Argue whether Richelieu's network was a secret service or a web of personal loyalties, using Huxley and Eckert.", "alt": ["Craft: write a confidential dispatch from Father Joseph to Richelieu.", "Personal myth: who has quietly worked on your behalf?"]}, "hrs": 9.8}, {"n": 10, "unit": 3, "short": "Culper Ring", "title": "Washington's spies", "focus": "How did the Culper Ring pass messages out of British New York: aliases, couriers, codebooks, secret ink and dead drops?", "practice": "Draw the Culper communication chain from New York to Washington, with each alias, courier and hiding place.", "items": [{"id": "w10-b", "kind": "book", "title": "Washington's Spies: The Story of America's First Spy Ring", "by": "Alexander Rose", "meta": "Bantam, 2006, about 384 pp", "url": "https://www.goodreads.com/search?q=Washington%27s+Spies+Alexander+Rose", "hrs": 8.0, "note": "A lively narrative history. Confirmed via Open Library (2006)."}, {"id": "w10-v1", "kind": "video", "title": "The Culper Ring Explained in 11 Minutes", "by": "Captivating History", "meta": "11:42", "url": "https://www.youtube.com/watch?v=AUyDXTqeacE", "hrs": 0.2, "note": "A clear overview.", "optional": false}, {"id": "w10-v2", "kind": "video", "title": "The Culper Ring: Spying for the Revolution", "by": "American Battlefield Trust", "meta": "2:57", "url": "https://www.youtube.com/watch?v=JMCMxUubAdQ", "hrs": 0.05, "note": "A very short explainer.", "optional": false}, {"id": "w10-v3", "kind": "video", "title": "How a secret spy ring influenced the birth of the US", "by": "BBC Reel", "meta": "6:30", "url": "https://www.youtube.com/watch?v=VF8fg58tW68", "hrs": 0.11, "note": "A short BBC film. New, not on your list.", "optional": false}, {"id": "w10-a1", "kind": "article", "title": "Three Key Intelligence Contributions of the Little-Known Culper Ring", "by": "Central Intelligence Agency", "meta": "CIA Stories", "url": "https://www.cia.gov/stories/story/three-key-intelligence-contributions-of-the-little-known-culper-ring/", "hrs": 0.3, "note": "The CIA's own account. Your list had 'Espionage Facts' here, which I could not find from the title alone.", "optional": false}, {"id": "w10-a2", "kind": "article", "title": "George Washington, Spymaster", "by": "George Washington's Mount Vernon", "meta": "Mount Vernon", "url": "https://www.mountvernon.org/george-washington/the-revolutionary-war/spying-and-espionage/george-washington-spymaster", "hrs": 0.3, "note": "A short overview. The site blocks automated checks.", "optional": true}, {"id": "w10-q", "kind": "quiz", "title": "Quiz for week 10", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 10' to Claude. Record your score in Your record."}, {"id": "w10-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How did the Culper agents avoid meeting each other?", "What made the ring successful, and what nearly destroyed it?", "How much of the tradecraft was new, and how much was ancient?"], "essay": {"words": 800, "main": "Argue what made the Culper Ring work, using Rose.", "alt": ["Craft: write a Culper letter with a code word and a secret-ink passage.", "Personal myth: what secret have you kept for a long time, and how?"]}, "hrs": 10.5}, {"n": 11, "unit": 3, "short": "Napoleon's codes", "title": "Breaking Napoleon's codes", "focus": "How did agents' reports differ from intercepted messages in the Napoleonic wars, and how did codebreaking become usable military intelligence?", "practice": "Take one intercepted French message described in the book and write what Wellington could do with it the next day.", "items": [{"id": "w11-b", "kind": "book", "title": "The Man Who Broke Napoleon's Codes", "by": "Mark Urban", "meta": "Faber and Faber, 2001, about 348 pp", "url": "https://www.goodreads.com/search?q=The+Man+Who+Broke+Napoleon%27s+Codes+Urban", "hrs": 7.5, "note": "George Scovell and the Great Paris Cipher. Confirmed via Open Library (2001)."}, {"id": "w11-v1", "kind": "video", "title": "Napoleon's 007: The Outrageous Life Story of Karl Schulmeister", "by": "Timeline, World History Documentaries", "meta": "53:09", "url": "https://www.youtube.com/watch?v=5n1B-tYZfdU", "hrs": 0.89, "note": "A documentary on Napoleon's master spy.", "optional": false}, {"id": "w11-v2", "kind": "video", "title": "Sheehan Quirke: Napoleon's Briefcase", "by": "SPYSCAPE", "meta": "11:16", "url": "https://www.youtube.com/watch?v=X0_Helc-zig", "hrs": 0.19, "note": "The Cultural Tutor on what was in Napoleon's briefcase. Your list called it a podcast; it is a SPYSCAPE video.", "optional": false}, {"id": "w11-v3", "kind": "video", "title": "How Britain Broke Napoleon's Secret Code: George Scovell 1812", "by": "Britain's History", "meta": "15:54", "url": "https://www.youtube.com/watch?v=AvMx8GirNeo", "hrs": 0.27, "note": "A short explainer on this week's subject. A small new channel (2026). New, not on your list.", "optional": true}, {"id": "w11-a1", "kind": "article", "title": "Maligned master of Boney's cipher", "by": "The Irish Times", "meta": "The Irish Times", "url": "https://www.irishtimes.com/news/maligned-master-of-boney-s-cipher-1.329755", "hrs": 0.3, "note": "A review-essay on Scovell and Urban's book. New, not on your list.", "optional": false}, {"id": "w11-q", "kind": "quiz", "title": "Quiz for week 11", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 11' to Claude. Record your score in Your record."}, {"id": "w11-e", "kind": "essay", "title": "Essay (about 800 words)", "by": "", "meta": "", "url": "", "hrs": 1.5, "note": "Pick the main prompt or an alternate. Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How did Scovell break the Great Paris Cipher, and how long did it take?", "How did Schulmeister work as a spy, and what made him valuable to Napoleon?", "What turned a decoded message into a decision on the battlefield?"], "essay": {"words": 800, "main": "Argue whether codebreaking or human agents mattered more in the Napoleonic wars, using Urban and the Schulmeister film.", "alt": ["Craft: write Scovell's working notes as he cracks one message.", "Personal myth: what puzzle have you worked on for months?"]}, "hrs": 10.7}, {"n": 12, "unit": 3, "short": "Civil War spies", "title": "Van Lew's network and the Civil War", "focus": "How did Elizabeth Van Lew run a Union spy ring inside the Confederate capital, and what had changed since the ancient world?", "final": true, "practice": "Make a two-column list: what changed between ancient espionage and nineteenth-century intelligence, and what stayed the same.", "items": [{"id": "w12-b", "kind": "book", "title": "Southern Lady, Yankee Spy: The True Story of Elizabeth Van Lew, a Union Agent in the Heart of the Confederacy", "by": "Elizabeth R. Varon", "meta": "Oxford University Press, 2003, about 327 pp", "url": "https://www.goodreads.com/search?q=Southern+Lady+Yankee+Spy+Varon", "hrs": 7.0, "note": "A readable biography of Van Lew and her network. Confirmed via Open Library (2003)."}, {"id": "w12-v1", "kind": "video", "title": "Homefront Education: Civil War Spies", "by": "The American Civil War Museum", "meta": "17:14", "url": "https://www.youtube.com/watch?v=cxIuYUVPC4A", "hrs": 0.29, "note": "A short museum talk.", "optional": false}, {"id": "w12-v2", "kind": "video", "title": "How Van Lew Outsmarted the South: Treason, Codes, Spies and Conspiracies", "by": "Banijay History", "meta": "43:33", "url": "https://www.youtube.com/watch?v=dpFMpkZrppE", "hrs": 0.73, "note": "The Van Lew episode of the Treason series. New, not on your list.", "optional": false}, {"id": "w12-a1", "kind": "article", "title": "Elizabeth Van Lew: An Unlikely Union Spy", "by": "Smithsonian Magazine", "meta": "Smithsonian Magazine", "url": "https://www.smithsonianmag.com/history/elizabeth-van-lew-an-unlikely-union-spy-158755584/", "hrs": 0.4, "note": "A readable profile. New, not on your list. The site blocks automated checks.", "optional": false}, {"id": "w12-q", "kind": "quiz", "title": "Quiz for week 12", "by": "", "meta": "", "url": "", "hrs": 0.3, "note": "Say 'quiz week 12' to Claude. Record your score in Your record."}, {"id": "w12-e", "kind": "essay", "title": "Final project (about 2,500 words)", "by": "", "meta": "", "url": "", "hrs": 4.0, "note": "Paste it to Claude and say 'submit' for feedback."}], "guiding": ["How did Van Lew get information out of Richmond?", "Why did people underestimate her, and how did she use that?", "What would Sun Tzu or Kautilya recognise in her network, and what would surprise them?"], "essay": {"words": 2500, "main": "Final project. What changed between ancient espionage and nineteenth-century intelligence, and what remained the same? Answer in 2,000 to 2,500 words, using sources from all three units.", "alt": ["Craft: write a handbook page of 'timeless rules' for spies, with an example for each from the course.", "Personal myth: what has this course changed about how you think about secrets and trust?"]}, "hrs": 12.7}], "unconfirmed": ["Your PDF had the schedule and book choices but not the links for the videos, podcasts and articles, so I found each one again from its title. All videos and podcast episodes on YouTube were checked for title, channel and runtime.", "Videos found from your list: Sun Tzu's five spies, Spies of Ancient India, the Speculatores, the Walsingham documentary, the Culper Ring videos, Napoleon's 007, Civil War Spies, the Crypto talk and Cyber Security Part VIII. 'Treason: Codes, Spies and Conspiracies' is now the Richelieu episode on its own (43:33), not a chapter of a long compilation. The Cultural Tutor's 'Napoleon's Briefcase' is a SPYSCAPE video, not a podcast.", "Not found from the title alone, so replaced: 'Spies through the ages' and 'Espionage history: everything you wanted to know' (podcasts), and the articles 'The spies of the pharaohs and the double agents of the caesars', 'Biographical Notices on Some Royal Ladies from Mari', 'Spies in the Pre-Modern World', the Venetian chancery article, 'Anna Laminit', 'Who Was La Malinche?', the Ismaili Assassins review, 'Espionage in Ancient Civilizations' and 'Espionage Facts'.", "Found and kept: 'Espionage and Intelligence, Early Historical Foundations' (Encyclopedia.com), Rustow's Fatimid petition (2010), Iordanou's Renaissance Venice article (2022) and the Mary Stuart letters article (Cryptologia, 2023, three authors: Lasry, Biermann and Tomokiyo).", "New additions (as you allowed): Sheldon's own podcast interview and the Pax Romana podcast (week 5), Kings and Generals on the Assassins and Byzantium, SpyCast on Venice (week 7), Extra History and a podcast on Walsingham (week 8), the BBC Reel Culper film, the Treason episode on Van Lew, and new articles on Roman spies, the Assassins, Richelieu, Culper, Scovell and Van Lew.", "Freeman's Hannibal: the book is confirmed by a 2021 review in Crossref, but I could not confirm the publisher or exact year. Dvornik (1974) and Sheldon (Routledge, 2004 to 2005) were confirmed via Crossref; the other books via Open Library. Page counts are estimates.", "The SpyCast episode's runtime is not shown on its notes page. Several article sites block automated checks (World History Encyclopedia, Britannica, Mount Vernon, Smithsonian); those pages appear in search results, but I could not read them live.", "A few videos come from small or brand-new channels (Jay Vardhan Singh, planksip, Cipher Cabinet, Lore and Ruin, Britain's History). Most of the new ones are optional.", "Nothing has been read or watched."], "avgHours": "9"}</script>
+<script>
+(function () {
+  var D = JSON.parse(document.getElementById('data').textContent);
+  var KEY = 'spies-premodern-v1';
+  var S = blank();
+  var cur = null;
+  var META = {
+    1: { from: 'Egypt, Persia and China', when: 'about 1500 to 400 BC' },
+    2: { from: 'Pataliputra, Mauryan India', when: 'about 300 BC' },
+    3: { from: 'Athens, Sparta and the Persian court', when: 'about 500 to 330 BC' },
+    4: { from: 'The Alps and Cannae, Italy', when: '218 to 202 BC' },
+    5: { from: 'Rome and the frontier legions', when: 'about 200 BC to AD 400' },
+    6: { from: "Caesar's shift to Mary's letters", when: '50 BC to AD 1584' },
+    7: { from: 'Alamut, Cairo and Venice', when: 'AD 1022 to 1600' },
+    8: { from: 'London, Paris and Chartley', when: '1570 to 1590' },
+    9: { from: "Paris, the Cardinal's cabinet", when: '1620 to 1640' },
+    10: { from: 'British-held New York and Long Island', when: '1778 to 1783' },
+    11: { from: 'Portugal and Spain', when: '1809 to 1813' },
+    12: { from: 'Richmond, Virginia', when: '1861 to 1865' }
+  };
+  var SUMMARY = "For two thousand years before the modern intelligence agency, rulers ran spies by hand. Sun Tzu sorted his agents into five kinds. Kautilya hid his among ascetics and merchants. Venice built the first state secret service under the Council of Ten. Walsingham read a queen's ciphered letters, Richelieu trusted a friar, Washington's ring wrote in invisible ink, Scovell broke Napoleon's code, and a Richmond lady ran a Union network inside the Confederate capital. This file follows the trade from the first spies to the last war before the telegraph changed everything.";
+
+  function blank() { return { c: {}, q: {}, e: {}, m: {}, t: {} }; }
+  function merge(o) {
+    var b = blank();
+    if (o && typeof o === 'object') ['c', 'q', 'e', 'm', 't'].forEach(function (k) { if (o[k] && typeof o[k] === 'object') b[k] = o[k]; });
+    return b;
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function $(id) { return document.getElementById(id); }
+  function wk(n) { return D.weeks.filter(function (w) { return w.n === n; })[0]; }
+  function unit(id) { return D.units.filter(function (x) { return x.id === id; })[0]; }
+  function req(w) { return w.items.filter(function (i) { return !i.optional; }); }
+  function wp(w) { var r = req(w), d = r.filter(function (i) { return S.c[i.id]; }).length; return { d: d, n: r.length, p: r.length ? d / r.length : 0 }; }
+  function totals() {
+    var d = 0, n = 0, wkd = 0, mins = 0, qs = [];
+    D.weeks.forEach(function (w) {
+      var p = wp(w); d += p.d; n += p.n; if (p.d === p.n) wkd++;
+      mins += Number(S.m[w.n]) || 0;
+      var q = S.q[w.n]; if (q !== undefined && q !== '' && !isNaN(Number(q))) qs.push(Number(q));
+    });
+    return { d: d, n: n, wk: wkd, mins: mins, avg: qs.length ? Math.round(qs.reduce(function (a, b) { return a + b; }, 0) / qs.length) : null, p: n ? d / n : 0 };
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+  /* ---------- redaction ---------- */
+  var WORDS = SUMMARY.split(' ');
+  var ORDER = WORDS.map(function (_, i) { return i; });
+  (function () { var seed = 11; for (var i = ORDER.length - 1; i > 0; i--) { seed = (seed * 9301 + 49297) % 233280; var j = Math.floor(seed / 233280 * (i + 1)); var t = ORDER[i]; ORDER[i] = ORDER[j]; ORDER[j] = t; } })();
+  function shown(p) { var k = Math.round(p * WORDS.length), s = {}; for (var i = 0; i < k; i++) s[ORDER[i]] = 1; return { s: s, k: k }; }
+  function redactHTML(p) {
+    var r = shown(p);
+    return WORDS.map(function (w, i) { return '<span class="w' + (r.s[i] ? '' : ' hid') + '" data-i="' + i + '">' + esc(w) + '</span>'; }).join(' ');
+  }
+  function updateRedact() {
+    var t = totals(), r = shown(t.p), box = $('redact'); if (!box) return;
+    Array.prototype.forEach.call(box.querySelectorAll('.w'), function (el) { el.classList.toggle('hid', !r.s[Number(el.getAttribute('data-i'))]); });
+    $('reveal').textContent = r.k >= WORDS.length ? 'Fully declassified.' : r.k + ' of ' + WORDS.length + ' words brought out of the shadows. Each item you finish darkens a few more.';
+  }
+
+  /* ---------- tabs ---------- */
+  function renderTabs() {
+    var h = '<button type="button" class="tab cover-tab' + (cur === null ? ' sel' : '') + '" data-cover="1"><span class="no">Cover</span><span class="lab">Case summary</span></button>';
+    D.weeks.forEach(function (w) {
+      var p = wp(w);
+      h += '<button type="button" class="tab' + (p.p >= 1 ? ' done' : '') + (cur === w.n ? ' sel' : '') + '" data-w="' + w.n + '" aria-current="' + (cur === w.n ? 'true' : 'false') + '" aria-label="Week ' + w.n + ', ' + esc(w.title) + '">' +
+        '<span class="no"><span class="fw">File </span>' + pad(w.n) + '</span><span class="lab">' + esc(w.short) + '</span><span class="tally">' + (p.p >= 1 ? 'Closed' : p.d + '/' + p.n) + '</span></button>';
+    });
+    $('tabs').innerHTML = h;
+  }
+
+  /* ---------- cover ---------- */
+  function coverHTML() {
+    var t = totals();
+    var rows = D.weeks.map(function (w) { var p = wp(w); return '<tr><td class="n">' + pad(w.n) + '</td><td><button type="button" data-w="' + w.n + '">' + esc(w.title) + '</button></td><td class="s' + (p.p >= 1 ? ' c' : '') + '">' + (p.p >= 1 ? 'Closed' : p.d ? p.d + ' of ' + p.n : 'Unopened') + '</td></tr>'; }).join('');
+    return '<div class="cover"><div class="label"><small>Case file, twelve weeks</small><h1>Spies Before the Modern Age</h1></div><span class="stamp">Secret</span>' +
+      '<div class="summary"><h2>Case summary</h2><p class="redact" id="redact">' + redactHTML(t.p) + '</p><p class="reveal" id="reveal"></p></div>' +
+      '<div class="slip"><h2>Routing slip</h2><table>' + rows + '</table>' +
+      '<p class="how">' + t.d + ' of ' + t.n + ' items done, ' + t.wk + ' of 12 files closed, ' + (Math.round(t.mins / 6) / 10) + ' hours logged, average quiz ' + (t.avg === null ? 'none yet' : t.avg + '%') + '. About ' + D.avgHours + ' hours a week. Open a file from its tab or from the list above.</p></div></div>';
+  }
+
+  /* ---------- an open file ---------- */
+  var TAG = { book: 'book', video: 'video', podcast: 'podcast', article: 'article', quiz: 'quiz', essay: 'essay' };
+  function tm(i) { return i.hrs ? (i.hrs < 1 ? Math.max(1, Math.round(i.hrs * 60)) + ' min' : i.hrs + ' h') : ''; }
+  function exHTML(i, code) {
+    var meta = [i.by, i.meta === i.by ? '' : i.meta, tm(i)].filter(Boolean).join('. ');
+    var title = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener noreferrer">' + esc(i.title) + '</a>' : esc(i.title);
+    return '<label class="ex' + (i.kind === 'book' ? ' book' : '') + '"><span class="bw"><input type="checkbox" data-id="' + esc(i.id) + '"' + (S.c[i.id] ? ' checked' : '') + '><span class="bx"></span></span>' +
+      '<span class="tx"><span class="tag">Exhibit ' + code + ', ' + TAG[i.kind] + '</span><span class="t">' + title + (i.optional ? '<span class="opt">optional</span>' : '') + '</span>' +
+      (meta ? '<span class="m">' + esc(meta) + '</span>' : '') + (i.note ? '<span class="nn">' + esc(i.note) + '</span>' : '') + '</span></label>';
+  }
+  function progHTML(w) { var p = wp(w); return p.d + ' of ' + p.n + ' exhibits examined. About ' + w.hrs + ' hours.<span class="bar"><i style="width:' + Math.round(p.p * 100) + '%"></i></span>'; }
+  function fileHTML(w) {
+    var u = unit(w.unit), M = META[w.n], p = wp(w), L = 'ABCDEFGHIJKLMNOP';
+    var ex = w.items.map(function (i, k) { return exHTML(i, w.n + L[k]); }).join('');
+    var left = '<div class="sheet">' + (p.p >= 1 ? '<span class="stamp closed">Case closed</span>' : '') +
+      '<p class="memo-h">Memorandum</p><dl class="memo"><dt>File</dt><dd>' + pad(w.n) + ' of 12, ' + esc(u.name) + '</dd><dt>From</dt><dd>' + esc(M.from) + '</dd><dt>Date</dt><dd>' + esc(M.when) + '</dd><dt>Re</dt><dd class="re">' + esc(w.title) + '</dd></dl>' +
+      '<p class="lede">' + esc(w.focus) + '</p><p class="prog" id="prog">' + progHTML(w) + '</p>' +
+      '<h3>Your assignment</h3><p>' + esc(w.practice) + '</p>' +
+      '<h3>Questions for the debrief</h3><ol>' + w.guiding.map(function (g) { return '<li>' + esc(g) + '</li>'; }).join('') + '</ol>';
+    if (w.synth) {
+      left += '<h3>Report: unit essay, about ' + w.synth.words + ' words</h3><p>' + esc(w.synth.prompt) + '</p><p class="sub2">Or answer one of these at the same length:</p><p>' + esc(w.essay.main) + '</p>' + w.essay.alt.map(function (a) { return '<p>' + esc(a) + '</p>'; }).join('');
+    } else {
+      left += '<h3>' + (w.final ? 'Final report' : 'Report') + ', about ' + w.essay.words + ' words</h3><p>' + esc(w.essay.main) + '</p>' + w.essay.alt.map(function (a) { return '<p>' + esc(a) + '</p>'; }).join('');
+    }
+    left += '<div class="logbook"><h3>Field log</h3><div class="fields">' +
+      '<label for="qs' + w.n + '">Quiz score, percent<input id="qs' + w.n + '" data-f="q" data-w="' + w.n + '" type="number" min="0" max="100" inputmode="numeric" value="' + esc(S.q[w.n] === undefined ? '' : S.q[w.n]) + '"></label>' +
+      '<label for="es' + w.n + '">Essay status<select id="es' + w.n + '" data-f="e" data-w="' + w.n + '">' +
+      ['Not started', 'Drafting', 'Submitted', 'Revised'].map(function (o) { return '<option' + ((S.e[w.n] || 'Not started') === o ? ' selected' : '') + '>' + o + '</option>'; }).join('') + '</select></label>' +
+      '<label for="ms' + w.n + '">Minutes spent<input id="ms' + w.n + '" data-f="m" data-w="' + w.n + '" type="number" min="0" step="5" inputmode="numeric" value="' + esc(S.m[w.n] === undefined ? '' : S.m[w.n]) + '"></label>' +
+      '<label class="wide" for="ns' + w.n + '">Notes<textarea id="ns' + w.n + '" data-f="t" data-w="' + w.n + '">' + esc(S.t[w.n] || '') + '</textarea></label></div></div></div>';
+    var right = '<div class="sheet"><span class="clip" aria-hidden="true"></span><p class="inv-h">Evidence inventory</p><p class="inv-sub">Mark each exhibit when you have read, watched or listened to it. Optional exhibits do not count toward closing the file.</p>' + ex +
+      '<div class="nav"><button type="button" data-go="' + (w.n - 1) + '"' + (w.n === 1 ? ' disabled' : '') + '>Previous file</button><button type="button" data-cover="1">Back to the cover</button><button type="button" data-go="' + (w.n + 1) + '"' + (w.n === 12 ? ' disabled' : '') + '>Next file</button></div></div>';
+    return '<div class="open">' + left + right + '</div>';
+  }
+  function renderFolder() {
+    $('folder').innerHTML = cur ? fileHTML(wk(cur)) : coverHTML();
+    if (!cur) updateRedact();
+    renderTabs();
+  }
+  function open(n) { cur = n; renderFolder(); try { window.scrollTo({ top: $('folder').getBoundingClientRect().top + window.scrollY - 12 }); } catch (e) {} }
+  function renderMore() {
+    var m = '';
+    m += '<details class="fold"><summary>What you will be able to do</summary><ul>' + D.outcomes.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>The three units</summary><ul>' + D.units.map(function (u) { return '<li><b>' + esc(u.name) + '</b>: ' + esc(u.blurb) + '</li>'; }).join('') + '</ul></details>';
+    m += '<details class="fold"><summary>How to run the course</summary><p>One whole book a week, in three units of four weeks. Open a file from its tab, mark each exhibit as you finish it, do the assignment, and fill in the field log. A file is stamped Case Closed when every required exhibit is marked, and the case summary on the cover loses more of its black bars as you go. Say "quiz week 3" to Claude for that week\'s quiz. Paste your essay and say "submit" for feedback. Weeks 4 and 8 end a unit with a unit essay in place of the weekly essay; week 12 is the final report.</p></details>';
+    m += '<details class="fold"><summary>What was checked, and what was not</summary><ul>' + D.unconfirmed.map(function (o) { return '<li>' + esc(o) + '</li>'; }).join('') + '</ul></details>';
+    $('more').innerHTML = m;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest) return;
+    if (t.closest('[data-cover]')) { cur = null; renderFolder(); return; }
+    var go = t.closest('[data-go]'); if (go && !go.disabled) { open(Number(go.getAttribute('data-go'))); return; }
+    var w = t.closest('button[data-w]'); if (w) open(Number(w.getAttribute('data-w')));
+  });
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (t.matches && t.matches('input[type=checkbox][data-id]')) {
+      var id = t.getAttribute('data-id'), n = Number(id.split('-')[0].slice(1));
+      if (t.checked) S.c[id] = 1; else delete S.c[id];
+      var w = wk(n), pr = $('prog'); if (pr) pr.innerHTML = progHTML(w);
+      var sh = document.querySelector('.open .sheet'), st = sh && sh.querySelector('.closed'), done = wp(w).p >= 1;
+      if (sh && done && !st) sh.insertAdjacentHTML('afterbegin', '<span class="stamp closed">Case closed</span>');
+      if (st && !done) st.remove();
+      renderTabs(); queueSave();
+    } else if (t.getAttribute && t.getAttribute('data-f') === 'e') { S.e[t.getAttribute('data-w')] = t.value; queueSave(); }
+  });
+  document.addEventListener('input', function (e) {
+    var t = e.target, f = t.getAttribute && t.getAttribute('data-f'), n = t.getAttribute && t.getAttribute('data-w');
+    if (!f || f === 'e') return;
+    if (f === 'q') { if (t.value === '') delete S.q[n]; else S.q[n] = Math.max(0, Math.min(100, Number(t.value))); }
+    else if (f === 'm') { if (t.value === '') delete S.m[n]; else S.m[n] = Math.max(0, Number(t.value)); }
+    else if (f === 't') { if (t.value === '') delete S.t[n]; else S.t[n] = t.value; }
+    queueSave();
+  });
+
+  /* ---------- saving ---------- */
+  var ref = null, timer = null, busy = false, again = false, lastJSON = '';
+  function note(msg) { var n = $('savenote'); if (!msg) { n.hidden = true; return; } n.textContent = msg; n.hidden = false; }
+  function queueSave() { clearTimeout(timer); timer = setTimeout(flush, 600); }
+  function flush() {
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+    if (!ref) return;
+    if (busy) { again = true; return; }
+    busy = true; lastJSON = JSON.stringify(S);
+    ref.set(JSON.parse(lastJSON)).then(function () { busy = false; note(''); if (again) { again = false; flush(); } },
+      function () { busy = false; note('Progress is saved on this device only. The shared save did not go through.'); });
+  }
+  function hasProgress(o) { return ['c', 'q', 'e', 'm', 't'].some(function (k) { return Object.keys(o[k]).length; }); }
+
+  function start() {
+    try { var raw = localStorage.getItem(KEY); if (raw) S = merge(JSON.parse(raw)); } catch (e) {}
+    renderFolder(); renderMore();
+    var uc = null;
+    try { uc = window.claude && window.claude.use ? window.claude.use('db') : null; } catch (e) {}
+    if (!uc) return;
+    uc.then(function (db) {
+      if (!db) return;
+      ref = db.doc('tracker/main');
+      var wait = setTimeout(function () { note('Saved progress has not loaded yet. Showing what is on this device.'); }, 10000);
+      ref.onSnapshot(function (snap) {
+        if (snap.metadata.fromCache && !snap.exists) return;
+        clearTimeout(wait); note('');
+        if (!snap.exists) { if (hasProgress(S)) flush(); return; }
+        var j = JSON.stringify(snap.data());
+        if (snap.metadata.hasPendingWrites || j === lastJSON) return;
+        lastJSON = j; S = merge(snap.data());
+        if (!(document.activeElement && $('folder').contains(document.activeElement))) renderFolder(); else renderTabs();
+      }, function () { clearTimeout(wait); note('Progress is saved on this device only.'); });
+    }, function () {});
+  }
+  start();
+})();
+</script>
+
+</body></html>

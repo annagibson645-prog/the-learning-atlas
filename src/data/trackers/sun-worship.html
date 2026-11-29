@@ -1,0 +1,433 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sun Worship</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#E8EDF2; --card:#FFFFFF; --ink:#17182B; --ink-2:#51566B; --line:rgba(23,24,43,.2);
+  --u1:#9A6B00; --u2:#D9480F; --u3:#2B8A3E; --u4:#1971C2; --u5:#6741D9; --good:#2B8A3E; --link:#1971C2; --sun:#F59F00;
+  --dawn:linear-gradient(180deg,#F7D6E4,#FBE6B6); --noon:linear-gradient(180deg,#CDE7FA,#FFF0B8); --dusk:linear-gradient(180deg,#CFC9F2,#9892D6);
+  --display:'Bricolage Grotesque',system-ui,sans-serif; --sans:'Instrument Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --page:#0D0F1F; --card:#171A33; --ink:#EEF0FA; --ink-2:#A9AFC8; --line:rgba(238,240,250,.24);
+    --u1:#E8B93A; --u2:#FF8A4C; --u3:#6FCF83; --u4:#74B0F2; --u5:#A48CF5; --good:#6FCF83; --link:#8DBDF5;
+    --dawn:linear-gradient(180deg,#3B2542,#4B3724); --noon:linear-gradient(180deg,#183552,#4A4221); --dusk:linear-gradient(180deg,#27224F,#161535);
+  }
+}
+:root[data-theme="dark"]{
+  --page:#0D0F1F; --card:#171A33; --ink:#EEF0FA; --ink-2:#A9AFC8; --line:rgba(238,240,250,.24);
+  --u1:#E8B93A; --u2:#FF8A4C; --u3:#6FCF83; --u4:#74B0F2; --u5:#A48CF5; --good:#6FCF83; --link:#8DBDF5;
+  --dawn:linear-gradient(180deg,#3B2542,#4B3724); --noon:linear-gradient(180deg,#183552,#4A4221); --dusk:linear-gradient(180deg,#27224F,#161535);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:18px 14px 70px}
+header.hd{display:grid;gap:14px 28px;align-items:center;margin-bottom:12px}
+@media(min-width:820px){header.hd{grid-template-columns:1fr 300px}}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2.8rem,8vw,5rem);line-height:.92;letter-spacing:-.035em;margin:0}
+.sub{margin:8px 0 10px;color:var(--ink-2);max-width:56ch}
+.question{font-family:var(--display);font-weight:500;font-size:1.35rem;line-height:1.3;margin:0;max-width:44ch}
+.dayarc{width:100%;max-width:300px;justify-self:end}
+.dayarc .sky{fill:var(--card)}
+.dayarc .path{fill:none;stroke:var(--line);stroke-width:2;stroke-dasharray:4 5}
+.dayarc .horizon{stroke:var(--ink-2);stroke-width:2}
+.dayarc .sunbody{fill:var(--sun)}
+.dayarc .ray{stroke:var(--sun);stroke-width:3;stroke-linecap:round}
+.dayarc text{font-family:var(--sans);font-size:12px;fill:var(--ink-2);text-anchor:middle}
+.stats{display:flex;gap:22px;flex-wrap:wrap;margin:10px 0 0}
+.stats span{display:block;font-size:.74rem;color:var(--ink-2)}
+.stats strong{font-family:var(--display);font-size:1.6rem;font-weight:700}
+.next{font-weight:600;margin:12px 0 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+button.t{font-family:var(--sans);font-size:.82rem;padding:7px 11px;background:transparent;border:1px solid var(--ink);color:var(--ink);cursor:pointer;border-radius:3px}
+button.t:hover{background:var(--ink);color:var(--page)}
+.intro{max-width:70ch;margin:14px 0 16px}
+/* mobile tabs */
+.tabs{display:flex;gap:6px;margin:0 0 10px}
+.tabs button{flex:1;font-family:var(--sans);font-weight:600;font-size:.85rem;padding:9px 4px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;border-radius:3px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--page)}
+@media(min-width:900px){.tabs{display:none}}
+/* board */
+.board{display:grid;grid-template-columns:1fr;gap:14px;align-items:start}
+@media(min-width:900px){.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.col{border-radius:6px;padding:10px 10px 14px;min-height:140px}
+.col.dawn{background:var(--dawn)}.col.noon{background:var(--noon)}.col.dusk{background:var(--dusk)}
+@media(max-width:899px){.board[data-tab="dawn"] .col:not(.dawn),.board[data-tab="noon"] .col:not(.noon),.board[data-tab="dusk"] .col:not(.dusk){display:none}}
+.chead{display:flex;align-items:center;gap:10px;margin:2px 2px 10px}
+.chead svg{width:46px;height:30px;flex:none}
+.chead h2{font-family:var(--display);font-weight:700;font-size:1.25rem;margin:0;line-height:1.1}
+.chead small{display:block;font-family:var(--sans);font-weight:400;font-size:.78rem;color:var(--ink-2)}
+.chead .n{margin-left:auto;font-family:var(--display);font-weight:800;font-size:1.6rem}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.empty{font-size:.9rem;color:var(--ink-2);padding:10px 4px}
+.card{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--tc);border-radius:4px;padding:12px 14px}
+.card.surya{border-left-width:12px;box-shadow:0 0 0 2px var(--sun) inset}
+.ctop{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.cn{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--tc);line-height:1}
+.god{font-size:.74rem;font-weight:600;padding:1px 8px;border:1px solid var(--tc);color:var(--ink);border-radius:20px}
+.card h3{font-family:var(--display);font-weight:700;font-size:1.12rem;line-height:1.22;margin:6px 0 2px}
+.unitn{font-size:.76rem;color:var(--ink-2);margin:0}
+.meter{height:5px;background:var(--line);margin:8px 0 2px}
+.meter i{display:block;height:100%;background:var(--tc);width:0}
+.cnt{font-size:.78rem;color:var(--ink-2);margin:0 0 8px}
+.card.full .cnt{color:var(--good);font-weight:600}
+.focus{font-style:italic;margin:6px 0 4px;font-size:.96rem}
+.body h4{font-size:.95rem;margin:16px 0 6px;font-weight:600}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:8px 0;border-bottom:1px dotted var(--line)}
+.item input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--good);cursor:pointer}
+.item label{cursor:pointer;display:block;font-size:.95rem}
+.item .ti{font-weight:600}
+.item.checked .ti{text-decoration:line-through;text-decoration-color:var(--ink-2);color:var(--ink-2)}
+.meta{display:block;font-size:.8rem;color:var(--ink-2);margin-top:1px}
+.meta .tag{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+.opt{font-size:.72rem;border:1px solid var(--ink-2);padding:0 5px;border-radius:2px;margin-left:6px;color:var(--ink-2)}
+.note{display:block;font-size:.9rem;margin-top:3px}
+.gq{margin:0;padding-left:1.2em;font-size:.95rem}.gq li{margin:3px 0}
+.track{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));margin-top:12px;padding:10px;background:var(--page);border:1px solid var(--line)}
+.track label{font-size:.78rem;color:var(--ink-2);display:grid;gap:3px}
+.track input,.track select{font:inherit;font-size:.92rem;padding:5px 7px;background:var(--card);color:var(--ink);border:1px solid var(--ink-2);border-radius:2px;width:100%}
+.ask{font-size:.84rem;color:var(--ink-2);margin:8px 0 0}
+.ask code{font-family:inherit;background:var(--page);padding:0 4px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.primary{background:var(--ink)}.dot.scholar{background:var(--u4)}.dot.debate{background:var(--u2)}.dot.doc{background:transparent;border:2px solid var(--u1)}
+.openbtn{margin-top:4px}
+.movenote{font-size:.8rem;font-weight:600;margin:4px 0 6px;padding:4px 8px;background:var(--page);border-left:3px solid var(--sun)}
+.moved{font-size:.88rem;font-weight:600;margin:0 0 8px;min-height:1.4em}
+/* notes below */
+.notes{margin-top:34px;display:grid;gap:22px;max-width:76ch}
+.notes h2{font-family:var(--display);font-weight:700;font-size:1.35rem;margin:0 0 6px}
+.note-box{border-left:4px solid var(--sun);padding:4px 0 4px 14px;margin:0;font-size:.97rem}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.84rem;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.notes p,.notes li{font-size:.96rem}
+footer{font-size:.8rem;color:var(--ink-2)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hd">
+    <div>
+      <h1>Sun Worship</h1>
+      <p class="sub">Surya Dev and the suns of Egypt, Persia, the Americas, Japan, Greece and Rome</p>
+      <p class="question">Why have so many peoples treated the sun as a god or the source of one, what did they think it wanted from them, and what do their rites share and not share?</p>
+      <div class="stats"><div><span>Complete</span><strong id="sPct">0%</strong></div><div><span>Tasks done</span><strong id="sDone">0</strong></div><div><span>Hours logged</span><strong id="sHrs">0</strong></div></div>
+      <p class="next" id="next"></p>
+      <div class="tools"><button class="t" id="theme">Light or dark</button><button class="t" id="reset">Reset progress</button></div>
+    </div>
+    <svg class="dayarc" id="arc" viewBox="0 0 300 170" role="img" aria-label="A sun that climbs from the horizon as you finish the course"></svg>
+  </header>
+  <p class="intro">Every week is a card on a board. A week starts in <b>Dawn</b>. When you tick its first item it moves to <b>Midday</b>, and when everything in it is done it moves to <b>Dusk</b>. Three weeks, marked with a gold edge, are about Surya Dev. Cards start closed: choose "Open the week" to see its checklist. Fourteen weeks at about ten hours a week.</p>
+  <p class="moved" id="moved" aria-live="polite"></p>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Board columns"></div>
+  <main class="board" id="board" data-tab="dawn"></main>
+  <section class="notes">
+    <div><h2>By the end you will be able to</h2>
+      <ul>
+        <li>Explain, in your own words, what the sun does in at least six traditions, and what each asks of worshippers.</li>
+        <li>Describe Surya Dev in the Vedas, at Konark, and in present-day practice such as Chhath and the sun salutation.</li>
+        <li>Compare a sun that is fed, a sun that is the ancestor of kings, and a sun that is the source of a single god.</li>
+        <li>Test popular claims about sun worship, such as the claim about December 25, against the sources.</li>
+        <li>Write your own account of why the sun is so often sacred.</li>
+      </ul></div>
+    <p class="note-box">Several of the traditions in this course are living: the Hindu worship of Surya, the Zoroastrian faith, Inti Raymi in Cusco, the Lakota Sun Dance and Shinto at Ise. The course reads them as the teaching of each tradition and as history. It does not weigh their truth claims, and each tradition's own teachers remain the authority on it. Where a source is a voice from inside a tradition, it is tagged as a primary source.</p>
+    <div class="key" aria-label="Evidence key"><span><i class="dot primary"></i>Primary text or voice from the tradition</span><span><i class="dot scholar"></i>Scholarship</span><span><i class="dot debate"></i>Critique or test</span><span><i class="dot doc"></i>Documentary or talk, check its framing</span></div>
+    <div><h2>What was checked</h2>
+      <p>Every article's authors, journal, year and pages were confirmed in this session against Crossref, every video's title and channel against YouTube, and the books in Open Library or in publisher and library catalogue records.</p>
+      <ul>
+        <li>Not confirmed here: the translator of Hornung's book, the translation and publisher of the Homeric Hymns, and the contents of Singleton's book on the sun salutation. Each is noted on its item.</li>
+        <li>Five items are book chapters, not journal articles (Bopearachchi, Lahiri, Motz, Halsberghe and the chapter from The Fifth Sun). The Fifth Sun chapter shows no author in the Crossref record, so check the book.</li>
+        <li>No video was watched, and no book or article was read. Descriptions come from titles, abstracts and catalogue listings.</li>
+        <li>One author or speaker per source: no one appears twice. ReligionForBreakfast appears once, in week 11.</li>
+        <li>Videos cover the subject, not the author. Many are creator channels, not broadcasters. They are included on purpose and flagged. There is no ceremony footage of the Lakota Sun Dance.</li>
+        <li>English sources only.</li>
+        <li>Items marked "extra, not on your list" are optional and not counted toward progress.</li>
+      </ul></div>
+    <footer>Progress is saved in this browser only. Ask Claude for <code>quiz week N</code>, <code>essay</code> or <code>submit</code> when you are ready.</footer>
+  </section>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const YT = id => 'https://www.youtube.com/watch?v=' + id;
+const doi = d => 'https://doi.org/' + d;
+const wc = q => 'https://search.worldcat.org/search?q=' + encodeURIComponent(q);
+const mk = type => (id,title,by,note,link,ev,x) => Object.assign({id,type,title,by,note,link,ev:ev||'scholar'},x||{});
+const B = mk('book'), V = mk('video'), A = mk('article'), T = mk('text');
+const OPT = {optional:true,extra:true};
+
+const WEEKS = [
+ {unit:0,god:'Ra and Aten',title:'Egypt: Ra and the one sun of Akhenaten',focus:'How did the Egyptians make the sun the centre of religion, and what did Akhenaten change when he made the sun disc the only god?',
+  gq:['What did the sun do for the world in Egyptian belief, and what did the king do for the sun?','Was the worship of the Aten a new religion, or an old solar religion pushed to an extreme?'],
+  items:[
+   B('b1','Akhenaten and the Religion of Light','Erik Hornung, Cornell University Press (1999; translator not confirmed here)','An Egyptologist on the king who made the sun disc the only god, and on the older solar religion he drew from.',wc('Hornung Akhenaten and the Religion of Light Cornell University Press'),'scholar'),
+   V('v1','Akhenaten: The Rise of Egypt’s Rebel Pharaoh (Episode 1)','DKS Studios (creator channel)','A creator documentary on the Amarna period. Check it against Hornung.',YT('ikOU9IwGNwQ'),'doc'),
+   V('x1','The Secrets of Ra: Ancient Egyptian Sun God','The Journey Back In Time (creator channel)','A shorter creator documentary on Ra and his night journey.',YT('3fR3-8XMhTo'),'doc',OPT)
+  ]},
+ {unit:0,god:'Mithra',title:'Persia: Mithra, fire and the Zoroastrian sun',focus:'Where does the Persian sun fit in a religion of fire and light, and who is Mithra?',
+  review:'Unit review essay (longer): compare how Egypt and Persia each put light and the sun at the centre of religion, and say what each treats as the opposite of light.',
+  gq:['What is the place of the sun, as against fire, in Zoroastrian practice?','How is Mithra connected to the sun, and how did that connection travel west?'],
+  items:[
+   B('b2','Zoroastrians: Their Religious Beliefs and Practices','Mary Boyce, Routledge and Kegan Paul (1979)','A scholar’s account of Zoroastrian belief and practice, including the roles of light, fire and the sun.',wc('Boyce Zoroastrians Their Religious Beliefs and Practices Routledge'),'scholar'),
+   V('v2','What is Zoroastrianism: The Ancient Religion That Shaped Civilization','FEZANA (the Federation of Zoroastrian Associations of North America)','A short introduction from inside the community. Treat it as a voice from the tradition.',YT('khK9JzF4lFI'),'primary'),
+   V('v3','The Original Religion of Iran: Zoroastrianism Explained','Pillars of Thought (creator channel)','A creator explainer from outside the tradition. Check it against Boyce.',YT('6GAclNdpnBY'),'doc')
+  ]},
+ {unit:1,god:'Surya',title:'Surya in the Rig Veda',focus:'Who is Surya in the oldest Hindu hymns, and how do the Vedic poets see the sun?',
+  heavy:'This is the first of three weeks on Surya Dev. These are living-tradition weeks: the course reads Surya as the tradition’s own teaching and as history, and does not weigh any faith’s claims.',
+  gq:['What does the Rig Veda say Surya does for the world, and what does he see?','How does Surya differ from Savitr and Mitra in the hymns you read?'],
+  items:[
+   B('b3','The Rig Veda: An Anthology','Wendy Doniger (translator), Penguin Classics (selection first published 1981; reissued 2005)','A selection of 108 hymns in translation. Its contents include a hymn to the sun (Rig Veda 1.50) and hymns to Savitr; check the table of contents of your edition.',wc('Doniger The Rig Veda An Anthology Penguin Classics'),'primary'),
+   T('t1','Greek Helios or Indian Sūrya? (chapter)','Osmund Bopearachchi, in Connecting the Ancient West and East (2022), pp. 941–954','A scholar traces how Greek and Indian images of the sun god influenced each other.',doi('10.2307/j.ctv2zx9pwv.65'),'scholar'),
+   V('v4','Introduction to Hindu Art and Architecture, Lecture 6.1: Iconography of Surya','Save Cultural Heritage Group (channel)','A short lecture on how the sun god is shown in Indian art.',YT('lnPiJBgZMH8'),'scholar'),
+   B('x2','Surya, the Sun God','K. S. Charak, Uma Publications (1999)','A study of Surya in texts, images and cult. Details are from the catalogue; the book itself was not read.',wc('Charak Surya the Sun god Uma Publications'),'scholar',OPT)
+  ]},
+ {unit:1,god:'Surya',title:'Konark and the temples of the Sun',focus:'Why did the builders of Konark shape a whole temple as the sun’s chariot, and what do other Surya temples show?',
+  gq:['How does the Konark temple turn the sun’s daily journey into architecture?','What can a ruined temple tell you about the Saura tradition, and what can it not?'],
+  items:[
+   B('b4','Konarak (Monumental Legacy)','Thomas Donaldson, Oxford University Press (2003)','A scholar of Orissan temple art on the Sun Temple at Konark.',wc('Donaldson Konarak Monumental Legacy Oxford University Press'),'scholar'),
+   T('t2','Konark Sun Temple (short chapter)','Nayanjot Lahiri, in Archaeology and the Public Purpose, Oxford University Press (2021), pp. 280–284','A short chapter on the history of the temple and the work to protect it.',doi('10.1093/oso/9780190130480.003.0021'),'scholar'),
+   V('v5','Konark Sun Temple (Temples of India)','Prasar Bharati Archives (broadcaster archive)','An archive documentary on the temple.',YT('7vEvvnrfEV8'),'doc'),
+   V('v6','Konark','Films Division (Government of India film archive)','A government film on the temple. Note that it is an official view.',YT('a-pYWFZ9gtQ'),'doc'),
+   V('x3','Chambers in the ancient Indian temple align to the rays of the sun on specific days','HISTORY TV18 (broadcaster)','A short video on the sun temple at Modhera.',YT('KMrX3WFyVSw'),'doc',OPT)
+  ]},
+ {unit:1,god:'Surya',title:'Surya today: Chhath, the Aditya Hridayam and the sun salutation',focus:'How is Surya honoured today, and how did a physical sun salutation come to be part of yoga?',
+  review:'Unit review essay (longer): compare Surya in a Vedic hymn, in a temple and in present-day practice, and say what changes and what stays the same.',
+  gq:['What does the festival of Chhath ask of a worshipper that a hymn or a temple does not?','What does Singleton argue about where the sun salutation came from, and is it a fair account of a living practice?'],
+  items:[
+   B('b5','Yoga Body: The Origins of Modern Posture Practice','Mark Singleton, Oxford University Press (2010)','A historian of modern yoga. Check which chapters cover the sun salutation (Surya Namaskar).',wc('Singleton Yoga Body The Origins of Modern Posture Practice Oxford University Press'),'scholar'),
+   V('v7','Unravelling the History of Surya Namaskar','Keen on Yoga (channel)','A long talk on the history of the sun salutation. Check it against Singleton.',YT('vCQoibw5uQQ'),'doc'),
+   V('v8','The Untold History of Chhath Puja: The Ancient Festival of Sun Worship','India Undiscovered (creator channel)','A short creator documentary on the festival.',YT('40ONKWnS6ys'),'doc'),
+   V('v9','Aditya Hrudayam: Verse-by-Verse Meaning, Ramayana Context and Spiritual Wisdom, Part 1','Tattvam (channel)','A talk on the hymn to Surya recited in the Ramayana before the battle with Ravana, by a teacher from inside the tradition.',YT('9RsHjBG06fM'),'primary'),
+   V('x4','Praying to the Sun in Hinduism: Sun Worship Explained by Tantra Expert Robert Svoboda','BeerBiceps Uncut (channel)','A short interview with a practitioner. Treat it as one voice, not as the tradition’s own account.',YT('3qEn0uXM4is'),'doc',OPT)
+  ]},
+ {unit:2,god:'Inti',title:'The Inca: Inti and the sun’s empire',focus:'How did the Inca make the sun the ancestor of their kings and the centre of their capital?',
+  heavy:'Inti Raymi is a living festival in Cusco. The course reads it as Quechua tradition and as history.',
+  gq:['What did the Inca king owe the sun, and the sun the king?','How did the city of Cusco make the sun’s path into a map of the empire?'],
+  items:[
+   B('b6','The Sacred Landscape of the Inca: The Cusco Ceque System','Brian S. Bauer, University of Texas Press (1998)','An archaeologist’s study of the lines of shrines that radiated from the Temple of the Sun in Cusco.',wc('Bauer The Sacred Landscape of the Inca The Cusco Ceque System University of Texas Press'),'scholar'),
+   V('v10','Inti Raymi: Inside Peru’s Biggest Inca Festival','Global TaleTeller (creator channel)','A creator documentary on the modern festival of the sun in Cusco.',YT('HDPKBVccGD0'),'doc'),
+   V('v11','The Complete History of the Intihuatana Stone: Astronomical Clock or Ritual Altar?','StellarInsights42 (creator channel)','A creator video on the Machu Picchu stone. It asks the question in its title, so check any claim against Bauer.',YT('TXUuKWcDYog'),'doc')
+  ]},
+ {unit:2,god:'Tonatiuh',title:'The Aztecs: the Fifth Sun',focus:'Why did the Aztecs believe the sun needed to be fed, and what did that mean for their city and their wars?',
+  heavy:'This week deals with human sacrifice. The sources are scholarly and descriptive; read them as history.',
+  gq:['What is the Fifth Sun, and what did people believe would end it?','How does Carrasco connect the city’s layout to the sun’s journey?'],
+  items:[
+   B('b7','City of Sacrifice: The Aztec Empire and the Role of Violence in Civilization','David Carrasco, Beacon Press (1999)','A historian of religions on how Aztec ideas of the sun and the city fit together.',wc('Carrasco City of Sacrifice Beacon Press'),'scholar'),
+   T('t3','The Making of Huitzilopochtli (chapter 6)','In The Fifth Sun: Aztec Gods, Aztec World, University of Texas Press (1979), pp. 129–152 (author not shown in the Crossref record; check the book)','A chapter on the war god who came to be a sun god.',doi('10.7560/724273-007'),'scholar'),
+   V('v12','Engineering an Empire: The Aztecs (Season 1, Episode 3)','HISTORY (broadcaster)','A television documentary on Tenochtitlan.',YT('bK4ypIfEkjg'),'doc')
+  ]},
+ {unit:2,god:'The Sun Dance',title:'The Lakota Sun Dance',focus:'What is the Sun Dance, as the Lakota themselves describe it, and what does it ask of those who take part?',
+  review:'Unit review essay (longer): compare how the Inca, the Aztecs and the Lakota each make the sun a partner in an exchange, and say what each side must give.',
+  heavy:'The Sun Dance is a living sacred ceremony. There is no ceremony footage here. Black Elk’s account is read with the knowledge that Lakota people have different views of it, and Lakota teachers are the authority on their own faith.',
+  gq:['What does the Sacred Pipe say the sun is, and what is the Sun Dance for?','How should a reader treat a sacred account that was given to an outsider for publication?'],
+  items:[
+   B('b8','The Sacred Pipe: Black Elk’s Account of the Seven Rites of the Oglala Sioux','Black Elk, recorded and edited by Joseph Epes Brown, University of Oklahoma Press (1953)','A primary account of seven Lakota rites, including the Sun Dance.',wc('Black Elk The Sacred Pipe Joseph Epes Brown University of Oklahoma Press'),'primary'),
+   V('v13','David Little Elk: Sun Dance Origin','David Little Elk (channel)','A Lakota speaker on the origin of the Sun Dance. Listen as a voice from inside the tradition.',YT('b8sU3vq8YAQ'),'primary')
+  ]},
+ {unit:3,god:'Amaterasu',title:'Japan: Amaterasu, the sun goddess',focus:'How did Japan’s oldest book make a sun goddess the ancestor of the imperial line?',
+  gq:['What happens when Amaterasu hides in the cave, and what brings her out?','Why does the Kojiki tell the story of the sun as the story of a family?'],
+  items:[
+   B('b9','The Kojiki: An Account of Ancient Matters','Translated by Gustav Heldt, Columbia University Press (2014)','Japan’s oldest book of myth and history, in a modern translation, with the story of Amaterasu in Book One.',wc('Heldt The Kojiki An Account of Ancient Matters Columbia University Press'),'primary'),
+   T('t4','Amaterasu and Her Sacred Land: Japan (chapter)','Lotte Motz, in The Faces of the Goddess, Oxford University Press (1997), pp. 165–178','A scholar on Amaterasu as a goddess of land and sun.',doi('10.1093/oso/9780195089677.003.0011'),'scholar'),
+   V('v14','Amaterasu: How the Gods Tricked the Sun Out of a Cave','JAPAN UNTOLD (creator channel)','A short creator retelling of the myth.',YT('GqNskR5u6_U'),'doc'),
+   V('v15','Ise Grand Shrine History: Rebuilt for 1,300 Years','Market Wise (creator channel)','A short video on the shrine where Amaterasu is honoured.',YT('OkrrouW81MY'),'doc')
+  ]},
+ {unit:3,god:'Helios and Apollo',title:'Greece: Helios and Apollo',focus:'The Greeks had a sun god, Helios, and a god of light, Apollo. Why were they kept apart, and when were they joined?',
+  gq:['What does the hymn to Helios say the sun does and sees?','Why did the Greeks mostly leave Helios to the side of their public worship?'],
+  items:[
+   B('b10','The Homeric Hymns','Translated by Apostolos N. Athanassakis (translator and publisher not confirmed here; other translations are widely used)','Early Greek hymns to the gods, including Helios (hymn 31) and Apollo (hymn 3).',wc('The Homeric Hymns translation Athanassakis Johns Hopkins University Press'),'primary'),
+   V('v16','Helios: The Sun God Who Saw Everything','Came Before (creator channel)','A short creator video on Helios.',YT('9J6GOSMA_QQ'),'doc'),
+   V('v17','Apollo: The Far-Shooting God (Greek Mythology Explained)','Fortress of Lugh (creator channel)','A long creator video on Apollo. Check how it treats the link to the sun.',YT('GhTbVhofs0I'),'doc')
+  ]},
+ {unit:3,god:'Sol and Mithras',title:'Rome: Sol and the mysteries of Mithras',focus:'What was the Roman cult of Mithras, how was it tied to the sun, and what did the emperor Aurelian do with Sol?',
+  gq:['What do the Mithras reliefs show, and where does the sun appear in them?','Why would an emperor choose the sun as his protector?'],
+  items:[
+   B('b11','The Roman Cult of Mithras: The God and His Mysteries','Manfred Clauss, Routledge (2000)','A scholar’s survey of the Roman Mithras cult, its images and its members.',wc('Clauss The Roman Cult of Mithras The God and His Mysteries'),'scholar'),
+   T('t5','The Reign of Aurelian (chapter)','Gaston H. Halsberghe, in The Cult of Sol Invictus, Brill (1972), pp. 130–171','A chapter on the emperor who made the Unconquered Sun an official god.',doi('10.1163/9789004296251_007'),'scholar'),
+   V('v18','Cult of Mithras Explained','ReligionForBreakfast (channel)','A talk by a scholar of religion on the Mithras cult.',YT('xlF0gVedODE'),'scholar'),
+   V('v19','History of Mithraism: Christianity’s Main Rival','Kings and Generals (creator channel)','A creator documentary. Check the “main rival” claim against Clauss.',YT('vPNbfyoEkxQ'),'doc')
+  ]},
+ {unit:3,god:'Sol Invictus',title:'Sol Invictus and the date of Christmas',focus:'Did Christians choose December 25 because of the sun, and what do the sources actually say?',
+  review:'Unit review essay (longer): compare how Japan, Greece and Rome each tied the sun to power, and say what changed when the sun became the emperor’s patron.',
+  gq:['What does Hijmans argue about the link between Sol Invictus and December 25?','Why does this story attract so many strong claims, and how would you test one?'],
+  items:[
+   B('b12','The Origins of Christmas','Joseph F. Kelly, Liturgical Press (2004)','A short history of how Christmas came to be celebrated and why December 25 was chosen.',wc('Kelly The Origins of Christmas Liturgical Press'),'scholar'),
+   A('a1','Sol Invictus, the Winter Solstice, and the Origins of Christmas','Steven Hijmans, Mouseion: Journal of the Classical Association of Canada 47.3 (2003) 377–398','A scholar who tests the claim that Christmas replaced a sun festival.',doi('10.1353/mou.2003.0038'),'debate'),
+   V('v20','Why the Sol Invictus Story Is Completely Wrong','History vs Hype (creator channel)','A creator video that argues against the popular story. Check it against Hijmans and Kelly.',YT('l8abBf4aMv8'),'doc')
+  ]},
+ {unit:4,god:'The sun in the church',title:'The sun in the cathedral',focus:'When Christians built churches, some used the sun’s path on the floor to find the date of Easter. What does that tell you about sacred time?',
+  gq:['How could a church floor become a sundial, and who needed it?','What does Heilbron’s cathedral story show about religion and science working together?'],
+  items:[
+   B('b13','The Sun in the Church: Cathedrals as Solar Observatories','J. L. Heilbron, Harvard University Press (1999)','A historian of science on the meridian lines built into Italian churches to follow the sun.',wc('Heilbron The Sun in the Church Cathedrals as Solar Observatories Harvard University Press'),'scholar'),
+   V('v21','Sun Crossing the Meridian Line Inside Florence Santa Maria del Fiore Cathedral','Dan-George Uza (channel)','A short clip of the sun’s image crossing the line inside the cathedral.',YT('BBas1rIOlug'),'doc'),
+   V('v22','St. Mary of the Angels and of the Martyrs: Santa Maria degli Angeli','ExcitingEurope (channel)','A short tour of the church in Rome that holds a meridian line.',YT('yCrX_qipRqU'),'doc'),
+   V('x5','The Winter Solstice: Myths and Traditions from Around the World','Mythical Factory (creator channel)','A short creator video on solstice customs.',YT('eE_sRjlvbuQ'),'doc',OPT)
+  ]},
+ {unit:4,god:'',title:'Final project',focus:'Answer the course question, using sources from all four units.',
+  final:true,
+  gq:['What do people want from a sun god, and what does the sun want from them?','Which source in this course changed your mind the most?'],
+  items:[
+   {id:'f1',type:'task',ev:'scholar',title:'Plan: choose your thesis and list the sources you will use',by:'Your own work',note:'One page, with five or more sources from at least four weeks.'},
+   {id:'f2',type:'task',ev:'scholar',title:'Draft the project',by:'Your own work',note:'Write the argument in full, then revise it once.'},
+   {id:'f3',type:'task',ev:'scholar',title:'Final project: 3,000 to 4,000 words answering the course question',by:'Your own work',note:'Cite sources from at least four different weeks.'}
+  ]}
+];
+const UNITS = [
+ {n:'Unit 1: The first suns',d:'Weeks 1 and 2'},
+ {n:'Unit 2: Surya Dev, the sun in India',d:'Weeks 3 to 5'},
+ {n:'Unit 3: The Americas',d:'Weeks 6 to 8'},
+ {n:'Unit 4: East and West',d:'Weeks 9 to 12'},
+ {n:'Unit 5: The sun in sacred space',d:'Weeks 13 and 14'}
+];
+
+
+/* ---------- state ---------- */
+const KEY = 'sun-worship-course-v1';
+let S = {checks:{},mins:{},quiz:{},essay:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const TYPE_LABEL = {book:'Book',article:'Article',video:'Video',text:'Book chapter',task:'Task'};
+const EV_LABEL = {primary:'Primary text or voice',scholar:'Scholarship',debate:'Critique or test',doc:'Documentary or talk'};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const weekKeys = (w,i) => { const k = w.items.filter(x=>!x.optional).map(x=>'i:'+x.id); k.push('q:'+i,'e:'+i); return k; };
+function isDone(key){
+  if (key.startsWith('i:')) return !!S.checks[key.slice(2)];
+  if (key.startsWith('q:')) { const v=S.quiz[key.slice(2)]; return v!==undefined && v!==''; }
+  if (key.startsWith('e:')) return ['Submitted','Revised'].includes(S.essay[key.slice(2)]);
+}
+const prog = (w,i) => { const k=weekKeys(w,i), d=k.filter(isDone).length; return {d,n:k.length,full:d===k.length}; };
+const UV = ['var(--u1)','var(--u2)','var(--u3)','var(--u4)','var(--u5)'];
+const $ = id => document.getElementById(id);
+const N = WEEKS.length;
+const COLS = [
+  {id:'dawn',name:'Dawn',sub:'Not started',h:26},
+  {id:'noon',name:'Midday',sub:'In progress',h:6},
+  {id:'dusk',name:'Dusk',sub:'Done',h:24}
+];
+const colOf = p => p.full ? 'dusk' : (p.d>0 ? 'noon' : 'dawn');
+const openSet = new Set();
+
+function itemHTML(it){
+  const kind = it.type==='task' ? '' : `<span class="tag">${TYPE_LABEL[it.type]}</span>`;
+  const title = it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title);
+  return `<li class="item${S.checks[it.id]?' checked':''}"><input type="checkbox" id="c-${it.id}" data-id="${it.id}"${S.checks[it.id]?' checked':''}>
+    <label for="c-${it.id}"><span class="ti">${title}</span>${it.optional?'<span class="opt">optional</span>':''}${it.extra?'<span class="opt">extra, not on your list</span>':''}
+    <span class="meta">${kind}<span class="tag"><i class="dot ${it.ev}"></i>${EV_LABEL[it.ev]}</span>${esc(it.by||'')}</span>${it.note?`<span class="note">${esc(it.note)}</span>`:''}</label></li>`;
+}
+function cardHTML(w,i){
+  return `<li class="card${w.god==='Surya'?' surya':''}" id="card-${i}" data-w="${i}" style="--tc:${UV[w.unit]}">
+    <div class="ctop"><span class="cn">${i+1}</span>${w.god?`<span class="god">${esc(w.god)}</span>`:''}</div>
+    <h3>${esc(w.title)}</h3><p class="unitn">${esc(UNITS[w.unit].n)}</p>
+    <div class="meter"><i id="mb${i}"></i></div><p class="cnt" id="mc${i}"></p>
+    <p class="movenote" id="mv${i}" hidden></p>
+    <button class="t openbtn" data-open="${i}" aria-expanded="false" aria-controls="body-${i}">Open the week</button>
+    <div class="body" id="body-${i}" hidden>
+      <p class="focus">${esc(w.focus)}</p>
+      ${w.heavy?`<p class="ask"><strong>Note.</strong> ${esc(w.heavy)}</p>`:''}
+      <h4>Material</h4><ul class="items">${w.items.map(itemHTML).join('')}</ul>
+      <h4>Guiding questions</h4><ol class="gq">${w.gq.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+      <h4>Quiz and essay</h4>
+      <p class="ask">${w.final?'The final project is your essay.':(w.review?esc(w.review):'Essay: 800 to 1,200 words on one of three prompts (argument, craft, personal myth).')} Ask Claude: <code>quiz week ${i+1}</code> or <code>essay week ${i+1}</code>.</p>
+      <div class="track">
+        <label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-k="quiz" data-w="${i}" value="${esc(S.quiz[i]??'')}"></label>
+        <label>Essay<select data-k="essay" data-w="${i}">${['Not started','Drafting','Submitted','Revised'].map(o=>`<option${(S.essay[i]||'Not started')===o?' selected':''}>${o}</option>`).join('')}</select></label>
+        <label>Minutes logged<input type="number" min="0" step="5" inputmode="numeric" data-k="mins" data-w="${i}" value="${esc(S.mins[i]??'')}"></label>
+      </div>
+    </div></li>`;
+}
+function sunIcon(h){ // small horizon icon: sun at height h in a 46x30 box
+  return `<svg viewBox="0 0 46 30" aria-hidden="true"><line x1="0" y1="27" x2="46" y2="27" stroke="currentColor" stroke-width="2"/><circle cx="23" cy="${h}" r="7" fill="var(--sun)"/></svg>`;
+}
+function build(){
+  $('board').innerHTML = COLS.map(c=>`<section class="col ${c.id}" id="col-${c.id}" aria-labelledby="h-${c.id}"><div class="chead">${sunIcon(c.h)}<h2 id="h-${c.id}">${c.name}<small>${c.sub}</small></h2><span class="n" id="n-${c.id}">0</span></div><ul class="list" id="list-${c.id}"></ul></section>`).join('');
+  $('tabs').innerHTML = COLS.map(c=>`<button role="tab" data-tab="${c.id}" id="tab-${c.id}" aria-selected="${c.id==='dawn'}">${c.name} <span id="tn-${c.id}"></span></button>`).join('');
+  const all = WEEKS.map((w,i)=>cardHTML(w,i)).join('');
+  $('list-dawn').innerHTML = all;
+}
+const colName = id => COLS.find(c=>c.id===id).name;
+function place(){
+  const focusEl = document.activeElement && document.activeElement.id ? document.activeElement.id : null;
+  WEEKS.forEach((w,i)=>{
+    const p=prog(w,i), id=colOf(p), card=$('card-'+i), list=$('list-'+id), mv=$('mv'+i);
+    $('mb'+i).style.width=(100*p.d/p.n)+'%'; $('mc'+i).textContent=p.d+' of '+p.n+' done'+(p.full?' · complete':'');
+    card.classList.toggle('full',p.full);
+    const isOpen=!$('body-'+i).hidden, cur=card.parentNode.id.replace('list-','');
+    if(isOpen && cur!==id){
+      /* an open card stays put while you work in it */
+      mv.hidden=false; mv.textContent='This week moves to '+colName(id)+' when you close it.';
+    } else {
+      mv.hidden=true;
+      if(cur!==id){
+        let ref=null; for(const c of list.children){ if(c.dataset && Number(c.dataset.w)>i){ref=c;break;} }
+        list.insertBefore(card,ref);
+        $('moved').textContent='Week '+(i+1)+' moved to '+colName(id)+'.';
+      }
+    }
+  });
+  const counts={dawn:0,noon:0,dusk:0};
+  COLS.forEach(c=>{counts[c.id]=$('list-'+c.id).querySelectorAll('.card').length;});
+  COLS.forEach(c=>{
+    $('n-'+c.id).textContent=counts[c.id]; $('tn-'+c.id).textContent='('+counts[c.id]+')';
+    const l=$('list-'+c.id); let e=l.querySelector('.empty');
+    if(!counts[c.id]){ if(!e){ e=document.createElement('li'); e.className='empty'; e.textContent=c.id==='dawn'?'Every week has been started.':c.id==='noon'?'No week is in progress. Open a week and tick its first item.':'Nothing is finished yet.'; l.appendChild(e);} }
+    else if(e) e.remove();
+  });
+  if(focusEl){ const f=$(focusEl); if(f && document.activeElement!==f) f.focus({preventScroll:true}); }
+}
+function update(){
+  let total=0,done=0,hrs=0,nx=-1;
+  WEEKS.forEach((w,i)=>{const p=prog(w,i);total+=p.n;done+=p.d;if(!p.full&&nx<0)nx=i;hrs+=Number(S.mins[i]||0);});
+  const pct=Math.round(100*done/total);
+  $('sPct').textContent=pct+'%'; $('sDone').textContent=done+' of '+total; $('sHrs').textContent=(hrs/60).toFixed(1);
+  $('next').textContent = nx<0 ? 'The sun has set on every week.' : (done===0?'Start with week 1: ':'Next: week '+(nx+1)+': ')+WEEKS[nx].title;
+  drawArc(pct); place();
+}
+function drawArc(pct){
+  const t=pct/100, th=Math.PI*(1-t), cx=150, cy=135, rx=120, ry=100;
+  const x=cx+rx*Math.cos(th), y=cy-ry*Math.sin(th);
+  let rays='';
+  if(pct>0) for(let k=0;k<10;k++){const a=k*Math.PI/5, r1=17, r2=26; rays+=`<line class="ray" x1="${(x+r1*Math.cos(a)).toFixed(1)}" y1="${(y-r1*Math.sin(a)).toFixed(1)}" x2="${(x+r2*Math.cos(a)).toFixed(1)}" y2="${(y-r2*Math.sin(a)).toFixed(1)}"/>`;}
+  $('arc').innerHTML = `<rect class="sky" x="0" y="0" width="300" height="170" rx="6" opacity=".6"/>
+    <path class="path" d="M30 135 A120 100 0 0 1 270 135"/>
+    <clipPath id="above"><rect x="0" y="0" width="300" height="135"/></clipPath>
+    <g clip-path="url(#above)">${rays}<circle class="sunbody" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13"/></g>
+    <line class="horizon" x1="10" y1="135" x2="290" y2="135"/>
+    <text x="30" y="154">Dawn</text><text x="150" y="154">Midday</text><text x="270" y="154">Dusk</text>`;
+}
+/* ---------- events ---------- */
+$('board').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-open]'); if(!b) return;
+  const i=b.dataset.open, body=$('body-'+i), open=body.hidden;
+  body.hidden=!open; b.setAttribute('aria-expanded',open); b.textContent=open?'Close the week':'Open the week';
+  place();
+  if(!open){ const c=$('card-'+i); if(c) c.scrollIntoView({block:'nearest'}); }
+});
+$('board').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.matches('input[type=checkbox]')){S.checks[t.dataset.id]=t.checked;t.closest('.item').classList.toggle('checked',t.checked);}
+  else if(t.dataset.k){const w=t.dataset.w,k=t.dataset.k;
+    if(k==='quiz')S.quiz[w]=t.value===''?'':Math.max(0,Math.min(100,Number(t.value)));
+    if(k==='mins')S.mins[w]=t.value; if(k==='essay')S.essay[w]=t.value;}
+  save();update();
+});
+$('board').addEventListener('input',e=>{const t=e.target;if(t.dataset.k==='mins'){S.mins[t.dataset.w]=t.value;save();update();}});
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;$('board').dataset.tab=b.dataset.tab;COLS.forEach(c=>$('tab-'+c.id).setAttribute('aria-selected',c.id===b.dataset.tab));});
+$('theme').addEventListener('click',()=>{const r=document.documentElement;const dark=getComputedStyle(r).getPropertyValue('--page').trim()==='#0D0F1F';r.setAttribute('data-theme',dark?'light':'dark');});
+$('reset').addEventListener('click',()=>{if(confirm('Reset all progress in this browser? This cannot be undone.')){S={checks:{},mins:{},quiz:{},essay:{}};save();build();update();}});
+build(); update();
+</script>
+</body>
+</html>
+
+</body></html>

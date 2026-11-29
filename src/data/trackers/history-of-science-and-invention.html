@@ -1,0 +1,416 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science and Invention Reading</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%231f45a8'/%3E%3Ccircle cx='50' cy='50' r='14' fill='%23f1f4f9'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f4f9; --ink:#0e1b3d; --ink-2:#4b5878; --line:#d3dbe9; --wash:#e6ecf6; --panel:#e3eaf6;
+  --book:#1f45a8; --video:#1b8573; --article:#c23b59;
+  --serif:'Libre Caslon Text','Iowan Old Style',Georgia,serif;
+  --display:'Libre Caslon Display','Libre Caslon Text',Georgia,serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+:root[data-theme="dark"]{
+  --bg:#0b1430; --ink:#e9eefb; --ink-2:#9facca; --line:#233260; --wash:#121d42; --panel:#111c40;
+  --book:#86a8ff; --video:#5fd0b9; --article:#ff93a9; color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1430; --ink:#e9eefb; --ink-2:#9facca; --line:#233260; --wash:#121d42; --panel:#111c40;
+    --book:#86a8ff; --video:#5fd0b9; --article:#ff93a9; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--serif); font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased}
+.wrap{max-width:860px; margin:0 auto; padding-left:max(20px,env(safe-area-inset-left,0px)); padding-right:max(20px,env(safe-area-inset-right,0px))}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap}
+:focus-visible{outline:2px solid var(--book); outline-offset:3px; border-radius:3px}
+#topbar{position:fixed; left:0; top:0; height:3px; width:0; background:linear-gradient(90deg,var(--book),var(--video),var(--article)); z-index:50; transition:width .9s var(--ease)}
+
+/* header */
+.top{display:grid; grid-template-columns:1fr auto; gap:32px; align-items:center; padding:60px 0 28px}
+h1{font-family:var(--display); font-weight:400; font-size:clamp(44px,8vw,84px); line-height:.96; letter-spacing:-.015em; margin:0}
+.lede{margin:20px 0 0; max-width:38ch; color:var(--ink-2); font-size:19px; font-style:italic}
+.ring{width:200px; height:200px; position:relative; flex:none}
+.ring svg{width:100%; height:100%; display:block; overflow:visible}
+.ring .seg{stroke-linecap:round; stroke-width:4; opacity:.2; transition:opacity .5s, stroke-width .5s var(--ease)}
+.ring .seg.on{opacity:1; stroke-width:6}
+.ring .seg.pop{animation:pop .7s var(--ease)}
+@keyframes pop{40%{stroke-width:12}}
+.ring .sweep{animation:sweep .5s var(--ease) both; animation-delay:calc(var(--n)*14ms + .1s)}
+@keyframes sweep{from{opacity:0}}
+.mid{position:absolute; inset:0; display:grid; place-content:center; text-align:center; line-height:1}
+.mid b{font:400 58px/1 var(--display); letter-spacing:-.02em}
+.mid span{font-style:italic; color:var(--ink-2); font-size:16px; margin-top:6px}
+
+.setup{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; color:var(--ink-2); font-size:16px; padding:14px 0 0; border-top:1px solid var(--line)}
+.setup input{font:inherit; color:var(--ink); background:var(--wash); border:1px solid var(--line); border-radius:6px; padding:5px 10px}
+.link{font:inherit; color:var(--ink-2); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px}
+.link:hover{color:var(--ink)}
+.legend{display:flex; gap:16px; margin-left:auto}
+.legend i{display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; background:var(--c)}
+
+/* this week */
+.now{margin-top:34px; background:var(--panel); border-radius:14px; padding:26px 26px 8px}
+.now h2{font-family:var(--display); font-weight:400; font-size:clamp(32px,5.4vw,46px); line-height:1.05; margin:0}
+.now .sub{margin:6px 0 4px; font-style:italic; color:var(--ink-2)}
+.now .item{border-bottom-color:var(--line)}
+.now .item:last-child{border-bottom:0}
+
+/* units + weeks */
+.unit{margin-top:72px}
+h2.unit-t{font-family:var(--display); font-weight:400; font-size:clamp(34px,6vw,52px); line-height:1; margin:0; letter-spacing:-.01em}
+.unit-d{margin:8px 0 0; color:var(--ink-2); font-style:italic; max-width:54ch}
+.weeks{margin-top:22px; border-top:1px solid var(--line)}
+details.week{border-bottom:1px solid var(--line)}
+summary{list-style:none; cursor:pointer; display:grid; grid-template-columns:104px 1fr auto 18px; gap:14px; align-items:baseline; padding:18px 0}
+summary::-webkit-details-marker{display:none}
+.wk{font:400 26px/1 var(--display)}
+.wk small{display:block; font:italic 400 14px var(--serif); color:var(--ink-2); margin-top:4px}
+.wt{font:400 23px/1.2 var(--display)}
+.pill{font-style:italic; color:var(--ink-2); font-size:15px; white-space:nowrap}
+.here{display:inline-block; margin-left:10px; font:italic 400 15px var(--serif); color:var(--book)}
+.here[hidden]{display:none}
+.chev{width:10px; height:10px; border-right:2px solid var(--ink-2); border-bottom:2px solid var(--ink-2); transform:rotate(45deg); transition:transform .3s var(--ease); align-self:center; justify-self:center}
+details[open] .chev{transform:rotate(-135deg)}
+details.week.full .wt{color:var(--ink-2)}
+details.week.full .pill{color:var(--video)}
+.week-body{padding:0 0 12px 118px}
+
+/* items */
+ul{list-style:none; margin:0; padding:0}
+.item{display:grid; grid-template-columns:34px 1fr auto; gap:16px; align-items:start; padding:16px 0; border-bottom:1px solid var(--line)}
+.week-body .item:last-child{border-bottom:0}
+.title{margin:0; font:400 22px/1.2 var(--display); transition:color .4s}
+.by{margin:3px 0 0; font-style:italic; color:var(--ink-2); font-size:15.5px}
+.by b{font-style:normal; font-weight:700; color:var(--c)}
+.why{margin:5px 0 0; max-width:56ch; font-size:16.5px}
+.fin{margin:6px 0 0; font-style:italic; color:var(--c); font-size:15px; display:none}
+.item.done .fin{display:block}
+.item.done .title,.item.done .why{color:var(--ink-2)}
+.box{position:relative; display:block; width:28px; height:28px; margin-top:2px; cursor:pointer}
+.box input{position:absolute; inset:-5px; width:38px; height:38px; opacity:0; margin:0; cursor:pointer}
+.box .ring-o{position:absolute; inset:0; border-radius:50%; border:1.5px solid var(--c); transition:transform .3s var(--ease)}
+.box:hover .ring-o{transform:scale(1.1)}
+.box .fill{position:absolute; inset:0; border-radius:50%; background:var(--c); transform:scale(0); transition:transform .45s var(--ease)}
+.box svg{position:absolute; inset:0; width:100%; height:100%}
+.box path{fill:none; stroke:var(--bg); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; stroke-dasharray:22; stroke-dashoffset:22; transition:stroke-dashoffset .35s .15s var(--ease)}
+.item.done .fill{transform:scale(1)}
+.item.done path{stroke-dashoffset:0}
+.box input:focus-visible~.ring-o{outline:2px solid var(--c); outline-offset:3px}
+.burst{position:absolute; left:50%; top:50%; width:28px; height:28px; margin:-14px 0 0 -14px; border-radius:50%; border:2px solid var(--c); pointer-events:none; animation:burst .7s var(--ease) forwards}
+@keyframes burst{from{transform:scale(.6); opacity:.9}to{transform:scale(2.6); opacity:0}}
+.go{font-size:16px; color:var(--c); text-decoration:none; background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat; padding-bottom:2px; white-space:nowrap; transition:background-size .3s var(--ease); margin-top:4px}
+.go:hover{background-size:100% 2px}
+[data-t=book]{--c:var(--book)} [data-t=video]{--c:var(--video)} [data-t=article]{--c:var(--article)}
+
+footer{margin:84px 0 90px; padding-top:22px; border-top:1px solid var(--line); color:var(--ink-2); font-size:15px; font-style:italic; display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between}
+footer span{max-width:56ch}
+.reset{font:400 16px var(--serif); font-style:normal; color:var(--ink-2); background:none; border:1px solid var(--line); border-radius:999px; padding:8px 18px; cursor:pointer}
+.reset:hover{color:var(--ink); border-color:var(--ink-2)}
+.reset.armed{background:var(--article); border-color:var(--article); color:#fff}
+
+@media (max-width:700px){
+  .top{grid-template-columns:1fr; padding-top:40px}
+  .ring{width:170px; height:170px; order:-1}
+  .mid b{font-size:48px}
+  .legend{margin-left:0}
+  .now{padding:20px 16px 4px; border-radius:10px}
+  summary{grid-template-columns:1fr auto 18px; row-gap:2px}
+  .wk{grid-column:1/-1; display:flex; gap:12px; align-items:baseline}
+  .wk small{display:inline; margin:0}
+  .week-body{padding-left:0}
+  .item{grid-template-columns:34px 1fr}
+  .go{grid-column:2; justify-self:start; margin-top:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="topbar" aria-hidden="true"></div>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>History of science and invention</h1>
+      <p class="lede">A 28-week reading plan: one book a week, with the videos and articles that go with it.</p>
+    </div>
+    <div class="ring">
+      <svg viewBox="-110 -110 220 220" id="ring" aria-hidden="true"></svg>
+      <div class="mid" aria-live="polite"><b id="big">0</b><span id="of">of 74</span></div>
+    </div>
+  </header>
+
+  <div class="setup">
+    <label for="start">Week 1 starts</label><input type="date" id="start">
+    <button class="link" id="toggleAll" type="button">Open all weeks</button>
+    <span class="legend" aria-hidden="true"><span style="--c:var(--book)"><i></i>Book</span><span style="--c:var(--video)"><i></i>Video</span><span style="--c:var(--article)"><i></i>Article</span></span>
+  </div>
+
+  <section class="now" id="now" aria-labelledby="now-h"></section>
+  <main id="main"></main>
+
+  <footer>
+    <span>Dates assume about 8 hours a week and a Monday start. Article links were found by search on Nov 15 2026. Video titles are from memory, so a Search link may need a second look.</span>
+    <button class="reset" id="reset" type="button">Clear all ticks</button>
+  </footer>
+</div>
+
+<script>
+/* ---------- catalogue ---------- */
+const OL=(t,a)=>'https://openlibrary.org/search?q='+encodeURIComponent(t+' '+a);
+const YT=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const BOOKS={
+  bryson:['A Short History of Nearly Everything','Bill Bryson','Earth, life and the universe in one friendly sweep. Breadth before depth.'],
+  wisdom:['The House of Wisdom','Jim Al-Khalili','How Arabic science carried and extended knowledge between the ancient and modern worlds.'],
+  wootton:['The Invention of Science','David Wootton','How the scientific revolution changed what counts as knowing. The most demanding book here.'],
+  kuhn:['The Structure of Scientific Revolutions','Thomas Kuhn','Short, and it gave us the word “paradigm”.'],
+  galileo:['Galileo’s Daughter','Dava Sobel','Galileo’s life told through letters from his daughter, a nun.'],
+  longitude:['Longitude','Dava Sobel','The problem of finding longitude at sea and the clockmaker who solved it.'],
+  wonder:['The Age of Wonder','Richard Holmes','Science in the Romantic era, when discovery excited and frightened people.'],
+  humboldt:['The Invention of Nature','Andrea Wulf','Alexander von Humboldt and the idea that nature is one connected web.'],
+  spoon:['The Disappearing Spoon','Sam Kean','The periodic table as a history of discovery, rivalry and obsession.'],
+  air:['The Alchemy of Air','Thomas Hager','Haber, Bosch and the ammonia that feeds half the world, and fed its wars.'],
+  hwgtn:['How We Got to Now','Steven Johnson','Glass, cold, sound, cleanliness, time and light, and what each one set off.'],
+  victorian:['The Victorian Internet','Tom Standage','The telegraph as the first global network, told with humor.'],
+  ghost:['The Ghost Map','Steven Johnson','London’s 1854 cholera outbreak and the map that changed public health.'],
+  emperor:['The Emperor of All Maladies','Siddhartha Mukherjee','A biography of cancer and the people who fought it.'],
+  info:['The Information','James Gleick','A history of information, from talking drums to the flood of data.'],
+  idea:['The Idea Factory','Jon Gertner','Bell Labs, the transistor and information theory.'],
+  soul:['The Soul of a New Machine','Tracy Kidder','A year inside a team building a computer.'],
+  innov:['The Innovators','Walter Isaacson','The digital revolution as teamwork, from Ada Lovelace to the web.'],
+  bomb:['The Making of the Atomic Bomb','Richard Rhodes','Physics, politics and morality in one long narrative.'],
+  ascent:['The Ascent of Man','Jacob Bronowski','How tools and ideas built civilization. A fitting last book.']
+};
+const VIDEOS={
+  cc1:['Crash Course History of Science: Intro','Crash Course, about 12 min','How people have asked “What is stuff?” and “Where are we?”','https://www.youtube.com/watch?v=YvtCLceNf30'],
+  cc2:['Crash Course History of Science: The Presocratics','Crash Course, about 13 min','Early Greek attempts to explain nature, from Thales to atomism.','https://www.youtube.com/watch?v=epCOGAa7tRQ'],
+  cc3:['Crash Course History of Science: India','Crash Course, about 13 min','Language, mathematics, astronomy and medicine in Indian traditions.','https://www.youtube.com/watch?v=bDQkpNbsly4'],
+  cc4:['Crash Course History of Science: The Medieval Islamicate World','Crash Course, about 13 min','Translation, mathematics and astronomy across a cosmopolitan world.','https://www.youtube.com/watch?v=bkVsus8Ehxs'],
+  cc5:['Crash Course History of Science: Medieval China','Crash Course, from the History of Science playlist','Broadens the geography of your introduction.','https://www.youtube.com/playlist?list=PL8dPuuaLjXtNppY8ZHMPDH5TKK2UpU8Ng'],
+  cc6:['Crash Course History of Science: The Scientific Revolution','Crash Course, about 13 min','Copernicus, and what historians mean by a “revolution”.','https://www.youtube.com/watch?v=vzo8vnxSARg'],
+  cc7:['Crash Course History of Science: The Scientific Methods','Crash Course, about 13 min','A corrective to the tidy schoolbook “scientific method”.','https://www.youtube.com/watch?v=UdQreBq6MOY'],
+  cc8:['Crash Course History of Science: Genetics and the Modern Synthesis','Crash Course, about 13 min','How genetics and evolution came together.','https://www.youtube.com/watch?v=aax12eYKd4s'],
+  cc9:['Crash Course History of Science: The Century of the Gene','Crash Course, about 13 min','DNA sequencing, PCR and the Human Genome Project.','https://www.youtube.com/watch?v=TUvquCOGs3U'],
+  glass:['How We Got to Now: Glass','Steven Johnson, PBS, about 55 min','Mirrors, lenses, instruments and undersea cables.','https://www.pbs.org/video/how-we-got-now-glass/'],
+  cold:['How We Got to Now: Cold','Steven Johnson, PBS, about 55 min','Ice trading, refrigeration and the control of temperature.','https://www.pbs.org/video/how-we-got-now-cold/'],
+  clean:['How We Got to Now: Clean','Steven Johnson, PBS, about 55 min','Clean water and sanitation as world-changing technology.','https://www.pbs.org/video/pbs-indies-clean/'],
+  time:['How We Got to Now: Time','Steven Johnson, PBS, about 55 min','Timekeeping and coordination. A natural partner to Longitude.','https://www.pbs.org/video/pbs-indies-time-1/'],
+  light:['How We Got to Now: Light','Steven Johnson, PBS, about 55 min','Artificial illumination and everyday life.','https://www.pbs.org/video/how-we-got-now-lightep/'],
+  sound:['How We Got to Now: Sound','Steven Johnson, PBS, about 55 min','Capturing and transmitting sound.','https://www.pbs.org/video/how-we-got-now-sound/'],
+  trigger:['Connections: The Trigger Effect','James Burke, 1978, episode 1','One blackout sets off a chain of inventions.','https://archive.org/details/ConnectionsByJamesBurke'],
+  distant:['Connections: Distant Voices','James Burke, episode 3','Communication technology across the centuries.',YT('Connections James Burke Distant Voices')],
+  thunder:['Connections: Thunder in the Skies','James Burke, episode 6','Weather, ships and the science that followed.',YT('Connections James Burke Thunder in the Skies')],
+  dayuni:['The Day the Universe Changed: The Way We Were','James Burke, 1985, episode 1','How what people believe shapes what they can discover.',YT('The Day the Universe Changed The Way We Were James Burke')],
+  ascentv:['The Ascent of Man: Lower than the Angels','Jacob Bronowski, BBC, episode 1','The origins of tools and the human mind.',YT('The Ascent of Man Lower than the Angels Bronowski')],
+  spark:['Shock and Awe: The Story of Electricity, Spark','Jim Al-Khalili, BBC, episode 1','Electricity from Galvani and Volta onward.',YT('Shock and Awe Story of Electricity Spark Al-Khalili')],
+  scislam:['Science and Islam: The Language of Science','Jim Al-Khalili, BBC, episode 1','Science in the medieval Islamic world.',YT('Science and Islam Language of Science Al-Khalili')],
+  maths:['The Story of Maths: The Language of the Universe','Marcus du Sautoy, BBC, episode 1','Mathematics from Egypt to Greece.',YT('Story of Maths Language of the Universe du Sautoy')],
+  chaos:['The Secret Life of Chaos','Jim Al-Khalili, BBC','How order emerges from disorder.',YT('Secret Life of Chaos Al-Khalili')],
+  cosmos:['Cosmos: The Harmony of the Worlds','Carl Sagan, 1980, episode 3','Kepler’s life and the birth of modern astronomy.',YT('Cosmos 1980 Harmony of the Worlds Sagan')]
+};
+const AE='https://aeon.co/essays/', LR='https://longreads.com/';
+const ARTICLES={
+  inv:['The history of inventing shows our poor grasp of creativity','Aeon','Babbage, Muybridge and who gets credit.',AE+'the-history-of-inventing-shows-our-poor-grasp-of-creativity'],
+  fals:['A fetish for falsification and observation holds back science','Aeon','Why rigid rules about what counts as testable misrepresent discovery.',AE+'a-fetish-for-falsification-and-observation-holds-back-science'],
+  secmath:['The secret intellectual history of mathematics','Aeon','Mathematical ideas as historical forces.',AE+'the-secret-intellectual-history-of-mathematics'],
+  prot:['How Protestantism influenced the making of modern science','Aeon','How religious ideas helped shape experiment.',AE+'how-protestantism-influenced-the-making-of-modern-science'],
+  beaut:['When is a scientific experiment like a beautiful work of art?','Aeon','Foucault’s pendulum and DNA replication as elegant experiments.',AE+'when-is-a-scientific-experiment-like-a-beautiful-work-of-art'],
+  frank:['I’m a Transgender Scientist and I See Myself in “Frankenstein”','Electric Literature','Boyle, the air pump and the culture of early experiments.','https://electricliterature.com/im-a-transgender-scientist-and-i-see-myself-in-frankenstein/'],
+  thought:['Do thought experiments really uncover new scientific truths?','Aeon','Galileo’s thought experiment, and what it proves.',AE+'do-thought-experiments-really-uncover-new-scientific-truths'],
+  noether:['She freed physics, but Emmy Noether couldn’t escape herself','Aeon','Noether’s mathematics and the laws of physics.',AE+'she-freed-physics-but-emmy-noether-couldnt-escape-herself'],
+  instr:['Science is becoming a cult of hi-tech instruments','Aeon','Rutherford’s improvised experiments against elaborate equipment.',AE+'science-is-becoming-a-cult-of-hi-tech-instruments'],
+  herschel:['William Herschel’s sensors let us see the invisible Universe','Aeon','Infrared found with a prism and three thermometers.',AE+'william-herschels-sensors-let-us-see-the-invisible-universe'],
+  victorians:['The Victorians bequeathed us their idea of an electric future','Aeon','Electricity as science, medicine and cultural obsession.',AE+'the-victorians-bequeathed-us-their-idea-of-an-electric-future'],
+  hidebound:['Hidebound: The Grisly Invention of Parchment','Longreads','How parchment replaced papyrus, and whether the origin story holds up.',LR+'2016/12/01/hidebound-the-grisly-invention-of-parchment/'],
+  textiles:['How textiles repeatedly revolutionised human technology','Aeon','Cloth as a driver of industry and of chemistry.',AE+'how-textiles-repeatedly-revolutionised-human-technology'],
+  sf:['How science fiction feeds the fuel solutions of the future','Aeon','Imagined energy sources and real invention.',AE+'how-science-fiction-feeds-the-fuel-solutions-of-the-future'],
+  copycats:['Forget the lone genius, it’s copycats who drive progress','Aeon','Progress as copying, tinkering and improving.',AE+'forget-the-lone-genius-it-s-copycats-who-drive-progress'],
+  movefast:['Most of the time, innovators don’t move fast and break things','Aeon','Incremental work, not lone genius.',AE+'most-of-the-time-innovators-don-t-move-fast-and-break-things'],
+  maint:['Innovation is overvalued. Maintenance often matters more','Aeon','Who keeps technology running.',AE+'innovation-is-overvalued-maintenance-often-matters-more'],
+  silicon:['What Silicon Valley won’t admit about technology and progress','Aeon','How slowly inventions actually spread.',AE+'what-silicon-valley-wont-admit-about-technology-and-progress'],
+  halt:['Has progress in science and technology come to a halt?','Aeon','The post-war “Golden Quarter” of discovery.',AE+'has-progress-in-science-and-technology-come-to-a-halt'],
+  failure:['The Art and Science of Failure','Longreads','Edison’s failed projects and what they led to.',LR+'2015/02/13/the-art-and-science-of-failure/'],
+  burying:['Burying the Evidence','Longreads, Nov 2026','Time capsules and the 1939 World’s Fair.',LR+'2026/11/05/time-capsules-ashley-stimpson/']
+};
+const TWO={bryson:1,wootton:1,wonder:1,humboldt:1,emperor:1,info:1,innov:1,bomb:1};
+const CAT={};
+Object.entries(BOOKS).forEach(([k,b])=>{
+  const mk=(id,part)=>CAT[id]={t:'book',title:b[0],by:b[1]+(part?', '+part:''),why:b[2],href:OL(b[0],b[1]),go:'Find the book'};
+  if(TWO[k]){mk(k+'-a','first half');mk(k+'-b','second half')} else mk(k);
+});
+Object.entries(VIDEOS).forEach(([k,v])=>CAT[k]={t:'video',title:v[0],by:v[1],why:v[2],href:v[3],go:v[3].includes('youtube.com/results')?'Search for it':'Watch'});
+Object.entries(ARTICLES).forEach(([k,a])=>CAT[k]={t:'article',title:a[0],by:a[1],why:a[2],href:a[3],go:'Read it'});
+
+/* ---------- the plan: [unit, book item, videos, articles] ---------- */
+const UNITS=[
+  ['How we came to know','Weeks 1 to 7. The big picture, then how science became a way of knowing.'],
+  ['Instruments, nature and the elements','Weeks 8 to 13. Clocks, lenses, living nature and chemistry.'],
+  ['Industry, networks and bodies','Weeks 14 to 19. Fertilizer, wires, sanitation and medicine.'],
+  ['Information, war and the long view','Weeks 20 to 28. Computers, the bomb, and where it all comes from.']
+];
+const PLAN=[
+  [0,'bryson-a',['cc1','cc2'],['inv']],
+  [0,'bryson-b',['cc7'],['fals']],
+  [0,'wisdom',['cc3','cc4','cc5','scislam'],['secmath']],
+  [0,'wootton-a',['cc6'],['prot']],
+  [0,'wootton-b',['dayuni'],['beaut','frank']],
+  [0,'kuhn',['cosmos'],['thought']],
+  [0,'galileo',['maths'],['noether']],
+  [1,'longitude',['time'],['instr']],
+  [1,'wonder-a',['glass'],['herschel']],
+  [1,'wonder-b',['spark'],['victorians']],
+  [1,'humboldt-a',['chaos'],['hidebound']],
+  [1,'humboldt-b',['cold'],[]],
+  [1,'spoon',[],['textiles']],
+  [2,'air',[],['sf']],
+  [2,'hwgtn',['light','sound'],['copycats']],
+  [2,'victorian',['distant'],['movefast']],
+  [2,'ghost',['clean'],['maint']],
+  [2,'emperor-a',['cc8'],[]],
+  [2,'emperor-b',['cc9'],[]],
+  [3,'info-a',['trigger'],[]],
+  [3,'info-b',['thunder'],[]],
+  [3,'idea',[],['silicon']],
+  [3,'soul',[],['halt']],
+  [3,'innov-a',[],['failure']],
+  [3,'innov-b',[],['burying']],
+  [3,'bomb-a',[],[]],
+  [3,'bomb-b',[],[]],
+  [3,'ascent',['ascentv'],[]]
+];
+const WEEKS=PLAN.map((p,i)=>({n:i+1,u:p[0],items:[p[1],...p[2],...p[3]],title:CAT[p[1]].title+(CAT[p[1]].by.includes('half')?' ('+CAT[p[1]].by.split(', ').pop()+')':'')}));
+const ALL=WEEKS.flatMap(w=>w.items), TOTAL=ALL.length;
+
+/* ---------- state ---------- */
+const KEY='sci-invention-plan-v4', SKEY='sci-invention-start-v4';
+let done={}, start='2026-11-09';
+try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+try{start=localStorage.getItem(SKEY)||start}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const day=s=>new Date(s+'T12:00:00');
+const fmt=(d,o)=>d.toLocaleDateString(undefined,o||{month:'short',day:'numeric'});
+const weekDates=n=>{const a=day(start); a.setDate(a.getDate()+(n-1)*7); const b=new Date(a); b.setDate(b.getDate()+6); return fmt(a)+' to '+fmt(b)};
+const currentWeek=()=>{const d=Math.floor((day(iso(new Date()))-day(start))/864e5); return Math.floor(d/7)+1};
+const SVGNS='http://www.w3.org/2000/svg';
+
+/* ---------- build ---------- */
+function itemEl(k){
+  const c=CAT[k], li=document.createElement('li'); li.className='item'; li.dataset.k=k; li.dataset.t=c.t;
+  li.innerHTML=`<label class="box"><input type="checkbox"><span class="ring-o"></span><span class="fill"></span><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M8 14.5l4 4 8-9"/></svg><span class="sr"></span></label>
+    <div><h4 class="title" style="margin:0"></h4><p class="by"></p><p class="why"></p><p class="fin"></p></div><a class="go" target="_blank" rel="noopener"></a>`;
+  li.querySelector('.title').textContent=c.title;
+  li.querySelector('.by').innerHTML='<b>'+({book:'Book',video:'Video',article:'Article'})[c.t]+'</b> · ';
+  li.querySelector('.by').append(c.by);
+  li.querySelector('.why').textContent=c.why;
+  li.querySelector('.sr').textContent='Mark finished: '+c.title;
+  const a=li.querySelector('.go'); a.href=c.href; a.textContent=c.go; a.setAttribute('aria-label',c.go+': '+c.title);
+  return li;
+}
+function listEl(w){const ul=document.createElement('ul'); w.items.forEach(k=>ul.appendChild(itemEl(k))); return ul}
+
+/* ring */
+const ring=document.getElementById('ring'), segs={};
+ALL.forEach((k,i)=>{
+  const a=(i/TOTAL)*Math.PI*2-Math.PI/2, r1=76, r2=96, l=document.createElementNS(SVGNS,'line');
+  l.setAttribute('x1',Math.cos(a)*r1); l.setAttribute('y1',Math.sin(a)*r1); l.setAttribute('x2',Math.cos(a)*r2); l.setAttribute('y2',Math.sin(a)*r2);
+  l.setAttribute('class','seg sweep'); l.style.setProperty('--n',i); l.style.stroke=`var(--${CAT[k].t})`;
+  ring.appendChild(l); segs[k]=l;
+});
+document.getElementById('of').textContent='of '+TOTAL;
+
+/* weeks */
+const main=document.getElementById('main'), detailsByWeek={};
+UNITS.forEach((u,ui)=>{
+  const sec=document.createElement('section'); sec.className='unit';
+  sec.innerHTML=`<h2 class="unit-t"></h2><p class="unit-d"></p><div class="weeks"></div>`;
+  sec.querySelector('.unit-t').textContent=u[0]; sec.querySelector('.unit-d').textContent=u[1];
+  const box=sec.querySelector('.weeks');
+  WEEKS.filter(w=>w.u===ui).forEach(w=>{
+    const d=document.createElement('details'); d.className='week'; d.dataset.w=w.n; d.id='week-'+w.n;
+    d.innerHTML=`<summary><span class="wk">Week ${w.n}<small></small></span><span class="wt"><span class="tt"></span><span class="here" hidden>This week</span></span><span class="pill"></span><span class="chev" aria-hidden="true"></span></summary><div class="week-body"></div>`;
+    d.querySelector('.tt').textContent=w.title;
+    d.querySelector('.week-body').appendChild(listEl(w));
+    box.appendChild(d); detailsByWeek[w.n]=d;
+  });
+  main.appendChild(sec);
+});
+
+/* this-week panel */
+const now=document.getElementById('now');
+function buildNow(){
+  const cw=currentWeek(), n=Math.min(Math.max(cw,1),WEEKS.length), w=WEEKS[n-1];
+  now.innerHTML=`<h2 id="now-h"></h2><p class="sub"></p>`;
+  const h=now.querySelector('h2'), sub=now.querySelector('.sub');
+  if(cw<1){h.textContent='Starts '+fmt(day(start),{weekday:'long',month:'long',day:'numeric'}); sub.textContent='Week 1 is ready: '+w.title+'.'}
+  else if(cw>WEEKS.length){h.textContent='The plan is finished'; sub.textContent='Anything unticked below is still yours to read.'}
+  else {h.textContent='This week: '+w.title; sub.textContent='Week '+n+' of '+WEEKS.length+', '+weekDates(n)}
+  if(cw<=WEEKS.length) now.appendChild(listEl(w));
+  document.querySelectorAll('.week').forEach(d=>{
+    const k=+d.dataset.w; d.querySelector('.here').hidden=!(k===cw);
+    d.querySelector('.wk small').textContent=weekDates(k);
+    if(k===cw&&!d.dataset.touched) d.open=false;
+  });
+  paint(true);
+}
+
+/* ---------- paint ---------- */
+function paint(first){
+  document.querySelectorAll('.item').forEach(li=>{
+    const v=done[li.dataset.k]; li.classList.toggle('done',!!v); li.querySelector('input').checked=!!v;
+    li.querySelector('.fin').textContent=v?'Finished '+fmt(day(v),{month:'long',day:'numeric'}):'';
+  });
+  ALL.forEach(k=>{
+    const s=segs[k], on=!!done[k], was=s.classList.contains('on');
+    s.classList.toggle('on',on);
+    if(on&&!was&&!first){s.classList.remove('pop');void s.getBoundingClientRect();s.classList.add('pop')}
+  });
+  WEEKS.forEach(w=>{
+    const c=w.items.filter(k=>done[k]).length, d=detailsByWeek[w.n];
+    d.querySelector('.pill').textContent=c+' of '+w.items.length;
+    d.classList.toggle('full',c===w.items.length);
+  });
+  const t=ALL.filter(k=>done[k]).length;
+  document.getElementById('big').textContent=t;
+  document.getElementById('topbar').style.width=(t/TOTAL*100)+'%';
+}
+document.addEventListener('change',e=>{
+  const li=e.target.closest&&e.target.closest('.item'); if(!li) return;
+  const k=li.dataset.k, on=e.target.checked;
+  if(on) done[k]=iso(new Date()); else delete done[k];
+  save(); paint(false);
+  if(on){const b=document.createElement('i'); b.className='burst'; li.querySelector('.box').appendChild(b); setTimeout(()=>b.remove(),800)}
+});
+document.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('week')) e.target.dataset.touched=1},true);
+
+/* start date, open all, reset */
+const si=document.getElementById('start'); si.value=start;
+si.onchange=()=>{if(!si.value) return; start=si.value; try{localStorage.setItem(SKEY,start)}catch(e){} buildNow()};
+const ta=document.getElementById('toggleAll'); let allOpen=false;
+ta.onclick=()=>{allOpen=!allOpen; document.querySelectorAll('.week').forEach(d=>{d.open=allOpen; d.dataset.touched=1}); ta.textContent=allOpen?'Close all weeks':'Open all weeks'};
+const rb=document.getElementById('reset'); let armT;
+rb.onclick=()=>{
+  if(!rb.classList.contains('armed')){rb.classList.add('armed'); rb.textContent='Press again to clear'; clearTimeout(armT); armT=setTimeout(()=>{rb.classList.remove('armed'); rb.textContent='Clear all ticks'},3500); return}
+  clearTimeout(armT); rb.classList.remove('armed'); rb.textContent='Clear all ticks'; done={}; save(); paint(true);
+};
+ring.addEventListener('click',e=>{
+  const k=Object.keys(segs).find(x=>segs[x]===e.target); if(!k) return;
+  const w=WEEKS.find(w=>w.items.includes(k)), d=detailsByWeek[w.n]; d.open=true; d.dataset.touched=1; d.scrollIntoView({behavior:'smooth',block:'start'});
+});
+buildNow();
+</script>
+</body>
+</html>
+
+</body></html>

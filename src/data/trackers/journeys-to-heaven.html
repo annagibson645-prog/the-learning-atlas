@@ -1,0 +1,405 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journeys to Heaven</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --page:#EEF0F4; --card:#F8F9FB;
+  --ink:#161A26; --ink-2:#555C6E; --line:rgba(22,26,38,.25);
+  --sky:#F2DE98; --mid:#DCE3F0; --earth:#2A3050; --stile:#8A90A6; --gold:#C79A22;
+  --greek:#3F6FA3; --jewish:#9C7421; --christian:#7B3F8F; --islam:#1E7A5B; --asia:#23808E; --modern:#6B7380;
+  --serif:'Source Serif 4',Georgia,serif; --display:'Libre Caslon Text',Georgia,serif; --sans:'Public Sans',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --page:#10131E; --card:#161A28; --ink:#E7E9F0; --ink-2:#A2A8BA; --line:rgba(231,233,240,.25);
+    --sky:#4A4220; --mid:#1A2036; --earth:#06070C; --stile:#6A7088; --gold:#E3B94A;
+    --greek:#7FA9D6; --jewish:#D9AE4E; --christian:#C48BD6; --islam:#5CC49E; --asia:#5FC0CE; --modern:#9AA2B3;
+  }
+}
+:root[data-theme="dark"]{
+  --page:#10131E; --card:#161A28; --ink:#E7E9F0; --ink-2:#A2A8BA; --line:rgba(231,233,240,.25);
+  --sky:#4A4220; --mid:#1A2036; --earth:#06070C; --stile:#6A7088; --gold:#E3B94A;
+  --greek:#7FA9D6; --jewish:#D9AE4E; --christian:#C48BD6; --islam:#5CC49E; --asia:#5FC0CE; --modern:#9AA2B3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--earth);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.6}
+a{color:var(--greek);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.climb{background:linear-gradient(to bottom,var(--sky) 0,var(--mid) 420px,var(--page) 55%,var(--page) 100%);padding:28px 12px 0}
+.col{max-width:860px;margin:0 auto}
+.throne{text-align:center;margin-bottom:14px}
+.throne h1{font-family:var(--display);font-size:clamp(2.2rem,6vw,3.4rem);line-height:1.05;margin:0;font-weight:700;color:var(--ink)}
+.throne .sub{margin:6px 0 0;font-style:italic;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);padding:18px 20px;margin:0 0 16px}
+.question{font-family:var(--display);font-size:1.5rem;line-height:1.3;margin:0 0 10px;font-weight:400}
+.outcomes{padding-left:1.2em;margin:8px 0}
+.note-box{border-left:4px solid var(--gold);padding:4px 0 4px 14px;margin:12px 0;font-size:.97rem}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;font-family:var(--sans);font-size:.85rem;padding:10px 0 0;margin-top:6px;border-top:1px solid var(--line)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.primary{background:var(--ink)}.dot.scholar{background:var(--greek)}.dot.debate{background:var(--christian)}.dot.popular{background:transparent;border:2px solid var(--gold)}
+.sw{width:12px;height:12px;display:inline-block;border-radius:2px}
+.hud{position:sticky;top:0;z-index:5;background:var(--card);border:1px solid var(--line);font-family:var(--sans);display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;padding:8px 14px;margin:0 0 18px}
+.hud div span{font-size:.72rem;color:var(--ink-2);margin-right:5px}
+.hud div strong{font-size:1.05rem}
+.hud .sp{flex:1}
+button.t{font-family:var(--sans);font-size:.82rem;padding:7px 11px;background:transparent;border:1px solid var(--ink);color:var(--ink);cursor:pointer;border-radius:2px}
+button.t:hover{background:var(--ink);color:var(--card)}
+.nextrung{font-family:var(--sans);font-size:.9rem;margin:0 0 14px;text-align:center}
+.unit{font-family:var(--display);font-size:1.2rem;margin:26px 0 8px 78px;font-weight:700}
+.unit small{display:block;font-family:var(--sans);font-size:.78rem;font-weight:400;color:var(--ink-2)}
+/* ladder */
+.rung{display:grid;grid-template-columns:64px 1fr;gap:0 14px;position:relative}
+.rail{position:relative;min-height:62px}
+.rail::before,.rail::after{content:"";position:absolute;top:0;bottom:0;width:6px;background:var(--stile)}
+.rail::before{left:6px}.rail::after{right:6px}
+.rung.done .rail::before,.rung.done .rail::after{background:var(--gold)}
+.rung .bar{position:absolute;left:6px;right:6px;top:50%;height:10px;margin-top:-5px;background:var(--stile);z-index:1}
+.rung.done .bar{background:var(--gold)}
+.rung .num{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;width:34px;height:34px;border-radius:50%;background:var(--card);border:3px solid var(--tc);font-family:var(--sans);font-weight:600;font-size:.9rem;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.rung.done .num{background:var(--tc);color:var(--card)}
+details.band{background:var(--card);border:1px solid var(--line);border-left:8px solid var(--tc);margin:6px 0}
+details.band summary{cursor:pointer;list-style:none;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+details.band summary::-webkit-details-marker{display:none}
+.wt{font-family:var(--display);font-weight:700;font-size:1.08rem;line-height:1.25}
+.wt small{display:block;font-family:var(--sans);font-weight:500;font-size:.75rem;color:var(--ink-2);margin-top:2px}
+.wc{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);white-space:nowrap}
+.wc.full{color:var(--islam);font-weight:600}
+.wbar{grid-column:1/-1;height:3px;background:var(--line);margin-top:6px}
+.wbar i{display:block;height:100%;background:var(--tc);width:0}
+.wbody{padding:2px 16px 16px}
+.focus{font-style:italic;margin:0 0 8px}
+.wbody h3{font-family:var(--sans);font-size:1rem;margin:16px 0 6px;font-weight:600}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:9px 0;border-bottom:1px dotted var(--line)}
+.item input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--islam);cursor:pointer}
+.item label{cursor:pointer;display:block}
+.item .ti{font-weight:600}
+.item.checked .ti{text-decoration:line-through;text-decoration-color:var(--ink-2);color:var(--ink-2)}
+.meta{display:block;font-family:var(--sans);font-size:.82rem;color:var(--ink-2);margin-top:1px}
+.meta .tag{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+.opt{font-family:var(--sans);font-size:.75rem;border:1px solid var(--ink-2);padding:0 5px;border-radius:2px;margin-left:6px;color:var(--ink-2)}
+.note{display:block;font-size:.95rem;margin-top:3px}
+.gq{margin:0;padding-left:1.2em}.gq li{margin:3px 0}
+.track{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin-top:14px;padding:12px;background:var(--page);border:1px solid var(--line)}
+.track label{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);display:grid;gap:3px}
+.track input,.track select{font:inherit;font-family:var(--sans);font-size:.95rem;padding:6px 8px;background:var(--card);color:var(--ink);border:1px solid var(--ink-2);border-radius:2px;width:100%}
+.ask{font-family:var(--sans);font-size:.85rem;color:var(--ink-2);margin:8px 0 0}
+.ask code{font-family:inherit;background:var(--page);padding:0 4px}
+.ground{background:var(--earth);color:#E7E9F0;padding:30px 12px 60px}
+.ground .col{max-width:860px}
+.ground h2{font-family:var(--display);font-size:1.4rem;margin:0 0 6px}
+.ground p,.ground li{font-size:.96rem}
+.ground a{color:#9DC3EE}
+.ground footer{font-family:var(--sans);font-size:.8rem;color:#B6BCCD;margin-top:20px}
+.ground .start{font-family:var(--display);font-size:1.15rem;text-align:center;margin:0 0 22px;color:#F2DE98}
+@media(max-width:520px){.rung{grid-template-columns:44px 1fr;gap:0 8px}.rail::before{left:2px}.rail::after{right:2px}.rung .bar{left:2px;right:2px}.rung .num{width:30px;height:30px}.unit{margin-left:52px}.climb{padding-left:8px;padding-right:8px}}
+</style>
+</head>
+<body>
+<div class="climb">
+ <div class="col">
+  <header class="throne"><h1>Journeys to Heaven</h1><p class="sub">Sixteen rungs from the ground to the throne. Start at the bottom.</p></header>
+  <section class="card">
+    <p class="question">Why do so many traditions tell of a living person who ascends through the heavens, and what do these stories share, borrow and change?</p>
+    <p>You start with the pattern, then read the Greek, Jewish and early Christian ascents, then the Prophet's night journey and ascension and the mystics who retold it, then Dante, shamans and modern accounts. Each week pairs a whole book with articles and lectures that argue about where the stories came from. Ten hours a week is the plan; the long weeks say so. The page runs upward: week 1 is the lowest rung, at the bottom.</p>
+    <ul class="outcomes">
+      <li>Describe the common shape of an ascent story and the main ways traditions vary it.</li>
+      <li>Say what scholars think is borrowed between Greek, Jewish, Christian, Islamic and other accounts, and where they disagree.</li>
+      <li>Tell apart a story, a practice and an experience, and know why that distinction is contested.</li>
+      <li>Write your own account of what an ascent narrative is for.</li>
+    </ul>
+    <p class="note-box">Several of these journeys are sacred history to living communities, including the Prophet's night journey and ascension in Islam. The course reads them as historical sources and as the tradition's own teaching. It does not ask whether they happened. Where a scholar's historical claim differs from what a community teaches, that community's teachers remain the authority on its own faith.</p>
+    <div class="key" aria-label="Evidence key">
+      <span><i class="dot primary"></i>Primary text in translation</span>
+      <span><i class="dot scholar"></i>Scholarship</span>
+      <span><i class="dot debate"></i>Method or critique</span>
+      <span><i class="dot popular"></i>Talk or explainer, check its framing</span>
+    </div>
+    <div class="key" aria-label="Tradition colours">
+      <span><i class="sw" style="background:var(--greek)"></i>Greek</span>
+      <span><i class="sw" style="background:var(--jewish)"></i>Jewish</span>
+      <span><i class="sw" style="background:var(--christian)"></i>Christian</span>
+      <span><i class="sw" style="background:var(--islam)"></i>Islamic</span>
+      <span><i class="sw" style="background:var(--asia)"></i>Shamanic</span>
+      <span><i class="sw" style="background:var(--modern)"></i>Modern</span>
+    </div>
+  </section>
+  <div class="hud">
+    <div><span>Complete</span><strong id="sPct">0%</strong></div>
+    <div><span>Tasks</span><strong id="sDone">0</strong></div>
+    <div><span>Hours</span><strong id="sHrs">0</strong></div>
+    <div><span>Rungs climbed</span><strong id="sRungs">0 of 16</strong></div>
+    <span class="sp"></span>
+    <button class="t" id="jump">Go to my rung</button>
+    <button class="t" id="theme">Light or dark</button>
+    <button class="t" id="reset">Reset</button>
+  </div>
+  <p class="nextrung" id="next"></p>
+  <div id="ladder"></div>
+ </div>
+</div>
+<div class="ground">
+ <div class="col">
+  <p class="start">The ground. Week 1 is the first rung above.</p>
+  <section>
+    <h2>What was checked</h2>
+    <p>Every article's authors, journal, year and pages, and the title, channel and length of every video, were confirmed in this session against Crossref and YouTube records. Book details were confirmed from catalogue and review listings for Couliano, Himmelfarb, Schäfer, Colby, Vuckovic and Partenie.</p>
+    <ul>
+      <li>Not confirmed here: the publisher or edition of Segal, DeConick, Nickelsburg and VanderKam, Bremmer and Czachesz, Hollander's Paradiso, Ziolkowski, Eliade, Gruber and Colby's volume, and Zaleski's publisher. Each is noted on its item.</li>
+      <li>The Morris articles are confirmed by journal, year and starting page; their end pages are not shown in the record.</li>
+      <li>No book or article was read and no video was watched. Descriptions come from titles, abstracts and catalogue listings.</li>
+      <li>Week 14 has no video: I looked for a scholarly lecture on shamanic soul flight and found none I could verify.</li>
+      <li>English sources only. The German and Hebrew-language work on ascent was left out for that reason.</li>
+      <li>Items marked "extra, not on your list" are optional and not counted toward progress.</li>
+    </ul>
+  </section>
+  <footer>Progress is saved in this browser only. Ask Claude for <code>quiz week N</code>, <code>essay</code> or <code>submit</code> when you are ready.</footer>
+ </div>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const YT = id => 'https://www.youtube.com/watch?v=' + id;
+const doi = d => 'https://doi.org/' + d;
+const wc = q => 'https://search.worldcat.org/search?q=' + encodeURIComponent(q);
+const gs = q => 'https://scholar.google.com/scholar?q=' + encodeURIComponent(q);
+const mk = type => (id,title,by,note,link,ev,x) => Object.assign({id,type,title,by,note,link,ev:ev||'scholar'},x||{});
+const B = mk('book'), V = mk('video'), A = mk('article');
+const OPT = {optional:true,extra:true};
+
+const WEEKS = [
+ {unit:0,t:null,title:'The shape of an ascent',focus:'What do ascent stories have in common across cultures, and what does it mean to compare them?',
+  gq:['What are the stages of a typical ascent, and which can you find in a story you already know?','What does Couliano gain, and risk, by putting Gilgamesh and Einstein in one book?'],
+  items:[
+   B('b1','Out of This World: Otherworldly Journeys from Gilgamesh to Albert Einstein','I. P. Couliano, Shambhala (1991)','A sweeping survey of otherworld journeys. Read it as a map, not as proof of one origin.',wc('Couliano Out of This World Otherworldly Journeys Gilgamesh Einstein Shambhala'),'scholar'),
+   A('x1','The Seven Heavens in Jewish and Christian Apocalypses','Adela Yarbro Collins, in Cosmology and Eschatology in Jewish and Christian Apocalypticism (Brill, 1996) 21–54','A book chapter, not a journal article.',doi('10.1163/9789004493889_004'),'scholar',OPT)
+  ]},
+ {unit:0,t:'greek',title:'Plato’s myths of the soul',focus:'How did Greek philosophers use stories of the soul’s journey, and were they meant literally?',
+  gq:['Why does Plato use myth where he cannot argue?','What does the soul do on its journey that the body cannot?'],
+  items:[
+   B('b2','Plato’s Myths','Edited by Catalin Partenie, Cambridge University Press (2009)','Essays on Plato’s myths, including the myth of Er.',wc('Partenie Plato’s Myths Cambridge University Press 2009'),'scholar'),
+   A('a1','Plato’s Myths of Judgement','Julia Annas, Phronesis 27.1–2 (1982) 119–143','A classic analysis of the afterlife myths.',doi('10.1163/156852882x00096'),'scholar'),
+   V('v1','Plato, Phaedo: The Myth of the Afterlife','Gregory B. Sadler','A philosopher’s walk through the Phaedo myth.',YT('xnn0uPQ38Fg'),'popular')
+  ]},
+ {unit:0,t:'jewish',title:'The ascent apocalypses',focus:'What do the oldest Jewish and Christian ascent texts have in common, and what is the visionary for?',
+  gq:['How does the visionary change by going up?','What does Himmelfarb say priests have to do with it?'],
+  items:[
+   B('b3','Ascent to Heaven in Jewish and Christian Apocalypses','Martha Himmelfarb, Oxford University Press (1993)','The standard comparative study of the ascent apocalypses.',wc('Himmelfarb Ascent to Heaven in Jewish and Christian Apocalypses Oxford 1993'),'scholar'),
+   A('a2','Ascension or Invasion: Implications of the Heavenly Journey in Ancient Judaism','David J. Halperin, Religion 18.1 (1988) 47–67','Is going up a pilgrimage or an assault?',doi('10.1016/s0048-721x(88)80018-6'),'debate')
+  ]},
+ {unit:1,t:'jewish',title:'Enoch',focus:'Who was Enoch, and how did the Enoch books shape later ascent writing?',
+  review:'Unit review essay (longer): what are the three most important shared features of the Greek and Jewish ascents so far, and where do they differ?',
+  gq:['Why is Enoch the model of the ascending sage?','How does the ascent in the Book of the Watchers differ from the ascents in Plato?'],
+  items:[
+   B('b4','1 Enoch: A New Translation','George W.E. Nickelsburg and James C. VanderKam, Fortress (2004; details not confirmed here)','The text itself, in a modern translation.',wc('Nickelsburg VanderKam 1 Enoch A New Translation Fortress'),'primary'),
+   A('a3','Titles of Enoch-Metatron in 2 (Slavonic) Enoch','Andrei A. Orlov, Scrinium 3.1 (2007) 397–411','How the ascended Enoch becomes an angel.',doi('10.1163/18177565-90000165'),'scholar'),
+   V('v2','George W. E. Nickelsburg on “The Temple According to 1 Enoch”','Academy for Temple Studies','A leading Enoch scholar on the heavenly temple.',YT('T8knRHDarss'),'scholar'),
+   V('v3','The Book of Enoch Explained','ReligionForBreakfast','A short, careful overview.',YT('FsVQnspOkkY'),'popular'),
+   A('x2','Heavenly Ascent, Angelic Descent, and the Transmission of Knowledge in 1 Enoch 6–16','Annette Yoshiko Reed, in Heavenly Realms and Earthly Realities in Late Antique Religions (Cambridge University Press, 2004) 47–66','A book chapter, not a journal article.',doi('10.1017/cbo9780511497889.005'),'scholar',OPT)
+  ]},
+ {unit:1,t:'jewish',title:'Merkavah and Hekhalot, part one',focus:'What are the Hekhalot texts, and were they a practice or a literature?',
+  heavy:'Schäfer’s book runs about 400 pages and takes two weeks. Read the first half now.',
+  gq:['What does Schäfer say we cannot assume about "Jewish mysticism"?','How are the Hekhalot ascents different from Enoch’s?'],
+  items:[
+   B('b5a','The Origins of Jewish Mysticism, first half','Peter Schäfer, Princeton University Press (2011)','A history from Ezekiel to the Merkavah texts.',wc('Schafer The Origins of Jewish Mysticism Princeton 2011'),'scholar'),
+   A('a4','Comparing Merkavah Mysticism and Gnosticism: An Essay in Method','Philip S. Alexander, Journal of Jewish Studies 35.1 (1984) 1–18','How to compare, and how not to.',doi('10.18647/1118/jjs-1984'),'debate'),
+   V('v4','Introduction to Merkavah Mysticism, 1 of 15: To Ascend in Peace','ESOTERICA','The first lecture in a long series (about 50 minutes).',YT('SaQt5fIjKGw'),'popular')
+  ]},
+ {unit:1,t:'jewish',title:'Merkavah and Hekhalot, part two',focus:'What do the Hekhalot ascents say about God, angels and the human body?',
+  gq:['What is Metatron, and why does he matter?','How does the Greek and Babylonian background change the picture?'],
+  items:[
+   B('b5b','The Origins of Jewish Mysticism, second half','Peter Schäfer, Princeton University Press (2011)','Finish the book.',wc('Schafer The Origins of Jewish Mysticism'),'scholar'),
+   A('a5','Beyond Judaisms: Metatron and the Divine Polymorphy of Ancient Judaism','Daniel Boyarin, Journal for the Study of Judaism 41.3 (2010) 323–365','Metatron and the idea of a second divine figure.',doi('10.1163/157006310x503612'),'debate'),
+   A('a6','Ezekiel by the Grand Canal: Between Jewish and Babylonian Tradition','Peter Kingsley, Journal of the Royal Asiatic Society 2.3 (1992) 339–346','A short study of how Ezekiel’s vision was read.',doi('10.1017/s1356186300002984'),'scholar'),
+   V('v5','How Ancient Mystics Beheld the Throne of God: What Is Merkabah Mysticism?','ESOTERICA','A shorter explainer on the throne visions.',YT('g9v5_9DCPXc'),'popular'),
+   V('v6','What Is Jewish Mysticism? (Kabbalah)','Let’s Talk Religion','A wide introduction; the Merkavah material is only part of it.',YT('XzbNq_kfLKU'),'popular')
+  ]},
+ {unit:1,t:'christian',title:'Paul’s journey to the third heaven',focus:'What did Paul mean by "caught up to the third heaven," and where did the idea come from?',
+  gq:['Is the "man in Christ" Paul himself?','How much of Paul’s language is Jewish mystical and how much Greek?'],
+  items:[
+   B('b6','Paul the Convert: The Apostolate and Apostasy of Saul the Pharisee','Alan F. Segal, Yale University Press (1990; details not confirmed here)','Treats Paul as a Jewish mystic.',wc('Segal Paul the Convert Yale 1990'),'scholar'),
+   A('a7','Paradise Revisited (2 Cor 12:1–12): The Jewish Mystical Background of Paul’s Apostolate, Part 1','C.R.A. Morray-Jones, Harvard Theological Review 86.2 (1993) 177–217','The Jewish sources for Paul’s ascent.',doi('10.1017/s0017816000031151'),'scholar'),
+   A('a8','Paradise Revisited (2 Cor 12:1–12), Part 2','C.R.A. Morray-Jones, Harvard Theological Review 86.3 (1993) 265–292','Paul’s ascent and what it meant for his work.',doi('10.1017/s0017816000031230'),'scholar'),
+   V('v7','How Ancient Apocalyptic Jewish Ascent Esotericism Laid the Foundations of Christianity','ESOTERICA','A lecture linking ascent texts to early Christianity (about 50 minutes).',YT('cC6xCyFJ1Ro'),'popular'),
+   A('x3','Heavenly Ascent in Hellenistic Judaism, Early Christianity and Their Environment','Alan F. Segal, in Aufstieg und Niedergang der römischen Welt II.23.2 (1980) 1333–1394','A long book chapter, not a journal article.',doi('10.1515/9783110860436-012'),'scholar',OPT)
+  ]},
+ {unit:1,t:'christian',title:'The Apocalypse of Paul',focus:'How did later writers imagine what Paul saw, and what does the tour of hell and heaven add?',
+  gq:['What does the tour of the afterlife teach that Paul’s own letter does not?','Who might have wanted this text, and why?'],
+  items:[
+   B('b7','The Visio Pauli and the Gnostic Apocalypse of Paul','Edited by Jan N. Bremmer and István Czachesz, Peeters (2007; details not confirmed here)','Studies of the two texts called the Apocalypse of Paul.',wc('Bremmer Czachesz The Visio Pauli and the Gnostic Apocalypse of Paul Peeters'),'scholar'),
+   V('v8','Jacques van der Vliet: The Apocalypse of Paul (Visio Pauli) in the Literary Landscape of Egypt','Digital Edition of the Coptic Old Testament','A scholar’s lecture on the text and its Egyptian setting.',YT('J6iOT3jOqEw'),'scholar')
+  ]},
+ {unit:1,t:'christian',title:'Early Christian and Gnostic mysticism',focus:'What can scholars say about ascent as a practice in the first Christian centuries?',
+  gq:['What would count as evidence that an ascent text records a real practice?','Which of the essays do you find most convincing, and why?'],
+  items:[
+   B('b8','Paradise Now: Essays on Early Jewish and Christian Mysticism','Edited by April D. DeConick, Society of Biblical Literature (2006; details not confirmed here)','Essays from a major conference on the subject.',wc('DeConick Paradise Now Essays on Early Jewish and Christian Mysticism'),'scholar'),
+   A('a9','Visionary Experience and Ritual Realism in the Ascent of the Discourse on the Eighth and the Ninth (NHC VI,6)','Christian H. Bull, Gnosis: Journal of Gnostic Studies 2.2 (2017) 169–193','A Hermetic ascent text and the question of ritual.',doi('10.1163/2451859x-12340035'),'debate'),
+   V('v9','Introduction to Merkavah Mysticism, 9 of 15: The Myth-Scape of the Hekhalot','ESOTERICA','A longer lecture on the world of the ascent texts.',YT('gFQxmiKjZBQ'),'popular')
+  ]},
+ {unit:2,t:'islam',title:'The Prophet’s night journey and ascension',focus:'How did Muslim writers tell and develop the story of the Prophet’s journey and ascension?',
+  review:'Unit review essay (longer): how do the Jewish and Christian ascents and the Islamic accounts differ in who ascends, why, and what he brings back?',
+  gq:['How does the story grow from the Qur’an and hadith into a long narrative?','What does each version want the listener to feel?'],
+  items:[
+   B('b9','Narrating Muḥammad’s Night Journey: Tracing the Development of the Ibn ʿAbbās Ascension Discourse','Frederick S. Colby, SUNY Press (2008)','A close study of one tradition of telling. A reviewer says it is not for beginners.',wc('Colby Narrating Muhammad’s Night Journey Ibn Abbas Ascension Discourse SUNY'),'scholar'),
+   A('a10','Between Logos (Kalima) and Light (Nūr): Representations of the Prophet Muhammad in Islamic Painting','Christiane Gruber, Muqarnas 26 (2009) 229–262','How artists pictured the Prophet, including the ascension.',doi('10.1163/22118993_02601011'),'scholar'),
+   V('v10','Isra and Miraj: The Miraculous Night Journey','Dr. Ali Ataie, MCC East Bay','A believing scholar teaching the story from within the tradition.',YT('QFiOU2-iweQ'),'popular'),
+   B('x4','Heavenly Journeys, Earthly Concerns: The Legacy of the Miʿraj in the Formation of Islam','Brooke Olson Vuckovic, Routledge (2005)','A more accessible entry point than Colby, according to reviewers.',wc('Vuckovic Heavenly Journeys Earthly Concerns Routledge'),'scholar',OPT),
+   B('x5','The Subtleties of the Ascension: Early Mystical Sayings on Muhammad’s Heavenly Journey','Frederick S. Colby (trans.), Fons Vitae (2006; publisher not confirmed here)','An early Sufi text on the ascension in translation.',wc('Colby Subtleties of the Ascension Early Mystical Sayings Fons Vitae'),'primary',OPT)
+  ]},
+ {unit:2,t:'islam',title:'The Prophet’s ascension across cultures',focus:'How was the story used and retold from Persia to Southeast Asia, and why?',
+  gq:['What does each telling add for its own audience?','What do the images show that the words do not?'],
+  items:[
+   B('b10','The Prophet’s Ascension: Cross-Cultural Encounters with the Islamic Miʿraj Tales','Edited by Christiane Gruber and Frederick Colby, Indiana University Press (2010; imprint not confirmed here)','Essays on the story across languages, regions and arts.',wc('Gruber Colby The Prophet’s Ascension Cross-Cultural Encounters Islamic Miraj Tales'),'scholar'),
+   V('v11','The Prophet’s Night Journey (Quran 17:1)','Dr. Shabir Ally, Let the Quran Speak','A short talk on the Qur’anic verse by a Muslim scholar.',YT('QD_G6QWDw-c'),'popular')
+  ]},
+ {unit:2,t:'islam',title:'The ascension of the mystics',focus:'How did Sufis make the Prophet’s ascension a model for their own journey?',
+  gq:['How does the mystic’s ascent differ from the Prophet’s, in the way Sufis write about it?','What claim does a Sufi writer make when he borrows the ascension?'],
+  items:[
+   B('b11','Early Islamic Mysticism: Sufi, Qur’an, Miʿraj, Poetic and Theological Writings','Michael A. Sells, Paulist Press (1996)','Includes the early Sufi ascent accounts attributed to Bayazid Bistami.',wc('Sells Early Islamic Mysticism Paulist Press'),'primary'),
+   A('a11','The Spiritual Ascension: Ibn ʿArabī and the Miʿrāj, Part I','James Winston Morris, Journal of the American Oriental Society 107.4 (1987) 629ff','Ibn ʿArabī’s own account. End page not shown in the record.',doi('10.2307/603305'),'scholar'),
+   A('a12','The Spiritual Ascension: Ibn ʿArabī and the Miʿrāj, Part II','James Winston Morris, Journal of the American Oriental Society 108.1 (1988) 63ff','Continues Part I. End page not shown in the record.',doi('10.2307/603246'),'scholar'),
+   A('a13','Heaven’s Witness: The Uses and Abuses of Muḥammad Ghawth’s Mystical Ascension','Scott A. Kugle, Journal of Islamic Studies 14.1 (2003) 1–36','An Indian Sufi’s claimed ascent and the controversy it caused.',doi('10.1093/jis/14.1.1'),'scholar')
+  ]},
+ {unit:2,t:'christian',title:'Dante’s Paradiso',focus:'How does Dante make the ascent a poem, and what did he know of the older stories?',
+  heavy:'Hollander’s Paradiso with notes is long. Read the cantos with the lectures and use the notes as a guide, not a requirement.',
+  gq:['What does Dante add that the Jewish, Christian and Islamic ascents lack?','Does the question of Islamic sources change how you read the Paradiso?'],
+  items:[
+   B('b12','Paradiso','Dante Alighieri, translated by Robert and Jean Hollander, Doubleday (2007; details not confirmed here)','The poem with line-by-line commentary.',wc('Dante Paradiso Hollander translation'),'primary'),
+   V('v12','16. Paradise I, II','YaleCourses, Giuseppe Mazzotta, Dante in Translation','Yale lecture (about 75 minutes).',YT('_2F0Mi5D4jo'),'scholar'),
+   V('v13','20. Paradise XVIII, XIX, XXI, XXII','YaleCourses, Giuseppe Mazzotta, Dante in Translation','Yale lecture (about 75 minutes).',YT('T3_eD-WOZRU'),'scholar'),
+   V('v14','23. Paradise XXX, XXXI, XXXII, XXXIII','YaleCourses, Giuseppe Mazzotta, Dante in Translation','The final cantos (about 68 minutes).',YT('MsZOpyUMbMA'),'scholar'),
+   A('a14','The Uncanonical Dante: The Divine Comedy and Islamic Philosophy','Cantor (first name not confirmed here), Philosophy and Literature 20.1 (1996) 138–153','On the question of Islamic influence on Dante.',doi('10.1353/phl.1996.0033'),'debate'),
+   B('x6','Dante and Islam','Edited by Jan M. Ziolkowski, Fordham University Press (2015; details not confirmed here)','Essays on the old question of Islamic sources.',wc('Ziolkowski Dante and Islam Fordham'),'scholar',OPT),
+   B('x7','Islam and the Divine Comedy','Miguel Asín Palacios (Spanish 1919; English reprint by Routledge, 2013; other details not confirmed here)','The famous claim that Dante drew on the Miʿraj. Contested; read it with the critics.',doi('10.4324/9781315888118'),'debate',OPT)
+  ]},
+ {unit:2,t:'asia',title:'Shamans and the flight of the soul',focus:'What do accounts of shamanic soul flight add to, or complicate, the picture?',
+  heavy:'No video this week: I did not find a scholarly lecture on shamanic ascent that I could verify.',
+  gq:['What does Eliade assume a shaman’s ascent is, and is that fair to the people he describes?','What would change if shamanic flight were the original form of the ascent story?'],
+  items:[
+   B('b13','Shamanism: Archaic Techniques of Ecstasy','Mircea Eliade, translated by Willard R. Trask, Princeton University Press (Bollingen, 1964; title and imprint vary by edition)','A classic, and much criticised. Read it as a source and a target.',wc('Eliade Shamanism Archaic Techniques of Ecstasy Trask'),'scholar')
+  ]},
+ {unit:2,t:'modern',title:'Medieval and modern otherworld journeys',focus:'How do medieval visions and modern near-death accounts compare, and what changed?',
+  review:'Unit review essay (longer): across all traditions, what is an ascent narrative for, and what would change your mind?',
+  gq:['What do medieval and modern otherworld accounts share?','Are they the same kind of story, or only look alike?'],
+  items:[
+   B('b14','Otherworld Journeys: Accounts of Near-Death Experience in Medieval and Modern Times','Carol Zaleski, Oxford University Press (1987; publisher not confirmed here)','A comparative study of medieval visions and modern accounts.',wc('Zaleski Otherworld Journeys Near-Death Experience Medieval and Modern Times'),'scholar'),
+   V('v15','PC Humanities Forum: The Landscape of the Afterlife and the Substance of Christian Hope','Carol Zaleski, Providence College','A recent lecture by the author on the afterlife (about 73 minutes).',YT('7uWaHW6xwbU'),'scholar')
+  ]},
+ {unit:2,t:null,title:'Final project',focus:'Answer the course question, using sources from all three units.',
+  gq:['Which claim in your account rests on a text, and which on a scholar?','What would you read next?'],
+  final:true,
+  items:[
+   {id:'f1',type:'task',ev:'scholar',title:'Reread your notes and mark the stages of an ascent you found in three different traditions',by:'Your own pass',note:'One page.'},
+   {id:'f2',type:'task',ev:'scholar',title:'Outline the final project and bring it to Claude for feedback',by:'Your own work',note:'Thesis, five sources, one objection you cannot fully answer.'},
+   {id:'f3',type:'task',ev:'scholar',title:'Final project: 3,000 to 4,000 words answering the course question',by:'Your own work',note:'Cite sources from at least four different weeks.'}
+  ]}
+];
+const UNITS = [
+ {n:'Unit 1: The pattern',d:'Weeks 1 to 3'},
+ {n:'Unit 2: Jewish and Christian ascents',d:'Weeks 4 to 9'},
+ {n:'Unit 3: Islam, Dante and beyond',d:'Weeks 10 to 16'}
+];
+const TRAD = {greek:'Greek',jewish:'Jewish',christian:'Christian',islam:'Islamic',asia:'Shamanic',modern:'Modern'};
+const TCOL = {greek:'var(--greek)',jewish:'var(--jewish)',christian:'var(--christian)',islam:'var(--islam)',asia:'var(--asia)',modern:'var(--modern)'};
+
+
+/* ---------- state ---------- */
+const KEY = 'journeys-to-heaven-v1';
+let S = {checks:{},mins:{},quiz:{},essay:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const TYPE_LABEL = {book:'Book',article:'Article',video:'Video',task:'Task'};
+const EV_LABEL = {primary:'Primary text',scholar:'Scholarship',debate:'Method or critique',popular:'Talk or explainer'};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const weekKeys = (w,i) => { const k = w.items.filter(x=>!x.optional).map(x=>'i:'+x.id); k.push('q:'+i,'e:'+i); return k; };
+function isDone(key){
+  if (key.startsWith('i:')) return !!S.checks[key.slice(2)];
+  if (key.startsWith('q:')) { const v=S.quiz[key.slice(2)]; return v!==undefined && v!==''; }
+  if (key.startsWith('e:')) return ['Submitted','Revised'].includes(S.essay[key.slice(2)]);
+}
+const tcol = w => w.t ? TCOL[w.t] : 'var(--gold)';
+const $ = id => document.getElementById(id);
+function itemHTML(it){
+  const kind = it.type==='task' ? '' : `<span class="tag">${TYPE_LABEL[it.type]}</span>`;
+  const title = it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title);
+  return `<li class="item${S.checks[it.id]?' checked':''}"><input type="checkbox" id="c-${it.id}" data-id="${it.id}"${S.checks[it.id]?' checked':''}>
+    <label for="c-${it.id}"><span class="ti">${title}</span>${it.optional?'<span class="opt">optional</span>':''}${it.extra?'<span class="opt">extra, not on your list</span>':''}
+    <span class="meta">${kind}<span class="tag"><i class="dot ${it.ev}"></i>${EV_LABEL[it.ev]}</span>${esc(it.by||'')}</span>${it.note?`<span class="note">${esc(it.note)}</span>`:''}</label></li>`;
+}
+function render(){
+  let html='', lastUnit=-1;
+  // top of the ladder is the last week; unit headings sit above their highest rung
+  for (let i=WEEKS.length-1;i>=0;i--){
+    const w=WEEKS[i];
+    const nextHigher = WEEKS[i+1];
+    if (!nextHigher || nextHigher.unit!==w.unit) html += `<div class="unit">${UNITS[w.unit].n}<small>${UNITS[w.unit].d}</small></div>`;
+    html += `<div class="rung" id="rung-${i}" style="--tc:${tcol(w)}"><div class="rail"><span class="bar"></span><span class="num">${i+1}</span></div>
+      <details class="band" id="week-${i}">
+      <summary><span class="wt">${esc(w.title)}${w.t?`<small>${TRAD[w.t]}</small>`:''}</span><span class="wc" id="wc${i}"></span><span class="wbar"><i id="wb${i}"></i></span></summary>
+      <div class="wbody">
+        <p class="focus">${esc(w.focus)}</p>
+        ${w.heavy?`<p class="ask"><strong>Heavy week.</strong> ${esc(w.heavy)}</p>`:''}
+        <h3>Material</h3><ul class="items">${w.items.map(itemHTML).join('')}</ul>
+        <h3>Guiding questions</h3><ol class="gq">${w.gq.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+        <h3>Quiz and essay</h3>
+        <p class="ask">${w.final?'The final project is your essay.':(w.review?esc(w.review):'Essay: 800 to 1,200 words on one of three prompts (argument, craft, personal myth).')} Ask Claude: <code>quiz week ${i+1}</code> or <code>essay week ${i+1}</code>.</p>
+        <div class="track">
+          <label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-k="quiz" data-w="${i}" value="${esc(S.quiz[i]??'')}"></label>
+          <label>Essay<select data-k="essay" data-w="${i}">${['Not started','Drafting','Submitted','Revised'].map(o=>`<option${(S.essay[i]||'Not started')===o?' selected':''}>${o}</option>`).join('')}</select></label>
+          <label>Minutes logged<input type="number" min="0" step="5" inputmode="numeric" data-k="mins" data-w="${i}" value="${esc(S.mins[i]??'')}"></label>
+        </div>
+      </div></details></div>`;
+  }
+  $('ladder').innerHTML=html; update();
+}
+function update(){
+  let total=0, done=0, hrs=0, climbed=0, nx=-1;
+  WEEKS.forEach((w,i)=>{
+    const k=weekKeys(w,i), d=k.filter(isDone).length, full=d===k.length;
+    total+=k.length; done+=d; if(full) climbed++; else if(nx<0) nx=i;
+    $('wc'+i).textContent=d+' of '+k.length; $('wc'+i).classList.toggle('full',full);
+    $('wb'+i).style.width=(100*d/k.length)+'%';
+    $('rung-'+i).classList.toggle('done',full);
+    hrs+=Number(S.mins[i]||0);
+  });
+  $('sPct').textContent=Math.round(100*done/total)+'%';
+  $('sDone').textContent=done+' of '+total;
+  $('sHrs').textContent=(hrs/60).toFixed(1);
+  $('sRungs').textContent=climbed+' of '+WEEKS.length;
+  $('next').textContent = nx<0 ? 'You have reached the throne.' : (done===0?'Your first rung is week 1, at the bottom: ':'Your next rung is week '+(nx+1)+': ')+WEEKS[nx].title;
+  $('jump').dataset.w = nx<0 ? WEEKS.length-1 : nx;
+}
+$('ladder').addEventListener('change', e=>{
+  const t=e.target;
+  if (t.matches('input[type=checkbox]')){ S.checks[t.dataset.id]=t.checked; t.closest('.item').classList.toggle('checked',t.checked); }
+  else if (t.dataset.k){
+    const w=t.dataset.w,k=t.dataset.k;
+    if (k==='quiz') S.quiz[w]= t.value===''?'':Math.max(0,Math.min(100,Number(t.value)));
+    if (k==='mins') S.mins[w]=t.value;
+    if (k==='essay') S.essay[w]=t.value;
+  }
+  save(); update();
+});
+$('ladder').addEventListener('input', e=>{ const t=e.target; if(t.dataset.k==='mins'){ S.mins[t.dataset.w]=t.value; save(); update(); } });
+$('jump').addEventListener('click', ()=>{ const el=$('rung-'+$('jump').dataset.w); el.scrollIntoView({behavior:'smooth',block:'center'}); });
+$('theme').addEventListener('click', ()=>{
+  const r=document.documentElement; const dark=getComputedStyle(r).getPropertyValue('--page').trim()==='#10131E';
+  r.setAttribute('data-theme', dark?'light':'dark');
+});
+$('reset').addEventListener('click', ()=>{
+  if (confirm('Reset all progress in this browser? This cannot be undone.')){ S={checks:{},mins:{},quiz:{},essay:{}}; save(); render(); }
+});
+render();
+</script>
+</body>
+</html>
+
+</body></html>

@@ -1,0 +1,693 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+
+<title>Inside the Creative Mind</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a seeing-eye header whose iris fills as the course is done; a 24-week rail; one open week at a time. */
+:root{
+  --ink:#100f19; --ink-2:#181626; --ink-3:#221f34; --line:#34304c;
+  --bone:#e9e3d6; --mist:#a49fb8; --dim:#757090;
+  --gold:#c9a75e; --gold-soft:rgba(201,167,94,.14);
+  --blood:#9e3b4a; --sage:#7fa58f; --sky:#7e98c7;
+  --f-display:"Cormorant","Cormorant Garamond",Georgia,serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--ink);color:var(--bone);font-family:var(--f-body);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px;
+  background-image:radial-gradient(ellipse 80% 40% at 50% -5%,rgba(201,167,94,.10),transparent 70%);}
+a{color:var(--gold);text-underline-offset:3px}
+a:hover{color:var(--bone)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto}
+.label{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist)}
+
+/* Header */
+header.hero{display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;padding-block:40px 28px}
+.eye{width:170px;max-width:38vw;aspect-ratio:1.6;position:relative}
+.eye svg{width:100%;height:100%;overflow:visible}
+.eye .pct{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-mono);font-size:13px;color:var(--bone);letter-spacing:.06em}
+.hero h1{font-family:var(--f-display);font-weight:500;font-size:clamp(34px,5.4vw,60px);line-height:1.02;margin:6px 0 10px;text-wrap:balance}
+.hero h1 em{color:var(--gold);font-style:italic}
+.question{font-family:var(--f-display);font-style:italic;font-size:clamp(19px,2.3vw,23px);color:var(--mist);max-width:56ch;margin:0;text-wrap:balance}
+.stats{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:18px}
+.stat{display:flex;flex-direction:column}
+.stat b{font-family:var(--f-mono);font-weight:500;font-size:18px;color:var(--bone);font-variant-numeric:tabular-nums}
+.sync{font-family:var(--f-mono);font-size:11px;color:var(--dim);margin-top:12px}
+
+/* Rail */
+.rail{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 18px}
+.unit{min-width:0}
+.unit h3{font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist);margin:0 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mist);font-family:var(--f-mono);font-size:12px;cursor:pointer;position:relative;font-variant-numeric:tabular-nums;transition:border-color .15s,color .15s}
+.chip:hover{border-color:var(--gold);color:var(--bone)}
+.chip.part{border-color:var(--gold);color:var(--bone)}
+.chip.done{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:500}
+.chip.paper::after{content:"";position:absolute;right:-1px;top:-1px;width:8px;height:8px;border-radius:50%;background:var(--blood);border:2px solid var(--ink)}
+.chip[aria-current="true"]{box-shadow:0 0 0 2px var(--ink),0 0 0 4px var(--bone)}
+
+/* Week */
+main{padding-block:28px 0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:36px}
+.wk-head .label span{color:var(--gold)}
+.wk-head h2{font-family:var(--f-display);font-weight:500;font-size:clamp(30px,4vw,44px);line-height:1.08;margin:6px 0 10px;text-wrap:balance}
+.focus{border-left:2px solid var(--gold);padding:2px 0 2px 16px;font-family:var(--f-display);font-style:italic;font-size:21px;line-height:1.35;color:var(--bone);margin:0 0 6px;max-width:60ch}
+.load{font-family:var(--f-mono);font-size:12px;color:var(--mist);margin:14px 0 4px}
+.load .over{color:#e0a96d}
+.bar{height:3px;background:var(--ink-3);border-radius:2px;overflow:hidden;max-width:360px}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+
+section.block{margin-top:30px}
+section.block>h4{font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+section.block>h4::after{content:"";flex:1;height:1px;background:var(--line)}
+
+.mats{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.mat{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;padding:14px 12px;border-radius:10px;align-items:start;transition:background .15s}
+.mat:hover{background:var(--ink-2)}
+.mat input{appearance:none;width:20px;height:20px;border:1.5px solid var(--dim);border-radius:50%;margin:3px 0 0;cursor:pointer;display:grid;place-items:center}
+.mat input:checked{background:var(--gold);border-color:var(--gold)}
+.mat input:checked::after{content:"";width:6px;height:10px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-1px) rotate(45deg)}
+.mat.is-done .m-title{color:var(--mist);text-decoration:line-through;text-decoration-color:var(--dim)}
+.m-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:3px}
+.tag{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:4px;border:1px solid currentColor;line-height:1.5}
+.t-book{color:var(--gold)} .t-primary{color:#d38b6b} .t-scholar{color:var(--sky)} .t-video{color:var(--sage)} .t-audio{color:#b39ad6} .t-yours{color:var(--bone);border-style:dashed} .t-optional{color:var(--dim)}
+.acc{font-family:var(--f-mono);font-size:10.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.m-title{font-weight:600;font-size:15.5px;line-height:1.4}
+.m-title a{color:inherit;text-decoration-color:var(--gold)}
+.m-by{color:var(--mist);font-size:13.5px}
+.m-note{color:var(--mist);font-size:13.5px;margin-top:4px;max-width:66ch}
+.m-lens{font-size:12.5px;color:#d6a48a;margin-top:4px;max-width:66ch}
+.m-lens::before{content:"Source check · ";font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.mins{font-family:var(--f-mono);font-size:12px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:3px}
+
+.gq{margin:0;padding:0;list-style:none;counter-reset:q;display:flex;flex-direction:column;gap:12px}
+.gq li{counter-increment:q;display:grid;grid-template-columns:28px 1fr;gap:10px;font-family:var(--f-display);font-size:19px;line-height:1.4;max-width:62ch}
+.gq li::before{content:counter(q,upper-roman);font-family:var(--f-mono);font-size:12px;color:var(--gold);padding-top:4px}
+
+.essay{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.essay .kind{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--blood)}
+.essay p.prompt{font-size:16px;margin:8px 0 10px;max-width:64ch}
+.essay .alts{margin:10px 0 0;padding-left:18px;color:var(--mist);font-size:14px;display:flex;flex-direction:column;gap:6px}
+.essay .alts b{color:var(--bone);font-weight:600}
+.rubric{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.rubric span{font-family:var(--f-mono);font-size:11px;color:var(--mist);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+
+/* Side */
+aside{display:flex;flex-direction:column;gap:18px;min-width:0}
+.card{background:var(--ink-2);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h5{margin:0 0 10px;font-family:var(--f-mono);font-weight:500;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mist)}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.field label{font-size:13px;color:var(--mist)}
+select,input[type=number],textarea{background:var(--ink);color:var(--bone);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font:inherit;font-size:14px;width:100%}
+textarea{min-height:130px;resize:vertical;line-height:1.5}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--ink);border:1px solid var(--line);border-radius:9px;padding:3px}
+.seg button{background:none;border:0;color:var(--mist);font:inherit;font-size:12.5px;padding:7px 4px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--gold-soft);color:var(--gold);font-weight:600}
+.btn{background:transparent;border:1px solid var(--gold);color:var(--gold);font:inherit;font-size:13px;font-weight:600;padding:8px 12px;border-radius:8px;cursor:pointer;width:100%}
+.btn:hover{background:var(--gold-soft)}
+.hint{font-size:12.5px;color:var(--dim);margin:8px 0 0}
+.mark{display:flex;gap:10px;align-items:center;margin-top:14px;font-size:14px;cursor:pointer}
+.mark input{width:18px;height:18px;accent-color:var(--gold)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px}
+.pager button{background:none;border:1px solid var(--line);color:var(--bone);font:inherit;padding:10px 14px;border-radius:10px;cursor:pointer;text-align:left;min-width:0;flex:1}
+.pager button:last-child{text-align:right}
+.pager button:hover{border-color:var(--gold)}
+.pager button:disabled{opacity:.3;cursor:default}
+.pager small{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mist)}
+
+/* Footer */
+footer.about{margin-top:64px;border-top:1px solid var(--line);padding-top:28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer h4{font-family:var(--f-display);font-weight:500;font-size:22px;margin:0 0 10px}
+footer ol,footer ul{margin:0;padding-left:18px;color:var(--mist);font-size:14px;display:flex;flex-direction:column;gap:6px}
+footer p{color:var(--mist);font-size:14px;margin:0 0 8px}
+.key{display:flex;flex-wrap:wrap;gap:6px}
+
+@media (max-width:860px){
+  main{grid-template-columns:minmax(0,1fr)}
+  .rail{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer.about{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  header.hero{grid-template-columns:1fr;gap:16px;padding-top:28px}
+  .eye{width:130px}
+  .mat{grid-template-columns:24px minmax(0,1fr);padding:12px 6px}
+  .mins{grid-column:2;padding:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eye" aria-hidden="true">
+      <svg viewBox="0 0 160 100">
+        <path d="M6 50 Q80 -6 154 50 Q80 106 6 50Z" fill="none" stroke="var(--gold)" stroke-width="1.4"/>
+        <circle cx="80" cy="50" r="30" fill="var(--ink-2)" stroke="var(--line)" stroke-width="5"/>
+        <circle id="ring" cx="80" cy="50" r="30" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round" transform="rotate(-90 80 50)" stroke-dasharray="188.5" stroke-dashoffset="188.5" style="transition:stroke-dashoffset .6s"/>
+        <path d="M80 4 L80 -6 M42 14 L36 6 M118 14 L124 6 M18 30 L8 24 M142 30 L152 24" stroke="var(--gold)" stroke-width="1.2" opacity=".55"/>
+      </svg>
+      <div class="pct" id="pct">0%</div>
+    </div>
+    <div>
+      <div class="label">A 32-week course · about 12 hours a week · Anna Gibson</div>
+      <h1>Inside the <em>Creative</em> Mind</h1>
+      <p class="question">What actually shapes a visionary mind: gift, practice, circumstance, suffering, or something none of those words catch?</p>
+      <div class="stats">
+        <div class="stat"><span class="label">Weeks complete</span><b id="s-weeks">0 / 32</b></div>
+        <div class="stat"><span class="label">Avg quiz</span><b id="s-quiz">—</b></div>
+        <div class="stat"><span class="label">Essays in</span><b id="s-essays">0</b></div>
+        <div class="stat"><span class="label">Up next</span><b id="s-next">Week 1</b></div>
+      </div>
+      <div class="sync" id="sync">Progress saves in this browser.</div>
+    </div>
+  </header>
+
+  <nav class="rail" id="rail" aria-label="Weeks"></nav>
+
+  <main>
+    <div id="week" style="min-width:0"></div>
+    <aside id="side"></aside>
+  </main>
+
+  <footer class="about">
+    <div>
+      <h4>By the end you will be able to</h4>
+      <ol>
+        <li>Explain how the idea of genius changed from a guiding spirit to a celebrated person, and why that matters.</li>
+        <li>Weigh the evidence on talent, practice, collaboration and mental illness without falling for either myth or debunking.</li>
+        <li>Read a biography, memoir or documentary for who made it and what they wanted.</li>
+        <li>Profile the working habits of eleven creators and choose the ones worth borrowing.</li>
+        <li>Write your own answer to the course question, tied to your Creative Visionary path.</li>
+      </ol>
+    </div>
+    <div>
+      <h4>How to run it</h4>
+      <p>Each week: do the material, tick it off, then come to Claude and say <b>week 7</b> to walk the study ritual, <b>quiz</b> for that week's quiz, or <b>submit</b> to paste your essay for feedback.</p>
+      <p>Papers close each unit (weeks 7, 15, 23) and the capstone closes week 32. Finish all 32 and say <b>finish</b> for your certificate.</p>
+    </div>
+    <div>
+      <h4>Source key</h4>
+      <div class="key">
+        <span class="tag t-book">Core book</span><span class="tag t-primary">Primary</span><span class="tag t-scholar">Scholarship</span><span class="tag t-video">Video</span><span class="tag t-audio">Audio</span><span class="tag t-yours">Your pick</span><span class="tag t-optional">Optional</span>
+      </div>
+      <p style="margin-top:12px">Every book is read cover to cover, one main book at a time; long books take two weeks. Page ranges follow the edition listed, so your copy may run a few pages off. Times assume about 35 pages an hour.</p>
+    </div>
+  </footer>
+</div>
+
+<script>
+const UNITS=[
+ {n:"I",title:"What genius is, through Leonardo",weeks:[1,2,3,4,5,6,7]},
+ {n:"II",title:"Scientific imaginers",weeks:[8,9,10,11,12,13,14,15]},
+ {n:"III",title:"Artists who broke the rules",weeks:[16,17,18,19,20,21,22,23]},
+ {n:"IV",title:"Makers of worlds, and you",weeks:[24,25,26,27,28,29,30,31,32]}
+];
+const L={B:"book",P:"primary",S:"scholar",V:"video",A:"audio",Y:"yours",O:"optional"};
+const LN={book:"Core book",primary:"Primary",scholar:"Scholarship",video:"Video",audio:"Audio",yours:"Your pick",optional:"Optional"};
+const ISA="Walter Isaacson · Leonardo da Vinci (2017)";
+const MCM="Darrin M. McMahon · Divine Fury: A History of Genius (Basic Books, 2013)";
+const GRM="Robert Greene · Mastery (Viking, 2012)";
+const SIM="Dean Keith Simonton · Origins of Genius (Oxford UP, 1999)";
+const yt=q=>"https://www.youtube.com/results?search_query="+encodeURIComponent(q);
+const pg=n=>Math.round(n*1.7);
+
+const W=[
+{n:1,title:"What do we mean by genius?",focus:"When people call someone a genius, what are they actually claiming?",
+ m:[
+  ["B","Divine Fury: A History of Genius · whole book (pp. ix–312)","Darrin M. McMahon · Basic Books, 2013","The history of the word itself: from a spirit that possessed you to a person you could become. Read it whole this week. You will come back to your notes in week 29.","https://www.hachettebookgroup.com/titles/darrin-m-mcmahon/divine-fury/9780465069910",564,"Library"],
+  ["V","Your Elusive Creative Genius","Elizabeth Gilbert · TED, 2009 · 19 min","Gilbert's claim: you don't “be” a genius, you “have” one. Line it up against McMahon's history.","https://www.youtube.com/watch?v=86x-u-tz0MA",20,"Free",null,"A novelist's personal take, not a scholar's."],
+  ["V","Nature of Genius: Introduction","Craig Wright · YaleCourses, The Nature of Genius · 7 min","Wright opens his Yale course on what great minds share. More short lectures from it appear throughout this course.","https://www.youtube.com/watch?v=wr9I3Zs0Sf4",8,"Free"],
+  ["Y","This book changed how I see genius","Nic Munoz · YouTube",null,"https://www.youtube.com/watch?v=ovsOkUpVC_g",20,"Free"],
+  ["Y","The Mind of Leonardo da Vinci","Cipheron · Substack",null,"https://cipheron.substack.com/p/the-mind-of-leonardo-da-vinci",15,"Free"],
+  ["V","Nature of Genius: Changing Face of Genius","Craig Wright · YaleCourses, The Nature of Genius · 15 min","How the idea of genius shifted over time. Pairs with McMahon.","https://www.youtube.com/watch?v=I8eZnsYOPyU",15,"Free"],
+  ["V","Nature of Genius: Definition for Today","Craig Wright · YaleCourses, The Nature of Genius · 15 min","Wright's working definition. Compare it with yours.","https://www.youtube.com/watch?v=WTAC-qKip5g",15,"Free"],
+  ["A","#15 Leonardo da Vinci: The Biography","David Senra · Founders podcast · 87 min","Senra on what he took from Isaacson's book, the way Nic Munoz reads biographies for lessons.","https://www.founderspodcast.com/episodes/15-leonardo-da-vinci-the-biography",87,"Free"]
+ ],
+ gq:["McMahon says genius once meant a spirit that visited you. What did we gain and lose when it became a trait you have?","McMahon, Gilbert and Wright define genius differently. Which definition would you defend, and what would test it?"],
+ essay:{"kind":"Argument","len":"500–700 words","p":"Define genius in a sentence you could defend for 32 weeks. Next week you will test it against Leonardo's early life.","alts":[["Craft","Gilbert's talk is a piece of persuasion. What does she do to make an old idea feel new, and what could you steal for your own writing?"],["Personal myth","You came here as a Creative Visionary. Do you “have” a genius or not? Write it as an honest letter to yourself."]]}},
+
+{n:2,title:"Leonardo: curiosity as a way of life",focus:"Was Leonardo's curiosity a gift, or a habit he practised every day?",
+ m:[
+  ["B","Leonardo da Vinci · Introduction (“I Can Also Paint”), Childhood, Apprentice, On His Own, Milan, Court Entertainer, Personal Life, Vitruvian Man, The Horse Monument, Scientist, Birds and Flight, The Mechanical Arts, Math, The Nature of Man, Virgin of the Rocks, The Milan Portraits","Walter Isaacson · Leonardo da Vinci (2017)","Meet the person before the legend. Collect his to-do lists and odd questions (“describe the tongue of the woodpecker”), and note where he struggles, math especially. This book runs weeks 2–3.",null,570,"Library"],
+  ["V","Leonardo da Vinci, Part 1: The Disciple of Experience","Ken Burns, Sarah Burns & David McMahon · PBS, 2024 · ~2 hrs","Watch for what the film treats as fact versus wonder.","https://kenburns.com/films/leonardo-da-vinci/",116,"PBS / streaming",null,"Isaacson pitched the film to Burns and appears in it, so the two sources aren't independent."],
+  ["Y","Leonardo's INSANE Learning Habits Will Blow Your Mind","Nic Munoz · YouTube","Compare his list of habits with what Isaacson actually documents.","https://www.youtube.com/watch?v=BtZHSt2amaU",20,"Free"],
+  ["V","Nature of Genius: The Most Curious Person in History","Craig Wright · YaleCourses, The Nature of Genius · 13 min","Wright on Leonardo's curiosity.","https://www.youtube.com/watch?v=2M2boHtuGMA",13,"Free"],
+  ["Y","Leonardo da Vinci (Part I)","Spotify episode",null,"https://open.spotify.com/episode/0HMYu1sshX4KCAgWzMwEmm",55,"Free",true]
+ ],
+ gq:["Name two habits of attention Leonardo kept for decades. Could you keep them for a month?","What did Leonardo submit to in Verrocchio's workshop, and what did he refuse?"],
+ essay:{"kind":"Craft","len":"500–700 words","p":"Pick three of Leonardo's questions from his to-do lists. What does the way he phrases a question reveal about how he thinks, and how would you rewrite your own research questions in his style?","alts":[["Argument","Was Leonardo's curiosity a strength or a flaw that kept him from finishing work? Take a side."],["Personal myth","Keep a Leonardo-style list of ten questions for one week. Report what it changed."]]}},
+
+{n:3,title:"Leonardo: notebooks and thinking on paper",focus:"What does thinking on paper let a mind do that thinking alone can't?",
+ m:[
+  ["B","Leonardo da Vinci · Leonardo's Notebooks, The Science of Art, The Last Supper, Personal Turmoil, Florence Again, Saint Anne, Paintings Lost and Found, Cesare Borgia, Hydraulic Engineer, Michelangelo and the Lost Battles, Return to Milan, Anatomy Round Two, The World and Its Waters, Rome, Pointing the Way, The Mona Lisa, France, Conclusion","Walter Isaacson · Leonardo da Vinci (2017)","Watch how ideas move from a notebook page into a painting, and track one idea, like the way water swirls, across anatomy, engineering and art. Isaacson's conclusion lists lessons. Decide which ones the evidence supports.",null,630,"Library"],
+  ["V","Beyond the Painting: A Look Inside Leonardo's Notebooks","Wisdomphile · YouTube","Seeing the actual pages: mirror writing, sketches crowded beside text.","https://www.youtube.com/watch?v=wEgKIVLYfxk",15,"Free"],
+  ["O","Practice: keep a Leonardo notebook for 5 days","Your own","Sketch, list questions, write in the margins of your reading. You'll write about this.",null,90,"—"],
+  ["Y","Leonardo da Vinci Part II","Spotify episode",null,"https://open.spotify.com/episode/6mz5j5DMzr4GZoTTFVmuAp",55,"Free",true]
+ ],
+ gq:["Leonardo filled thousands of pages but published almost nothing. Who were the notebooks for?","What did your five days of notebook-keeping surface that you wouldn't have noticed?"],
+ essay:{"kind":"Personal myth","len":"500–700 words","p":"Report on your five-day notebook. What did writing and sketching by hand show you, and how does it compare with what Leonardo got from his?","alts":[["Argument","Is the notebook the real masterpiece and the paintings the by-product? Defend or attack."],["Craft","Leonardo wrote questions, not answers. Draft one newsletter piece built entirely as a sequence of questions."]]}},
+
+{n:4,title:"Mastery: how masters are made",focus:"Does Greene's path to mastery describe how Leonardo actually became Leonardo?",
+ m:[
+  ["B","Mastery · whole book (Introduction and chapters I–VI)","Robert Greene · Viking, 2012","Greene's model of how masters are made, one stage per chapter. Read it whole this week and test each stage against Leonardo.","https://grahammann.net/book-notes/mastery-robert-greene",600,"Library",null,"A popular-strategy writer, not a historian. His stories teach lessons; check them against the record."],
+  ["V","How Raphael Became A Master","Nerdwriter · YouTube · ~10 min","Raphael went from awkward to master in under a decade by absorbing Leonardo and Michelangelo. A case for “made.”","https://www.youtube.com/watch?v=7izh06YBxHY",10,"Free"],
+  ["Y","How Old Artists Became So Genuinely Incredible","goblish · YouTube · 13 min","How the old masters were trained. Evidence for “made.”","https://www.youtube.com/watch?v=PcWUB9IQUWs",13,"Free"],
+  ["Y","Man, Kim Jung Gi Was Literally Cheat Codes","goblish · YouTube · 12 min","A modern case that looks like pure gift. Is it?","https://www.youtube.com/watch?v=qtMIJft4xn4",12,"Free"]
+ ],
+ gq:["Greene says mastery begins with submission to an apprenticeship. What did Leonardo submit to, and what did he refuse?","Which of Greene's six stages is best supported by Leonardo's life, and which is a story Greene needs?"],
+ essay:{"kind":"Argument","len":"600–800 words","p":"Take one of Greene's stages and test it against Leonardo and one other creator you have met so far. Where does it hold, and where does Greene outrun the evidence?","alts":[["Craft","Greene teaches through short stories. Pick one and say how it persuades."],["Personal myth","Which stage are you in right now, and what is the next one asking of you?"]]}},
+
+{n:5,title:"Born or made? Weighing the evidence",focus:"How much of exceptional ability is inborn, and how much is built?",
+ m:[
+  ["S","Origins of Genius · whole book (chapters 1–7)","Dean Keith Simonton · Oxford UP, 1999","The scientist's view, from how Simonton defines genius to Darwinian genius. Read it whole this week.","https://www.publishersweekly.com/9780195128796",490,"Library"],
+  ["S","The Role of Deliberate Practice in the Acquisition of Expert Performance","K. Anders Ericsson, Ralf Krampe & Clemens Tesch-Römer · Psychological Review, 1993","The paper behind the “10,000 hours” idea. Read the introduction, the violinist study and the discussion.","https://stafforini.com/works/ericsson-1993-role-deliberate-practice/",90,"Free PDF"],
+  ["S","Revisiting Ericsson, Krampe & Tesch-Römer","Brooke Macnamara & Megha Maitra · Royal Society Open Science, 2019","A replication that did not reproduce the core finding. Read the abstract and discussion.","https://doi.org/10.1098/rsos.190327",30,"Free"],
+  ["S","Innate Talents: Reality or Myth?","Michael Howe, Jane Davidson & John Sloboda · Behavioral and Brain Sciences, 1998","The skeptic's case against talent, and the framing the rest of the course keeps returning to.","https://eprints.whiterose.ac.uk/1533",60,"Free PDF"],
+  ["V","Are Geniuses Born or Made?","Joy Hirsch · Big Think","A neuroscientist's middle position: brain, plus opportunity, resources and attitude.","https://www.youtube.com/watch?v=l92MT-JdOsc",15,"Free"],
+  ["V","Nature of Genius: Genetic Gift, Learned Ability","Craig Wright · YaleCourses, The Nature of Genius · 9 min",null,"https://www.youtube.com/watch?v=KXoOTafzbvo",9,"Free"]
+ ],
+ gq:["Ericsson's evidence came from violinists in a music academy. What does that sample leave out?","Greene, Simonton and Ericsson all answer “made,” to different degrees. Who has the best evidence?"],
+ essay:{"kind":"Argument","len":"700–900 words","p":"Take a percentage position (for example, “60% made”) and defend it using Leonardo plus at least two of this week's sources. Name the strongest evidence against you.","alts":[["Craft","Why did “10,000 hours” spread when the paper says something more careful? Diagnose how an idea gets flattened into a slogan."],["Personal myth","What in your own writing life was given, and what was built?"]]}},
+
+{n:6,title:"Crossing the boundaries between fields",focus:"Do new ideas come from depth in one field, or from collisions between several?",
+ m:[
+  ["B","The Runaway Species: How Human Creativity Remakes the World · whole book (304 pages)","Anthony Brandt & David Eagleman · Catapult, 2017","Their idea is that creativity works by bending, breaking and blending what already exists. Test it against Leonardo.",null,517,"Library",null,"Written for a general audience by a composer and a neuroscientist. The three-part framework is theirs, not settled theory."],
+  ["V","Leonardo da Vinci, Part 2: Painter-God","Ken Burns et al. · PBS, 2024 · ~1 hr 45 min","Military engineering, flight, light, anatomy, all poured into the Mona Lisa.","https://kenburns.com/films/leonardo-da-vinci/",106,"PBS / streaming"],
+  ["Y","Bro, Michelangelo Was Actually Insane","goblish · YouTube · 11 min","Leonardo's rival, the depth-over-breadth model.","https://www.youtube.com/watch?v=hKFJ33HIJOY",11,"Free"],
+  ["Y","How A True Polymath Learns","Nic Munoz · YouTube · 22 min","Benjamin Franklin's learning habits. Compare his polymathy with Leonardo's.","https://www.youtube.com/watch?v=0aOrIZrY8XA",22,"Free"],
+  ["V","Nature of Genius: PolyMaths","Craig Wright · YaleCourses, The Nature of Genius · 16 min",null,"https://www.youtube.com/watch?v=PPCT_QTmdhQ",16,"Free"],
+  ["V","Nature of Genius: Combinative Thinking","Craig Wright · YaleCourses, The Nature of Genius · 15 min","Wright's name for this week's idea: combining fields.","https://www.youtube.com/watch?v=PDBJhGYtLrg",15,"Free"]
+ ],
+ gq:["Find one moment where knowledge from one field solved a problem in another.","Bend, break or blend: which does Leonardo do most? Use Isaacson's examples."],
+ essay:{"kind":"Craft","len":"600–800 words","p":"Find one cross-field collision in your own interests (copywriting, the Dharma, history, games). Write a short essay that uses one field to explain the other.","alts":[["Argument","Michelangelo went deep; Leonardo went wide. Whose method produced more? Defend your answer."],["Personal myth","Which two of your worlds have you kept apart? What would happen if they met?"]]}},
+
+{n:7,title:"Unit I paper: your first visionary mind profile",focus:"What, in the end, made Leonardo's mind work the way it did?",paper:true,
+ m:[
+  ["B","Genius 101 · whole book (242 pages)","Dean Keith Simonton · Springer, 2009","A short, plain-language tour of what the research says about genius. Read it whole this week and mark every claim you can test against Leonardo.",null,411,"Library",null,"Simonton again, so expect the same models as Origins of Genius in a lighter form."],
+  ["Y","Nah, da Vinci Was Literally A Lunatic","goblish · YouTube","A deliberately irreverent counterweight. Where is it right?","https://www.youtube.com/watch?v=vtQ5zAcnhhU&t=98s",20,"Free"],
+  ["Y","The Gap Between Us And God-Tier Artists","goblish · YouTube",null,"https://www.youtube.com/watch?v=bKAhuto11FY",20,"Free"],
+  ["V","Mona Lisa: Great Art Explained","James Payne · Great Art Explained · 15 min","Read with Isaacson's Mona Lisa chapter: the underlayer, sfumato, and the anatomy behind the smile.","https://www.youtube.com/watch?v=T9JvUDrrXmY",15,"Free"],
+  ["O","Write the Unit I paper","Your own","Draft, revise, then come to Claude and say “submit”.",null,240,"—"]
+ ],
+ gq:["Which of Isaacson's lessons are earned by evidence, and which are inspirational add-ons?","You've now read a historian, a strategist and a psychologist on genius. Whose framework explains Leonardo best?"],
+ essay:{"kind":"Unit paper","len":"900–1,200 words","p":"Write a profile of Leonardo's mind drawing on the unit: how genius is defined, curiosity, born versus made, notebooks and crossing fields. Use at least two of McMahon, Greene and Simonton as lenses. Mark where the evidence is strong and where it's thin. End with what you take for your own creative life.","alts":[]}},
+
+{n:8,title:"Tesla: seeing an invention before building it",focus:"Did Tesla really build machines in his head, and how would we know?",
+ m:[
+  ["S","Tesla: Inventor of the Electrical Age · whole book (pp. 1–414)","W. Bernard Carlson · Princeton UP, 2013","Carlson calls Tesla an “idealist” inventor. Note exactly what he means and how he tests Tesla's own claims. Colorado Springs, Wardenclyffe and the long decline: note every place money decides the story.","https://muse.jhu.edu/book/36369",704,"Library",null,"A historian of technology writing to separate the record from the legend."],
+  ["Y","This book changed how I see genius (Tesla)","Nic Munoz · YouTube · 25 min","Munoz on a Tesla biography. Note which stories he takes at face value.","https://www.youtube.com/watch?v=HseT_Y33BL0",25,"Free"],
+  ["S","Review of Carlson's Tesla","Robert Rosenberg · Physics Today, 2014","A short expert check on what Carlson gets right about the myths.","https://physicstoday.aip.org/reviews/tesla-inventor-of-the-electrical-age",10,"Free"]
+ ],
+ gq:["Almost all evidence for Tesla's visualisation comes from Tesla. What would independent evidence look like?","Where do Carlson and Seifer tell the same story differently?"],
+ essay:{"kind":"Argument","len":"600–800 words","p":"Was Tesla's mental visualisation a real working method or part of a public persona he built? Use both biographers.","alts":[["Craft","Tesla was a master of the demonstration. What can a copywriter learn from how he staged his inventions?"],["Personal myth","Do you see a piece of writing before you write it? Describe your own version of Tesla's method."]]}},
+
+{n:9,title:"Tesla: vision, ambition and obsession",focus:"When does intense focus become the thing that sinks you?",
+ m:[
+  ["B","Wizard: The Life and Times of Nikola Tesla · pp. 1–250","Marc Seifer · 1996","Read the childhood and early-invention stories beside Carlson and compare how each handles the visions. This book runs weeks 9–10.",null,425,"Library",null,"Seifer is a psychologist sympathetic to Tesla. Watch for where he trusts Tesla's own account."],
+  ["Y","What “Locking In” On Art Actually Looks Like","goblish · YouTube · 18 min","Total focus from the inside. Where does it tip into Tesla-style obsession?","https://www.youtube.com/watch?v=jYXlzbJ1o80",18,"Free"],
+  ["V","Nikola Tesla's INSANE Work Ethic Will BLOW Your Mind","Bibi Pelic · YouTube","Tesla's sleep, walking and eating habits presented as the source of his genius.","https://www.youtube.com/watch?v=wHbECmQUpJo",15,"Free",null,"Repeats Tesla's own self-mythology. Check each habit against Carlson."],
+  ["Y","How A Self-Taught Genius Learns (Edison)","Nic Munoz · YouTube · 23 min","Tesla's rival, who ran an invention factory full of assistants. Lone genius?","https://www.youtube.com/watch?v=P0pv1lqR3mk",23,"Free"]
+ ],
+ gq:["Carlson says Tesla struggled to focus on a goal and sustain it. Does Seifer agree?","How much of Tesla's fall was obsession, and how much was investors and timing?"],
+ essay:{"kind":"Argument","len":"600–800 words","p":"Was Tesla undone by his mind or by his market? Pick one and defend it with specific episodes.","alts":[["Craft","Write a 300-word scene of Tesla at Wardenclyffe from one investor's point of view."],["Personal myth","Where has your own focus helped you, and where has it cost you?"]]}},
+
+{n:10,title:"Tesla in the end: isolation and legacy",focus:"Was Tesla alone by nature, or did his circumstances leave him that way?",
+ m:[
+  ["B","Wizard · pp. 251–500 (to the end)","Marc Seifer","Tesla's isolation in his last decades. Was he alone by nature or by circumstance?",null,425,"Library"],
+  ["Y","Henry Ford's INSANE Work Ethic Will Blow Your Mind","Nic Munoz · YouTube · 22 min","A builder-inventor's work habits, for contrast with Tesla's. Munoz reads biographies for lessons, so test his claims against the record.","https://www.youtube.com/watch?v=Y_fAG7bCLBg",22,"Free"],
+  ["V","Nature of Genius: Are There Ages of Genius?","Craig Wright · YaleCourses, The Nature of Genius · 7 min","Why genius clusters in certain times and places.","https://www.youtube.com/watch?v=2ZPT9dw3vl8",7,"Free"]
+ ],
+ gq:["List the people Tesla leaned on, and those who left him. What does the list say about being alone?","How do Seifer's last chapters change your view of Carlson's Tesla?"],
+ essay:{"kind":"Argument","len":"600–800 words","p":"Was Tesla's isolation a cost of his method or a result of his failures? Use both biographers.","alts":[["Craft","Write a 300-word obituary for Tesla in the voice of a rival."],["Personal myth","When do you do your best work alone, and when do you need someone?"]]}},
+
+{n:11,title:"The lone genius: myth or reality?",focus:"Has any great work ever been made by one person alone?",
+ m:[
+  ["B","Powers of Two: Finding the Essence of Innovation in Creative Pairs · whole book (pp. 1–368)","Joshua Wolf Shenk · 2014","Shenk's case that creative pairs, not loners, are the real unit of creativity. Read it whole this week.","https://www.npr.org/2014/07/24/334903925/when-it-comes-to-creativity-are-two-heads-better-than-one",626,"Library"],
+  ["V","The Geography of Genius","Eric Weiner · Talks at Google · 1 hr 15 min","Places and moments that produce clusters of genius: Athens, Florence, Vienna.","https://www.youtube.com/results?search_query=Eric%20Weiner%20Geography%20of%20Genius%20Talks%20at%20Google",75,"Free"],
+  ["V","The Creativity Delusion: There Is No Genius","Copy-Me · short film","The skeptic's version, stated bluntly.","https://nofilmschool.com/2018/02/watch-myth-creative-genius",15,"Free",null,"A provocation with an agenda. Note what it leaves out."],
+  ["V","Nature of Genius: Opportunity and Encouragement","Craig Wright · YaleCourses, The Nature of Genius · 13 min",null,"https://www.youtube.com/watch?v=5-o_tfiQbuQ",13,"Free"]
+ ],
+ gq:["List Leonardo's and Tesla's collaborators, patrons and rivals. Does the lone-genius story survive the list?","Shenk argues for pairs; Weiner and Simonton's chapter 6 argue for places. Which account is stronger?"],
+ essay:{"kind":"Argument","len":"700–900 words","p":"The lone genius is a myth. Agree or disagree, using Tesla, Leonardo and at least one of Shenk or Weiner.","alts":[["Craft","Why is the lone-genius story so satisfying to tell? Analyse it as a narrative device."],["Personal myth","Who is your creative pair, past or present? What did they make possible?"]]}},
+
+{n:12,title:"Marie Curie: the early years",focus:"What did it take to start the work?",
+ m:[
+  ["B","Marie Curie: A Life · pp. 1–255","Susan Quinn · Simon & Schuster, 1995","A full-length biography. Note how her years in Poland and Paris set up the long, uncertain work. This book runs weeks 12–13.","https://www.hachettebookgroup.com/titles/susan-quinn/marie-curie/9780201887945/",434,"Library"],
+  ["V","The Genius of Marie Curie","Shohini Ghose · TED-Ed · 5 min","A quick animated overview of the discoveries before you go deep.","https://www.ted.com/talks/shohini_ghose_the_genius_of_marie_curie",5,"Free"],
+  ["V","Nature of Genius: Passion (Marie Curie)","Craig Wright · YaleCourses, The Nature of Genius · 13 min",null,"https://www.youtube.com/watch?v=MwzeXPp4JZM",13,"Free"],
+  ["V","The Three Lives of Marie Curie","Royal Society of Chemistry · 78 min","A full lecture on her science, her family and her afterlife as an icon.","https://www.youtube.com/watch?v=B_XtCCZvk2U",78,"Free"],
+  ["V","Marie Curie and Spooky Rays: Crash Course History of Science #31","CrashCourse · YouTube · 12 min","How she got an education despite the limits placed on her in Poland, and how she worked out what radioactivity was. A lively companion to Quinn's biography.","https://www.youtube.com/watch?v=7qlRjqUMX4E",12,"Free"],
+  ["V","How the Genius of Marie Curie Killed Her","Cindy Pom · Newsthink · YouTube · 13 min","Her work habits and the cost of handling radioactive material with no protection. Notice how the work always comes first.","https://www.youtube.com/watch?v=snn29wkKTi4",13,"Free",null,"A short animated explainer for a wide audience. The title leans on the dramatic angle."],
+  ["V","How Radioactive Is Marie Curie’s Lab Today?","SciShow · YouTube · 8 min","Her lab in Paris is now a museum and still carries traces of her work. A short look at what the persistence left behind.","https://www.youtube.com/watch?v=vJzcWmi0erk",8,"Free",true],
+  ["S","Obsessive Genius: The Inner World of Marie Curie · pp. 1–130","Barbara Goldsmith · Norton, 2004","Goldsmith uses diaries and letters sealed for decades to get behind the myth. Optional second biography of Curie; this book runs weeks 12–13.","https://physicstoday.aip.org/reviews/obsessive-genius-the-inner-world-of-marie-curie",221,"Library",true,"A biographer, not a scientist; one reviewer found the science thin."]
+ ],
+ gq:["What in Quinn's account of Curie's early years in Poland and Paris made the long, uncertain work possible?","The videos this week simplify her life. Which simplification bothers you most?"],
+ essay:{"kind":"Craft","len":"500–700 words","p":"Quinn and the CrashCourse video tell the same life for different audiences. Compare how each opens and what each wants you to feel.","alts":[["Argument","Was Curie's genius mainly endurance? Use what you have read so far."],["Personal myth","What is the slowest, least glamorous part of your creative work, and what would it mean to treat it the way Curie treated hers?"]]}},
+
+{n:13,title:"Marie Curie: persistence at the edge of knowledge",focus:"What does discipline look like when the work takes years and the answer is unknown?",
+ m:[
+  ["B","Marie Curie: A Life · pp. 256–509 (to the end)","Susan Quinn","The radium years, the prizes and the cost of the work.",null,432,"Library"],
+  ["S","Obsessive Genius · pp. 131 to the end","Barbara Goldsmith","Finish Curie: the scandal, the second Nobel, the cost of radium. Optional second biography; this book runs weeks 12–13.",null,214,"Library",true]
+ ],
+ gq:["Quinn's life of Curie is long and detailed. What does it add that the shorter videos about her leave out?","Where did the fame help the work, and where did it get in the way?"],
+ essay:{"kind":"Argument","len":"600–800 words","p":"Was Curie's genius mainly endurance? Use Quinn and at least one other source from the last two weeks to argue for or against.","alts":[["Craft","Quinn and the CrashCourse video tell the same life for different audiences. Compare how each opens and what each wants you to feel."],["Personal myth","What is the slowest, least glamorous part of your creative work, and what would it mean to treat it the way Curie treated hers?"]]}},
+
+{n:14,title:"Ada Lovelace: imagination meets mathematics",focus:"What did Lovelace see in a machine that its inventor didn't?",
+ m:[
+  ["B","The Bride of Science: Romance, Reason, and Byron's Daughter · whole book (pp. 1–416)","Benjamin Woolley · McGraw-Hill, 2000","A full-length life of Lovelace. Read it whole this week: how her upbringing pointed her toward mathematics, how she came to Babbage, and how the legend grew.",null,707,"Library"],
+  ["A","Ada Lovelace","In Our Time · BBC Radio 4, 2008 · 42 min","Three historians on how much of the Notes was hers and why it matters.","https://www.bbc.co.uk/programmes/b0092j0x",42,"Free"],
+  ["V","Computer Science's Wonder Woman: Ada Lovelace - Computerphile","Prof. Brailsford · Computerphile · YouTube · 17 min","A computer scientist explains how being Byron's daughter sent her toward mathematics, then goes through her own notes. More plain lecture than video essay.","https://www.youtube.com/watch?v=wnHHzBY1SPQ",17,"Free",true],
+  ["Y","How A Self-Taught Genius Learns (Feynman)","Nic Munoz · YouTube · 23 min","Another mind where imagination and mathematics meet.","https://www.youtube.com/watch?v=on3QYMjlyJo",23,"Free",true]
+ ],
+ gq:["How much of Lovelace's mathematics does Woolley's account explain by her upbringing, and what does it leave out?","Were Lovelace and Babbage a Shenk-style pair? What did each make possible for the other?"],
+ essay:{"kind":"Argument","len":"600–800 words","p":"Was Lovelace a visionary or a gifted explainer of Babbage's vision? Use Woolley and at least one other source from this week.","alts":[["Craft","Woolley and Brailsford tell the story of her mathematics differently. Compare how each frames it, and say which you trust more."],["Personal myth","Where do imagination and rigour meet in your own work?"]]}},
+
+{n:15,title:"Unit II paper: patterns in scientific visionaries",focus:"What do Tesla, Curie and Lovelace share, and where do they split?",paper:true,
+ m:[
+  ["S","Introduction to Lovelace's Notes","Christopher D. Green · York University, Classics in the History of Psychology","Context on her education, Babbage and the debates about her mathematical ability.","https://psychclassics.yorku.ca/Lovelace/intro.htm",40,"Free"],
+  ["V","The Scientific Life of Ada Lovelace","Ursula Martin · Gresham College · 53 min","An Oxford computer scientist who has studied Lovelace's mathematical papers.","https://www.youtube.com/watch?v=aBa7IBNSWp4",53,"Free"],
+  ["O","Review your notes from weeks 8–14","Your own","Build a table: habits, collaborators, money, myth versus record.",null,120,"—"],
+  ["O","Write the Unit II paper","Your own","Draft, revise, then say “submit”.",null,300,"—"]
+ ],
+ gq:["Which of the three is most distorted by legend, and who built that legend?","Did any of them work alone?"],
+ essay:{"kind":"Unit paper","len":"1,000–1,300 words","p":"Compare two of the unit's scientific visionaries: shared habits of mind, the role of collaborators and money, and how much of their image is self-made. End with a claim about what scientific imagination requires.","alts":[]}},
+
+{n:16,title:"Basquiat: street, symbol, fame and the market",focus:"Where did Basquiat's visual language come from, and what did fast fame and the market do to it?",
+ m:[
+  ["B","Jean-Michel Basquiat: The Making of an Icon · whole book (pp. 1–296)","Doug Woodham · Thames & Hudson, 2025","Based on 100+ interviews. Note the influences Woodham names: SAMO, Haitian and Puerto Rican roots, books, jazz. Then track the money: dealers, Warhol, prices, and how the reputation was rebuilt after 1988.","https://www.thamesandhudsonusa.com/books/jean-michel-basquiat-the-making-of-an-icon-hardcover",503,"Library",null,"Woodham is a former Christie's executive. The book has no images because the estate refused permission."],
+  ["V","Jean-Michel Basquiat: The Radiant Child","Tamra Davis · 2010 · 88 min","Built around an interview Davis shot with Basquiat in 1986.","https://www.criterionchannel.com/jean-michel-basquiat-the-radiant-child",90,"Criterion / streaming",null,"Davis was his friend. Read it as an insider's tribute."],
+  ["O","Look at 10 paintings","Your own · museum sites","Since the book has no images, look up works he made between 1981 and 1983 and keep notes on recurring symbols (crowns, skulls, words crossed out).",null,60,"—"],
+  ["V","Jean-Michel Basquiat: Great Art Explained","Great Art Explained · 17 min","A close look at the paintings, since Woodham's book has no images.","https://www.youtube.com/watch?v=lHePKNTRmdI",17,"Free"],
+  ["V","Why Nobody Gets Jean-Michel Basquiat","HINT · YouTube · 12 min","A personal essay on his 1980s New York, his humor and his mockery of the art scene. Watch for what the narrator thinks people miss.","https://www.youtube.com/watch?v=DQJ0gLjGTVs",12,"Free"],
+  ["V","Nature of Genius: Genius and Money","Craig Wright · YaleCourses, The Nature of Genius · 16 min","Read alongside Woodham's market story.","https://www.youtube.com/watch?v=9uZzBEHGvB8",16,"Free"],
+  ["V","The World of Jean-Michel Basquiat","The Conspiracy of Art · YouTube · 26 min","His rise as a celebrity painter, the controversies and the mystique that grew around him. Compare it with Woodham's market chapters.","https://www.youtube.com/watch?v=vX_4bBTBctc",26,"Free"],
+  ["V","Talk: Richard J. Powell on Jean-Michel Basquiat","Hirshhorn Museum · 58 min","An art historian on Basquiat's sources and symbols.","https://www.youtube.com/watch?v=JlU13q9rds4",58,"Free",true],
+  ["V","BASQUIAT's work ethic | Make art not content.","Make Art Not Content · YouTube · 8 min","Five working habits drawn from his process. Check each one against Woodham.","https://www.youtube.com/watch?v=8G9pnE0bnfE",8,"Free",true,"Made to promote the channel's podcast, and the habits are picked because they are easy to copy."],
+  ["V","Rewatch: the last third of The Radiant Child","Tamra Davis","Rewatch with Woodham's market story in mind.","https://www.criterionchannel.com/jean-michel-basquiat-the-radiant-child",35,"Streaming",true]
+ ],
+ gq:["Basquiat crossed words out “so you will see them more.” What is he doing to the viewer?","Woodham argues a few dealers and collectors rebuilt Basquiat's reputation. Does that make it less deserved?"],
+ essay:{"kind":"Argument","len":"700–900 words","p":"Is Basquiat's genius partly a market creation? Use Woodham's account of the dealers and the second half of his career to make your case.","alts":[["Craft","Basquiat wrote on his paintings. Pick one work and close-read its words the way you'd read a poem."],["Personal myth","What would sudden attention do to your writing?"]]}},
+
+{n:17,title:"Frida Kahlo: turning experience into art",focus:"How did Kahlo turn a broken body into a visual language?",
+ m:[
+  ["B","Frida: A Biography of Frida Kahlo · pp. 1–253","Hayden Herrera · Harper & Row, 1983","Watch how the 1925 bus accident becomes the book's founding story. This book runs weeks 17–18.","https://en.wikipedia.org/wiki/Frida:_A_Biography_of_Frida_Kahlo",430,"Library",null,"The book that turned Kahlo into a global icon, and the basis of the 2002 film. It shaped the legend it describes."],
+  ["O","Look at 8 self-portraits","Your own","Note symbols that repeat: monkeys, thorns, the split body, the Tehuana dress.",null,45,"—"],
+  ["V","The Intimacy of Frida Kahlo's Self-Portraits","Nerdwriter · YouTube · ~8 min","Argues her paintings, not her life story, explain her pull: intimate, folk-flat, like selfies.","https://www.youtube.com/watch?v=N14yiuJ9v-o",8,"Free"],
+  ["V","Frida Kahlo's 'The Two Fridas’: Great Art Explained","James Payne · Great Art Explained · YouTube · 15 min","One painting read closely: the double self and the symbols inside it.","https://www.youtube.com/watch?v=rxKR2cHmlPY",15,"Free"],
+  ["V","What this painting tells us about Frida Kahlo","The Art Assignment · YouTube · 10 min","Takes the same painting and asks what it tells us and what it doesn't. A good check on reading her work as plain autobiography.","https://www.youtube.com/watch?v=Vigep1nYT6o",10,"Free"],
+  ["V","Frida Kahlo: The Woman Behind the Legend","Iseult Gillespie · TED-Ed · 4 min",null,"https://www.youtube.com/watch?v=B9XYtPqWLB4",4,"Free"]
+ ],
+ gq:["Kahlo painted herself again and again. Self-exploration, self-display, or self-invention?","How does Herrera tie the paintings to events? Where does that tying feel forced?"],
+ essay:{"kind":"Craft","len":"600–800 words","p":"Close-read one self-portrait: what each symbol does and how it makes you feel.","alts":[["Argument","Herrera reads the paintings as autobiography. Make the case for reading them as something else."],["Personal myth","Kahlo made a mythology of her own life. What is yours?"]]}},
+
+{n:18,title:"Frida Kahlo: the last years and the diary",focus:"What does Kahlo's private diary show that her public paintings hide?",
+ m:[
+  ["B","Frida · pp. 254–507 (to the end)","Hayden Herrera","Her final years, illness and the last paintings.",null,432,"Library"],
+  ["P","The Diary of Frida Kahlo: An Intimate Self-Portrait, whole book","Introduction by Carlos Fuentes; essay and commentaries by Sarah M. Lowe · Abrams","Kept in her last decade, never meant for publication. Read the pages, then Lowe's commentary.","https://www.kirkusreviews.com/book-reviews/a/frida-kahlo-3/the-diary-of-frida-kahlo-an-intimate-self-portr",240,"Library",null,"Fuentes writes a passionate, romantic introduction; Lowe gives the more balanced reading."]
+ ],
+ gq:["Find a diary page where pain and play sit side by side. What does that do to the suffering story?","Herrera tells the life as a legend. Where does the diary push back?"],
+ essay:{"kind":"Craft","len":"600–800 words","p":"Fuentes and Lowe read the same diary differently. Compare their prose and what each wants you to feel.","alts":[["Argument","Herrera reads the paintings as autobiography. Make the case for reading them as something else."],["Personal myth","Kahlo made a mythology of her own life. What is yours?"]]}},
+
+{n:19,title:"Does suffering fuel creativity?",focus:"Did Kahlo's pain make her art, or did she make art in spite of it?",
+ m:[
+  ["S","Touched with Fire: Manic-Depressive Illness and the Artistic Temperament · whole book (pp. 1–370)","Kay Redfield Jamison · Free Press, 1993","The strongest case that suffering and creativity are linked. Read it whole this week and keep a list of every artist she claims.","https://www.bookshare.org/browse/book/6265554",629,"Library",null,"Jamison is a leading clinical expert who has lived with bipolar disorder herself."],
+  ["Y","The Gods Despised van Gogh","goblish · YouTube · 12 min","The most famous suffering-artist story. Hold it against Jamison.","https://www.youtube.com/watch?v=xt42N5jInn8",12,"Free"],
+  ["S","The Persistent Myth of the Mad Genius","Carol Tavris · Skeptic, 2015","A short preview of the other side.","https://www.skeptic.com/article/the-persistent-myth-of-the-mad-genius/",20,"Free"],
+  ["V","Your Art Isn’t Better Because You’re Suffering: The Tortured Artist Trope","Shanspeare · YouTube · 33 min","A long essay against the idea that pain makes art better. Set it against Jamison and Kahlo's diary.","https://www.youtube.com/watch?v=so51lFdns8Q",33,"Free",null,"One creator's argument, not research. It takes a side, so test it against Jamison."]
+ ],
+ gq:["Kahlo, Basquiat, Tesla: who suffered, and did it help the work?","Jamison builds her case from biographies. What does that method allow, and what does it hide?"],
+ essay:{"kind":"Argument","len":"700–900 words","p":"Suffering does not make art; artists make art out of whatever they have. Defend or attack this with Kahlo as your main case and Jamison as your strongest opponent.","alts":[["Craft","Fuentes and Lowe read the same diary differently. Compare their prose and what each wants you to feel."],["Personal myth","What have you made from difficulty, and what did difficulty make harder?"]]}},
+
+{n:20,title:"The creative mind and mental health: a careful look",focus:"Is there a real link between creativity and mental illness, or a very old story we keep telling?",
+ m:[
+  ["S","The Insanity Hoax: Exposing the Myth of the Mad Genius, whole book","Judith Schlesinger · 2012","The direct rebuttal to Jamison, whom Schlesinger accuses of pseudoscience.","https://www.skeptic.com/article/the-persistent-myth-of-the-mad-genius/",330,"Library / self-published"],
+  ["Y","The Psychotic Genius of Caravaggio","goblish · YouTube · 15 min","A mad-genius story told with relish. Which book would claim him, Jamison's or Schlesinger's?","https://www.youtube.com/watch?v=ExWGuWeS_zI",15,"Free"],
+  ["V","Dean Simonton: The Science of Genius","The Psychology Podcast · long form","Jump to the “mad genius paradox” section near the end.","https://www.youtube.com/results?search_query=Dean%20Simonton%20The%20Science%20of%20Genius%20Psychology%20Podcast",45,"Free"],
+  ["V","the desire to be sad: “tragically beautiful” art & romanticizing mental illness","oliSUNvia · YouTube · 35 min","A personal essay that uses her old diaries to ask why we find sad art beautiful. Read it as the audience's side of the mad-genius story.","https://www.youtube.com/watch?v=qCKH5fUvsPI",35,"Free",null,"A personal essay with some philosophy mixed in. It is opinion, not evidence on whether creativity and illness are linked."],
+  ["V","Van Gogh – Challenging the ‘Tortured Genius’ Myth","Tate · YouTube · 4 min","A museum's case that his talent should not be explained by his poor mental health. Compare it with goblish in week 19.","https://www.youtube.com/watch?v=dFqAKp6xmLg",4,"Free"]
+ ],
+ gq:["Jamison builds her case from biographies. Schlesinger attacks the method. Who has the better evidence?","Kahlo and van Gogh turn up in both books. Whose reading of either is fairer?"],
+ essay:{"kind":"Argument","len":"700–900 words","p":"Stage the debate: Jamison versus Schlesinger. Give each her strongest case, then rule on it.","alts":[["Craft","Why is the mad-genius story so marketable? Analyse it as a piece of persuasion."],["Personal myth","What story have you been told about artists and suffering, and do you still believe it?"]]}},
+
+{n:21,title:"Picasso: reinvention and risk",focus:"Was the young Picasso a prodigy or a relentless worker who told a prodigy story?",
+ m:[
+  ["S","A Life of Picasso, Vol. I: The Prodigy, 1881–1906 · pp. 1–250","John Richardson · 1991","Richardson argues the prodigy myth belittles Picasso's “unremitting efforts” at technique. Test that. This book runs weeks 21–22.","https://www.newcriterion.com/issues/1991/2/the-young-picasso",425,"Library",null,"Richardson was Picasso's friend and worked with his widow's cooperation."],
+  ["P","“Picasso Speaks” (1923)","Pablo Picasso to Marius de Zayas · The Arts; reprinted in MoMA's 1939 catalogue, p. 9","Picasso approved the text. Read it as his statement of method: finding rather than seeking.","https://www.moma.org/documents/moma_catalogue_2843_300061942.pdf",30,"Free PDF"],
+  ["V","How To Understand A Picasso","Nerdwriter · YouTube · ~8 min","A five-step way to read Night Fishing at Antibes that works on any painting.","https://www.youtube.com/watch?v=_HGW1DQO1xQ",8,"Free"],
+  ["V","The Myth of Picasso","The Conspiracy of Art · YouTube · 22 min","How his public image as an untouchable genius was built. Pairs with Richardson's prodigy question.","https://www.youtube.com/watch?v=tAm5inI0zMw",22,"Free"],
+  ["V","Picasso’s Guernica: Great Art Explained","James Payne · Great Art Explained · YouTube · 14 min","One painting, and how it came together.","https://www.youtube.com/watch?v=qJLH7JAsBHA",14,"Free"]
+ ],
+ gq:["Picasso said art is a lie that makes us realise truth. What lie was he telling about himself?","Compare Picasso's prodigy story with Mozart's, which you'll meet in week 24."],
+ essay:{"kind":"Argument","len":"600–800 words","p":"Picasso: prodigy or worker? Use Richardson and Picasso's own 1923 statement.","alts":[["Craft","Picasso's statement is a manifesto. What makes a manifesto persuasive? Write a 300-word one for your own work."],["Personal myth","What would reinventing your style look like, and what are you afraid to lose?"]]}},
+
+{n:22,title:"Picasso: the prodigy, finished",focus:"Does the whole of Richardson's volume bear out the working-prodigy story?",
+ m:[
+  ["S","A Life of Picasso, Vol. I · pp. 251–500 (to the end)","John Richardson",null,null,425,"Library"],
+  ["V","Nature of Genius: Rebels, Dropouts, & Nonconformists","Craig Wright · YaleCourses, The Nature of Genius · 12 min",null,"https://www.youtube.com/watch?v=8qr785mDjXc",12,"Free"],
+  ["A","Walt Disney and Picasso","David Senra · Founders Podcast · YouTube · 52 min","Senra on Paul Johnson's Creators. Listen for Picasso's output and his habit of reinventing himself.","https://www.youtube.com/watch?v=9_QO_zYjvro",52,"Free",null,"Senra reads for lessons on how to win, so it favors the success story. Johnson's book is a popular survey, not scholarship."]
+ ],
+ gq:["Richardson's volume ends in 1906. What had Picasso built by then that he could use for the next sixty years?","Richardson was Picasso's friend. Where do you feel the friendship in the book?"],
+ essay:{"kind":"Craft","len":"500–700 words","p":"Picasso's statement is a manifesto. Write a 300-word one for your own work.","alts":[["Argument","Is “rebel” a description or a brand? Use Picasso and one other creator."],["Personal myth","What would reinventing your style look like, and what are you afraid to lose?"]]}},
+
+{n:23,title:"Unit III paper: what rebel artists share",focus:"What shaped the minds of Basquiat, Kahlo and Picasso, and who shaped the stories we tell about them?",paper:true,
+ m:[
+  ["O","Review your notes from weeks 16–22","Your own","Who told each artist's story: friends, dealers, biographers, the artist?",null,60,"—"],
+  ["O","Write the Unit III paper","Your own","Draft, revise, then say “submit”.",null,300,"—"]
+ ],
+ gq:["Every source this unit was made by a friend, a market insider or the artist. What does that do to our evidence?","Is “rebel” a description or a brand?"],
+ essay:{"kind":"Unit paper","len":"1,000–1,300 words","p":"Compare two artists from this unit: what shaped their minds, and how much of their image was built by friends, markets or themselves. End with a claim about what “breaking the rules” requires.","alts":[]}},
+
+{n:24,title:"Mozart: gift, practice and early training",focus:"How much of the Mozart legend survives his own letters?",
+ m:[
+  ["P","Mozart: A Life in Letters · pp. 1–300","Ed. Cliff Eisen, trans. Stewart Spencer · Penguin Classics, 2006","Read the letters between Wolfgang and his father Leopold. Note what Mozart says about how he composes. This book runs weeks 24–25.","https://penguinrandomhouse.com/books/300368/a-life-in-letters-by-wolfgang-amadeus-mozart",510,"Library",null,"Letters are primary but performed: Mozart is often managing his father."],
+  ["B","Reread: Mastery · III “The Mentor Dynamic”","Robert Greene","Reread with Leopold in mind.",null,45,"Library"],
+  ["Y","How Manga Artists Improve So Goddamn Fast","goblish · YouTube · 10 min","Modern apprenticeship and volume of practice. Compare with Leopold's regime.","https://www.youtube.com/watch?v=seZ1U1BsMK8",10,"Free"],
+  ["S","Revisit: Howe, Davidson & Sloboda on prodigies","Behavioral and Brain Sciences, 1998","Reread their section on early signs of talent with Mozart in mind.","https://eprints.whiterose.ac.uk/1533",30,"Free"],
+  ["V","Lecture 17: Mozart and His Operas","Craig Wright · YaleCourses, Listening to Music · 52 min","Wright says the letters, not the film Amadeus, show the real Mozart.","https://www.youtube.com/watch?v=uDVr0GaD7gI",52,"Free"],
+  ["V","Nature of Genius: The Problem with Prodigies","Craig Wright · YaleCourses, The Nature of Genius · 10 min",null,"https://www.youtube.com/watch?v=82P8ysGflT8",10,"Free"],
+  ["V","What Movies Teach Us About Mozart","Nerdwriter · YouTube · 10 min","How movies shaped the Mozart most people picture. Check it against the letters.","https://www.youtube.com/watch?v=_FJtaBg25xI",10,"Free"],
+  ["V","Why Is Mozart Genius?","Inside the Score · YouTube · 10 min","A musician's quick case for what is actually unusual in his music.","https://www.youtube.com/watch?v=CN3v4fEZcQw",10,"Free"],
+  ["V","Mozart Died Writing This Score: What It Reveals About His Creative Process","PianoCurio · YouTube · 35 min","The unfinished Requiem manuscript used as evidence of how he worked.","https://www.youtube.com/watch?v=alubPyKUm3A",35,"Free"]
+ ],
+ gq:["Leopold was a teacher who trained his son from age three. Where does gift end and training begin?","Greene says masters are made through apprenticeship and mentors. Do the letters bear that out, or complicate it?"],
+ essay:{"kind":"Argument","len":"600–800 words","p":"Mozart was the most thoroughly trained child in Europe. Is that the whole story? Use the letters.","alts":[["Craft","Mozart's letters are funny, crude and tender. What makes his voice so alive on the page?"],["Personal myth","Who trained you, formally or not?"]]}},
+
+{n:25,title:"Mozart in Vienna: the letters, finished",focus:"What do Mozart's letters show about how he worked once he was on his own?",
+ m:[
+  ["P","Mozart: A Life in Letters · pp. 301–600 (to the end)","Ed. Cliff Eisen","Finish Mozart: Vienna, marriage, the last years.",null,510,"Library"]
+ ],
+ gq:["What do the letters say about how Mozart composes? Find two passages.","Mozart's letters are funny, crude and tender. What makes his voice so alive on the page?"],
+ essay:{"kind":"Argument","len":"600–800 words","p":"Mozart was the most thoroughly trained child in Europe. Is that the whole story? Use the letters.","alts":[["Craft","Quote three lines from the letters and say what makes his voice so alive."],["Personal myth","Who trained you, formally or not?"]]}},
+
+{n:26,title:"Virginia Woolf: inner life and experimental writing",focus:"What did Woolf think fiction was for, and how did she go about it?",
+ m:[
+  ["P","Mrs Dalloway · whole book","Virginia Woolf · 1925","See the method from Modern Fiction in action. Read it whole this week.",null,323,"Library"],
+  ["P","Modern Fiction (1925)","Virginia Woolf · in The Common Reader","Her manifesto: “Look within and life, it seems, is very far from being ‘like this.’”","https://gutenberg.org/cache/epub/64457/pg64457-images.html",40,"Free"],
+  ["A","Craftsmanship (1937)","Virginia Woolf · BBC, Words Fail Me · 8 min","The only surviving recording of her voice, with a transcript.","https://www.themarginalian.org/2013/04/29/craftsmanship-virginia-woolf-speaks-1937/",15,"Free"],
+  ["V","Why should you read Virginia Woolf?","Iseult Gillespie · TED-Ed · 6 min",null,"https://www.youtube.com/watch?v=DcMLkce_BLg",6,"Free"],
+  ["V","LITERATURE - Virginia Woolf","The School of Life · YouTube · 10 min","A short account of her attention to ordinary daily experience. Pairs with Modern Fiction.","https://www.youtube.com/watch?v=d1W7wqXD_b0",10,"Free"],
+  ["V","The Secret Story Behind Mrs Dalloway","Eric Karl Anderson · YouTube · 16 min","A reader goes through a manuscript version and shows how the first draft differed from the finished novel.","https://www.youtube.com/watch?v=w8sZGAHVVCw",16,"Free"],
+  ["V","I tried Virginia Woolf's writing routine (and it taught me a lot)","Dakota Warren · YouTube · 16 min","A writer tries Woolf's schedule and reports what worked. A real test of one routine, as in your own trial.","https://www.youtube.com/watch?v=7IbeJ0dpo0I",16,"Free"]
+ ],
+ gq:["Woolf says words “live in the mind.” What does she mean, and how does it change how you write copy?","Where in Mrs Dalloway does “Modern Fiction” become practice?"],
+ essay:{"kind":"Craft","len":"600–800 words","p":"Write 400 words of your own day in Woolf's style, then 300 words on what the method forced you to notice.","alts":[["Argument","Woolf argued fiction should follow the mind, not the plot. Was she right?"],["Personal myth","What would your inner life look like on the page?"]]}},
+
+{n:27,title:"Routines, habits and environments of creators",focus:"Do great creators share a routine, or does each invent their own?",
+ m:[
+  ["S","Daily Rituals: How Artists Work, whole book","Mason Currey · Knopf, 2013","161 short entries. Mark every figure from this course and build a habits table as you go.","https://thecreativeindependent.com/library/daily-rituals-how-artists-work/",400,"Library",null,"Compiled from memoirs and interviews; some routines are self-reported legends."],
+  ["Y","The Drawing Routine That Changed My Life","goblish · YouTube · 7 min","A working artist's routine to compare with Currey's.","https://www.youtube.com/watch?v=2s_s602Bur8",7,"Free"],
+  ["Y","Alex Honnold on pursuing Greatness","Nic Munoz · YouTube · 23 min","Devotion to a craft, treated like a samurai treats combat.","https://www.youtube.com/watch?v=jVBz9cxFCWU",23,"Free"],
+  ["O","Try one borrowed routine for 5 days","Your own","Pick one ritual from Currey and run it.",null,90,"—"],
+  ["Y","How I Practice Drawing","goblish · YouTube · 14 min","How an artist splits up his practice time. Compare it with Currey's entries.","https://www.youtube.com/watch?v=SNkVxRUm100",14,"Free"],
+  ["Y","How To Become Obsessed With Drawing","goblish · YouTube · 19 min","Moves from willpower to habit to obsession, with papers cited. Test it against your five-day trial.","https://www.youtube.com/watch?v=pJQW9Dc-3h0",19,"Free"],
+  ["Y","Lincoln's INSANE Learning Habits Will Blow Your Mind","Nic Munoz · YouTube · 25 min","Reading and memory habits of a mostly self-taught man. Borrow one for your trial.","https://www.youtube.com/watch?v=FHb0PYLM0vs",25,"Free"]
+ ],
+ gq:["Currey's creators take walks, drink coffee and keep strict hours. What is the common element underneath?","Did your borrowed routine change the work or just your mood?"],
+ essay:{"kind":"Personal myth","len":"600–800 words","p":"Design your own creative routine from this course's evidence. Explain each element by the creator you took it from, then report on your five-day trial.","alts":[["Argument","Routines matter less than we think. Defend or attack."],["Craft","Write a Currey-style entry about yourself, as if you were already in the book."]]}},
+
+{n:28,title:"Common threads across the geniuses",focus:"Across eleven creators, what actually repeats?",
+ m:[
+  ["B","Creating Minds: An Anatomy of Creativity Seen Through the Lives of Freud, Einstein, Picasso, Stravinsky, Eliot, Graham, and Gandhi · pp. 1–232","Howard Gardner · Basic Books, 1993","Gardner's seven case studies of creators from different fields, built around his idea of multiple intelligences. This book runs weeks 28–29.",null,394,"Library",null,"Gardner picked his seven cases to fit his own theory of intelligences, so treat them as a sample, not proof."],
+  ["Y","the violent desire to “Be Great”","Nic Munoz · YouTube · 46 min","Plato, Aristotle, Nietzsche, Emerson, Hegel, Goethe and Carlyle on the great-man archetype. Set beside McMahon's history.","https://www.youtube.com/watch?v=iJrL1_nCPj8",46,"Free"],
+  ["V","Beautiful Minds: The Enigma of Genius","World Science Festival · moderated by Brian Greene, with Dean Keith Simonton","Neuroscientists and psychologists on what genius is. In 17 short parts.","https://classcentral.com/classroom/youtube-beautiful-minds-the-enigma-of-genius-145078",90,"Free"]
+ ],
+ gq:["Make a table of all eleven creators against five traits. Which trait shows up most, and which only in the legends?","Simonton has data and Greene has stories. Where do they agree on how creative minds work, and where does Greene outrun the evidence?"],
+ essay:{"kind":"Argument","len":"700–900 words","p":"Name the three conditions that matter most across the course, ranked, with a creator as evidence for each.","alts":[["Craft","Turn your eleven-creator table into a one-page visual for For the Seers."],["Personal myth","Which creator from this course are you most like, and which do you most need to become like?"]]}},
+
+{n:29,title:"Creating Minds, part two: what the seven share",focus:"After 32 weeks, what do you now think shapes a creative mind?",
+ m:[
+  ["B","Creating Minds · pp. 233–464 (to the end)","Howard Gardner","Close the book with Gardner's own summing-up and compare it with your eleven-creator table.",null,394,"Library"],
+  ["V","Nature of Genius: Conclusion, Part One","Craig Wright · YaleCourses, The Nature of Genius · 12 min","Wright's own summing-up. Compare it with your table.","https://www.youtube.com/watch?v=D9pnrAY0r20",12,"Free"],
+  ["S","Reread: Origins of Genius · chapter 7 “Darwinian Genius”","Dean Keith Simonton","Simonton's model: produce many ideas, keep the few that survive.",null,45,"Library"],
+  ["B","Reread: Mastery · V “The Creative-Active”","Robert Greene","Set Greene's stories beside Simonton's data.",null,45,"Library"],
+  ["S","Reread: your Divine Fury notes","Darrin M. McMahon","Close the loop you opened in week 1.",null,30,"—"],
+  ["O","Set Gardner beside the course","Your own","Compare Gardner's seven with the creators you studied: who overlaps, who is missing, and what his theory explains that Simonton's does not.",null,90,"—"]
+ ],
+ gq:["What do Gardner's seven creators share, and how does his answer differ from Simonton's and Greene's?","Gardner's creators span science, art and politics. Does one account of creativity cover all three?"],
+ essay:{"kind":"Argument","len":"700–900 words","p":"Compare Gardner's account of what makes a creative mind with Simonton's. Where do they agree, and which has the better evidence?","alts":[["Craft","Write the 300-word opening of a talk that uses Gardner's seven to explain genius to a general audience."],["Personal myth","After 32 weeks, rewrite your week 1 definition of genius. What changed?"]]}},
+
+{n:30,title:"The Law of the Sublime, part one",focus:"What does Greene think creative power is made of?",
+ m:[
+  ["B","The Law of the Sublime · pp. 1–248","Robert Greene · Viking, 2026","Greene on awe, the core self and creative power. This book runs weeks 30–31 and feeds the personal half of your capstone.","https://www.penguinrandomhouse.com/books/634294/the-law-of-the-sublime-by-robert-greene/",422,"Library / buy",null,"A self-help book, not scholarship. Use it for reflection, not as evidence."]
+ ],
+ gq:["Greene writes about awe and a core self. Which creator in this course fits that picture best?","Where does Greene argue, and where does he only inspire?"],
+ essay:{"kind":"Argument","len":"600–800 words","p":"Is Greene's idea of the sublime a useful account of creative power or a motivational frame? Use two creators from the course.","alts":[["Craft","Greene mixes stories and instruction. Pick a passage and describe the move."],["Personal myth","What has made you feel awe in your own work?"]]}},
+
+{n:31,title:"The Law of the Sublime, part two",focus:"What does the course leave out that Greene wants to put back?",
+ m:[
+  ["B","The Law of the Sublime · pp. 249–496 (to the end)","Robert Greene","The personal half of the capstone: what the course can't measure. It echoes week 1, where genius began as something that visits you.",null,422,"Library / buy"]
+ ],
+ gq:["Greene's Sublime and McMahon's “divine fury” both point past what can be measured. What do you do with that part?","Which of Greene's claims would Simonton refuse to accept?"],
+ essay:{"kind":"Personal myth","len":"500–700 words","p":"Write about the strangest, least measurable part of your own creative life, and say what it would look like if Greene were right.","alts":[["Argument","Greene's sublime and McMahon's divine fury: the same thing or different? Take a side."],["Craft","Greene ends with a call to action. Draft a closing page for your own essay in that tone."]]}},
+
+{n:32,title:"Capstone: your own creative visionary study",focus:"What shapes a visionary mind, and what does that mean for yours?",paper:true,
+ m:[
+  ["O","Reread your week 1 definition of genius","Your own","Did it survive 23 weeks?",null,30,"—"],
+  ["O","Write the capstone","Your own","Draft, revise, then say “submit”, then “finish”.",null,330,"—"]
+ ],
+ gq:["What does the evidence say shapes a visionary mind, and what can't evidence tell you?","Greene's Sublime and McMahon's “divine fury” both point past what can be measured. What do you do with that part?"],
+ essay:{"kind":"Capstone","len":"1,500–2,000 words","p":"Answer the course question using sources from all four units, mark where the evidence is strong or uncertain, and connect it to your own Creative Visionary path. Publishable as a For the Seers piece if you want.","alts":[]}}
+
+];
+
+const RUB=["Thesis: clear and arguable","Evidence: the week's sources, cited","Analysis: why it matters","Craft: structure, clarity, voice"];
+
+/* ---------- state ---------- */
+let S={done:{},quiz:{},essay:{},notes:{},wk:{}};
+let dbRef=null,saveT=null;
+const LS="icm-progress-v2";
+try{const r=localStorage.getItem(LS);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+function persist(){
+  try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}
+  if(!dbRef)return;
+  clearTimeout(saveT);
+  saveT=setTimeout(()=>{dbRef.set(JSON.parse(JSON.stringify(S))).then(()=>setSync("Saved to your account.")).catch(()=>setSync("Couldn't reach your account; saved in this browser."));},900);
+}
+function setSync(t){document.getElementById("sync").textContent=t;}
+
+const key=(w,i)=>w+"-"+i;
+function weekPct(w){const items=W[w-1].m.filter(m=>!m[7]);if(!items.length)return 0;const d=items.filter((m,i)=>S.done[key(w,W[w-1].m.indexOf(m))]).length;return d/items.length;}
+function weekDone(w){return !!S.wk[w];}
+
+/* ---------- render ---------- */
+let cur=0; /* every week starts closed: 0 means none chosen */
+function renderRail(){
+  const rail=document.getElementById("rail");rail.innerHTML="";
+  UNITS.forEach(u=>{
+    const d=document.createElement("div");d.className="unit";
+    d.innerHTML=`<h3>${u.n} · ${u.title}</h3><div class="chips"></div>`;
+    const c=d.querySelector(".chips");
+    u.weeks.forEach(n=>{
+      const b=document.createElement("button");b.className="chip";b.textContent=n;
+      b.setAttribute("aria-label","Week "+n+": "+W[n-1].title);
+      if(weekDone(n))b.classList.add("done");else if(weekPct(n)>0)b.classList.add("part");
+      if(W[n-1].paper)b.classList.add("paper");
+      if(n===cur)b.setAttribute("aria-current","true");
+      b.onclick=()=>{location.hash="week-"+n;};
+      c.appendChild(b);
+    });
+    rail.appendChild(d);
+  });
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function fmt(min){if(!min)return "";const h=Math.floor(min/60),m=min%60;return h?(h+"h"+(m?" "+m+"m":"")):m+"m";}
+function unitOf(n){return UNITS.find(u=>u.weeks.includes(n));}
+
+function renderWeek(){
+  if(!cur){document.getElementById("week").innerHTML='<p class="hint" style="margin-top:0">Choose a week from the rail to open it.</p>';document.getElementById("side").innerHTML="";return;}
+  const w=W[cur-1],u=unitOf(cur);
+  const core=w.m.filter(m=>!m[7]).reduce((a,m)=>a+(m[5]||0),0);
+  const pct=Math.round(weekPct(cur)*100);
+  let h=`<div class="wk-head"><div class="label">Week <span>${cur}</span> of 32 · Unit ${u.n}: ${esc(u.title)}</div>
+  <h2>${esc(w.title)}</h2><p class="focus">${esc(w.focus)}</p>
+  <div class="load">${fmt(core)} of material · ${pct}% done${core>12.5*60?' · <span class="over">heavy week, start early</span>':''}</div>
+  <div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  h+=`<section class="block"><h4>Material</h4><ul class="mats">`;
+  w.m.forEach((m,i)=>{
+    const [t,title,by,note,url,min,acc,opt,lens]=m;const k=key(cur,i);const done=!!S.done[k];
+    const ty=opt&&t!=="O"?"optional":L[t];
+    h+=`<li class="mat${done?" is-done":""}"><input type="checkbox" id="c-${k}" data-k="${k}" ${done?"checked":""} aria-label="Done: ${esc(title)}">
+    <div style="min-width:0"><div class="m-top"><span class="tag t-${L[t]}">${LN[L[t]]}</span>${opt&&t!=="O"?'<span class="tag t-optional">Optional</span>':""}<span class="acc">${esc(acc)}</span></div>
+    <div class="m-title">${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(title)}</a>`:esc(title)}</div>
+    <div class="m-by">${esc(by)}</div>${note?`<div class="m-note">${esc(note)}</div>`:""}${lens?`<div class="m-lens">${esc(lens)}</div>`:""}</div>
+    <div class="mins">${fmt(min)}</div></li>`;
+  });
+  h+=`</ul></section>`;
+  h+=`<section class="block"><h4>Guiding questions</h4><ol class="gq">${w.gq.map(q=>`<li>${esc(q)}</li>`).join("")}</ol></section>`;
+  const e=w.essay;
+  h+=`<section class="block"><h4>${w.paper?"Paper":"Essay"}</h4><div class="essay"><div class="kind">${esc(e.kind)} · ${esc(e.len)}</div><p class="prompt">${esc(e.p)}</p>
+  ${e.alts.length?`<ul class="alts">${e.alts.map(a=>`<li><b>${esc(a[0])}:</b> ${esc(a[1])}</li>`).join("")}</ul>`:""}
+  <div class="rubric">${RUB.map(r=>`<span>${r}</span>`).join("")}</div></div></section>`;
+  h+=`<div class="pager"><button id="prev" ${cur===1?"disabled":""}><small>Previous</small>${cur>1?esc(W[cur-2].title):"—"}</button><button id="next" ${cur===W.length?"disabled":""}><small>Next</small>${cur<W.length?esc(W[cur].title):"—"}</button></div>`;
+  document.getElementById("week").innerHTML=h;
+  document.querySelectorAll(".mat input").forEach(c=>c.onchange=()=>{S.done[c.dataset.k]=c.checked;c.closest(".mat").classList.toggle("is-done",c.checked);persist();renderRail();renderStats();updLoad();});
+  document.getElementById("prev").onclick=()=>{if(cur>1)location.hash="week-"+(cur-1);};
+  document.getElementById("next").onclick=()=>{if(cur<W.length)location.hash="week-"+(cur+1);};
+  renderSide();
+}
+function updLoad(){const pct=Math.round(weekPct(cur)*100);const b=document.querySelector(".bar i");if(b)b.style.width=pct+"%";const l=document.querySelector(".load");if(l)l.innerHTML=l.innerHTML.replace(/\d+% done/,pct+"% done");}
+
+function renderSide(){
+  const es=S.essay[cur]||"Not started";
+  const s=document.getElementById("side");
+  s.innerHTML=`<div class="card"><h5>This week with Claude</h5>
+   <p class="hint" style="margin-top:0">Done with the material? Say one of these in chat.</p>
+   <div class="field"><button class="btn" data-copy="week ${cur}">Copy “week ${cur}”, study ritual</button></div>
+   <div class="field"><button class="btn" data-copy="quiz week ${cur}">Copy “quiz week ${cur}”</button></div>
+   <div class="field"><button class="btn" data-copy="submit week ${cur} ${W[cur-1].paper?"paper":"essay"}">Copy “submit”, essay feedback</button></div>
+  </div>
+  <div class="card"><h5>Record</h5>
+   <div class="field"><label for="q-in">Quiz score (%)</label><input type="number" id="q-in" min="0" max="100" inputmode="numeric" value="${S.quiz[cur]??""}" placeholder="—"></div>
+   <div class="field"><label>${W[cur-1].paper?"Paper":"Essay"}</label><div class="seg" role="group">${["Not started","Submitted","Revised"].map(x=>`<button type="button" aria-pressed="${es===x}" data-es="${x}">${x}</button>`).join("")}</div></div>
+   <label class="mark"><input type="checkbox" id="wk-done" ${weekDone(cur)?"checked":""}> Mark week ${cur} complete</label>
+  </div>
+  <div class="card"><h5>Marginalia</h5><textarea id="notes" placeholder="Strangeness, connections, the one thing you'll keep…">${esc(S.notes[cur]||"")}</textarea></div>`;
+  s.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{const t=b.dataset.copy,o=b.textContent;
+    const ok=()=>{b.textContent="Copied";setTimeout(()=>b.textContent=o,1400);};
+    try{navigator.clipboard.writeText(t).then(ok).catch(()=>{b.textContent="Type: "+t;});}catch(e){b.textContent="Type: "+t;}});
+  document.getElementById("q-in").oninput=e=>{const v=e.target.value;if(v==="")delete S.quiz[cur];else S.quiz[cur]=Math.max(0,Math.min(100,+v));persist();renderStats();};
+  s.querySelectorAll("[data-es]").forEach(b=>b.onclick=()=>{S.essay[cur]=b.dataset.es;persist();renderSide();renderStats();});
+  document.getElementById("wk-done").onchange=e=>{S.wk[cur]=e.target.checked;persist();renderRail();renderStats();};
+  document.getElementById("notes").oninput=e=>{S.notes[cur]=e.target.value;persist();};
+}
+function renderStats(){
+  const done=Object.keys(S.wk).filter(k=>S.wk[k]).length;
+  const qs=Object.values(S.quiz).filter(v=>v!==""&&v!=null);
+  const es=Object.values(S.essay).filter(v=>v==="Submitted"||v==="Revised").length;
+  let next=1;for(let i=1;i<=W.length;i++){if(!S.wk[i]){next=i;break;}if(i===W.length)next=null;}
+  const p=Math.round(done/W.length*100);
+  document.getElementById("s-weeks").textContent=done+" / "+W.length;
+  document.getElementById("s-quiz").textContent=qs.length?Math.round(qs.reduce((a,b)=>a+b,0)/qs.length)+"%":"—";
+  document.getElementById("s-essays").textContent=es;
+  document.getElementById("s-next").textContent=next?"Week "+next:"Finish";
+  document.getElementById("pct").textContent=p+"%";
+  document.getElementById("ring").setAttribute("stroke-dashoffset",(188.5*(1-done/W.length)).toFixed(1));
+}
+function route(){const m=/^#week-(\d+)$/.exec(location.hash);const n=m?+m[1]:null;cur=(n&&n>=1&&n<=W.length)?n:cur;renderRail();renderWeek();}
+window.addEventListener("hashchange",()=>{route();window.scrollTo({top:document.getElementById("rail").offsetTop-8,behavior:"smooth"});});
+(function init(){
+  route();renderStats();
+})();
+
+/* account sync */
+(async()=>{
+  try{
+    if(!window.claude?.use)return;
+    const [db,user]=await Promise.all([claude.use("db"),claude.use("user")]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    dbRef=db.collection("data/users/"+id).doc("progress-v2");
+    const t=setTimeout(()=>setSync("Saving in this browser."),10000);
+    const snap=await dbRef.get();clearTimeout(t);
+    const d=snap.data();
+    if(d){S=Object.assign({done:{},quiz:{},essay:{},notes:{},wk:{}},d);try{localStorage.setItem(LS,JSON.stringify(S));}catch(e){}renderRail();renderWeek();renderStats();}
+    else if(Object.keys(S.done).length||Object.keys(S.wk).length){persist();}
+    setSync("Progress saves to your account.");
+  }catch(e){setSync("Progress saves in this browser.");}
+})();
+</script>
+
+</body></html>

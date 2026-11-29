@@ -1,0 +1,429 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tantra, Plainly Told</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script>try{if(localStorage.getItem("tantra-v1-theme")!=="light")document.documentElement.setAttribute("data-theme","dark");}catch(e){document.documentElement.setAttribute("data-theme","dark");}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400;1,8..60,600&display=swap">
+<style>
+/* Layout: one long scroll under a sky. The sky stays fixed on the left (a bar on a phone). It begins pale at dawn on Week 1 and
+   deepens to clear blue by Week 12 as you read down the page. Ridgelines and cirrus sit at its foot.
+   A string of saffron temple pennants opens the page. Unit 1 weeks carry saffron, unit 2 deep crimson, unit 3 green. Text changes instantly. No animation.
+   No circles or dots. */
+:root{
+  --bg:#F2F8FE;--panel:#F2F8FE;--card:#FFFFFF;--ink:#0C2240;--mist:#46607F;--faint:#7890AB;
+  --skyink:#FFFFFF;--skymist:rgba(255,255,255,.88);--skyline:rgba(255,255,255,.34);
+  --far:#A9CDEF;--near:#4B86C8;--wisp:rgba(255,255,255,.55);
+  --hin:#C85F0B;--bud:#A3262F;--gr:#2F7D4F;--u:#C85F0B;
+  --accent:#0B63C6;--accent-hi:#0B63C6;
+  --line:rgba(12,34,64,.14);--line2:rgba(12,34,64,.36);--scrim:rgba(10,25,50,.42);--field:rgba(12,34,64,.05);
+  --display:"Outfit","Segoe UI",system-ui,sans-serif;--sans:"Outfit","Segoe UI",system-ui,sans-serif;--serif:"Source Serif 4",Georgia,serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#060A13;--panel:#060A13;--card:#0B1220;--ink:#EBF1FB;--mist:#9DB0CB;--faint:#6F84A3;
+  --skyline:rgba(255,255,255,.2);--far:#0B2147;--near:#03060D;--wisp:rgba(150,190,255,.13);
+  --hin:#FFA85C;--bud:#FF8F9B;--gr:#7CCB9A;--u:#FFA85C;--accent:#6FB1FF;--accent-hi:#6FB1FF;
+  --line:rgba(235,241,251,.09);--line2:rgba(235,241,251,.26);--scrim:rgba(1,3,8,.78);--field:rgba(255,255,255,.04);color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#060A13;--panel:#060A13;--card:#0B1220;--ink:#EBF1FB;--mist:#9DB0CB;--faint:#6F84A3;
+  --skyline:rgba(255,255,255,.2);--far:#0B2147;--near:#03060D;--wisp:rgba(150,190,255,.13);
+  --hin:#FFA85C;--bud:#FF8F9B;--gr:#7CCB9A;--u:#FFA85C;--accent:#6FB1FF;--accent-hi:#6FB1FF;
+  --line:rgba(235,241,251,.09);--line2:rgba(235,241,251,.26);--scrim:rgba(1,3,8,.78);--field:rgba(255,255,255,.04);color-scheme:dark;}
+/* ---- shared by every course app: week panel, items, forms. Theme comes from tokens set by each app. ---- */
+*{box-sizing:border-box}
+html,body{margin:0}
+a{color:var(--accent-hi);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent-hi);outline-offset:3px}
+button{font:inherit;color:inherit}
+.scrim{position:fixed;inset:0;background:var(--scrim);z-index:40}
+.scrim[hidden]{display:none}
+.sheet{position:fixed;top:0;bottom:0;right:0;width:min(640px,100%);z-index:50;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-left:1px solid var(--line2)}
+.sheet[hidden]{display:none}
+.sh-in{padding:calc(env(safe-area-inset-top,0px) + 20px) max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 56px) 26px}
+.sh-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:var(--faint);font-size:14px}
+.close{background:transparent;border:1px solid var(--line2);border-radius:999px;padding:8px 20px;cursor:pointer;font-size:14px;color:var(--ink)}
+.close:hover{border-color:var(--accent-hi)}
+.sheet .kick{margin:24px 0 0;color:var(--accent-hi);font-size:15px}
+.sheet h2{margin:2px 0 12px;font-family:var(--display);font-weight:600;font-size:clamp(32px,7vw,44px);line-height:1.05;color:var(--ink);text-wrap:balance}
+.sheet .fq{margin:0 0 10px;font-family:var(--display);font-style:italic;font-size:20px;line-height:1.4}
+.sheet .meta{margin:0;color:var(--mist);font-size:14px}
+.sheet h3{margin:34px 0 8px;font-family:var(--display);font-style:italic;font-weight:500;font-size:22px;color:var(--accent-hi);display:flex;align-items:center;gap:14px}
+.sheet h3::after{content:"";flex:1;height:1px;background:var(--line2)}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;padding:13px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;width:16px;height:16px;margin:6px 5px 0 5px;border:1.5px solid var(--line2);border-radius:1px;transform:rotate(45deg);background:transparent;display:block;cursor:pointer}
+input[type=checkbox]:hover{border-color:var(--accent-hi)}
+input[type=checkbox]:checked{background:var(--accent);border-color:var(--accent)}
+.item .nm{font-weight:500;line-height:1.4;overflow-wrap:anywhere}
+.item .nm a{color:var(--ink);text-decoration:none}
+.item .nm a:hover{color:var(--accent-hi);text-decoration:underline}
+.item.done .nm a{color:var(--faint);text-decoration:line-through}
+.item>div{min-width:0}
+.item .sub{color:var(--faint);font-size:13.5px;margin-top:2px}
+.kind{display:inline-block;font-size:12.5px;font-weight:500;color:var(--accent-hi);margin-right:8px}
+.opt{font-size:12.5px;color:var(--mist);margin-left:8px}
+.gq{margin:0;padding-left:20px;display:grid;gap:10px;font-family:var(--display);font-size:19px;line-height:1.4}
+.cb{display:grid;grid-template-columns:26px minmax(0,1fr);gap:16px;align-items:center}
+.fld{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-top:12px;color:var(--mist);font-size:14.5px}
+.fld input[type=number]{width:88px;background:transparent;border:1px solid var(--line2);border-radius:8px;color:var(--ink);padding:7px 10px;font:inherit}
+textarea{width:100%;min-height:96px;background:var(--field);border:1px solid var(--line2);border-radius:10px;color:var(--ink);padding:12px 14px;font:inherit;resize:vertical}
+.prompt{margin:10px 0 0;font-family:var(--display);font-size:19px;line-height:1.45}
+.alt{margin:8px 0 0;color:var(--mist);font-size:15px}
+.hint{color:var(--faint);font-size:13.5px;margin:8px 0 0}
+.themebtn{position:fixed;z-index:30;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));background:var(--panel);border:1px solid var(--line2);border-radius:999px;padding:6px 16px;font-size:14px;cursor:pointer;color:var(--ink)}
+.themebtn:hover{border-color:var(--accent-hi)}
+details.how{margin-top:64px;border-top:1px solid var(--line);padding-top:20px}
+details.how summary{cursor:pointer;color:var(--mist);font-size:15px}
+details.how div{margin-top:14px;color:var(--mist);font-size:15.5px;max-width:70ch}
+details.how h4{margin:20px 0 4px;color:var(--accent-hi);font-family:var(--display);font-style:italic;font-weight:500;font-size:21px}
+details.how ul{margin:6px 0 0;padding-left:20px}
+details.how li{margin:5px 0}
+
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.shell{display:grid;grid-template-columns:minmax(320px,41%) minmax(0,1fr);min-height:100vh}
+.sky{position:sticky;top:0;height:100vh;background:#2F8CEB;color:var(--skyink);padding:calc(env(safe-area-inset-top,0px) + 34px) 36px 0 max(36px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;overflow:hidden}
+.sky .scene{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%;pointer-events:none;display:block}
+.sky .wisps{position:absolute;left:0;right:0;top:0;width:100%;height:60%;pointer-events:none;display:block}
+.sky .far{fill:var(--far)}.sky .near{fill:var(--near)}.sky .wisp{fill:var(--wisp)}
+.sky>*:not(svg){position:relative;z-index:2}
+.sky .crs{margin:0;font-size:15px;font-weight:500;color:var(--skymist)}
+.sky .nm{margin:0;font-family:var(--display);font-weight:200;font-size:clamp(120px,16vw,230px);line-height:.88;letter-spacing:-.05em;margin-top:auto}
+.sky .nt{margin:10px 0 0;font-family:var(--display);font-weight:600;font-size:clamp(25px,2.5vw,34px);line-height:1.08;letter-spacing:-.015em;text-wrap:balance;max-width:16ch}
+.sky .nq{margin:10px 0 0;font-family:var(--serif);font-style:italic;font-size:17.5px;line-height:1.45;color:var(--skymist);max-width:32ch}
+.sky .pr{margin:12px 0 0;font-size:14.5px;color:var(--skymist)}
+.sky .jump{margin:18px 0 0;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:320px;padding-bottom:calc(46% * .62 + 14px)}
+.sky .jump button{height:34px;background:rgba(255,255,255,.1);border:1.5px solid var(--skyline);color:var(--skyink);font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.sky .jump button:hover{border-color:#fff}
+.sky .jump button.f{background:#fff;color:#0B3A7C;border-color:#fff}
+.sky .jump button[aria-current="true"]{outline:2px solid #fff;outline-offset:2px}
+.bar{display:none}
+.main{min-width:0;padding:0 max(40px,env(safe-area-inset-right,0px)) 120px 56px}
+.col{max-width:64ch}
+.flags{opacity:.8;display:block;width:calc(100% + 40px);margin:calc(env(safe-area-inset-top,0px) + 22px) -20px 0;height:92px}
+.intro h1{margin:6px 0 0;font-family:var(--display);font-weight:600;font-size:clamp(56px,7.6vw,100px);line-height:.92;letter-spacing:-.055em}
+.intro h1 em{display:block;font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em;color:var(--hin)}
+.intro .q{margin:24px 0 0;font-family:var(--serif);font-size:23px;line-height:1.45;color:var(--mist)}
+.intro .stat{margin:20px 0 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--faint);font-size:15px}
+.intro .stat b{color:var(--ink);font-weight:600}
+.intro h3{margin:34px 0 8px;font-weight:600;font-size:20px;color:var(--accent-hi)}
+.intro ul{margin:0;padding-left:20px}.intro li{margin:6px 0}
+.unit{margin:104px 0 0;display:flex;align-items:baseline;gap:14px;font-family:var(--display);font-weight:600;font-size:clamp(30px,3.6vw,42px);line-height:1;letter-spacing:-.04em;color:var(--u)}
+.unit small{font-family:var(--serif);font-style:italic;font-weight:400;font-size:19px;letter-spacing:0;color:var(--mist)}
+.unit::after{content:"";flex:1;height:1px;background:var(--u);opacity:.6;align-self:center;min-width:40px}
+.wk{margin-top:14px;background:var(--card);border:1px solid var(--line);border-top:2px solid var(--u);border-radius:16px;scroll-margin-top:24px}
+.wk.on{background:color-mix(in srgb,var(--u) 7%,var(--card));border-color:color-mix(in srgb,var(--u) 55%,transparent)}
+.wh{display:grid;grid-template-columns:78px minmax(0,1fr) 138px 26px;align-items:center;gap:0 18px;width:100%;text-align:left;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer;padding:22px 26px;border-radius:16px}
+.wh:hover{background:color-mix(in srgb,var(--u) 6%,transparent)}
+.wh .wn{font-family:var(--display);font-weight:200;font-size:56px;line-height:1;letter-spacing:-.05em;color:var(--u)}
+.wh .wt{min-width:0}
+.wh .wt b{display:block;font-family:var(--display);font-weight:500;font-size:22px;line-height:1.15;letter-spacing:-.025em}
+.wh .wt i{display:block;margin-top:3px;font-family:var(--serif);font-size:15.5px;color:var(--mist);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wh .wp{display:block}
+.wh .wp .bar{display:block;height:3px;background:var(--line)}
+.wh .wp .bar i{display:block;height:100%;width:0;background:var(--u)}
+.wh .wp em{display:block;margin-top:6px;font-style:normal;font-size:13.5px;color:var(--faint)}
+.wh .chev{width:11px;height:11px;border-right:2px solid var(--mist);border-bottom:2px solid var(--mist);transform:rotate(45deg);justify-self:end;margin-bottom:4px}
+.wk.on .wh .chev{transform:rotate(225deg);margin-bottom:-4px;border-color:var(--u)}
+.wb{padding:4px 34px 38px}
+.wb h2{display:none}
+.wb .kick{display:block}
+.wk[data-u="0"]{--u:var(--hin)}.wk[data-u="1"]{--u:var(--bud)}.wk[data-u="2"]{--u:var(--gr)}.unit[data-u="0"]{--u:var(--hin)}.unit[data-u="1"]{--u:var(--bud)}.unit[data-u="2"]{--u:var(--gr)}
+.wk .kick{margin:0;color:var(--u);font-size:15px;font-weight:600}
+.wk h2{margin:2px 0 14px;font-family:var(--display);font-weight:500;font-size:clamp(32px,4vw,46px);line-height:1.04;letter-spacing:-.04em;text-wrap:balance}
+.wk .fq{margin:0 0 12px;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.4}
+.wk .meta{margin:0;color:var(--mist);font-size:15px}
+.wk h3{margin:34px 0 8px;font-weight:600;font-size:20px;color:var(--u)}
+.wk .gq,.wk .prompt{font-family:var(--serif);font-size:19px;line-height:1.5}
+.wk .kind{color:var(--u);font-weight:600}
+.wk .item .nm{font-size:17.5px}
+.wk input[type=checkbox]:checked{background:var(--u);border-color:var(--u)}
+.wk .close,.wk .hint a{color:var(--u)}
+details.how{margin-top:96px;border-top:1px solid var(--line)}
+details.how summary{color:var(--mist)}
+@media (max-width:900px){
+  .wk{border-radius:12px}
+  .shell{display:block}
+  .sky{display:none}
+  .bar{display:flex;position:fixed;top:0;left:0;right:0;z-index:20;height:calc(env(safe-area-inset-top,0px) + 56px);padding:env(safe-area-inset-top,0px) 96px 0 max(16px,env(safe-area-inset-left,0px));background:#2F8CEB;color:#fff;align-items:center;gap:12px}
+  .bar .bn{font-family:var(--display);font-weight:200;font-size:34px;line-height:1;min-width:48px}
+  .bar .bt{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar select{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:5px 6px;font:inherit;font-size:14px;max-width:96px}
+  .bar select option{color:#0D2340}
+  .main{padding:0 max(14px,env(safe-area-inset-right,0px)) 96px max(14px,env(safe-area-inset-left,0px))}
+  .flags{margin-top:calc(env(safe-area-inset-top,0px) + 66px);height:72px;width:calc(100% + 28px);margin-left:-14px}
+  .wk{scroll-margin-top:68px}
+  .wh{grid-template-columns:52px minmax(0,1fr) 22px;padding:18px 14px 18px 16px;gap:0 12px}
+  .wh .wn{font-size:40px}.wh .wt b{font-size:19px}.wh .wt i{white-space:normal;font-size:15px}
+  .wh .wp{display:none}
+  .wb{padding:2px 18px 28px}
+  .unit{margin-top:80px}
+  .themebtn{top:calc(env(safe-area-inset-top,0px) + 10px)}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<button class="themebtn" id="themebtn" type="button">Dark</button>
+<div class="shell">
+  <aside class="sky" id="sky" aria-label="Where you are">
+    <svg class="wisps" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+      <path class="wisp" d="M-10 70 C60 52 150 58 230 66 C300 72 360 62 420 48 C350 76 270 86 190 82 C110 78 40 88 -10 70Z"/>
+      <path class="wisp" d="M60 150 C130 138 210 142 290 150 C340 154 380 148 420 140 C370 162 300 168 230 164 C160 160 100 166 60 150Z"/>
+      <path class="wisp" d="M-20 214 C40 204 100 206 160 212 C200 216 240 212 280 206 C240 224 190 228 140 226 C80 224 30 230 -20 214Z"/>
+    </svg>
+    <p class="crs">Tantra, Plainly Told</p>
+    <p class="nm" id="snm" aria-hidden="true">12</p>
+    <h2 class="nt" id="snt"></h2>
+    <p class="nq" id="snq"></p>
+    <p class="pr" id="spr"></p>
+    <div class="jump" id="jump" aria-label="Jump to a week"></div>
+    <svg class="scene" viewBox="0 0 400 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <polygon class="far" points="0,200 0,96 34,70 58,92 92,52 124,88 150,74 188,34 214,70 246,56 282,86 318,44 352,82 386,62 400,76 400,200"/>
+      <polygon class="near" points="0,200 0,142 40,112 70,134 108,98 146,138 176,122 218,86 258,132 292,112 330,140 366,108 400,132 400,200"/>
+    </svg>
+  </aside>
+  <div class="bar" id="bar"><span class="bn" id="bn"></span><span class="bt" id="bt">Tantra, Plainly Told</span><select id="bsel" aria-label="Jump to a week"></select></div>
+  <main class="main" id="main">
+    <div class="col">
+      <svg class="flags" id="flags" viewBox="0 0 800 92" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <section class="intro" id="intro">
+        <h1>Tantra,<em>plainly told</em></h1>
+        <p class="q" id="cq"></p>
+        <p class="stat" id="stat"></p>
+        <h3>By the end you will be able to</h3>
+        <ul id="outcomes"></ul>
+      </section>
+      <div id="weeks"></div>
+      <details class="how">
+              <summary>How it was built, and what is not confirmed</summary>
+              <div>
+                <h4>How it was built</h4>
+                <p><span id="nb"></span> required reading halves (six books, two weeks each), <span id="na"></span> articles and <span id="nv"></span> videos, about <span id="hrs"></span> of reading and watching in all. The course is about Hindu tantra only. Anna’s six Hindu books set the plan, in her order (Flood, Ramos, Padoux, Samuel, Urban), with Kinsley on the ten Mahāvidyās last. Each book is read over two weeks: the first week the first half, the second week the second half plus extra lectures and scholarly articles. The last week carries the final project. Weeks run about 7 to 9 hours of required reading and watching, a little under a ten-hour week, so there is room for the optional items or to slow down. The videos lean on university lectures (Harvard Divinity, SOAS Yoga Studies, the Oxford Centre for Hindu Studies, the British Museum) and on accessible channels such as Let’s Talk Religion. ESOTERICA has nothing on tantra.</p>
+                <p>If you only want a three-book path, read Flood (Weeks 1 and 2), Padoux (Weeks 5 and 6) and Kinsley (Weeks 11 and 12).</p>
+                <h4>Not confirmed</h4>
+                <ul>
+                  <li>Ramos (Weeks 3 and 4) and Samuel (Weeks 7 and 8) are Anna’s picks and are kept as they are. They also cover Buddhist and Jain material, and the weekly notes say to skip those pages. The Buddhist videos were removed.</li>
+                  <li>Each half is a page split (for example Flood pages 1 to 148 and 149 to 296), not a chapter split. Check the contents page of your edition and adjust. All six books were checked against publisher and library records. Page counts vary: Samuel 422, Kinsley 318 (289 in the ebook), Padoux 219 of text and 240 in all, Urban 272 to 288. Reading hours are estimates.</li>
+                  <li>Articles: their existence was checked by search, not opened. Several are paywalled (Mallinson, Padoux’s chapter, the Oxford Handbook chapter). The Oxford University Press blog post on Woodroffe has no title or author confirmed here. The Sanderson survey is long, so only its opening sections are assigned. Two articles list author or journal details I could not confirm (Rosati’s first name, the Equinox journals, Golovkova’s first name).</li>
+                  <li>Some lectures are long (Sanderson’s part 3 in Week 6 runs 110 minutes; Karasinski in Week 12 over 90). A few items are not scholarly on purpose: the Dakshineswar documentary (Week 10) and the Kali explainers (Week 11). Treat them as background and check them against the books.</li>
+                  <li>English was judged from YouTube language tags. Videos tagged Hindi, Bengali, Russian or Italian were dropped. A few kept videos are not tagged for language on the page.</li>
+                  <li>The course follows Hindu tantra and does not teach practice.</li>
+                </ul>
+                <p>Ticks, quiz scores, minutes and notes are saved in this browser only.</p>
+              </div>
+            </details>
+    </div>
+  </main>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+<aside class="sheet" id="sheet" hidden></aside>
+
+<script>
+(function(){
+"use strict";
+var COURSE={"key": "tantra-v3", "title": "Tantra, Plainly Told", "question": "What is tantra in Hindu history, what did its practitioners really do and believe, and what is left when you strip away the New Age gloss?", "outcomes": ["Explain what tantra meant in India: the texts, the rituals, initiation, the goddess and the body.", "Trace how yoga and tantra grew together, and say which claims about their origins are contested.", "Say who the ten Mahāvidyās are and what they teach about power, death and the world.", "Describe tantra as practiced today, in Bengal and Assam, not only as old texts.", "Judge a claim about “sacred sexuality” or “secret teachings” by its sources, and say where modern Western tantra came from."]};
+var UNITS=[{"name": "What tantra is, and how it was made", "weeks": [1, 2, 3, 4]}, {"name": "The Hindu tantric world and its roots", "weeks": [5, 6, 7, 8]}, {"name": "Living tantra and the goddess", "weeks": [9, 10, 11, 12]}];
+var W=[{"n": 1, "title": "What tantra is, part 1", "q": "What do scholars mean by tantra, and where does Flood begin?", "date": "", "items": [["flood1", 210, "Gavin Flood", "Tantric Knowledge: Philosophy, History, Practice, first half (about pages 1 to 148)", "scholarly introduction", 0, "b", "Mandala Publishing, 2025 · 148 pages"], ["_bpae4ONtEw", 2, "Oxford Centre for Hindu Studies", "Understanding Tantra", "explainer", 0, "v", ""], ["mI3KyDYTkaw", 27, "Let's Talk Religion", "What is Tantra?", "explainer", 0, "v", ""], ["jbQl6k3qvkc", 59, "HDS Center for the Study of World Religions", "Beneath the Texts: Tantric Views of Person, Community, and the Sacred: A Lecture with Gavin Flood", "lecture", 0, "v", ""], ["hfCZOUXt2g4", 37, "Oxford Centre for Hindu Studies", "Dr Bjarne Wernicke-Olesen - Hinduism and the Goddess - Śāktism and Śākta traditions (part 1)", "lecture", 0, "v", ""], ["C4HxKGAzIYQ", 65, "Oxford Centre for Hindu Studies", "Do Hindus Worship Many Gods?", "lecture", 0, "v", ""], ["ttdm75hJBf8", 24, "Christopher Wallis (Hareesh)", "Ep 02 ~ What is Tantra, really? Setting the Record Straight", "interview", 0, "v", ""]], "gq": ["What new texts and communities appeared in early medieval India, and what did they call themselves?", "What is the difference between tantra as a set of texts and tantra as a set of practices?", "Which common ideas about tantra does Flood set aside first?"], "essay": "In about 400 words say what makes a text or ritual tantric, using the first half of Flood and one video.", "alts": ["Argument: Is tantra a religion, a method or a style of ritual?", "Personal myth: What did you think tantra meant before this week, and where did that come from?"], "final": false}, {"n": 2, "title": "What tantra is, part 2", "q": "What did tantra add to Indian religion, and how do scholars argue about it?", "date": "", "items": [["flood2", 210, "Gavin Flood", "Tantric Knowledge: Philosophy, History, Practice, second half (about pages 149 to 296)", "scholarly introduction", 0, "b", "Mandala Publishing, 2025 · 148 pages"], ["Xi2P-7HkhLU", 44, "Oxford Centre for Hindu Studies", "Prof. Gavin Flood - Theology and Social Change in Śākta Tradition", "lecture", 0, "v", ""], ["TmB3QxB_-po", 62, "Oxford Centre for Hindu Studies", "Dr Bjarne Wernicke-Olesen - Hinduism and the Goddess: Śāktism and Śākta Traditions (part 2)", "lecture", 0, "v", ""], ["C5XgOQB3doM", 79, "SOAS Centre Of Yoga Studies", "The Netra-tantra and its Yogas - Gavin Flood", "lecture", 0, "v", ""], ["padoux-chapter", 30, "André Padoux", "What Do We Mean by Tantrism? (The Roots of Tantra, SUNY Press, 2002, pp. 17 to 24)", "scholarly essay", 0, "a", "chapter in an edited book; a library or paid copy; a second Padoux item because it is a short essay, not his book", "https://muse.jhu.edu/book/4517"], ["hindu-tantrism-enc", 30, "Encyclopedia.com (the source encyclopedia is not named on the page)", "Tantrism: Hindu Tantrism", "reference article", 0, "a", "encyclopedia entry", "https://encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/tantrism-hindu-tantrism"]], "gq": ["Which ideas does Flood say tantra added: initiation, mantra, the body, the goddess?", "Why does Padoux say that ‘tantrism’ is a Western word, and what follows?", "Which parts of Flood’s account would a critic push on?"], "essay": "In about 600 words explain what makes a text or ritual tantric, using Flood, Padoux’s chapter and one lecture.", "alts": ["Argument: Is tantra a religion, a method or a style of ritual?", "Craft: How does a scholar define a word he thinks is partly invented?"], "final": false}, {"n": 3, "title": "Art, power and empire, part 1", "q": "How did tantric art and ritual shape Indian temples and courts?", "date": "", "items": [["ramos1", 195, "Imma Ramos", "Tantra: Enlightenment to Revolution, first half (about pages 1 to 144)", "illustrated history; skip the Buddhist and Jain pages", 0, "b", "Thames and Hudson / British Museum, 2020 · 144 pages"], ["LvRso-8oMnU", 64, "British Museum Events", "Vidya Dehejia on the Yoginis: goddesses of Tantra", "lecture", 0, "v", ""], ["8PuLpZ3aylo", 82, "SOAS Centre Of Yoga Studies", "Yoginī temples and their antecedents: reassessing the textual evidence", "lecture", 0, "v", ""], ["zkoxsFHhQEA", 44, "Oxford Centre for Hindu Studies", "Prof. Shaman Hatley - On the Devīpurāṇa’s Tantric Sources and Adaptations of Tantric Ritual", "lecture", 0, "v", ""], ["dQPkGFQ_rHk", 20, "Sangam Talks", "Yogini Temples: Ancient India's Lost Goddess Cult & Modern Women's Spiritual Tourism|Dr. Adyasha Das", "lecture", 0, "v", ""], ["past-feature", 30, "Current World Archaeology (the-past.com)", "Tantra: An Archaeology of Enlightenment", "magazine feature", 0, "a", "magazine feature drawing on interviews with Ramos", "https://the-past.com/feature/tantra-an-archaeology-of-enlightenment/"]], "gq": ["How did kings use tantric ritual to rule?", "What do the Yoginī temples show about the goddess and power?", "What can an object tell you that a text cannot?"], "essay": "In about 400 words choose one object from the first half of the book and say what it shows about tantra and power.", "alts": ["Argument: Were the Yoginī temples a cult, a court fashion or both?", "Craft: How does an exhibition book tell a long story through objects?"], "final": false}, {"n": 4, "title": "Art, power and empire, part 2", "q": "How did the modern world, from empire to the 1960s, reinvent tantra?", "date": "", "items": [["ramos2", 195, "Imma Ramos", "Tantra: Enlightenment to Revolution, second half (about pages 145 to 288)", "illustrated history; skip the Buddhist and Jain pages", 0, "b", "Thames and Hudson / British Museum, 2020 · 144 pages"], ["5qDHZEnD9z0", 36, "British Museum Events", "Reimagining Tantra in the 60s: art and counterculture", "lecture", 0, "v", ""], ["2p9CKcDQAk4", 44, "Oxford Centre for Hindu Studies", "Prof. Chris Dorsett - 9 Rooms: Philip Rawson and the exhibiting of tantra", "lecture", 0, "v", ""], ["QwtxEtXPDtg", 46, "Oxford Centre for Hindu Studies", "Dr Julian Strube–Book Panel: Global Tantra: Religion, Science, and Nationalism in Colonial Modernity", "lecture", 0, "v", ""], ["6mtY4NUHz18", 32, "INDICA", "Dialectical Development Of Tantric Traditions In Context Of Colonial Encounters", "lecture", 0, "v", ""], ["Q775PsD3XgM", 18, "Adhyatmik Sutra", "How British Rule Demonized Tantra in Hindu Society", "lecture", 0, "v", ""], ["8Kbn-uxPCYQ", 18, "Vimayah ~ The shakti path beyond Illusion", "Difference between Neo Tantra & Ancient tantra", "explainer", 0, "v", ""], ["woodroffe-oup", 15, "Oxford University Press blog (author not confirmed here)", "Oxford University Press blog post on Woodroffe, the pseudonym Arthur Avalon and the guru Shivachandra (title not confirmed here)", "blog post", 0, "a", "blog post on the colonial tantra revival", "https://blog.oup.com/?p=148406"], ["artforum", 20, "Zehra Jumabhoy (Artforum)", "Zehra Jumabhoy on Tantra at the British Museum", "review", 0, "a", "exhibition review that criticises what the show leaves out", "https://www.artforum.com/columns/zehra-jumabhoy-on-tantra-at-the-british-museum-249166/"]], "gq": ["What happened to tantra under colonial rule?", "How did the 1960s counterculture reinvent it, and what did it keep?", "What does the Artforum review say the exhibition leaves out, and do you agree?"], "essay": "In about 600 words say whether the 1960s tantra is a continuation or an invention, using Ramos and two items from this week.", "alts": ["Argument: Is the 1960s tantra a continuation or an invention?", "Craft: How does a reviewer judge an exhibition and its book?"], "final": false}, {"n": 5, "title": "The Hindu tantric world, part 1", "q": "How do scriptures, initiation, mantra and the ritual body fit together in Hindu tantra?", "date": "", "items": [["padoux1", 180, "André Padoux", "The Hindu Tantric World: An Overview, first half (about pages 1 to 120)", "scholarly overview", 0, "b", "University of Chicago Press, 2017 · 120 pages"], ["52VZN53hGbM", 74, "Sacred Earth Journeys", "Dr. Mark Dyczkowski: A Brief History of Shaivism and the early Development of Tantra", "lecture", 0, "v", ""], ["l3A-KYFfcko", 59, "Oxford Centre for Hindu Studies", "Prof. Alexis Sanderson: Śāktism among the Śaivas (part 1)", "lecture", 0, "v", ""], ["gstT4WIDlwk", 50, "Let's Talk Religion", "What is Kashmir Shaivism?", "explainer", 0, "v", ""], ["iep-kashmiri", 40, "Internet Encyclopedia of Philosophy", "Kashmiri Shaiva Philosophy", "reference article", 0, "a", "reference article; free", "https://iep.utm.edu/kashmiri/"]], "gq": ["What does initiation do, and who may give it?", "What is the tantric body, and how is it different from the body in other Indian traditions?", "Which Hindu currents does Padoux treat first, and why?"], "essay": "In about 400 words describe a tantric initiation and what it was meant to change, using the first half of Padoux.", "alts": ["Argument: Is tantra a break from Vedic religion or an extension of it?", "Craft: How does Padoux organize a vast field into a short overview?"], "final": false}, {"n": 6, "title": "The Hindu tantric world, part 2", "q": "How did Śaiva tantra become the model for the others, and how does mantra work?", "date": "", "items": [["padoux2", 180, "André Padoux", "The Hindu Tantric World: An Overview, second half (about pages 121 to 240)", "scholarly overview", 0, "b", "University of Chicago Press, 2017 · 120 pages"], ["Sgj9SZ6O1IA", 68, "Oxford Centre for Hindu Studies", "Prof. Alexis Sanderson -  Śāktism among the Śaivas (part 2)", "lecture", 0, "v", ""], ["0oJquDisHQs", 96, "Vedanta Society of New York", "Mantra: Theory and Practice of Mantra in Kashmir Shaivism", "lecture", 0, "v", ""], ["MoqK8j5ewE8", 111, "Oxford Centre for Hindu Studies", "Prof. Alexis Sanderson - Śāktism outside of Kashmir (part 3)", "lecture", 0, "v", ""], ["saiva-age", 90, "Alexis Sanderson (in Genesis and Development of Tantrism, ed. Shingo Einoo, University of Tokyo, 2009)", "The Śaiva Age: The Rise and Dominance of Śaivism during the Early Medieval Period (pp. 41 to about 350; read the opening sections only)", "scholarly survey", 1, "a", "long scholarly survey; a Zenodo copy exists, authorisation not checked", "https://zenodo.org/records/4395629"]], "gq": ["What does mantra do in Padoux’s account, and what does Timalsina add?", "Why is Śaiva tantra often described as the model for the others?", "How does Sanderson’s account of Śākta traditions inside Śaivism change Padoux’s picture?"], "essay": "In about 600 words explain how mantra and initiation work together, using Padoux and one Sanderson or Timalsina lecture.", "alts": ["Argument: Did Śaiva tantra shape the other Hindu currents, or only get the best records?", "Craft: How does an overview keep a huge field in view?"], "final": false}, {"n": 7, "title": "Yoga and tantra before 1300, part 1", "q": "Where did yoga and tantra come from, and what is Samuel's argument?", "date": "", "items": [["samuel1", 225, "Geoffrey Samuel", "The Origins of Yoga and Tantra: Indic Religions to the Thirteenth Century, first half (about pages 1 to 211)", "scholarly synthesis (hard going; skip the Buddhist chapters)", 0, "b", "Cambridge University Press, 2008 · 211 pages"], ["w46keD8nS44", 100, "Balliol College, Oxford", "'A Very Brief History of Yoga' - Professor Sir Jim Mallinson", "lecture", 0, "v", ""], ["BqqjAYXQgt8", 63, "Yogic Studies", "YSP 39 Lubomír Ondračka", "lecture", 0, "v", ""], ["vvvoamICgI0", 73, "SOAS Centre Of Yoga Studies", "Yoga in Javanese and Balinese Śaiva/Hindu traditions - Andrea Acri", "lecture", 0, "v", ""], ["gyVgSeu-Ks0", 50, "Let's Talk Religion", "What is Yoga?", "explainer", 0, "v", ""], ["3ee5CKHDUNw", 52, "Institute for Positive Psychology & Education (IPPE)", "IPPE Brown Bag Session - 2 December 2015 - Professor Geoffrey Samuel", "lecture", 1, "v", ""]], "gq": ["What does Samuel mean by the shamanic and the Vedic strands, and how do they meet?", "How did the rise of kingdoms and monasteries shape tantra?", "Which parts of his argument are most contested?"], "essay": "In about 400 words state Samuel’s central argument in the first half and name one doubt you have about it.", "alts": ["Argument: Is tantra the child of yoga, or the other way round?", "Craft: How does Samuel use a huge timescale without losing the evidence?"], "final": false}, {"n": 8, "title": "Yoga and tantra before 1300, part 2", "q": "How did yoga and tantra grow together, and where does haṭha yoga fit?", "date": "", "items": [["samuel2", 225, "Geoffrey Samuel", "The Origins of Yoga and Tantra: Indic Religions to the Thirteenth Century, second half (about pages 212 to 422)", "scholarly synthesis (hard going; skip the Buddhist chapters)", 0, "b", "Cambridge University Press, 2008 · 211 pages"], ["3nDUnvYA6Kw", 40, "SOAS Centre Of Yoga Studies", "Jason Birch – The Amaraugha: The Genesis of Haṭha and Rājayoga", "lecture", 0, "v", ""], ["8p_udWoM4CQ", 83, "SOAS Centre Of Yoga Studies", "Kundalini’s Modern Transformation and its Nationalistic Politicisation", "lecture", 0, "v", ""], ["3ODfwJBDgBs", 75, "ArshaBodha - Swami Tadatmananda", "Kundalini Yoga -- as Envisioned by the Ancient Yogis", "lecture", 0, "v", ""], ["7BdCstz4N9A", 64, "SOAS Centre Of Yoga Studies", "Holy-man pharmacist? Tantra and alchemical medicine with Patricia Sauthoff", "lecture", 0, "v", ""], ["mallinson-jip", 45, "James Mallinson", "Haṭhayoga’s Philosophy: A Fortuitous Union of Non-Dualities (Journal of Indian Philosophy 42, 2014, pp. 225 to 247)", "journal article", 0, "a", "journal article; paywalled, DOI link; full text not in the SOAS repository", "https://doi.org/10.1007/s10781-013-9217-0"], ["x3t1GL3mOew", 29, "Keen on Yoga", "Jason Birch - Haṭhapradīpikā Part 1", "interview", 1, "v", ""], ["JoRwXMLsVis", 96, "Vishuddhi Films", "History of Yoga Full Film English", "documentary", 1, "v", ""]], "gq": ["How does the history of yoga bear on tantra after the year 1000?", "What does Mallinson say the Haṭhapradīpikā borrowed, and from whom?", "How do modern kuṇḍalinī ideas differ from the old ones?"], "essay": "In about 600 words trace one tantric idea (the subtle body, the goddess, initiation, kuṇḍalinī) from its early form to the thirteenth century and beyond.", "alts": ["Argument: Is haṭha yoga a tantric practice, or a practice that borrowed tantric words?", "Craft: How does Samuel use a huge timescale without losing the evidence?"], "final": false}, {"n": 9, "title": "Living tantra in Bengal and Assam, part 1", "q": "What does tantra look like as a living tradition, among gurus and temple festivals?", "date": "", "items": [["urban1", 210, "Hugh B. Urban", "The Path of Desire: Living Tantra in Northeast India, first half (about pages 1 to 140)", "ethnography", 0, "b", "University of Chicago Press, 2024 · 140 pages"], ["J_67v1eUt0A", 83, "Harvard Divinity School", "The Hindu Margins: Third Gender and Women Spiritual Partners", "lecture", 0, "v", ""], ["ZMCkjOgWKso", 62, "The Wonderstruck Podcast with Elizabeth Rovere", "Sravana Borkataky-Varma: Tantra's truths and secrets", "interview", 0, "v", ""], ["7yNPRWaLqgI", 9, "ThePrint", "Kamakhya Temple is one way Assam shaped Sanskritic mainstream in medieval India", "explainer", 0, "v", ""], ["_SpYYUnLs6Q", 41, "SangamTalks Religion & Spirituality", "Shakta Tantra: Non Duality of Shakti and Shiva", "lecture", 0, "v", ""], ["barua-kamakhya", 45, "Archana Barua (IIT Guwahati)", "Elements of Magic, Esotericism, and Religion in Shaktism and Tantrism in Light of the Shakti Pitha Kāmākhyā", "journal article", 0, "a", "journal article on Equinox; journal name and open access status not confirmed here", "https://journal.equinoxpub.com/POM/article/view/3030"], ["urban-path-of-power", 45, "Hugh B. Urban", "The Path of Power: Impurity, Kingship, and Sacrifice in Assamese Tantra (Journal of the American Academy of Religion 69, 2001, pp. 777 to 816)", "journal article", 1, "a", "journal article; a third Urban item, optional", "https://doi.org/10.1093/jaarel/69.4.777"]], "gq": ["Who are the tantric practitioners Urban meets, and what do they say they do?", "What is the Kāmākhyā temple, and why does it matter to Śākta tantra?", "What would be lost if tantra were studied only through old texts?"], "essay": "In about 400 words say who Urban meets in the first half of the book and what they say they do.", "alts": ["Argument: Is the Kamakhya festival religion, tradition or business?", "Craft: How does an ethnographer write about a secret tradition with care?"], "final": false}, {"n": 10, "title": "Living tantra in Bengal and Assam, part 2", "q": "How do money, politics and the West shape living tantra?", "date": "", "items": [["urban2", 210, "Hugh B. Urban", "The Path of Desire: Living Tantra in Northeast India, second half (about pages 141 to 280)", "ethnography", 0, "b", "University of Chicago Press, 2024 · 140 pages"], ["6_MM3A7Uvr8", 45, "HISTORY TV18", "Dakshineswar: Legends Of Kali", "documentary", 0, "v", ""], ["ksjP3b1_j_I", 52, "Oxford Centre for Hindu Studies", "Prof. McDaniel: Śāktism and Ethnography: Some Major Styles of Worship and Belief among Practitioners", "lecture", 0, "v", ""], ["2PwGQLG1uI4", 46, "Let's Talk Religion", "Sri Ramakrishna & Universal Hinduism", "explainer", 0, "v", ""], ["rosati-yoni", 45, "Rosati (first name not confirmed here; Equinox journal)", "The Yoni Cult at Kāmākhyā: Its Cross-Cultural Roots", "journal article", 0, "a", "journal article; open access status not checked", "https://api.equinoxpub.com/articles/35343"], ["urban-extreme-orient", 45, "Hugh B. Urban", "The Extreme Orient: The Construction of “Tantrism” as a Category in the Orientalist Imagination (Religion 29, 1999, pp. 123 to 146)", "journal article", 0, "a", "journal article; a second Urban item because it is a short scholarly article, not his book", "https://indianmedicine.eldoc.ub.rug.nl/64657/"], ["Yjgx0vxZ6fY", 74, "Vedanta Video", "Kali The Divine Mother - Power of Brahman - Swami Sarvapriyananda - Vedanta St. Louis - 11/12/2023", "lecture", 1, "v", ""], ["exDlusUq7xE", 62, "Vedanta Society of New York", "Kali: Mother of the Universe", "lecture", 1, "v", ""]], "gq": ["How do money, politics and tourism shape living tantra?", "How did Western scholars invent ‘tantrism’ as a category, and what did they leave out?", "What does Urban’s fieldwork show that an old text cannot?"], "essay": "In about 600 words say what Urban’s fieldwork shows that an old text cannot, and use one article from this week to test his view.", "alts": ["Argument: Is the Kamakhya festival religion, tradition or business?", "Craft: How does an ethnographer write about a secret tradition with care?"], "final": false}, {"n": 11, "title": "The ten Mahāvidyās, part 1", "q": "Who are the ten Mahāvidyās, and what do the first ones teach?", "date": "", "items": [["kinsley1", 195, "David Kinsley", "Tantric Visions of the Divine Feminine: The Ten Mahāvidyās, first half (about pages 1 to 159)", "scholarly study", 0, "b", "University of California Press, 1997 · 159 pages"], ["YQL3WrCbnLU", 16, "The Sanskrit Channel", "Understanding the Dasha-Mahavidyas - with Shlokas from Tantric and Puranic Texts", "explainer", 0, "v", ""], ["fmvdxNpxBjo", 18, "Bhashya", "Kali I. – The Face of Time: Myth and Iconography (The Ten Mahavidyas, Part 4)", "lecture", 0, "v", ""], ["yMTQnLuXsrk", 17, "Bhashya", "Bhuvaneshvari I. – Mother of Space: Akasha and the Geometry of Form (The Ten Mahavidyas, Part 10)", "lecture", 0, "v", ""], ["zSrDiJZwwag", 17, "Bhashya", "Tripurasundari I. – The Sixteen-Year-Old Goddess and the Sri Yantra (The Ten Mahavidyas, Part 8)", "lecture", 0, "v", ""], ["ZpMMe38dxxQ", 54, "Oxford Centre for Hindu Studies", "Prof.  Mandakranta Bose - Divinity and Femininity: Śakti in the World", "lecture", 0, "v", ""], ["63Am1KYRbx0", 19, "Bhashya", "The Three Gunas in the Ten Goddesses – The Map of Cosmic Forces (The Ten Mahavidyas, Part 3)", "lecture", 0, "v", ""], ["-C2-Bi7gQpc", 16, "Bhashya", "Tara II. – Shabda: Sound, Intellect and Hunger (The Ten Mahavidyas, Part 7)", "lecture", 0, "v", ""], ["ALhV3b_LUzM", 32, "Grin", "Sacred: Ram Prasad Sen - The Poet who spoke to Kali", "explainer", 0, "v", ""], ["No2w-7-SZqA", 34, "Mythic Concepts", "Who is Kali? Indian Goddess of Time, Death, and Change, Explained", "explainer", 0, "v", ""], ["FHek9x7ClRA", 11, "Inverted Tree", "Shakta Poems on Goddess Kali: Devotion, Wisdom, and Mystical Insights", "explainer", 0, "v", ""]], "gq": ["What do the ten forms (Kālī, Tārā, Tripura Sundarī and the rest) have in common, and what sets each apart?", "Why do so many of the forms look frightening or impure, and what does Kinsley say that is for?", "How is the goddess’s power different from a god’s power in these texts?"], "essay": "In about 400 words choose one Mahāvidyā from the first half of the book and say what she teaches.", "alts": ["Argument: Are the Mahāvidyās a system, or ten separate goddesses grouped later?", "Craft: How does Kinsley make myth and image readable for someone with no Sanskrit?"], "final": false}, {"n": 12, "title": "The ten Mahāvidyās, part 2", "q": "What do the later Mahāvidyās and the Śrīvidyā tradition add, and what is left when you strip away the New Age gloss? Answer in your own words.", "date": "", "items": [["kinsley2", 195, "David Kinsley", "Tantric Visions of the Divine Feminine: The Ten Mahāvidyās, second half (about pages 160 to 318)", "scholarly study", 0, "b", "University of California Press, 1997 · 159 pages"], ["XpjlKg20W-Y", 92, "Vimarsha Foundation", "Śākta Tantra and Mantravāda in Kerala", "lecture", 0, "v", ""], ["8OnyIOopn9U", 66, "SangamTalks IKS & Sciences", "Srividya and the Sri Chakra: Ontology, Tradition, and Cultural Influence", "lecture", 0, "v", ""], ["YOI6IHPSOXs", 16, "Bhashya", "Tripurasundari II. – Why Is Beauty the Shortest Path? (The Ten Mahavidyas, Part 9)", "lecture", 0, "v", ""], ["TWk_W1JEuEM", 16, "Bhashya", "Bhairavi I. – The Inner Fire: Tapas and Fearless Presence (The Ten Mahavidyas, Part 12)", "lecture", 0, "v", ""], ["T6kfV6GqxDg", 69, "Vimarsha Foundation", "Tripurā in the Trika & Sarvāmnāya Tantric Traditions -- talk by Acharya Dr. Sthaneshwar Timalsina", "lecture", 0, "v", ""], ["DZxrCnqUlH0", 45, "Shiva's BluePrint", "What is Sri Vidya", "explainer", 1, "v", ""], ["golovkova", 45, "Golovkova (first name not confirmed here; Oxford University Press, 2023)", "The Oxford Handbook of Tantric Studies: a historiographic chapter on Śrīvidyā scholarship, with a section on the Mahāvidyās", "handbook chapter", 1, "a", "chapter in a handbook; paywalled", "https://academic.oup.com/edited-volume/44001/chapter/413992956"]], "gq": ["How does Śrīvidyā place Tripura Sundarī at the centre of the ten?", "What do you now believe about tantra that you did not believe in Week 1?", "Which claim about tantra would you now refuse to repeat without a source?"], "essay": "Final project, about 2,500 words: answer the course question using at least one source from every unit. Mark each claim as documented, argued or legend.", "alts": ["Format option: a ten-minute talk script with the same evidence marking.", "Format option: a one-page guide to ten tantric terms, each with a source."], "final": true}];
+
+/* ---- shared engine. The app script defines renderPage(). Nothing here animates or depends on an animation finishing. ---- */
+var TAGS={documentary:"documentary",lecture:"lecture",explainer:"explainer",interview:"interview",film:"film",primary:"primary source"};
+W.forEach(function(w){
+  w.req=w.items.filter(function(i){return !i[5];});
+  w.min=w.req.reduce(function(a,i){return a+i[1];},0);
+  w.total=w.req.length+2;
+});
+var TOTAL=W.reduce(function(a,w){return a+w.total;},0);
+var TOTALMIN=W.reduce(function(a,w){return a+w.min;},0);
+var NBOOK=0,NVID=0,NART=0;W.forEach(function(w){w.req.forEach(function(i){if(i[6]==="b")NBOOK++;else if(i[6]==="a")NART++;else NVID++;});});
+var ROMAN=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+var S={c:{},q:{},qs:{},e:{},m:{},n:{}};
+try{var raw=localStorage.getItem(COURSE.key);if(raw){var p0=JSON.parse(raw);if(p0&&typeof p0==="object"){for(var k0 in S){if(p0[k0]&&typeof p0[k0]==="object")S[k0]=p0[k0];}}}}catch(e){}
+function save(){try{localStorage.setItem(COURSE.key,JSON.stringify(S));}catch(e){}}
+function itemKey(w,i){return w.n+":"+i[0];}
+function weekDone(w){var d=0;w.req.forEach(function(i){if(S.c[itemKey(w,i)])d++;});if(S.q[w.n])d++;if(S.e[w.n])d++;return d;}
+function allDone(){return W.reduce(function(a,w){return a+weekDone(w);},0);}
+function minDone(){var m=0;W.forEach(function(w){w.req.forEach(function(i){if(S.c[itemKey(w,i)])m+=i[1];});});return m;}
+function fmt(min){var h=Math.floor(min/60),m=Math.round(min%60);return h?(h+"h "+(m<10?"0":"")+m+"m"):(m+"m");}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function unitOf(n){for(var i=0;i<UNITS.length;i++){if(UNITS[i].weeks.indexOf(n)>-1)return UNITS[i].name;}return "";}
+function stats(){
+  var qs=[],k;for(k in S.qs){var v=parseFloat(S.qs[k]);if(!isNaN(v)&&S.q[k])qs.push(v);}
+  var logged=0;for(k in S.m){var mm=parseFloat(S.m[k]);if(!isNaN(mm))logged+=mm;}
+  return {done:allDone(),pct:Math.round(allDone()/TOTAL*100),weeks:W.filter(function(w){return weekDone(w)===w.total;}).length,
+    avg:qs.length?Math.round(qs.reduce(function(a,b){return a+b;},0)/qs.length)+"%":"none yet",logged:Math.round(logged),mdone:minDone()};
+}
+
+/* theme */
+var root=document.documentElement,themeBtn=document.getElementById("themebtn");
+function isLight(){var t=root.getAttribute("data-theme");if(t==="light")return true;if(t==="dark")return false;try{return window.matchMedia("(prefers-color-scheme: light)").matches;}catch(e){return false;}}
+function syncBtn(){if(themeBtn)themeBtn.textContent=isLight()?"Dark":"Light";}
+try{var th=localStorage.getItem(COURSE.key+"-theme");if(th==="light"||th==="dark")root.setAttribute("data-theme",th);}catch(e){}
+syncBtn();
+if(themeBtn)themeBtn.addEventListener("click",function(){var nx=isLight()?"dark":"light";root.setAttribute("data-theme",nx);try{localStorage.setItem(COURSE.key+"-theme",nx);}catch(e){}syncBtn();if(window.onTheme)onTheme();});
+try{window.matchMedia("(prefers-color-scheme: light)").addEventListener("change",syncBtn);}catch(e){}
+
+/* panel: shows and hides instantly */
+var sheet=document.getElementById("sheet"),scrim=document.getElementById("scrim"),openN=0,lastEl=null;
+function itemHTML(w,i){
+  var on=!!S.c[itemKey(w,i)],isB=i[6]==="b";
+  var isA=i[6]==="a",href=isA?i[8]:(isB?"https://openlibrary.org/search?q="+encodeURIComponent(i[3]+" "+i[2]):"https://www.youtube.com/watch?v="+i[0]);
+  var sub=isA?esc(i[2])+" · "+esc(i[7])+" · about "+fmt(i[1])+" of reading · "+esc(i[4]):(isB?esc(i[2])+" · "+esc(i[7])+" · about "+fmt(i[1])+" of reading":esc(i[2])+" · "+i[1]+" min · "+esc(TAGS[i[4]]||i[4]));
+  return '<li class="item'+(on?' done':'')+'"><input type="checkbox" data-item="'+esc(itemKey(w,i))+'" aria-label="Done: '+esc(i[3])+'"'+(on?' checked':'')+'>'+
+   '<div><div class="nm"><span class="kind">'+((isB||isA)?'Read':'Watch')+'</span><a href="'+href+'" target="_blank" rel="noopener noreferrer">'+esc(i[3])+'</a>'+(i[5]?'<span class="opt">optional</span>':'')+'</div><div class="sub">'+sub+'</div></div></li>';
+}
+function weekParts(w){
+  var n=w.n,req=w.req,opt=w.items.filter(function(i){return i[5];});
+  return {
+   top:'<p class="kick">Week '+ROMAN[n-1]+(w.date?' · '+esc(w.date):'')+'</p><h2 id="sheet-title">'+esc(w.title)+'</h2><p class="fq">'+esc(w.q)+'</p>'+
+    '<p class="meta">'+req.length+' items, about '+fmt(w.min)+' · quiz 15 min · '+(w.final?'final project about 4 hours':'essay about 45 min')+'</p>',
+   read:'<h3>Read and watch</h3><ul class="items">'+req.map(function(i){return itemHTML(w,i);}).join("")+'</ul>'+(opt.length?'<h3>Optional</h3><ul class="items">'+opt.map(function(i){return itemHTML(w,i);}).join("")+'</ul>':''),
+   think:'<h3>Think while you read</h3><ol class="gq">'+w.gq.map(function(q){return '<li>'+esc(q)+'</li>';}).join("")+'</ol>',
+   quiz:'<h3>Quiz</h3><label class="cb"><input type="checkbox" id="quiz-done"'+(S.q[n]?' checked':'')+'><span>Quiz taken</span></label>'+
+    '<div class="fld"><label for="quiz-score">Score (percent)</label><input type="number" id="quiz-score" min="0" max="100" inputmode="numeric" value="'+esc(S.qs[n]==null?"":S.qs[n])+'"></div>'+
+    '<p class="hint">Tell Claude "quiz week '+n+'" and it will write eight questions from this week.</p>',
+   essay:'<h3>'+(w.final?'Final project':'Essay')+'</h3><label class="cb"><input type="checkbox" id="essay-done"'+(S.e[n]?' checked':'')+'><span>'+(w.final?'Final project submitted for feedback':'Essay submitted for feedback')+'</span></label>'+
+    '<p class="prompt">'+esc(w.essay)+'</p>'+w.alts.map(function(a){return '<p class="alt">'+esc(a)+'</p>';}).join("")+'<p class="hint">Paste your draft to Claude and say "submit week '+n+'".</p>',
+   notes:'<h3>Time and notes</h3><div class="fld" style="margin-top:0"><label for="mins">Minutes logged this week</label><input type="number" id="mins" min="0" inputmode="numeric" value="'+esc(S.m[n]==null?"":S.m[n])+'"></div>'+
+    '<p class="hint" style="margin:16px 0 8px">One thing I will write, make or do:</p><textarea id="note" aria-label="Notes for week '+n+'">'+esc(S.n[n]||"")+'</textarea>'
+  };
+}
+function weekHTML(w){
+  var p=weekParts(w);
+  return '<div class="sh-in"><div class="sh-top"><span>'+esc(unitOf(w.n))+'</span><button class="close" id="close" type="button">Close</button></div>'+p.top+p.read+p.think+p.quiz+p.essay+p.notes+'</div>';
+}
+function openWeek(n,from){
+  var w=W[n-1];openN=n;lastEl=from||null;
+  sheet.innerHTML=weekHTML(w);sheet.hidden=false;scrim.hidden=false;sheet.scrollTop=0;
+  try{document.getElementById("close").focus({preventScroll:true});}catch(e){}
+}
+function closeSheet(){
+  if(!openN)return;var n=openN;openN=0;sheet.hidden=true;scrim.hidden=true;
+  var t=document.querySelector('[data-w="'+n+'"]');if(t){try{t.focus({preventScroll:true});}catch(e){}}
+}
+scrim.addEventListener("click",closeSheet);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&openN)closeSheet();});
+sheet.addEventListener("click",function(e){if(e.target.id==="close")closeSheet();});
+function bindWeek(el){
+el.addEventListener("change",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.dataset&&t.dataset.item){if(t.checked)S.c[t.dataset.item]=1;else delete S.c[t.dataset.item];var li=t.closest(".item");if(li)li.classList.toggle("done",t.checked);}
+  else if(t.id==="quiz-done"){if(t.checked)S.q[n]=1;else delete S.q[n];}
+  else if(t.id==="essay-done"){if(t.checked)S.e[n]=1;else delete S.e[n];}
+  else return;
+  save();refresh();
+});
+el.addEventListener("input",function(e){
+  var t=e.target,n=openN;if(!n)return;
+  if(t.id==="quiz-score"){var v=t.value===""?null:Math.max(0,Math.min(100,parseFloat(t.value)));if(v==null||isNaN(v))delete S.qs[n];else S.qs[n]=v;}
+  else if(t.id==="mins"){if(t.value==="")delete S.m[n];else S.m[n]=Math.max(0,parseFloat(t.value)||0);}
+  else if(t.id==="note"){if(t.value==="")delete S.n[n];else S.n[n]=t.value;}
+  else return;
+  save();if(window.renderStats)renderStats();
+});
+}
+bindWeek(sheet);
+function refresh(){renderPage();}
+
+var main=document.getElementById("main"),weeks=document.getElementById("weeks"),sky=document.getElementById("sky"),bar=document.getElementById("bar");
+document.getElementById("cq").textContent=COURSE.question;
+document.getElementById("outcomes").innerHTML=COURSE.outcomes.map(function(o){return "<li>"+esc(o)+"</li>";}).join("");
+document.getElementById("nb").textContent=NBOOK;document.getElementById("nv").textContent=NVID;document.getElementById("na").textContent=NART;document.getElementById("hrs").textContent=fmt(TOTALMIN);
+
+/* temple pennants along a drooping string: saffron, vermilion, gold */
+(function(){
+  var svg=document.getElementById("flags"),COL=["#F28C1A","#D8382F","#F2C230"],h='<path d="M0 8 Q400 78 800 8" fill="none" stroke="rgba(120,140,170,.7)" stroke-width="1.6"/>';
+  for(var i=0;i<16;i++){
+    var t=(i+0.7)/16.4,x=2*(1-t)*t*400+t*t*800,y=(1-t)*(1-t)*8+2*(1-t)*t*78+t*t*8;
+    var dx=2*(1-t)*400+2*t*(800-400),dy=2*(1-t)*(78-8)+2*t*(8-78),a=Math.atan2(dy,dx)*180/Math.PI;
+    h+='<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+a.toFixed(1)+')"><polygon points="-15,0 15,0 0,34" fill="'+COL[i%3]+'" opacity=".94"/></g>';
+  }
+  svg.innerHTML=h;
+})();
+
+function clean(s){return s.replace(' id="sheet-title"','').replace(' for="quiz-score"','').replace(' for="mins"','').replace('id="quiz-score"','id="quiz-score" aria-label="Quiz score"').replace('id="mins"','id="mins" aria-label="Minutes logged"');}
+var html="";
+UNITS.forEach(function(u,k){
+  html+='<h2 class="unit" data-u="'+k+'">'+esc(u.name)+'<small>weeks '+u.weeks[0]+' to '+u.weeks[u.weeks.length-1]+'</small></h2>';
+  u.weeks.forEach(function(n){
+    var w=W[n-1],p=weekParts(w);
+    html+='<section class="wk" id="w'+n+'" data-n="'+n+'" data-u="'+k+'"><button class="wh" type="button" aria-expanded="false" aria-controls="b'+n+'"><span class="wn">'+(n<10?'0':'')+n+'</span><span class="wt"><b>'+esc(w.title)+'</b><i>'+esc(w.q)+'</i></span><span class="wp"><span class="bar"><i></i></span><em></em></span><span class="chev"></span></button><div class="wb" id="b'+n+'" hidden>'+clean(p.top+p.read+p.think+p.quiz+p.essay+p.notes)+'</div></section>';
+  });
+});
+weeks.innerHTML=html;
+["pointerdown","focusin","change","input","keydown"].forEach(function(ev){
+  main.addEventListener(ev,function(e){var s=e.target.closest&&e.target.closest(".wk");if(s)openN=parseInt(s.dataset.n,10);},true);
+});
+bindWeek(main);
+var jump=document.getElementById("jump"),bsel=document.getElementById("bsel");
+jump.innerHTML=W.map(function(w){return '<button type="button" data-j="'+w.n+'" aria-label="Week '+w.n+': '+esc(w.title)+'">'+w.n+'</button>';}).join("");
+bsel.innerHTML='<option value="">Weeks</option>'+W.map(function(w){return '<option value="'+w.n+'">'+w.n+'. '+esc(w.title)+'</option>';}).join("");
+var cur=-1;
+
+/* the sky: pale dawn at week 1, clear deep blue by week 12 */
+function mix(a,b,t){return a.map(function(v,i){return Math.round(v+(b[i]-v)*t);});}
+function rgb(c){return "rgb("+c.join(",")+")";}
+function skyPaint(){
+  var t=Math.max(0,Math.min(1,(cur<1?0:cur-1)/11)),dark=document.documentElement.getAttribute("data-theme")==="dark"||(document.documentElement.getAttribute("data-theme")!=="light"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var z,m,hz;
+  if(dark){z=mix([3,7,18],[5,22,58],t);m=mix([8,20,48],[12,52,122],t);hz=mix([22,36,72],[52,132,228],t);}
+  else{z=mix([88,150,222],[8,76,178],t);m=mix([148,200,244],[40,140,236],t);hz=mix([248,228,204],[206,232,252],t);}
+  sky.style.background="linear-gradient(180deg,"+rgb(z)+" 0%,"+rgb(m)+" 52%,"+rgb(hz)+" 100%)";
+  bar.style.background="linear-gradient(90deg,"+rgb(z)+","+rgb(m)+")";
+}
+function renderStats(){
+  var s=stats();
+  document.getElementById("stat").innerHTML='<b>'+s.pct+'%</b> done · <b>'+s.weeks+' of 12</b> weeks · <b>'+fmt(s.mdone)+'</b> of '+fmt(TOTALMIN)+' read and watched · quiz average <b>'+esc(s.avg)+'</b>';
+  W.forEach(function(w){var b=jump.querySelector('[data-j="'+w.n+'"]');b.classList.toggle("f",weekDone(w)===w.total);
+    var d=weekDone(w),sec=document.getElementById("w"+w.n);sec.querySelector(".wp .bar i").style.width=Math.round(d/w.total*100)+"%";sec.querySelector(".wp em").textContent=d+" of "+w.total+" · "+fmt(w.min);});
+  paint();
+}
+function paint(){
+  var n=cur,snm=document.getElementById("snm"),snt=document.getElementById("snt"),snq=document.getElementById("snq"),spr=document.getElementById("spr"),bn=document.getElementById("bn"),bt=document.getElementById("bt");
+  if(n<1){snm.textContent="12";snt.textContent="Twelve weeks, six books, two weeks each";snq.textContent="";spr.textContent=fmt(TOTALMIN)+" of reading and watching";bn.textContent="";bt.textContent="Tantra, Plainly Told";}
+  else{var w=W[n-1],d=weekDone(w);snm.textContent=(n<10?"0":"")+n;snt.textContent=w.title;snq.textContent=w.q;spr.textContent=d+" of "+w.total+" done · "+fmt(w.min);bn.textContent=(n<10?"0":"")+n;bt.textContent=w.title;}
+  jump.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-current",String(parseInt(b.dataset.j,10)===n));});
+  bsel.value=n>0?String(n):"";
+  skyPaint();
+}
+window.renderStats=renderStats;window.renderPage=renderStats;window.onTheme=skyPaint;
+try{window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",skyPaint);}catch(e){}
+function locate(){
+  var secs=weeks.querySelectorAll(".wk"),best=0,y=window.innerHeight*0.35;
+  for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<=y)best=i+1;}
+  if(best!==cur){cur=best;paint();}
+}
+var tick=false;
+window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(function(){tick=false;locate();});}},{passive:true});
+var shown=0;
+function setOpen(n){
+  if(shown){var o=document.getElementById("w"+shown);o.classList.remove("on");o.querySelector(".wb").hidden=true;o.querySelector(".wh").setAttribute("aria-expanded","false");}
+  shown=n;
+  if(n){var s=document.getElementById("w"+n);s.classList.add("on");s.querySelector(".wb").hidden=false;s.querySelector(".wh").setAttribute("aria-expanded","true");openN=n;}
+  else openN=0;
+}
+function goto(n){
+  setOpen(n);
+  var s=document.getElementById("w"+n);
+  if(s){window.scrollTo(0,s.getBoundingClientRect().top+window.pageYOffset-(window.innerWidth<=900?68:24));}
+  cur=n;paint();
+}
+weeks.addEventListener("click",function(e){
+  var h=e.target.closest(".wh");if(!h)return;
+  var n=parseInt(h.closest(".wk").dataset.n,10);
+  if(shown===n){setOpen(0);}else{goto(n);}
+});
+jump.addEventListener("click",function(e){var b=e.target.closest("[data-j]");if(b)goto(parseInt(b.dataset.j,10));});
+bsel.addEventListener("change",function(){if(bsel.value)goto(parseInt(bsel.value,10));});
+openN=0;cur=0;renderStats();locate();
+})();
+</script>
+</body>
+</html>
+
+</body></html>

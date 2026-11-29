@@ -1,0 +1,455 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sacred Kings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Marcellus+SC&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: the throne room. A porphyry hall with a sun halo standing behind the crown of twelve jewels, which fills with
+   gold leaf as you finish weeks. Below, the weeks are inlaid tiles grouped by unit; each opens a drawer.
+   Dark is porphyry and gold leaf by lamplight; light is veined marble with porphyry ink. Dark-first tokens. */
+:root{
+  --hall:#12060F; --hall-2:#2B0E22; --hall-ink:#F4E9DC; --hall-dim:#C9B3BE;
+  --page:#0F0710; --card:#1C0E1B; --card-2:#26132A; --ink:#F1E6D8; --ink-2:#B9A5B2; --line:rgba(241,230,216,.16);
+  --gold:#D9AE55; --gold-d:#E9C77A; --gold-leaf:linear-gradient(135deg,#8F6A22,#E9C77A 45%,#B8862F 60%,#F3D892);
+  --porphyry:#6E1F43; --u1:#8FB2E6; --u2:#E59AA6; --u3:#C8A2DA; --u4:#7CC7A0; --green:#7CC7A0; --link:#E9C77A;
+  --gem-off:#2B0E22; --crown-line:#F4E9DC; --halo:rgba(233,199,122,.22); --tess:rgba(241,230,216,.035);
+  --serif:'EB Garamond',Georgia,serif; --display:'Marcellus SC','Marcellus',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
+  --hall:#EDE6E2; --hall-2:#F7F2EE; --hall-ink:#2A0D20; --hall-dim:#6A4D5E;
+  --page:#F3EEEA; --card:#FFFDFB; --card-2:#F6EFEA; --ink:#24101C; --ink-2:#64505B; --line:rgba(36,16,28,.17);
+  --gold:#9A7020; --gold-d:#7E5913; --gold-leaf:linear-gradient(135deg,#7E5913,#C99A3E 45%,#8F6A22 60%,#D9B05A);
+  --porphyry:#6E1F43; --u1:#234C8A; --u2:#8A2333; --u3:#5A2A6B; --u4:#2D6B4A; --green:#2D6B4A; --link:#6E1F43;
+  --gem-off:#E2D6D0; --crown-line:#2A0D20; --halo:rgba(154,112,32,.20); --tess:rgba(110,31,67,.035);
+  color-scheme:light;}}
+:root[data-theme="light"]{
+  --hall:#EDE6E2; --hall-2:#F7F2EE; --hall-ink:#2A0D20; --hall-dim:#6A4D5E;
+  --page:#F3EEEA; --card:#FFFDFB; --card-2:#F6EFEA; --ink:#24101C; --ink-2:#64505B; --line:rgba(36,16,28,.17);
+  --gold:#9A7020; --gold-d:#7E5913; --gold-leaf:linear-gradient(135deg,#7E5913,#C99A3E 45%,#8F6A22 60%,#D9B05A);
+  --porphyry:#6E1F43; --u1:#234C8A; --u2:#8A2333; --u3:#5A2A6B; --u4:#2D6B4A; --green:#2D6B4A; --link:#6E1F43;
+  --gem-off:#E2D6D0; --crown-line:#2A0D20; --halo:rgba(154,112,32,.20); --tess:rgba(110,31,67,.035);
+  color-scheme:light;}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background-color:var(--page);color:var(--ink);font-family:var(--serif);font-size:19px;line-height:1.6;
+  background-image:linear-gradient(var(--tess) 1px,transparent 1px),linear-gradient(90deg,var(--tess) 1px,transparent 1px);background-size:14px 14px}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,.gem:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* the hall */
+.hall{position:relative;overflow:hidden;isolation:isolate;color:var(--hall-ink);text-align:center;padding:38px 16px 34px;
+  background:radial-gradient(120% 90% at 50% 0%,var(--hall-2),var(--hall));border-bottom:1px solid var(--gold)}
+.hall::before{content:"";position:absolute;left:50%;top:58%;width:min(900px,170vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;
+  background:repeating-conic-gradient(from 0deg,var(--halo) 0deg 2.2deg,transparent 2.2deg 10deg);
+  -webkit-mask:radial-gradient(circle,#000 18%,transparent 62%);mask:radial-gradient(circle,#000 18%,transparent 62%);animation:halo 300s linear infinite}
+.hall::after{content:"";position:absolute;left:50%;top:58%;width:min(420px,80vw);aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;border-radius:50%;
+  background:radial-gradient(circle,var(--halo),transparent 65%)}
+@keyframes halo{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.hall h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,8vw,4.6rem);line-height:1;margin:0;letter-spacing:.08em;
+  background:var(--gold-leaf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hall .sub{margin:10px 0 4px;font-style:italic;color:var(--hall-dim);font-size:1.1rem}
+.crown{width:min(560px,92vw);display:block;margin:8px auto 0;filter:drop-shadow(0 10px 30px rgba(0,0,0,.35))}
+.crown .outline{fill:none;stroke:var(--crown-line);stroke-width:2;stroke-linejoin:round}
+.crown .empty{fill:color-mix(in srgb,var(--hall-ink) 6%,transparent)}
+.crown rect.empty{stroke:var(--crown-line);stroke-width:2}
+.crown .fillg{fill:var(--gold)}
+.crown .orb{fill:var(--gold);stroke:var(--crown-line);stroke-width:1.5}
+.crown .gem circle{stroke:var(--crown-line);stroke-width:1.4}
+.crown .gem text{font-family:var(--sans);font-size:9.5px;font-weight:600;text-anchor:middle;dominant-baseline:central;fill:var(--hall-ink);pointer-events:none}
+.crown .gem{cursor:pointer}
+.crown .gem:hover circle{stroke-width:3}
+.hstats{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin:16px 0 6px;font-family:var(--sans)}
+.hstats div span{display:block;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--hall-dim)}
+.hstats div strong{font-family:var(--display);font-size:1.8rem;font-weight:400;color:var(--hall-ink);font-variant-numeric:tabular-nums}
+.hnext{font-size:1.08rem;margin:10px 0 14px;font-style:italic}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+button.t{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;background:transparent;border:1px solid var(--gold);color:var(--hall-ink);cursor:pointer;border-radius:0}
+button.t:hover{background:var(--gold);color:var(--hall)}
+
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px 90px}
+.intro{max-width:68ch;margin:34px auto 8px}
+.question{font-family:var(--display);font-size:clamp(1.45rem,3vw,1.9rem);line-height:1.3;margin:0 0 14px;font-weight:400;text-wrap:balance}
+.outcomes{margin:14px 0 18px;padding-left:1.2em}
+.outcomes li::marker{color:var(--gold)}
+.note-box{border-left:2px solid var(--gold);padding:4px 0 4px 16px;margin:0 0 20px;font-size:1rem;font-style:italic;color:var(--ink-2)}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-family:var(--sans);font-size:.85rem;margin:0 0 6px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.primary{background:var(--ink)}.dot.scholar{background:var(--u1)}.dot.debate{background:var(--u2)}.dot.doc{background:transparent;border:2px solid var(--gold)}
+
+/* units and tiles */
+.chamber{margin:46px 0 0}
+.chamber h2{font-family:var(--display);font-size:clamp(1.5rem,3vw,1.9rem);margin:0;font-weight:400;letter-spacing:.04em;display:flex;align-items:center;gap:14px}
+.chamber h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.chamber p{margin:2px 0 14px;color:var(--ink-2);font-style:italic}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tile{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:0 14px;align-items:center;padding:16px 18px;background:linear-gradient(180deg,var(--card-2),var(--card));color:var(--ink);
+  border:1px solid var(--line);border-top:2px solid var(--tc);min-height:96px;position:relative;transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 10px 26px -14px var(--tc)}
+.tile:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tile .num{font-family:var(--display);font-size:2.2rem;color:var(--tc);line-height:1;min-width:1.4em;text-align:center}
+.tile .tt{font-family:var(--display);font-size:1.05rem;line-height:1.25;letter-spacing:.02em}
+.tile .ts{grid-column:2;font-family:var(--sans);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin-top:5px}
+.tile.full{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.tile.full .num{background:var(--gold-leaf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tile .bar{grid-column:1/-1;height:2px;background:var(--line);margin-top:12px}
+.tile .bar i{display:block;height:100%;background:var(--tc);width:0}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,3,10,.55);display:none;z-index:30}
+.scrim.on{display:block}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(640px,100vw);background:var(--page);background-image:linear-gradient(180deg,var(--card-2),var(--page) 340px);z-index:31;overflow-y:auto;transform:translateX(100%);visibility:hidden;
+  border-left:2px solid var(--tc,var(--gold));padding:calc(20px + env(safe-area-inset-top,0px)) max(22px,env(safe-area-inset-right,0px)) calc(60px + env(safe-area-inset-bottom,0px)) 22px;transition:transform .25s,visibility .25s}
+.drawer.on{transform:none;visibility:visible}
+.drawer h2{font-family:var(--display);font-size:1.6rem;font-weight:400;margin:10px 0 6px;letter-spacing:.03em}
+.drawer .close{font-family:var(--sans);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:9px 14px;background:transparent;border:1px solid var(--ink-2);color:var(--ink);cursor:pointer;border-radius:0}
+.drawer .close:hover{background:var(--ink);color:var(--page)}
+.focus{font-style:italic;margin:0 0 16px;font-size:1.1rem}
+.drawer h3{font-size:.8rem;margin:22px 0 6px;font-family:var(--sans);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item input{width:20px;height:20px;margin:4px 0 0;accent-color:var(--gold);cursor:pointer}
+.item label{cursor:pointer;display:block;min-width:0;overflow-wrap:anywhere}
+.item .ti{font-weight:500}
+.item.checked .ti{text-decoration:line-through;text-decoration-color:var(--ink-2);color:var(--ink-2)}
+.meta{display:block;font-family:var(--sans);font-size:.8rem;color:var(--ink-2);margin-top:2px}
+.meta .tag{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+.opt{font-family:var(--sans);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--ink-2);padding:0 6px;margin-left:8px;color:var(--ink-2)}
+.note{display:block;font-size:1rem;margin-top:3px;color:var(--ink-2)}
+.gq{margin:0;padding-left:1.2em}.gq li{margin:4px 0}.gq li::marker{color:var(--gold)}
+.track{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:16px;padding:14px;background:var(--card);border:1px solid var(--line)}
+.track label{font-family:var(--sans);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);display:grid;gap:4px}
+.track input,.track select{font:inherit;font-family:var(--serif);font-size:1rem;letter-spacing:0;text-transform:none;padding:7px 9px;background:var(--page);color:var(--ink);border:1px solid var(--line);border-radius:0;width:100%}
+.ask{font-family:var(--sans);font-size:.85rem;color:var(--ink-2);margin:8px 0 0}
+.ask code{font-family:inherit;background:var(--card);padding:0 4px;color:var(--ink)}
+.sources{margin-top:56px;padding-top:18px;border-top:1px solid var(--gold);max-width:68ch;margin-left:auto;margin-right:auto}
+.sources h2{font-family:var(--display);font-weight:400;font-size:1.45rem;margin:0 0 6px;letter-spacing:.03em}
+.sources p,.sources li{font-size:1rem}
+footer{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);margin:30px auto 0;max-width:68ch}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.hall::before{animation:none}}
+.crown .gem text{paint-order:stroke;stroke:var(--hall);stroke-width:2.5px}
+</style>
+</head>
+<body>
+<header class="hall">
+  <h1>Sacred Kings</h1>
+  <p class="sub">Twelve books on the kings who were more than men</p>
+  <svg class="crown" id="crown" viewBox="0 0 340 262" role="img" aria-label="A crown with twelve jewels, one for each week; the gold fills as you finish weeks"></svg>
+  <div class="hstats">
+    <div><span>Complete</span><strong id="sPct">0%</strong></div>
+    <div><span>Tasks done</span><strong id="sDone">0</strong></div>
+    <div><span>Hours logged</span><strong id="sHrs">0</strong></div>
+  </div>
+  <p class="hnext" id="next"></p>
+  <div class="tools">
+    <button class="t" id="theme">Switch light or dark</button>
+    <button class="t" id="reset">Reset progress</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="intro">
+    <p class="question">Why did people believe kings were sacred, how did that belief work in different places, and why did it fade?</p>
+    <p>One whole book a week for twelve weeks. You start with theories of the sacred king, then Rome and Christian Europe, then Islam, India and Tibet, then Hawai’i and West Africa, and end with how sacred kingship faded. Kingship and the Gods and The King’s Two Bodies stay from the earlier course; the other ten books are new. Two more books are optional. Choose a tile to open that week.</p>
+    <ul class="outcomes">
+      <li>Explain what scholars mean by sacred kingship and the main ways kings were thought to link people and the divine.</li>
+      <li>Explain the difference between a king who is a god on earth and a king who serves a higher truth.</li>
+      <li>Compare sacred kings in at least four parts of the world without forcing them into one pattern.</li>
+      <li>Write your own account of what a sacred king was for, and what ended it.</li>
+    </ul>
+    <p class="note-box">Several of these kings were also religious figures to living communities. The course reads their rituals as historical sources and does not argue about the truth of any faith. The documentaries are from YouTube creators and broadcasters of mixed quality; each is flagged, and every week pairs them with a scholar's book or article.</p>
+    <div class="key" aria-label="Evidence key">
+      <span><i class="dot primary"></i>Primary text</span>
+      <span><i class="dot scholar"></i>Scholarship</span>
+      <span><i class="dot debate"></i>Critique or method</span>
+      <span><i class="dot doc"></i>Documentary or talk, check its framing</span>
+    </div>
+  </section>
+  <div id="chambers"></div>
+  <section class="sources">
+    <h2>What was checked</h2>
+    <p>Every book was matched to a publisher, library catalog or review listing (author, publisher, year, and pages where listed). Articles were confirmed against Crossref earlier, and videos by title and channel on YouTube.</p>
+    <ul>
+      <li>Not found in any catalog, so left out: The Mandate of Heaven: The Divine Right of Kings in Chinese History, God-Kings of the Himalayas, and Divine Kingship in Ancient Egypt: History and Ideology. "Raja and pipe…" was read as describing The Hollow Crown.</li>
+      <li>Kings, Magic, and Medicine (Peavy) is self-published and about the Benin kingdom, not the Yoruba; it is optional.</li>
+      <li>Page counts differ between listings for On Kings, The Hollow Crown, The Millennial Sovereign and The Dalai Lamas.</li>
+      <li>No video was watched, and no book or article was read. Descriptions come from titles, abstracts and catalogue listings.</li>
+      <li>Items marked optional do not count toward progress.</li>
+    </ul>
+  </section>
+  <footer>Progress is saved in this browser only. Ask Claude for <code>quiz week N</code>, <code>essay</code> or <code>submit</code> when you are ready.</footer>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dTitle" tabindex="-1"></aside>
+
+<script>
+/* ---------- data ---------- */
+const YT = id => 'https://www.youtube.com/watch?v=' + id;
+const doi = d => 'https://doi.org/' + d;
+const wc = q => 'https://search.worldcat.org/search?q=' + encodeURIComponent(q);
+const mk = type => (id,title,by,note,link,ev,x) => Object.assign({id,type,title,by,note,link,ev:ev||'scholar'},x||{});
+const B = mk('book'), V = mk('video'), A = mk('article'), T = mk('text');
+const OPT = {optional:true,extra:true};
+
+const WEEKS = [
+ {unit:0,title:'What makes a king sacred?',focus:'What did scholars say kingship was before it was politics?',
+  gq:['What does Frankfort say a king does for the people and the land, in Egypt and in Mesopotamia?','Why do later scholars distrust the "killing of the divine king" story that Frazer made famous?'],
+  items:[
+   B('b1','Kingship and the Gods: A Study of Ancient Near Eastern Religion as the Integration of Society and Nature','Henri Frankfort, University of Chicago Press (1948)','The classic statement of the sacred king in Egypt and Mesopotamia. Read the whole book this week.',wc('Frankfort Kingship and the Gods University of Chicago Press 1948'),'scholar'),
+   V('v1','How Did Humans Invent Kings?','DoodleArtSimple','A popular explainer; check its claims against Frankfort.',YT('DOIBRPx-OSk'),'doc'),
+   V('v2','On Frazer’s “Golden Bough”, Chapter IV','Richard Preschel','A long talk on the chapter about the killing of the divine king. Frazer is dated; treat it as a theory to test.',YT('4NrFzMBEikQ'),'debate'),
+   V('v3','What Made Pharaohs Divine? The Secret Power Behind Egypt’s God-Kings','xethil, History For Sleep','A creator’s documentary. Check it against Frankfort.',YT('62nSFZPn5UM'),'doc'),
+   V('v4','Religion in Ancient Egypt','Let’s Talk Religion','A long introduction to the religion that framed the pharaoh.',YT('0mCwwITuTKI'),'doc'),
+   V('x1','The Golden Bough: The Killing of the Divine King (1/5)','nonaC barC (a René Girard excerpt)','A shorter take on the same theme.',YT('oVflfM57dEI'),'debate',OPT)
+  ]},
+ {unit:0,title:'On kings: two anthropologists',focus:'Where does the power of kings come from, according to Graeber and Sahlins?',
+  gq:['What do Graeber and Sahlins mean when they say kings were gods before they were rulers?','Why would a society stage rituals that mock or threaten its sacred king?'],
+  items:[
+   B('b2','On Kings','David Graeber and Marshall Sahlins, HAU Books (2017), about 536 pp','Two anthropologists on divine kingship and the origins of sovereignty, including Sahlins on "stranger kings". Free open-access PDF (CC BY). Read the whole book this week.','https://haubooks.org/wp-content/uploads/2018/01/On-Kings.pdf','scholar'),
+   A('a10','Kingship Is Dead, Long Live Kingship: Revisiting Rituals of Rebellion, Blasphemy, and the Sacred King','Robert A. Yelle, Asdiwal 19 (2024) 165–185','A recent look at rituals that mock the king and what they mean.',doi('10.3406/asdi.2024.1294'),'debate'),
+   B('q1','The Character of Kingship','Edited by Declan Quigley, Berg (2005), 268 pp','Anthropologists on what kingship is, across many societies. Optional: read it if you have time this week or later.',wc('Quigley The Character of Kingship Berg 2005'),'scholar',{optional:true})
+  ]},
+ {unit:0,title:'Between immanence and transcendence',focus:'Is the king a god on earth, or the servant of a higher truth?',
+  review:'Unit review essay (longer): using Frankfort, Graeber and Sahlins, and Moin and Strathern, say what made a king sacred, and where the three disagree.',
+  gq:['What do Moin and Strathern mean by immanence and transcendence?','How does China’s Mandate of Heaven fit their scheme?'],
+  items:[
+   B('b3','Sacred Kingship in World History: Between Immanence and Transcendence','Edited by A. Azfar Moin and Alan Strathern, Columbia University Press (2022)','Essays on kings from the Andes to the caliphs and Akbar. Read the whole book this week.',wc('Moin Strathern Sacred Kingship in World History Columbia 2022'),'scholar'),
+   V('n1','A. Azfar Moin and Alan Strathern on Sacred Kingship in World History','New Books Network (2023), about 47 minutes (podcast)','The two editors explain immanence and transcendence. Audio, not video.','https://newbooksnetwork.com/sacred-kingship-in-world-history','scholar'),
+   A('a1','The Cosmo-political Background of Heaven’s Mandate','David W. Pankenier, Early China 20 (1995) 121–176','The astronomical and political roots of the Zhou claim to rule.',doi('10.1017/s0362502800004466'),'scholar'),
+   A('a2','The “Mandate of Heaven”: Mencius and the Divine Command Theory of Political Legitimacy','Andrew Nuyen, Philosophy East and West 63.2 (2013) 113–126','Mencius on when a king loses heaven’s mandate.',doi('10.1353/pew.2013.0014'),'scholar'),
+   V('v5','What Is the Mandate of Heaven and How Did the Chinese Tributary System Work?','Kobean History','A short documentary-style explainer.',YT('3MZC-QQw7ao'),'doc')
+  ]},
+ {unit:1,title:'Rome: worshipping the emperor',focus:'Did Romans think their emperors were gods, and what did worship of them mean?',
+  gq:['What does Gradel mean by worship as a matter of status rather than belief?','How did worship of a living emperor differ from worship of a dead one?'],
+  items:[
+   B('b4','Emperor Worship and Roman Religion','Ittai Gradel, Oxford: Clarendon Press (2002), xvi + 398 pp','How Romans honoured emperors, living and dead, as divine. Read the whole book this week.',wc('Gradel Emperor Worship and Roman Religion Oxford 2002'),'scholar'),
+   A('r1','Review of Gradel, Emperor Worship and Roman Religion','Bryn Mawr Classical Review 2003.09.26','A review that sets Gradel against Simon Price’s Rituals and Power (1984).','https://bmcr.brynmawr.edu/?p=23385','debate'),
+   V('r2','The Cult of the Emperor in the Roman Empire','Kelly Macquire, World History Encyclopedia (2023)','A short explainer on how emperors were made gods after death.','https://www.worldhistory.org/video/3017','doc'),
+   V('r3','The Roman Imperial Cult','YouTube (speaker not confirmed)','A lecture-style video on the origins of emperor worship. Check its claims against Gradel.',YT('n8JJvHdCh9s'),'doc'),
+   A('r4','“A god among Caesars”: David Wardle’s inaugural lecture on the Roman emperor as god and man','University of Cape Town News (2009)','A report on the lecture, with a link to its audio.','https://www.news.uct.ac.za/article/-2009-10-26-a-god-among-caesars','scholar'),
+   V('r5','Augustus and the Cult of the Emperor: Divine Honours in Rome','Fexingo History podcast, about 8 minutes','A short audio episode on Augustus refusing temples in Rome while allowing them in the provinces. Popular, not academic.','https://podcastaddict.com/episode/https%3A%2F%2Faudio.fexingo.com%2Fhistory%2Faugustus-caesar%2Fepisode-0137.mp3&podcastId=7023352','doc')
+  ]},
+ {unit:1,title:'The king’s two bodies',focus:'How did medieval lawyers and theologians explain that a king was both a man and an office?',
+  gq:['What does Kantorowicz mean by the "body politic"?','How does this idea help a king keep his authority when the man dies?'],
+  items:[
+   B('b5','The King’s Two Bodies: A Study in Medieval Political Theology','Ernst H. Kantorowicz, Princeton University Press (1957)','A long and dense classic. Read the whole book this week; it is one of the heaviest weeks.',wc('Kantorowicz The King’s Two Bodies Princeton 1957'),'scholar'),
+   A('a6','Rituals, Kingship and Rebellion in Medieval Germany','Daniel Warner, History Compass 8.10 (2010) 1209–1220','How rituals of kingship worked in a European realm.',doi('10.1111/j.1478-0542.2010.00732.x'),'scholar'),
+   V('v10','Ernst Kantorowicz','Robert Lerner, Institute for Advanced Study','A scholar’s lecture on the author and his book (about 71 minutes).',YT('psKHcoUoXHE'),'scholar'),
+   V('v11','The Divine Right of Kings (Bossuet, James I, Louis XIV)','Tom Richey','A teacher’s overview of the doctrine of divine right.',YT('lZIgQGTCk8A'),'doc')
+  ]},
+ {unit:1,title:'The king’s body in ritual',focus:'What did Europeans do with the body of the king at his birth, crowning, healing touch and death?',
+  review:'Unit review essay (longer): how did Rome, Kantorowicz’s lawyers and Bertelli’s rituals each make the ruler more than a man?',
+  gq:['Why does Bertelli say the political and the religious were not yet separate?','What did the royal touch for scrofula do for the crown?'],
+  items:[
+   B('b6','The King’s Body: Sacred Rituals of Power in Medieval and Early Modern Europe','Sergio Bertelli, trans. R. Burr Litchfield, Penn State University Press (2001), 320 pp','Rituals of a king’s birth, coronation and death; first published in Italian in 1990. Read the whole book this week.',wc('Bertelli The King’s Body Sacred Rituals of Power Penn State 2001'),'scholar'),
+   A('a3','The King’s Evil and the Royal Touch: the medical history of scrofula','J. Murray, H. Rieder and A. Finley-Croswhite, International Journal of Tuberculosis and Lung Disease 20.6 (2016) 713–716','What scrofula was, and why the touch seemed to work.',doi('10.5588/ijtld.16.0229'),'scholar'),
+   V('v6','Why Monarchs Believed They Could Heal by Touch: The Truth About Touching for the King’s Evil','History Calling','A long documentary-style video (about 32 minutes).',YT('TGuhqnO42-M'),'doc'),
+   V('v21','The Execution of Charles I: Killing a King','Historic Royal Palaces','A short institutional film on the death of a sacred king (about 14 minutes).',YT('5FjfauwXoJ4'),'doc'),
+   A('a5','The King’s Evil Without the King: The Royal Touch during the Interregnum','D. Smith, Journal of Religious History 49.4 (2025) 439–454','The touch in the 1650s, with no king.',doi('10.1111/1467-9809.13158'),'scholar',OPT),
+   B('x3','Regicide and Revolution: Speeches at the Trial of Louis XVI','Edited by Michael Walzer, Cambridge University Press (1974; later editions)','Primary speeches from the French revolution on killing a king.',wc('Walzer Regicide and Revolution Speeches at the Trial of Louis XVI'),'primary',OPT)
+  ]},
+ {unit:2,title:'Islam: the millennial sovereign',focus:'How did Muslim emperors take on the aura of saints and messiahs?',
+  gq:['What is "millennial sovereignty", and why did it appear around the year 1000 of the Islamic calendar?','How did Mughal and Safavid rulers borrow from saints’ shrines and astrology?'],
+  items:[
+   B('b7','The Millennial Sovereign: Sacred Kingship and Sainthood in Islam','A. Azfar Moin, Columbia University Press (2012), xv + 343 pp','Sacred kingship in the Mughal and Safavid empires. Read the whole book this week.',wc('Moin The Millennial Sovereign Sacred Kingship and Sainthood in Islam Columbia 2012'),'scholar'),
+   A('m1','Kingship, Godship, Scholarship','UT Austin College of Liberal Arts, Life & Letters (2024)','A profile of Moin on why Akbar made his own body sacred.','https://lifeandletters.la.utexas.edu/2024/04/kingship-godship-scholarship/','scholar'),
+   A('m2','Kings and saints in Islam discussed','Dawn','A report on Moin talking about Mughal religion in Karachi.','https://dawn.com/news/1080786/kings-and-saints-in-islam-discussed','doc'),
+   A('m3','“In Praise of God, Sun and King”: lecture by Dr Azfar Moin','Religiology, UT Austin (2023)','A write-up of his lecture on inscriptions in Mughal tombs.','https://sites.utexas.edu/religiology/2023/07/06/in-praise-of-god-sun-and-king-lecture-by-dr-azfar-moin','scholar'),
+   A('m4','Review of The Millennial Sovereign','Audrey Truschke, International Journal of Middle East Studies 46 (2014)','A Mughal historian’s review of the book.','https://www.cambridge.org/core/journals/international-journal-of-middle-east-studies/article/azfar-moin-the-millennial-sovereign-sacred-kingship-and-sainthood-in-islam-south-asia-across-the-disciplines-new-york-columbia-university-press-2012-pp-368-5500-cloth-2800-paper/CB1C3703317499821D18CD7148056BEF','debate'),
+   V('m5','History and beliefs of Din-i Ilahi: the lost religion established by Emperor Akbar','YouTube (creator channel)','A popular video on Akbar’s court cult. Check it against Moin, who reads it differently.',YT('pCNwj2IpUus'),'doc')
+  ]},
+ {unit:2,title:'India: the hollow crown',focus:'What happened to the sacred authority of a South Indian king under colonial rule?',
+  gq:['What did the king of Pudukkottai give and receive, and why did that make him sacred?','What does Dirks mean by a "hollow" crown?'],
+  items:[
+   B('b8','The Hollow Crown: Ethnohistory of an Indian Kingdom','Nicholas B. Dirks, Cambridge University Press (1987; paperback 2007), about 500 pp','The little kingdom of Pudukkottai in Tamil Nadu. One of the longest books; read the whole book this week.',wc('Dirks The Hollow Crown Ethnohistory of an Indian Kingdom Cambridge'),'scholar'),
+   A('d1','Ritual Sovereignty and Ritual Policy','Hermann Kulke (free PDF, Heidelberg repository)','On Burton Stein’s idea of “ritual sovereignty” in South Indian kingdoms, the debate Dirks writes into.','https://fid4sa-repository.ub.uni-heidelberg.de/4029/1/Ritual%20Sovereignty%20and%20Ritual%20Policy.pdf','scholar'),
+   A('d2','Pudukkottai State','Wikipedia','Background on the Tondaiman kings, 1680 to 1948. Reference only; check dates against Dirks.','https://en.wikipedia.org/wiki/Pudukkottai_State','doc')
+  ]},
+ {unit:2,title:'Tibet: the Dalai Lamas',focus:'How did a line of reincarnated lamas become rulers of Tibet?',
+  review:'Unit review essay (longer): compare the Mughal emperor, the king of Pudukkottai and the Dalai Lama. Which kind of sacredness did each claim?',
+  gq:['How did reincarnation solve the problem of succession?','What did the Dalai Lamas’ protector deities do for their rule?'],
+  items:[
+   B('b9','The Dalai Lamas: A Visual History','Edited by Martin Brauen, Serindia (2005), about 304 pp','Essays and images on all fourteen Dalai Lamas. Many pages are pictures. Read the whole book this week.',wc('Brauen The Dalai Lamas A Visual History Serindia 2005'),'scholar'),
+   V('t2','The Mortality of the Dalai Lama and its Scriptural Sources: A Study of Tibetan Buddhist Political Theology','Ian MacCormack, Oxford Tibetan Graduate Studies Seminar, about 52 minutes (audio)','A scholar’s talk on the Fifth Dalai Lama and divine kingship.','https://podcasts.ox.ac.uk/mortality-dalai-lama-and-its-scriptural-sources-study-tibetan-buddhist-political-theology','scholar'),
+   A('t3','The History of the Dalai Lamas','Barry Boyce, Lion’s Roar','A readable overview of all fourteen.','https://lionsroar.com/the-history-of-the-dalai-lamas/','doc'),
+   A('t4','Review of The Dalai Lamas: A Visual History','José Cabezón, H-Buddhism (2009)','A scholar’s review of this week’s book.','https://www.info-buddhism.com/PDF/Reviewed-by-Jos%13e_Cabez%13on-on-Dalai-Lamas-A-Visual-History-by-M.Brauen.pdf','debate'),
+   V('t5','The Great Fifth','YouTube','A video on the Fifth Dalai Lama, who ruled Tibet from 1642 to 1682.',YT('hIVo7_D9dC0'),'doc'),
+   V('t6','The Dalai Lamas in Art (Part I)','YouTube','How the lineage was painted, starting with the Fifth.',YT('ZRqUZW5PWf0'),'doc')
+  ]},
+ {unit:3,title:'Hawai’i: how chiefs became kings',focus:'How did Hawaiian chiefs turn themselves into divine kings before Europeans arrived?',
+  gq:['What does the archaeology show changed when chiefs became kings?','How did the kapu (taboo) system mark a king as sacred?'],
+  items:[
+   B('b10','How Chiefs Became Kings: Divine Kingship and the Rise of Archaic States in Ancient Hawai’i','Patrick Vinton Kirch, University of California Press (2010), 288 pp','An archaeologist on the rise of divine kingship in Hawai’i. Read the whole book this week.',wc('Kirch How Chiefs Became Kings University of California Press 2010'),'scholar'),
+   A('h1','Review of How Chiefs Became Kings','Hawaiian Journal of History (University of Hawai’i eVols)','A review that calls the book very accessible.','https://evols.library.manoa.hawaii.edu/items/e25cd6a6-c5f9-4dbb-95fe-6bb396e8db77','debate'),
+   V('v15','History Summarized: Hawai’i','Overly Sarcastic Productions','A short comic overview; useful for the basics (about 13 minutes).',YT('xYouQESFE2A'),'doc'),
+   V('v16','Things That Would Get You Killed in Ancient Hawaii','Serious History','A creator’s video on the kapu system.',YT('0ffVj_R7VXo'),'doc')
+  ]},
+ {unit:3,title:'West Africa: a power like that of the gods',focus:'How is a Yoruba king made sacred, and what doubts do the rituals admit?',
+  gq:['What happens when a new oba of Ila Orangun is installed?','Why did Young and others question the old theories of the "divine king" in Africa?'],
+  items:[
+   B('b11','Yoruba Sacred Kingship: “A Power Like That of the Gods”','John Pemberton III and Funso S. Afọlayan, Smithsonian Institution Press (1996), 252 pp','Kingship in the Igbomina Yoruba town of Ila Orangun. Read the whole book this week.',wc('Pemberton Afolayan Yoruba Sacred Kingship A Power Like That of the Gods 1996'),'scholar'),
+   A('a7','Rituals of Nyoro Kingship','John Beattie, Africa 29.2 (1959) 134–145','A field study of the king’s rituals in Bunyoro.',doi('10.2307/1157516'),'scholar'),
+   A('a8','The Divine Kingship of the Jukun: A Re-evaluation of Some Theories','M. Young, Africa 36.2 (1966) 135–152','A challenge to the standard picture of divine kingship.',doi('10.2307/1158201'),'debate'),
+   A('a9','A Ritual of Kingship among the Swazi','Hilda Kuper, Africa 14.5 (1944) 230–257','The Swazi king’s great annual ceremony.',doi('10.2307/1157055'),'scholar'),
+   V('v14','Idris Elba’s Full Documentary About the Ashanti Kingdom','Kwaku Okyere Darko (a short upload)','A short clip from a longer documentary; check what the full film is.',YT('8ddwXdfyUgo'),'doc'),
+   B('p1','Kings, Magic, and Medicine','Daryl Peavy, Lulu (2009), about 232 pp','Self-published. On the kings, priests and healers of the Benin kingdom (Edo), not the Yoruba. Optional.',wc('Peavy Kings Magic and Medicine 2009'),'scholar',{optional:true}),
+   A('x2','Divine Kingship in West Africa','E. Geoffrey Parrinder, Numen 3.2 (1956) 111–121','A short survey.',doi('10.1163/156852756x00113'),'scholar',OPT)
+  ]},
+ {unit:3,title:'The end of enchantment, and the final project',focus:'Why did sacred kingship fade, what survives of it, and what is your answer to the course question?',
+  final:true,
+  gq:['What does Oakley say disenchanted kingship in the West?','What do the 2023 anointing and Japan’s accession rite still claim for a monarch?'],
+  items:[
+   B('b12','Kingship: The Politics of Enchantment','Francis Oakley, Blackwell (2006), xiii + 193 pp','A short history of sacral kingship from the ancient world to its fading in the West. Read the whole book this week.',wc('Oakley Kingship The Politics of Enchantment Blackwell 2006'),'scholar'),
+   A('a13','The Divinity of the Japanese Emperor','Kazuo Kawai, Political Science 10.2 (1958) 3–14','The emperor’s status after 1945, soon after the change.',doi('10.1177/003231875801000201'),'scholar'),
+   V('v19','King’s Coronation: Monarch Is Anointed with Holy Oil Behind Screens','Sky News','Broadcast footage of the anointing in 2023, kept hidden by a screen.',YT('cb3AB0BOXmA'),'doc'),
+   V('v20','Japan’s Emperor Naruhito Spends Symbolic Night with Sun Goddess to Complete Accession','Global News','A news report on the Daijosai rite.',YT('J1bJjI9StPw'),'doc'),
+   {id:'f2',type:'task',ev:'scholar',title:'Outline the final project and bring it to Claude for feedback',by:'Your own work',note:'Thesis, five sources, one objection you cannot fully answer.'},
+   {id:'f3',type:'task',ev:'scholar',title:'Final project: 3,000 to 4,000 words answering the course question',by:'Your own work',note:'Cite books from at least four different weeks.'},
+   A('a14','The Divinity of the Emperor and Postwar Japanese Conservative Nationalism','Y. Zhong, Religions 15.12 (2024) 1411','A recent open-access study.',doi('10.3390/rel15121411'),'scholar',OPT)
+  ]}
+];
+const UNITS = [
+ {n:'Unit 1: Theories of the sacred king',d:'Weeks 1 to 3'},
+ {n:'Unit 2: Rome and Christian Europe',d:'Weeks 4 to 6'},
+ {n:'Unit 3: Islam, India and Tibet',d:'Weeks 7 to 9'},
+ {n:'Unit 4: Hawai’i, West Africa and the end',d:'Weeks 10 to 12'}
+];
+
+
+/* ---------- state ---------- */
+const KEY = 'sacred-kings-course-v2';
+let S = {checks:{},mins:{},quiz:{},essay:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const TYPE_LABEL = {book:'Book',article:'Article',video:'Video',text:'Text',task:'Task'};
+const EV_LABEL = {primary:'Primary text',scholar:'Scholarship',debate:'Critique or method',doc:'Documentary or talk'};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const weekKeys = (w,i) => { const k = w.items.filter(x=>!x.optional).map(x=>'i:'+x.id); k.push('q:'+i,'e:'+i); return k; };
+function isDone(key){
+  if (key.startsWith('i:')) return !!S.checks[key.slice(2)];
+  if (key.startsWith('q:')) { const v=S.quiz[key.slice(2)]; return v!==undefined && v!==''; }
+  if (key.startsWith('e:')) return ['Submitted','Revised'].includes(S.essay[key.slice(2)]);
+}
+const UCOL = ['var(--u1)','var(--u2)','var(--u3)','var(--u4)'];
+const CHAMBERS = document.getElementById('chambers');
+let openWeek = -1, lastFocus = null;
+
+function renderTiles(){
+  let h='', last=-1;
+  WEEKS.forEach((w,i)=>{
+    if (w.unit!==last){
+      if (last>=0) h+='</div></section>';
+      h += `<section class="chamber"><h2>${UNITS[w.unit].n}</h2><p>${UNITS[w.unit].d}</p><div class="tiles">`; last=w.unit;
+    }
+    h += `<button class="tile" id="tile-${i}" data-w="${i}" style="--tc:${UCOL[w.unit]}" aria-label="Open week ${i+1}: ${esc(w.title)}"><span class="num">${i+1}</span><span class="tt">${esc(w.title)}</span><span class="ts" id="ts${i}"></span><span class="bar"><i id="tb${i}"></i></span></button>`;
+  });
+  h += '</div></section>';
+  CHAMBERS.innerHTML = h;
+}
+function itemHTML(it){
+  const kind = it.type==='task' ? '' : `<span class="tag">${TYPE_LABEL[it.type]}</span>`;
+  const title = it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title);
+  return `<li class="item${S.checks[it.id]?' checked':''}"><input type="checkbox" id="c-${it.id}" data-id="${it.id}"${S.checks[it.id]?' checked':''}>
+    <label for="c-${it.id}"><span class="ti">${title}</span>${it.optional?'<span class="opt">optional</span>':''}${it.extra?'<span class="opt">extra, not on your list</span>':''}
+    <span class="meta">${kind}<span class="tag"><i class="dot ${it.ev}"></i>${EV_LABEL[it.ev]}</span>${esc(it.by||'')}</span>${it.note?`<span class="note">${esc(it.note)}</span>`:''}</label></li>`;
+}
+function drawerHTML(i){
+  const w=WEEKS[i];
+  return `<button class="close" id="dClose">Close</button>
+    <h2 id="dTitle">Week ${i+1}: ${esc(w.title)}</h2>
+    <p class="focus">${esc(w.focus)}</p>
+    <h3>Material</h3><ul class="items">${w.items.map(itemHTML).join('')}</ul>
+    <h3>Guiding questions</h3><ol class="gq">${w.gq.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+    <h3>Quiz and essay</h3>
+    <p class="ask">${w.final?'The final project is your essay.':(w.review?esc(w.review):'Essay: 800 to 1,200 words on one of three prompts (argument, craft, personal myth).')} Ask Claude: <code>quiz week ${i+1}</code> or <code>essay week ${i+1}</code>.</p>
+    <div class="track">
+      <label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-k="quiz" data-w="${i}" value="${esc(S.quiz[i]??'')}"></label>
+      <label>Essay<select data-k="essay" data-w="${i}">${['Not started','Drafting','Submitted','Revised'].map(o=>`<option${(S.essay[i]||'Not started')===o?' selected':''}>${o}</option>`).join('')}</select></label>
+      <label>Minutes logged<input type="number" min="0" step="5" inputmode="numeric" data-k="mins" data-w="${i}" value="${esc(S.mins[i]??'')}"></label>
+    </div>`;
+}
+function openDrawer(i){
+  openWeek=i; lastFocus=document.activeElement;
+  const d=document.getElementById('drawer'); d.style.setProperty('--tc',UCOL[WEEKS[i].unit]);
+  d.innerHTML=drawerHTML(i); d.classList.add('on'); document.getElementById('scrim').classList.add('on');
+  document.getElementById('dClose').focus();
+}
+function closeDrawer(){
+  openWeek=-1; document.getElementById('drawer').classList.remove('on'); document.getElementById('scrim').classList.remove('on');
+  if (lastFocus && lastFocus.focus) lastFocus.focus();
+}
+
+/* ---------- crown ---------- */
+function drawCrown(doneArr, pct){
+  const N=WEEKS.length;
+  const d='M40 210 L40 120 L90 160 L130 70 L170 150 L210 70 L250 160 L300 120 L300 210 Z';
+  let svg=`<defs><clipPath id="cp"><path d="${d}"/></clipPath></defs><path class="empty" d="${d}"/>`;
+  const fh=140*pct/100;
+  svg+=`<rect class="fillg" x="30" y="${(210-fh).toFixed(1)}" width="280" height="${fh.toFixed(1)}" clip-path="url(#cp)"/><path class="outline" d="${d}"/>`;
+  svg+=`<circle class="orb" cx="130" cy="64" r="7"/><circle class="orb" cx="210" cy="64" r="7"/><circle class="orb" cx="40" cy="114" r="6"/><circle class="orb" cx="300" cy="114" r="6"/><circle class="orb" cx="170" cy="140" r="6"/>`;
+  svg+=`<rect x="30" y="210" width="280" height="40" rx="3" class="empty"/>`;
+  for(let i=0;i<N;i++){
+    const x=52+i*(236/(N-1)), y=230, col=['var(--u1)','var(--u2)','var(--u3)','var(--u4)'][WEEKS[i].unit], done=doneArr[i];
+    svg+=`<g class="gem" data-w="${i}" tabindex="0" role="button" aria-label="Open week ${i+1}: ${esc(WEEKS[i].title)}${done?', done':''}"><circle cx="${x.toFixed(1)}" cy="${y}" r="9" style="fill:${done?col:'var(--gem-off)'}"/><text x="${x.toFixed(1)}" y="${y}">${i+1}</text></g>`;
+  }
+  document.getElementById('crown').innerHTML=svg;
+}
+
+function update(){
+  let total=0, done=0, hrs=0; const doneArr=[];
+  WEEKS.forEach((w,i)=>{
+    const keys=weekKeys(w,i), d=keys.filter(isDone).length;
+    total+=keys.length; done+=d; doneArr.push(d===keys.length);
+    const ts=document.getElementById('ts'+i), tb=document.getElementById('tb'+i), tile=document.getElementById('tile-'+i);
+    ts.textContent=d+' of '+keys.length+' done'; tb.style.width=(100*d/keys.length)+'%'; tile.classList.toggle('full',d===keys.length);
+    hrs+=Number(S.mins[i]||0);
+  });
+  const pct=Math.round(100*done/total);
+  document.getElementById('sPct').textContent=pct+'%';
+  document.getElementById('sDone').textContent=done+' of '+total;
+  document.getElementById('sHrs').textContent=(hrs/60).toFixed(1);
+  drawCrown(doneArr,pct);
+  const nx=doneArr.indexOf(false);
+  document.getElementById('next').textContent = nx<0 ? 'The crown is complete' : (done===0?'Start with week 1: ':'Next: week '+(nx+1)+': ')+WEEKS[nx].title;
+}
+
+/* ---------- events ---------- */
+CHAMBERS.addEventListener('click', e=>{ const t=e.target.closest('.tile'); if(t) openDrawer(Number(t.dataset.w)); });
+document.getElementById('crown').addEventListener('click', e=>{ const g=e.target.closest('.gem'); if(g) openDrawer(Number(g.dataset.w)); });
+document.getElementById('crown').addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ const g=e.target.closest&&e.target.closest('.gem'); if(g){ e.preventDefault(); openDrawer(Number(g.dataset.w)); } } });
+document.getElementById('scrim').addEventListener('click', closeDrawer);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && openWeek>=0) closeDrawer(); });
+const drawer=document.getElementById('drawer');
+drawer.addEventListener('click', e=>{ if(e.target.id==='dClose') closeDrawer(); });
+drawer.addEventListener('change', e=>{
+  const t=e.target;
+  if (t.matches('input[type=checkbox]')){ S.checks[t.dataset.id]=t.checked; t.closest('.item').classList.toggle('checked',t.checked); }
+  else if (t.dataset.k){
+    const w=t.dataset.w,k=t.dataset.k;
+    if (k==='quiz') S.quiz[w]= t.value===''?'':Math.max(0,Math.min(100,Number(t.value)));
+    if (k==='mins') S.mins[w]=t.value;
+    if (k==='essay') S.essay[w]=t.value;
+  }
+  save(); update();
+});
+drawer.addEventListener('input', e=>{ const t=e.target; if (t.dataset.k==='mins'){ S.mins[t.dataset.w]=t.value; save(); update(); } });
+document.getElementById('theme').addEventListener('click', ()=>{
+  const r=document.documentElement; const dark=getComputedStyle(r).getPropertyValue('--page').trim()==='#0F0710';
+  r.setAttribute('data-theme', dark?'light':'dark');
+});
+document.getElementById('reset').addEventListener('click', ()=>{
+  if (confirm('Reset all progress in this browser? This cannot be undone.')){ S={checks:{},mins:{},quiz:{},essay:{}}; save(); closeDrawer(); update(); }
+});
+renderTiles(); update();
+</script>
+</body>
+</html>
+
+</body></html>

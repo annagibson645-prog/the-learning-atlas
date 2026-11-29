@@ -1,0 +1,531 @@
+<!doctype html><html><head><!-- /frame-runtime --><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Murid Path</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dune:#E8D9B4;        /* day dune */
+  --dune-2:#DCC998;
+  --sand:#F2E8CE;
+  --ink:#2A2015;         /* umber ink */
+  --ink-2:#5A4B36;
+  --mirage:#2C6A7A;      /* links */
+  --oasis:#37744B;       /* crossed */
+  --sun:#C98A1E;         /* current well */
+  --shade:#34406B;       /* dusk blue */
+  --line:rgba(42,32,21,.22);
+  --serif:'Literata',Georgia,serif;
+  --display:'Amiri',Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --dune:#111936;--dune-2:#1A2347;--sand:#172041;--ink:#EADFC4;--ink-2:#B3A78C;
+    --mirage:#7CC1CF;--oasis:#6DBF85;--sun:#E9B64A;--shade:#8E9CD6;--line:rgba(234,223,196,.22);
+  }
+}
+:root[data-theme="dark"]{
+  --dune:#111936;--dune-2:#1A2347;--sand:#172041;--ink:#EADFC4;--ink-2:#B3A78C;
+  --mirage:#7CC1CF;--oasis:#6DBF85;--sun:#E9B64A;--shade:#8E9CD6;--line:rgba(234,223,196,.22);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--dune);color:var(--ink);font-family:var(--serif);font-size:17.5px;line-height:1.6}
+a{color:var(--mirage);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,.well:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.layout{display:grid;gap:28px;padding:24px 0 80px}
+@media(min-width:980px){.layout{grid-template-columns:350px 1fr;gap:56px;align-items:start;padding-top:36px}.aside{position:sticky;top:20px}}
+
+/* route */
+.aside h1{font-family:var(--display);font-size:2.6rem;line-height:1;margin:0 0 4px;font-weight:700}
+.aside .sub{margin:0 0 12px;color:var(--ink-2);font-style:italic}
+.route{width:100%;max-width:330px;display:block;margin:0 auto 6px;touch-action:manipulation}
+.route .ripple{fill:none;stroke:var(--line);stroke-width:1}
+.route .track{fill:none;stroke:var(--ink-2);stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}
+.route .crossed{fill:none;stroke:var(--oasis);stroke-width:3;stroke-linecap:round}
+.route .well circle{fill:var(--dune);stroke:var(--ink);stroke-width:1.6}
+.route .well.done circle{fill:var(--oasis);stroke:var(--oasis)}
+.route .well.now circle{fill:var(--sun);stroke:var(--ink);stroke-width:2.4}
+.route .well text{font-family:var(--serif);font-size:11px;text-anchor:middle;dominant-baseline:central;fill:var(--ink);pointer-events:none;font-weight:600}
+.route .well.done text{fill:var(--dune)}
+.route .well{cursor:pointer}
+.route .well:hover circle{stroke-width:3}
+.stage{font-family:var(--display);font-size:1.35rem;line-height:1.2;margin:6px 0 2px;font-weight:700}
+.stagenote{color:var(--ink-2);font-size:.95rem;margin:0 0 14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.stat{border-top:2px solid var(--ink);padding-top:6px}
+.stat span{display:block;font-size:.78rem;color:var(--ink-2)}
+.stat strong{font-family:var(--display);font-size:1.7rem;font-weight:700;line-height:1.1}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button.t{font-family:var(--serif);font-size:.85rem;padding:8px 12px;background:transparent;border:1px solid var(--ink);color:var(--ink);cursor:pointer;border-radius:2px}
+button.t:hover{background:var(--ink);color:var(--dune)}
+
+/* main */
+.question{font-family:var(--display);font-size:1.75rem;line-height:1.25;margin:0 0 12px;font-weight:700;max-width:30ch}
+.lede{margin:0 0 8px;max-width:62ch}
+.outcomes{margin:12px 0 18px;padding-left:1.2em;max-width:62ch}
+.respect{border-left:4px solid var(--sun);padding:4px 0 4px 14px;margin:0 0 22px;max-width:62ch}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.85rem;margin:0 0 26px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.dot.bamba{background:var(--oasis)}
+.dot.classical{background:var(--shade)}
+.dot.scholar{background:var(--ink)}
+.dot.popular{background:transparent;border:2px solid var(--ink-2)}
+.unit{margin:34px 0 10px}
+.unit h2{font-family:var(--display);font-size:1.6rem;margin:0;font-weight:700}
+.unit p{margin:2px 0 0;color:var(--ink-2);font-style:italic}
+details.week{border-top:1px solid var(--line);scroll-margin-top:16px}
+details.week:last-of-type{border-bottom:1px solid var(--line)}
+details.week>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;padding:14px 0}
+details.week>summary::-webkit-details-marker{display:none}
+.wn{font-size:.85rem;color:var(--ink-2);min-width:4.2em}
+.wt{font-family:var(--display);font-size:1.3rem;font-weight:700;line-height:1.2}
+.wc{font-size:.85rem;color:var(--ink-2);white-space:nowrap}
+.wc.full{color:var(--oasis);font-weight:600}
+.wbar{grid-column:1/-1;height:3px;background:var(--line);margin-top:-6px}
+.wbar i{display:block;height:100%;background:var(--shade);width:0;transition:width .3s}
+.wbar i.full{background:var(--oasis)}
+.wbody{padding:2px 0 24px 0}
+@media(min-width:640px){.wbody{padding-left:calc(4.2em + 14px)}}
+.focus{font-style:italic;margin:0 0 14px;max-width:62ch}
+.wbody h3{font-size:1rem;margin:18px 0 6px;font-weight:600}
+.items{list-style:none;margin:0;padding:0}
+.item{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:8px 0;border-bottom:1px dotted var(--line)}
+.item input{width:20px;height:20px;margin:3px 0 0;accent-color:var(--oasis);cursor:pointer}
+.item label{cursor:pointer;display:block}
+.item .ti{font-weight:500}
+.item.checked .ti{text-decoration:line-through;text-decoration-color:var(--ink-2);color:var(--ink-2)}
+.meta{display:block;font-size:.82rem;color:var(--ink-2);margin-top:1px}
+.meta .tag{display:inline-flex;align-items:center;gap:5px;margin-right:10px}
+.opt{font-size:.75rem;border:1px solid var(--ink-2);padding:0 5px;border-radius:2px;margin-left:6px;color:var(--ink-2)}
+.swap{font-size:.75rem;border:1px solid var(--sun);padding:0 5px;border-radius:2px;margin-left:6px}
+.note{display:block;font-size:.95rem;margin-top:3px;max-width:60ch}
+.gq{margin:0;padding-left:1.2em;max-width:60ch}
+.gq li{margin:3px 0}
+.track{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:16px;padding:12px;background:var(--sand);border:1px solid var(--line)}
+.track label{font-size:.8rem;color:var(--ink-2);display:grid;gap:3px}
+.track input,.track select{font:inherit;font-size:.95rem;padding:6px 8px;background:var(--dune);color:var(--ink);border:1px solid var(--ink-2);border-radius:2px;width:100%}
+.ask{font-size:.88rem;color:var(--ink-2);margin:8px 0 0;max-width:62ch}
+.ask code{font-family:inherit;background:var(--sand);padding:0 4px}
+.sources{margin-top:46px;padding-top:16px;border-top:2px solid var(--ink);max-width:66ch}
+.sources h2{font-family:var(--display);font-size:1.4rem;margin:0 0 6px}
+.sources p,.sources li{font-size:.96rem}
+footer{font-size:.8rem;color:var(--ink-2);margin-top:28px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:480px){.wc{display:none}details.week>summary{grid-template-columns:auto 1fr}.route{max-width:260px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="layout">
+
+<aside class="aside">
+  <h1>Sufism and the Murid Path</h1>
+  <p class="sub">Sixteen wells on the crossing</p>
+  <svg class="route" id="route" viewBox="0 0 320 560" role="img" aria-label="A winding caravan route with sixteen wells, one for each week"></svg>
+  <p class="stage" id="stage"></p>
+  <p class="stagenote" id="stagenote"></p>
+  <div class="stats">
+    <div class="stat"><span>Complete</span><strong id="sPct">0%</strong></div>
+    <div class="stat"><span>Tasks done</span><strong id="sDone">0</strong></div>
+    <div class="stat"><span>Hours logged</span><strong id="sHrs">0</strong></div>
+  </div>
+  <div class="tools">
+    <button class="t" id="expand">Open all weeks</button>
+    <button class="t" id="theme">Switch day or night</button>
+    <button class="t" id="reset">Reset progress</button>
+  </div>
+</aside>
+
+<main>
+  <p class="question">How did Cheikh Amadou Bamba root the Sufi path in Senegal, and how does that path sit within the wider Sufi tradition?</p>
+  <p class="lede">The course starts with Bamba's own teaching and the history of the Muridiyya, moves to Touba and Murid life, then widens to the classical Sufi sources and the main scholarly accounts. You read, watch and write every week. Ten hours a week is the plan, and the long weeks say so.</p>
+  <ul class="outcomes">
+    <li>Read Bamba's Masalik al-Jinan and place it among his other writings and the Murid education he built.</li>
+    <li>Tell the historical story of the Muridiyya from the sources, and see where scholars disagree.</li>
+    <li>Know the classical Sufi vocabulary of stations, states and sainthood that later teaching draws on.</li>
+    <li>Judge any claim about Sufism, including about the Murids, by asking who wrote it down and what they wanted.</li>
+  </ul>
+  <p class="respect">These are study resources, not replacements for guidance from your teachers. Scholars describe the Muridiyya from the outside. Where an academic reading and your own community's teaching differ, your teachers remain the authority for practice. The course helps you read the scholarship with care.</p>
+  <div class="key" aria-label="Evidence key">
+    <span><i class="dot bamba"></i>Bamba's own words</span>
+    <span><i class="dot classical"></i>Classical Sufi text</span>
+    <span><i class="dot scholar"></i>Scholarship</span>
+    <span><i class="dot popular"></i>Talk or documentary, check its framing</span>
+  </div>
+  <div id="weeks"></div>
+
+  <section class="sources">
+    <h2>What was checked</h2>
+    <p>The 15 books, 15 videos and 15 articles come from your PDF. Your rule is English sources only, so I replaced the items that were French or whose language was not stated.</p>
+    <ul>
+      <li>Replaced videos: the French Babou interview and the French Junayd talk, and the Babou diaspora talk whose language is not stated. In their place: two English Babou lectures and Knysh on the shaykh and disciple.</li>
+      <li>Replaced articles: four French articles by Sophie Bava, with English articles by Mbacke (2025), Ngom (2009), Babou (2005) and a 2012 article on the Murid doctrine of work.</li>
+      <li>Confirmed in library or publisher records in this session: Babou's book, Cruise O'Brien, Ross, Roberts, Schimmel, Sells, Knysh's translation of Qushayri, Chittick's Sufi Path of Love, the English Babou, Ngom, Mbacke and Doctrine of Work articles, and the Babou, Knysh and Wright and Ware lecture listings.</li>
+      <li>A second, independent check then confirmed the rest of the list: the other books, the articles by Ross, de Jong, Roberts (two), Onoma, Melchert, Ernst and Ohlander, and the title and channel of all 12 videos that came from your PDF. It corrected de Jong's title, added the Mbacke book's year and Ohlander's issue, completed the Ghazali video title, and named Kota Kariya as the author of the doctrine-of-work article.</li>
+      <li>Still unconfirmed: Paoletti's article title and pages. Open its link to check.</li>
+      <li>Masalik al-Jinan: the linked English text on archive.org is the abridged version (preamble and first three parts). The Hub Foundation PDF has short excerpts only. A complete English edition was not located.</li>
+      <li>No video was watched. Titles and channels were confirmed; the language was not checked by listening.</li>
+      <li>Extras marked "extra, not on your list" come from my own research: 10 books (including Jihad of the Pen), 13 videos, 11 articles and 4 Murid texts online (3 from Boston University). They are optional and not counted toward progress. I confirmed that the books and articles exist in library, publisher or journal records and that the video titles appear in YouTube listings. I have not watched or read them, and I did not open the three Boston University Ajami text pages.</li>
+      <li>Details I could not confirm for some extras: the authors of "From American to Cissé" and "Black Muslimness Mobilized", the author and order in the Religions 2015 article, the year of the Rosander article, and the exact year of Robinson's second article.</li>
+    </ul>
+  </section>
+  <footer>Progress is saved in this browser only. Ask Claude for <code>quiz week N</code>, <code>essay</code> or <code>submit</code> when you are ready.</footer>
+</main>
+
+</div>
+</div>
+
+<script>
+/* ---------- course data ---------- */
+const YT = id => 'https://www.youtube.com/watch?v=' + id;
+const wc = q => 'https://search.worldcat.org/search?q=' + encodeURIComponent(q);
+const gs = q => 'https://scholar.google.com/scholar?q=' + encodeURIComponent(q);
+const B = (id,title,by,note,link,ev='scholar',x={}) => Object.assign({id,type:'book',ev,title,by,note,link},x);
+const V = (id,title,by,note,link,ev='popular',x={}) => Object.assign({id,type:'video',ev,title,by,note,link},x);
+const A = (id,title,by,note,link,ev='scholar',x={}) => Object.assign({id,type:'article',ev,title,by,note,link},x);
+const SW = {swap:true};
+
+const WEEKS = [
+ {unit:0,title:'Bamba in his own words',focus:'What does Cheikh Amadou Bamba teach in Masalik al-Jinan about discipline, knowledge, worship and purification?',
+  gq:['Which of his teachings are about the heart and which about conduct?','Where does he draw on earlier Sufi writing, and where does he go his own way?'],
+  items:[
+   B('b1','Masalik al-Jinan, in English as Ways unto Heaven or Pathways to Paradise','Cheikh Ahmadou Bamba, with commentary by Abdoul Aziz Mbacke','Your first priority. The linked English text is the abridged "lightened" version (preamble and first three parts), translated by Abdoul Aziz Mbacke. Look for the complete edition.','https://archive.org/stream/khassida-english/massalik-en_djvu.txt','bamba'),
+   A('a1','Educating the Murid: Theory and Practices of Education in Amadu Bamba’s Thought','Cheikh Anta Babou, Journal of Religion in Africa 33.3 (2003) 310–327','Bamba’s educational thought and the centrality of spiritual formation.','https://doi.org/10.1163/157006603322663523'),
+   A('a2','Aḥmadu Bamba and the Preceding Sufi Heritage: Tracing the Intellectual Sources of Bamba’s Sufi Writings','Khadim Cheikhouna Mbacke, Tasavvuf Araştırmaları Enstitüsü Dergisi 4.1 (2025) 69–100','Open access. Replaces a French article on your list.','https://dergipark.org.tr/en/pub/taed/article/1702069','scholar',SW),
+   V('v1','Ahmadou Bamba: The Muslim Who Fought French Colonialism through Nonviolence','Let’s Talk Religion','Substantial introduction to his life, writings and resistance. English.',YT('HtzUfbHMoWE')),
+   B('x1','Jihad of the Pen: The Sufi Literature of West Africa','Rudolph Ware, Zachary Wright, Amir Syed (eds.), American University in Cairo Press (2018)','Ware’s translations of Bamba, including The Valiant One and Gifts of the Benefactor. About 320 pages.','https://aucpress.com/9789774168635/jihad-of-the-pen/','bamba',{optional:true,extra:true})
+  ]},
+ {unit:0,title:'The founding of the Muridiyya',focus:'How did Bamba’s life, exile and teaching found the Muridiyya, and what is the "greater jihad"?',
+  gq:['What does Babou restore to the story that earlier writing left out?','How do Murid accounts and colonial records describe the same events differently?'],
+  items:[
+   B('b2','Fighting the Greater Jihad: Amadu Bamba and the Founding of the Muridiyya of Senegal, 1853–1913','Cheikh Anta Babou, Ohio University Press (2007)','Your first historical study of Bamba. Draws on Arabic, French, Wolof, oral and visual sources.','https://archive.org/details/fightinggreaterj0000babo/mode/2up'),
+   V('v3','A West African Sufi Master on the Global Stage','Cheikh A. Babou','English lecture on Bamba’s order beyond Senegal. Replaces the diaspora talk whose language was not stated.',YT('6MRWQj-cB7w'),'scholar',SW),
+   V('v4','Islamic Pacifism in West Africa','Let’s Talk Religion','Places Bamba in a wider West African conversation about nonviolence. English.',YT('R-0iPcjQdrI')),
+   A('a3','Remembering the Nation: The Mourid Maggal in Saint Louis, Senegal','Ferdinand de Jong, Cahiers d’études africaines 197 (2010) 123–151','English, open access. Remembrance, colonial history and belonging.','https://journals.openedition.org/etudesafricaines/15810?lang=en')
+  ]},
+ {unit:0,title:'Senegal’s brotherhoods',focus:'What does the Muridiyya share with Senegal’s other Sufi orders, and what is distinctive?',
+  gq:['What do the founders and orders have in common in teaching and organization?','What would you point to as most distinctive about the Murid way?'],
+  items:[
+   B('b3','Sufism and Religious Brotherhoods in Senegal','Khadim Mbacke, Markus Wiener Publishers (2005)','Founders, teachings, organization and relationships of Senegal’s Sufi traditions.',wc('Khadim Mbacke Sufism and Religious Brotherhoods in Senegal')),
+   V('v8','Sufi Adab as Pedagogy: Shaykh–Murid Relationship across the Ages','Alexander Knysh','English lecture on the teacher and disciple bond. Replaces the French Junayd talk.',YT('tD1a_job8Sk'),'scholar',SW)
+  ]},
+ {unit:0,title:'A Murid history and its community',focus:'How do Murids tell their own history, and what does that show about colonialism and modernity?',
+  gq:['What sources does Glover use that Babou does not, and the reverse?','How do dahiras keep a community learning together?'],
+  items:[
+   B('b4','Sufism and Jihad in Modern Senegal: The Murid Order','John Glover, University of Rochester Press (2007)','Murid historical narratives and responses to colonialism and modernity. Read beside Babou; the interpretations differ.','https://boydellandbrewer.com/book/sufism-and-jihad-in-modern-senegal-9781580462686/'),
+   A('a4','Brotherhood Solidarity, Education and Migration: The Role of the Dahiras among the Murid Muslim Community of New York','Cheikh Anta Babou, African Affairs 101.403 (2002) 151–170','How dahiras sustain education, solidarity and community in migration.','https://doi.org/10.1093/afraf/101.403.151'),
+   A('a5','Aḥmadu Bamba’s Pedagogy and the Development of ʿAjamī Literature','Fallou Ngom, African Studies Review 52.1 (2009) 99–123','Wolofal and the spread of the Murid ethos. Replaces a French article.','https://resolve.cambridge.org/core/journals/african-studies-review/article/ahmadu-bambas-pedagogy-and-the-development-of-ajami-literature/C57BFD9EDF7BF7238DCC4957D5AAAF14','scholar',SW)
+  ]},
+ {unit:0,title:'Reading the early scholarship critically',focus:'What did the 1971 classic get right and wrong, and how did later work answer it?',
+  gq:['Which questions did Cruise O’Brien ask, and which did he leave out?','How does Babou explicitly restore religious purpose to the story?'],
+  review:'Unit review essay (longer): how Babou, Glover and Cruise O’Brien each explain the Muridiyya, and which explanation you find fullest.',
+  items:[
+   B('b7','The Mourides of Senegal: The Political and Economic Organization of an Islamic Brotherhood','Donal B. Cruise O’Brien, Clarendon Press, Oxford (1971)','A classic of social science. Not sufficient as an account of Murid spirituality. Read beside Babou.','https://archive.org/details/mouridesofsenega0000crui'),
+   V('v2','The Murid Ethic and the Spirit of Entrepreneurship','Cheikh Anta Babou, DRI conference (2015)','English lecture on work and belief. Replaces the French Babou interview.',YT('tgzpev8ZEYA'),'scholar',SW),
+   A('a6','The Murid Order and Its ‘Doctrine of Work’','Kota Kariya, Journal of Religion in Africa 42.1 (2012) 54–75','Replaces a French article.','https://doi.org/10.1163/157006612X629041','scholar',SW)
+  ]},
+ {unit:1,title:'Touba, the sacred city',focus:'How is Touba understood and built as the spatial expression of a spiritual project?',
+  gq:['How do Touba’s layout and architecture express ideas of paradise?','What do burial preferences say about belonging to Touba?'],
+  items:[
+   B('b5','Sufi City: Urban Design and Archetypes in Touba','Eric S. Ross, University of Rochester Press (2006)','Touba’s architecture, landscape and urban organization.','https://books.google.com/books/about/Sufi_City.html?id=8UT0XfS6OzQC'),
+   A('a7','Touba: A Spiritual Metropolis in the Modern World','Eric Ross, Canadian Journal of African Studies 29.2 (1995) 222–259','Foundational article on Touba as a spiritual, urban and institutional center.','https://doi.org/10.1080/00083968.1995.10804380'),
+   A('a8','Contesting Space, Shaping Places: Making Room for the Muridiyya in Colonial Senegal, 1912–45','Cheikh Anta Babou, Journal of African History 46.3 (2005) 405–426','How sheikhs and disciples made sacred space in Bawol. Replaces a French article on the Magal.','https://cambridge.org/core/journals/journal-of-african-history/article/contesting-space-shaping-places-making-room-for-the-muridiyya-in-colonial-senegal-191245/3D0A8D4F5F94EF7D2261554C7AD5EB64','scholar',SW),
+   A('a9','The Grave Preferences of Mourides in Senegal: Migration, Belonging, and Rootedness','Ato Kwamena Onoma, Africa Spectrum 53.3 (2018) 65–88','Open-access version available.','https://journals.sagepub.com/doi/10.1177/000203971805300303')
+  ]},
+ {unit:1,title:'Bamba’s image, art and the city',focus:'How do images, music and everyday art carry Murid devotion in urban Senegal?',
+  gq:['What does the photographic portrait mean in Murid accounts, and how is it read by outsiders?','Which arts do you recognize from your own experience, and which are new to you?'],
+  review:'Unit review essay (longer): how Touba, images and the diaspora keep Murids tied to Bamba.',
+  items:[
+   B('b6','A Saint in the City: Sufi Arts of Urban Senegal','Allen F. Roberts and Mary Nooter Roberts, UCLA Fowler Museum (2003)','Bamba’s image, devotional art and memory in everyday life.',wc('Roberts A Saint in the City Sufi Arts of Urban Senegal')),
+   A('a10','A Saint in the City: Sufi Arts of Urban Senegal','Allen F. Roberts and Mary Nooter Roberts, African Arts 35.4 (2002) 52–73, 93–96','The journal article; not the same publication as the book.',gs('Roberts A Saint in the City Sufi Arts of Urban Senegal African Arts 2002')),
+   A('a11','Pape Diop’s Mystical Graffiti: A Twenty-Year Retrospective','Allen F. Roberts and Mary Nooter Roberts, African Arts 57.3 (2024) 66–83','Mystical imagery in Dakar today.','https://doi.org/10.1162/afar_a_00776'),
+   A('a12','Searching for the Origin(al): On the Photographic Portrait of the Mouride Sufi Saint Amadou Bamba','Giulia Paoletti, Cahiers d’études africaines 230 (2018) 323–348','English, open access. Takes Murid accounts of the photograph seriously. Title and pages not independently confirmed; open the link to check.','https://journals.openedition.org/etudesafricaines/22096?lang=en'),
+   V('v10','What is Sufi Music? (The Sound of Islamic Mysticism)','Let’s Talk Religion','Devotional sound and samaʿ. Use it comparatively; not every practice shown is a Murid practice.',YT('nMaPYccAzfw'))
+  ]},
+ {unit:2,title:'What is Sufism? A short introduction',focus:'How do Sufis understand God, the human being, transformation and love?',
+  gq:['Which of Chittick’s terms would you most want to hear your own teachers discuss?','What does a short introduction leave out?'],
+  items:[
+   B('b8','Sufism: A Short Introduction','William C. Chittick, Oneworld (2000)','Concise treatment of God, the human being, spiritual transformation and love.',wc('Chittick Sufism A Short Introduction Oneworld')),
+   V('v5','What is Sufism?','Let’s Talk Religion','History, practices, institutions and common misconceptions. English.',YT('Yc9k9nvIHOU')),
+   A('a13','Sufism in Medieval Muslim Societies','Erik S. Ohlander, History Compass 8.6 (2010)','A survey of Sufi communities in medieval Muslim social and religious life.','https://doi.org/10.1111/j.1478-0542.2010.00683.x')
+  ]},
+ {unit:2,title:'Sufism within Islam',focus:'Why must Sufism be understood within Islam, and what do claims of non-Islamic origins miss?',
+  gq:['What would you say to someone who claims Sufism comes from outside Islam?','How does Ernst show the difference between a real historical encounter and a vague parallel?'],
+  items:[
+   B('b10','Sufism: An Introduction to the Mystical Tradition of Islam','Carl W. Ernst, Shambhala (1997, as The Shambhala Guide to Sufism; reissued 2011)','Strong on Sufi diversity and on not separating Sufism from Islam.',wc('Carl Ernst Sufism An Introduction to the Mystical Tradition of Islam')),
+   V('v6','How is Sufism related to Islam?','Let’s Talk Religion','Distinguishes historically Islamic Sufi traditions from detached presentations.',YT('dflhkfF558c')),
+   V('v14','What Is Sufism? Islam and Mystical Experience','Alex O’Connor with Filip Holm','Long interview on Sufism, Islam and mystical experience. An educational conversation, not lineage instruction.',YT('ieSn9zGXAmU')),
+   A('a14','Situating Sufism and Yoga','Carl W. Ernst, Journal of the Royal Asiatic Society 15.1 (2005) 15–43','How to evaluate claims about non-Islamic origins.','https://doi.org/10.1017/S1356186304004675')
+  ]},
+ {unit:2,title:'The formative period',focus:'How did Sufi communities, ideas of sainthood and mystical currents take shape from the ninth to the twelfth century?',
+  gq:['What turned asceticism into a mystical discourse, in Melchert’s argument?','How does Karamustafa’s picture of early communities differ from later tidy histories?'],
+  items:[
+   B('b11','Sufism: The Formative Period','Ahmet T. Karamustafa, Edinburgh University Press and University of California Press (2007)','Ninth to twelfth century: communities, sainthood and mystical currents.','https://archive.org/details/sufismformativep0000kara'),
+   A('a15','The Transition from Asceticism to Mysticism at the Middle of the Ninth Century C.E.','Christopher Melchert, Studia Islamica 83 (1996) 51–70','A scholarly reconstruction, not a theological judgment on Sufism.','https://doi.org/10.2307/1595736')
+  ]},
+ {unit:2,title:'The classical manual',focus:'What are the classical stations and states, and what does the Epistle teach about ethics, discipline and sainthood?',
+  gq:['Which stations and states do you see echoed in Bamba’s writing?','Why did Qushayri gather the lives of earlier Sufis?'],
+  items:[
+   B('b13','Al-Qushayri’s Epistle on Sufism','Abu al-Qasim al-Qushayri, translated by Alexander Knysh, Garnet (2007)','Classical manual of Sufi ethics, terminology, exemplary lives, states and stations.','https://archive.org/details/QushayriRisala','classical'),
+   V('v7','Al-Ghazali: The Reviver of Religious Sciences','Let’s Talk Religion','Introduces his life and teaching and common misconceptions. English.',YT('ZL-ZxXQ6HCU')),
+   V('v15','Al-Ghazali: The Muslim Theologian Who Lost Faith in Theology','ReligionForBreakfast','His crisis, retreat and turn to experiential knowledge.',YT('CuKJOW-iUYY'))
+  ]},
+ {unit:2,title:'Early voices in their own words',focus:'How did the Qur’an, prayer and spiritual experience shape early Sufi language?',
+  gq:['Which early text reads most like the voice of a teacher you know?','What does hearing the early texts add beyond a modern summary?'],
+  items:[
+   B('b14','Early Islamic Mysticism: Sufi, Qur’an, Miʿraj, Poetic and Theological Writings','Michael A. Sells, Paulist Press (1996)','Translated primary-source anthology.',wc('Sells Early Islamic Mysticism Paulist Press'),'classical'),
+   V('v9','Mystical Love & Sufi Women','Let’s Talk Religion','Rabiʿa al-ʿAdawiyya and ʿAʾiša al-Baʿuniyya, beyond the male teachers on most lists. English.',YT('cVSZaxcg6RY'))
+  ]},
+ {unit:2,title:'The great survey',focus:'What are the major figures, practices, poetry and symbols of Sufism, and what has since been revised?',
+  gq:['Which parts of Schimmel’s survey rely on later or non-African examples?','What would a Senegalese or West African chapter add?'],
+  heavy:'Long week: Schimmel’s survey is about 500 pages. Read the chapters on the early period and on orders closely and skim the rest.',
+  items:[
+   B('b9','Mystical Dimensions of Islam','Annemarie Schimmel, University of North Carolina Press (1975)','Classic survey of figures, devotion, poetry, symbolism and history. Supplement it with recent and African-focused work.','https://www.uncpress.org/book/9780807899762/mystical-dimensions-of-islam/')
+  ]},
+ {unit:2,title:'A new history of Sufism',focus:'How do historians’ categories differ from practitioners’ accounts?',
+  gq:['Where does Knysh say the word "Sufism" misleads?','Which of his claims would your teachers push back on, and why?'],
+  heavy:'Advanced week: dense and long. Read the introduction and the chapters on teachings and institutions first.',
+  items:[
+   B('b12','Sufism: A New History of Islamic Mysticism','Alexander Knysh, Princeton University Press (2017)','Teachings, practices, institutions and competing interpretations.',wc('Knysh Sufism A New History of Islamic Mysticism Princeton')),
+   V('v12','Sufism & The Metaphysics of Love','Let’s Talk Religion','A shorter treatment of the "school of love". It overlaps with the Omid Safi conversation.',YT('Nx3RPor07Cc'))
+  ]},
+ {unit:2,title:'Ibn al-ʿArabi, saved for later',focus:'What is the metaphysics of imagination in Ibn al-ʿArabi, and why is it not specifically Murid doctrine?',
+  gq:['What does this book explain about Ibn al-ʿArabi that Bamba’s writings do not need?','How would you explain the difference to a friend?'],
+  review:'Unit review essay (longer): which wider Sufi sources most illuminate Bamba’s path, and which do not.',
+  heavy:'Advanced: save the heavy metaphysics for the second half of the week. It explains Ibn al-ʿArabi; it is not a statement of Murid doctrine.',
+  items:[
+   B('b15','The Sufi Path of Knowledge: Ibn al-ʿArabi’s Metaphysics of Imagination','William C. Chittick, SUNY Press (1989)','Advanced interpretive study with extensive translations.','https://sunypress.edu/Books/T/The-Sufi-Path-of-Knowledge'),
+   V('v11','Al-Ghazali, Ibn ʿArabi & The Sufi School of Love, with Omid Safi','Let’s Talk Religion','Long conversation on love, spiritual transformation and major Sufi thinkers.',YT('NvwXuiBd63c')),
+   V('v13','Is Islam The Religion of Love?','Let’s Talk Religion','A famous poem in Ibn ʿArabi’s Tarjuman al-Ashwaq, in its textual and religious context.',YT('3BcGJfYG57A'))
+  ]},
+ {unit:2,title:'Final project',focus:'Answer the course question, using sources from across all three units.',
+  gq:['Which claim in your essay comes from Bamba or a classical text, and which from a scholar?','What would you read next?'],
+  final:true,
+  items:[
+   {id:'f1',type:'task',ev:'bamba',title:'Re-read the sections of Masalik al-Jinan you marked in week 1',by:'Your own pass',note:'Mark what you now read differently.'},
+   {id:'f2',type:'task',ev:'scholar',title:'Outline the final project and bring it to Claude for feedback',by:'Your own work',note:'Thesis, five sources, one objection you cannot fully answer.'},
+   {id:'f3',type:'task',ev:'scholar',title:'Final project: 3,000 to 4,000 words answering the course question',by:'Your own work',note:'Cite sources from at least four different weeks.'}
+  ]}
+];
+/* ---------- extra shelf: found by my own research, not on the PDF list; optional, not counted ---------- */
+const X = (f,id,a,b,c,d,e,ev,x) => Object.assign(f(id,a,b,c,d,e,ev),{optional:true,extra:true},x||{});
+const T = (id,title,by,note,link,ev='bamba') => ({id,type:'text',ev,title,by,note,link});
+const EXTRAS = {
+ 0:[
+  X(B,'e1','Muslims beyond the Arab World: The Odyssey of Ajami and the Muridiyya','Fallou Ngom, Oxford University Press (2016)','How Murid writers used Wolof in Arabic script, centered on Bamba’s poems and the order.',wc('Ngom Muslims beyond the Arab World Odyssey of Ajami Muridiyya'),'scholar'),
+  X(B,'e2','Sheikh Ahmadu Bamba: Selected Poems','Sana Camara (ed.), Brill (2017)','Nine qasa’id from the Gabon exile with commentary; translated from Arabic. Library access may be needed.',wc('Sana Camara Sheikh Ahmadu Bamba Selected Poems Brill'),'bamba'),
+  T('e3','Pathways of Paradise (Masalik al-Jinan), selected passages','Translated by Rudolph Ware','Partial, in prose. Not the full work.','https://www.hub-foundation.org/assets/downloads/Pathways-of-Paradise.pdf'),
+  T('e4','The Murid Way (Yoonu Murid), with English translation','Boston University Ajami project','A Murid text page with translation, from BU’s open Ajami resources. Not opened by me.','https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/yoonu-murid/'),
+  T('e5','Path to the Satisfaction of Needs (Nahju Qada’i l-Haji), with English translation','Boston University Ajami project','Same project. Not opened by me; check authorship on the page.','https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/nahju'),
+  X(V,'e6','AIC Lecture: Jihad of the Pen, Journal of the Soul: An Anthology of West African Sufi Writing','Lecture on the anthology','On Bamba and other West African Sufi writers in their own words.',YT('GwM0DEKlqHs'),'scholar')
+ ],
+ 1:[
+  X(A,'e7','Beyond Resistance and Collaboration: Amadu Bamba and the Murids of Senegal','David Robinson, Journal of Religion in Africa 21.2 (1991) 149–171','A classic reading of Bamba and French rule.','https://doi.org/10.1163/157006691X00276'),
+  X(A,'e8','The Murids: Surveillance and Collaboration','David Robinson, Journal of African History (1999)','Year from the online listing; check the issue.','https://resolve.cambridge.org/core/journals/journal-of-african-history/article/abs/murids-surveillance-and-collaboration/959E4726C2FA19894D1C9B2FB10E9409'),
+  X(V,'e9','Principled Pacifism in Islamic West Africa','Rudolph Ware','Lecture. Check how much of it names Bamba.',YT('Kw4-ri6nLkM'),'scholar'),
+  X(V,'e10','Cheikh Ahmadou Bamba: A Legacy of Faith and Resistance','Documentary-style video','Life and the Grand Magal. English.',YT('JFZmryqBka0'),'popular'),
+  X(V,'e11','Mauritania: Cheikh Ahmadou Bamba’s Exile (English subtitles)','AlazharTouba channel','About 12 minutes, English subtitles.',YT('MNaK1McgunM'),'popular')
+ ],
+ 2:[
+  X(B,'e12','The Walking Qur’an: Islamic Education, Embodied Knowledge, and History in West Africa','Rudolph T. Ware III, University of North Carolina Press (2014)','How Qur’an schools shaped Senegambian Islam. Directly relevant to Murid education.','https://uncpress.org/book/9781469614311/the-walking-quran','scholar'),
+  X(B,'e13','Living Knowledge in West African Islam: The Sufi Community of Ibrahim Niasse','Zachary Wright, Brill (2015)','Senegal’s other great modern Sufi movement, for comparison.',wc('Zachary Wright Living Knowledge in West African Islam Niasse Brill'),'scholar'),
+  X(V,'e14','The Gnostic Qurʿan in West African Islam: Tafsir and Sufism in Senegal','Zachary Wright','Lecture on Qur’an commentary and Sufism in Senegal.',YT('wbZCb7YUzcw'),'scholar'),
+  X(V,'e15','Visionaries: Second Sight and Social Change in Islamic West Africa','Rudolph Ware','Lecture (2017).',YT('_r5d-CwZSEE'),'scholar'),
+  X(V,'e16','Beyond Timbuktu: Islamic Scholarship in West Africa','Ousmane Kane','Book talk on the intellectual history of Muslim West Africa.',YT('0KdO3Czmlho'),'scholar'),
+  X(A,'e17','From American to Cissé: Sufism and the Remaking of Diasporic Ties across the Atlantic','Africa (Cambridge)','Diaspora ties in another Senegalese Sufi setting. Author and year not confirmed here.','https://www.cambridge.org/core/journals/africa/article/from-american-to-cisse-sufism-and-the-remaking-of-diasporic-ties-across-the-atlantic/03AECCFB51EACFEFF4E68A7CE1378957')
+ ],
+ 3:[
+  X(B,'e18','The Muridiyya on the Move: Islam, Migration, and Place Making','Cheikh Anta Babou, Ohio University Press (2021)','Babou’s second book, on Murid communities abroad and the dahira.','https://mitpressbookstore.mit.edu/book/9780821424377','scholar'),
+  X(A,'e19','Black Muslimness Mobilized: A Study of West African Sufism in Diaspora','American Journal of Islam and Society','Author and the order studied not confirmed here; check the page.','https://ajis.org/index.php/ajiss/article/view/2954'),
+  X(V,'e20','Ajami Archives of Muslim Africa: Their Significance in African Studies','Fallou Ngom, ISITA Dialogues, Boston University','Lecture on the Arabic-script writing behind Murid poetry.',YT('1VrlyXujsx0'),'scholar')
+ ],
+ 4:[
+  X(B,'e21','Paths of Accommodation: Muslim Societies and French Colonial Authorities in Senegal and Mauritania, 1880–1920','David Robinson, Ohio University Press (2000)','How the orders negotiated autonomy under French rule.',wc('David Robinson Paths of Accommodation Ohio University Press'),'scholar'),
+  X(B,'e22','Islamic Society and State Power in Senegal: Disciples and Citizens in Fatick','Leonardo A. Villalón, Cambridge University Press (1995)','Senegal’s Sufi orders and the state. Not Murid-centered; read beside Cruise O’Brien.',wc('Villalon Islamic Society and State Power in Senegal'),'scholar'),
+  X(A,'e23','Being a Murid: The Ritual Practice of Work','Claudia Venhorst','Work as ritual practice among Murids in Dakar. Check the journal on the page.','https://rjh.ub.rug.nl/jvlo/article/view/11479'),
+  X(A,'e24','Work Ethics among Sufis in Sub-Saharan Africa','Religions (2015)','A comparison from the Tijaniyya in Senegal and Sudan. Author not confirmed here.','https://qscience.com/content/journals/10.5339/rels.2015.work.17')
+ ],
+ 5:[
+  X(V,'e25','Touba, Senegal’s holy city with big economic clout','France 24 English','News report on Touba. Check its framing.',YT('bulRxsOU7dI'),'popular'),
+  X(V,'e26','Senegal: Murids mark pilgrimage to holy city of Touba','News video (AP-style)','Report on the Magal.',YT('Yto6lYF0Yyo'),'popular')
+ ],
+ 6:[
+  X(B,'e27','Beyond African Orality: The ʿAjamī Poetry of Sëriñ Mbay Jaxate','Fallou Ngom, Oxford University Press (2025)','First English translation of sixty Wolof Ajami poems by a Murid poet. Date from the author’s university profile.',wc('Ngom Beyond African Orality Ajami Poetry Serin Mbay Jaxate'),'scholar'),
+  X(A,'e28','Mam Diarra Bousso, the Mourid Mother of Porokhane, Senegal','Eva Evers Rosander, JENdA: A Journal of Culture and African Women Studies','On Bamba’s mother and the devotion of Murid women. Year not confirmed here.','https://africaknowledgeproject.org/index.php/jenda/article/view/82'),
+  T('e29','Biography of Lady Maam Jaara Buso (Soxna Maam Jaaratul Laahi Buso), with English translation','Boston University Ajami project','Wolof manuscript page with translation. Not opened by me.','https://sites.bu.edu/nehajami/the-four-languages/wolof/wolof-manuscripts/soxna-maam-jaaratul-laahi-buso','classical'),
+  X(A,'e30','Music as Socially Reproductive Labor: Murid Creative Practice in Dakar’s Médina','African Studies Review (2022)','Murid dahiras and music in Dakar. Author attribution (Brendan Kibbee) not confirmed on the page.','https://cambridge.org/core/journals/african-studies-review/article/music-as-socially-reproductive-labor-murid-creative-practice-in-dakars-medina/547C5D3A8295678C75AEC5FA4E25F9F3')
+ ],
+ 7:[
+  X(V,'e31','Sufism: A Short Introduction, episode 1: The Soul of Sufism: Beyond Ritual, Towards Beauty','William C. Chittick','The author of your week 8 book in video.',YT('8eXtLf2QX6w'),'scholar')
+ ],
+ 10:[
+  X(B,'e32','Futuh al-Ghayb (The Revelations of the Unseen)','Abd al-Qadir al-Jilani, translated by Muhtar Holland, Al-Baz','A classic text of the Qadiri tradition. Check ISBNs; editions differ.',wc('Jilani Futuh al-Ghayb Revelations of the Unseen Muhtar Holland'),'classical'),
+  X(A,'e33','The Shaykh, the Physical Setting and the Holy Site: The Diffusion of the Qadiri Path in Late-Medieval Palestine','Daphna Ephrat, Journal of the Royal Asiatic Society (2008)','How a Qadiri branch formed around a shaykh and his memory.','https://www.cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/abs/shaykh-the-physical-setting-and-theholy-site-the-diffusion-of-the-qadiri-path-in-latemedieval-palestine/86B59F04AD101CB7BE114F5EE0204F02'),
+  X(V,'e34','Degrees of Human Perfection and Sainthood: Between Ibn al-ʿArabi and Ibn Taymiyya','Alexander Knysh','Lecture on sainthood.',YT('y0glrvTupY0'),'scholar'),
+  X(V,'e35','Qadiriyya Sufi Order: The Sufi Paths (1)','Overview video','Popular overview. Check against the scholarship.',YT('juiHUY38z1k'),'popular')
+ ],
+ 11:[
+  X(A,'e36','The Divine Roots of Human Love','William C. Chittick, Journal of the Muhyiddin Ibn ʿArabi Society 17 (1995)','On love in the Qur’an and Ibn al-ʿArabi.','https://ibnarabisociety.org/the-divine-roots-of-human-love-william-chittick/')
+ ],
+ 13:[
+  X(A,'e37','Sufism as an Explanatory Paradigm: The Issue of the Motivations of Sufi Resistance Movements in Western and Russian Scholarship','Alexander Knysh, Die Welt des Islams 42.2 (2002) 139–173','Titles vary between listings; check the journal record.',gs('Knysh Sufism as an Explanatory Paradigm Die Welt des Islams 2002'))
+ ]
+};
+WEEKS.forEach((w,i)=>{ (EXTRAS[i]||[]).forEach(x=>w.items.push(x)); });
+
+const UNITS = [
+ {n:'Unit 1: Bamba and the Muridiyya',d:'Weeks 1 to 5'},
+ {n:'Unit 2: Touba and Murid life',d:'Weeks 6 and 7'},
+ {n:'Unit 3: The wider Sufi tradition',d:'Weeks 8 to 16'}
+];
+
+/* ---------- state ---------- */
+const KEY = 'sufism-course-v1';
+let S = {checks:{},mins:{},quiz:{},essay:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+const TYPE_LABEL = {book:'Book',article:'Article',video:'Video',task:'Task',text:'Text online'};
+const EV_LABEL = {bamba:"Bamba's own words",classical:'Classical Sufi text',scholar:'Scholarship',popular:'Talk or documentary'};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function weekKeys(w,i){
+  const k = w.items.filter(x=>!x.optional).map(x=>'i:'+x.id);
+  k.push('q:'+i,'e:'+i); return k;
+}
+function isDone(key){
+  if (key.startsWith('i:')) return !!S.checks[key.slice(2)];
+  if (key.startsWith('q:')) { const v=S.quiz[key.slice(2)]; return v!==undefined && v!==''; }
+  if (key.startsWith('e:')) return ['Submitted','Revised'].includes(S.essay[key.slice(2)]);
+}
+const weekDone = (w,i) => weekKeys(w,i).every(isDone);
+
+/* ---------- render ---------- */
+const weeksEl = document.getElementById('weeks');
+function itemHTML(it){
+  const checked = S.checks[it.id] ? ' checked' : '';
+  const kind = it.type==='task' ? '' : `<span class="tag">${TYPE_LABEL[it.type]}</span>`;
+  const title = it.link ? `<a href="${esc(it.link)}" target="_blank" rel="noopener">${esc(it.title)}</a>` : esc(it.title);
+  return `<li class="item${S.checks[it.id]?' checked':''}">
+    <input type="checkbox" id="c-${it.id}" data-id="${it.id}"${checked}>
+    <label for="c-${it.id}"><span class="ti">${title}</span>${it.optional?'<span class="opt">optional</span>':''}${it.swap?'<span class="swap">replaced for English</span>':''}${it.extra?'<span class="opt">extra, not on your list</span>':''}
+    <span class="meta">${kind}<span class="tag"><i class="dot ${it.ev}"></i>${EV_LABEL[it.ev]}</span>${esc(it.by||'')}</span>
+    ${it.note?`<span class="note">${esc(it.note)}</span>`:''}</label></li>`;
+}
+function render(){
+  let html='', last=-1;
+  WEEKS.forEach((w,i)=>{
+    if (w.unit!==last){ html += `<div class="unit"><h2>${UNITS[w.unit].n}</h2><p>${UNITS[w.unit].d}</p></div>`; last=w.unit; }
+    let open=''; try { if (localStorage.getItem('sc-open-'+i)==='1') open=' open'; } catch(e){}
+    html += `<details class="week" id="week-${i}" data-w="${i}"${open}>
+      <summary><span class="wn">Week ${i+1}</span><span class="wt">${esc(w.title)}</span><span class="wc" id="wc${i}"></span><div class="wbar"><i id="wb${i}"></i></div></summary>
+      <div class="wbody">
+        <p class="focus">${esc(w.focus)}</p>
+        ${w.heavy?`<p class="ask"><strong>Heavy week.</strong> ${esc(w.heavy)}</p>`:''}
+        <h3>Material</h3>
+        <ul class="items">${w.items.map(itemHTML).join('')}</ul>
+        <h3>Guiding questions</h3>
+        <ol class="gq">${w.gq.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+        <h3>Quiz and essay</h3>
+        <p class="ask">${w.final?'The final project is your essay.':(w.review?esc(w.review):'Essay: 800 to 1,200 words on one of three prompts (argument, craft, personal myth).')} Ask Claude: <code>quiz week ${i+1}</code> or <code>essay week ${i+1}</code>.</p>
+        <div class="track">
+          <label>Quiz score (percent)<input type="number" min="0" max="100" inputmode="numeric" data-k="quiz" data-w="${i}" value="${esc(S.quiz[i]??'')}"></label>
+          <label>Essay<select data-k="essay" data-w="${i}">${['Not started','Drafting','Submitted','Revised'].map(o=>`<option${(S.essay[i]||'Not started')===o?' selected':''}>${o}</option>`).join('')}</select></label>
+          <label>Minutes logged<input type="number" min="0" step="5" inputmode="numeric" data-k="mins" data-w="${i}" value="${esc(S.mins[i]??'')}"></label>
+        </div>
+      </div></details>`;
+  });
+  weeksEl.innerHTML = html;
+  update();
+}
+
+/* ---------- route drawing ---------- */
+const N = WEEKS.length;
+const routeFn = t => ({ x: 160 + 100*Math.sin(2.7*Math.PI*t + .35), y: 520 - 480*t });
+function drawRoute(currentIdx, doneArr){
+  let svg='';
+  for (let r=0;r<9;r++){
+    let d='';
+    for (let k=0;k<=32;k++){ const x=k*10, y=36+r*62+7*Math.sin(k*.55+r*1.3); d += (k?'L':'M')+x+' '+y.toFixed(1); }
+    svg += `<path class="ripple" d="${d}"/>`;
+  }
+  let full='';
+  for (let k=0;k<=240;k++){ const p=routeFn(k/240); full += (k?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1); }
+  svg += `<path class="track" d="${full}"/>`;
+  const lastDone = doneArr.lastIndexOf(true);
+  if (lastDone>=0){
+    const upto = (lastDone)/(N-1);
+    let part=''; const steps=Math.max(2,Math.round(240*upto));
+    for (let k=0;k<=steps;k++){ const p=routeFn(upto*k/steps); part += (k?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1); }
+    svg += `<path class="crossed" d="${part}"/>`;
+  }
+  for (let i=0;i<N;i++){
+    const p=routeFn(i/(N-1));
+    const cls = doneArr[i] ? 'well done' : (i===currentIdx ? 'well now' : 'well');
+    svg += `<g class="${cls}" data-w="${i}" tabindex="0" role="button" aria-label="Week ${i+1}: ${esc(WEEKS[i].title)}${doneArr[i]?', done':''}"><circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="13"/><text x="${p.x.toFixed(1)}" y="${p.y.toFixed(1)}">${i+1}</text></g>`;
+  }
+  document.getElementById('route').innerHTML = svg;
+}
+
+function update(){
+  let total=0, done=0, hrs=0; const doneArr=[];
+  WEEKS.forEach((w,i)=>{
+    const keys=weekKeys(w,i), d=keys.filter(isDone).length;
+    total+=keys.length; done+=d; doneArr.push(d===keys.length);
+    const el=document.getElementById('wc'+i), bar=document.getElementById('wb'+i);
+    el.textContent=d+' of '+keys.length; el.classList.toggle('full',d===keys.length);
+    bar.style.width=(100*d/keys.length)+'%'; bar.classList.toggle('full',d===keys.length);
+    hrs += Number(S.mins[i]||0);
+  });
+  const pct=Math.round(100*done/total);
+  document.getElementById('sPct').textContent=pct+'%';
+  document.getElementById('sDone').textContent=done+' of '+total;
+  document.getElementById('sHrs').textContent=(hrs/60).toFixed(1);
+  let cur = doneArr.indexOf(false); if (cur<0) cur=N-1;
+  drawRoute(doneArr.every(Boolean)?-1:cur, doneArr);
+  const stage=document.getElementById('stage'), note=document.getElementById('stagenote');
+  if (doneArr.every(Boolean)){ stage.textContent='You have crossed all sixteen wells'; note.textContent='The course is complete.'; }
+  else { stage.textContent = (done===0?'Starting at well 1: ':'At well '+(cur+1)+': ')+WEEKS[cur].title; note.textContent = doneArr.filter(Boolean).length+' of '+N+' wells crossed.'; }
+}
+
+/* ---------- events ---------- */
+weeksEl.addEventListener('change', e=>{
+  const t=e.target;
+  if (t.matches('input[type=checkbox]')){ S.checks[t.dataset.id]=t.checked; t.closest('.item').classList.toggle('checked',t.checked); }
+  else if (t.dataset.k){
+    const w=t.dataset.w,k=t.dataset.k;
+    if (k==='quiz') S.quiz[w]= t.value===''?'':Math.max(0,Math.min(100,Number(t.value)));
+    if (k==='mins') S.mins[w]=t.value;
+    if (k==='essay') S.essay[w]=t.value;
+  }
+  save(); update();
+});
+weeksEl.addEventListener('input', e=>{ const t=e.target; if (t.dataset.k==='mins'){ S.mins[t.dataset.w]=t.value; save(); update(); } });
+weeksEl.addEventListener('toggle', e=>{ const d=e.target; if (d.matches&&d.matches('details.week')){ try{ localStorage.setItem('sc-open-'+d.dataset.w, d.open?'1':'0'); }catch(x){} } }, true);
+function gotoWeek(i){ const d=document.getElementById('week-'+i); if(!d) return; d.open=true; d.scrollIntoView({behavior:'smooth',block:'start'}); }
+document.getElementById('route').addEventListener('click', e=>{ const g=e.target.closest('.well'); if(g) gotoWeek(Number(g.dataset.w)); });
+document.getElementById('route').addEventListener('keydown', e=>{ if(e.key==='Enter'||e.key===' '){ const g=e.target.closest&&e.target.closest('.well'); if(g){ e.preventDefault(); gotoWeek(Number(g.dataset.w)); } } });
+document.getElementById('expand').addEventListener('click', ()=>{
+  const all=[...document.querySelectorAll('details.week')]; const open=all.some(d=>!d.open);
+  all.forEach(d=>d.open=open); document.getElementById('expand').textContent=open?'Close all weeks':'Open all weeks';
+});
+document.getElementById('theme').addEventListener('click', ()=>{
+  const r=document.documentElement; const dark=getComputedStyle(r).getPropertyValue('--dune').trim()==='#111936';
+  r.setAttribute('data-theme', dark?'light':'dark');
+});
+document.getElementById('reset').addEventListener('click', ()=>{
+  if (confirm('Reset all progress in this browser? This cannot be undone.')){ S={checks:{},mins:{},quiz:{},essay:{}}; save(); render(); }
+});
+render();
+</script>
+</body>
+</html>
+
+</body></html>
