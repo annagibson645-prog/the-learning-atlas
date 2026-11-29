@@ -19,7 +19,10 @@ const trackers = import.meta.glob('../../data/trackers/*.html', {
 const tracker = trackers[`../../data/trackers/${curriculum.slug}.html`];
 if (typeof tracker === 'string') {
   const favicon = `<link rel="icon" type="image/svg+xml" href="${import.meta.env.BASE_URL}favicon.svg">`;
-  const html = tracker.replace(/<head(?:\s[^>]*)?>/i, (head) => head + favicon);
+  const backLink = `<nav aria-label="Atlas navigation" style="padding: 12px 20px; background: #141019; color: #e7bc65; font: 600 14px/1.4 system-ui"><a href="${import.meta.env.BASE_URL}?return" style="color: inherit">← Back to Atlas</a></nav>`;
+  const html = tracker
+    .replace(/<head(?:\s[^>]*)?>/i, (head) => head + favicon)
+    .replace(/<body(?:\s[^>]*)?>/i, (body) => body + backLink);
   return new Response(html, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
@@ -112,7 +115,7 @@ function injectResourceTags(html: string): string {
 
   <div class="container-narrow" style="padding-top: 12px;">
     <div style="margin-bottom: 20px;">
-      <a href={import.meta.env.BASE_URL} class="b" style="min-height: 34px; padding: 0 14px;">← Back to Atlas</a>
+      <a href={`${import.meta.env.BASE_URL}?return`} class="b" style="min-height: 34px; padding: 0 14px;">← Back to Atlas</a>
     </div>
 
     {!curriculum.isFullSyllabus ? (

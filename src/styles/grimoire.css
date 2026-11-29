@@ -1048,3 +1048,10 @@ label.it input.atlas-check:checked ~ span.t {
   color: var(--mute);
   margin-top: 6px;
 }
+
+[data-topic-heading] {
+  grid-column: 1 / -1;
+  margin: 16px 0 0;
+  color: var(--gold2);
+  font: 600 1.15rem var(--disp);
+}

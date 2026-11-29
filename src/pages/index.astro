@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import curriculums from '../data/curriculums.json';
+import curriculumData from '../data/curriculums.json';
+import topics from '../data/topics.json';
+
+const curriculums = [...curriculumData].sort((a, b) => a.title.localeCompare(b.title));
 
 const totalCount = curriculums.length;
 const fullCount = curriculums.filter((c) => c.isFullSyllabus).length;
@@ -144,6 +147,10 @@ const featured = curriculums.filter((c) => featuredSlugs.has(c.slug));
       </div>
 
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
+        <select id="atlas-order" class="select-input" aria-label="Arrange curricula">
+          <option value="topic">By Topic</option>
+          <option value="az">Alphabetical A–Z</option>
+        </select>
         <p id="result-count" class="sub" style="text-align:left; margin: 0; font-size: 0.95rem;"></p>
         <button type="button" id="clear-filters" class="b" style="min-height: 32px; padding: 0 12px; display: none;">
           Clear Filters
@@ -157,6 +164,7 @@ const featured = curriculums.filter((c) => featuredSlugs.has(c.slug));
             href={`${import.meta.env.BASE_URL}curriculum/${c.slug}/`}
             class="card atlas-item"
             data-slug={c.slug}
+            data-topic={(topics as Record<string, string>)[c.slug]}
             data-letter={(c.title?.[0] || '').toUpperCase()}
             data-area={c.area}
             data-position={c.position}
@@ -198,6 +206,7 @@ const featured = curriculums.filter((c) => featuredSlugs.has(c.slug));
             href={`${import.meta.env.BASE_URL}curriculum/${c.slug}/`}
             class="compact-row atlas-compact-item"
             data-slug={c.slug}
+            data-topic={(topics as Record<string, string>)[c.slug]}
             data-letter={(c.title?.[0] || '').toUpperCase()}
             data-area={c.area}
             data-position={c.position}
@@ -260,6 +269,8 @@ const featured = curriculums.filter((c) => featuredSlugs.has(c.slug));
       const resultCount = document.getElementById('result-count');
       const featuredSection = document.getElementById('featured-section');
 
+      const order = document.getElementById('atlas-order');
+      const returnKey = 'og_atlas_return_v1';
       let activeArea = 'all';
       let activeLetter = 'all';
       let compactMode = false;
@@ -271,6 +282,28 @@ const featured = curriculums.filter((c) => featuredSlugs.has(c.slug));
         const depthOk = depth === 'all' || el.getAttribute('data-depth') === depth;
         const searchOk = !q || (el.getAttribute('data-search') || '').includes(q);
         return letterOk && areaOk && posOk && depthOk && searchOk;
+      }
+
+      function arrange(container, items) {
+        container.querySelectorAll('[data-topic-heading]').forEach((heading) => heading.remove());
+        if (order.value === 'az') {
+          container.append(...items);
+          return;
+        }
+        const groups = new Map();
+        for (const item of items) {
+          const topic = item.dataset.topic;
+          if (!groups.has(topic)) groups.set(topic, []);
+          groups.get(topic).push(item);
+        }
+        for (const topic of [...groups.keys()].sort()) {
+          const visible = groups.get(topic).filter((item) => item.style.display !== 'none');
+          if (!visible.length) continue;
+          const heading = document.createElement('h3');
+          heading.dataset.topicHeading = '';
+          heading.textContent = topic;
+          container.append(heading, ...groups.get(topic));
+        }
       }
 
       function applyFilters() {
@@ -287,6 +320,9 @@ const featured = curriculums.filter((c) => featuredSlugs.has(c.slug));
           }
           if (show) visible++;
         });
+
+        arrange(atlasGrid, cardItems);
+        arrange(atlasCompact, compactItems);
 
         const hasFilter =
           activeLetter !== 'all' ||
@@ -325,15 +361,20 @@ const featured = curriculums.filter((c) => featuredSlugs.has(c.slug));
         });
       });
 
-      viewToggle?.addEventListener('click', () => {
-        compactMode = !compactMode;
+      function applyView() {
         if (atlasGrid && atlasCompact) {
           atlasGrid.style.display = compactMode ? 'none' : 'grid';
           atlasCompact.style.display = compactMode ? 'flex' : 'none';
         }
         viewToggle.textContent = compactMode ? 'Card Grid' : 'Compact List';
         viewToggle.classList.toggle('solid', compactMode);
+      }
+
+      viewToggle.addEventListener('click', () => {
+        compactMode = !compactMode;
+        applyView();
       });
+      order.addEventListener('change', applyFilters);
 
       clearBtn?.addEventListener('click', () => {
         activeArea = 'all';
@@ -349,7 +390,39 @@ const featured = curriculums.filter((c) => featuredSlugs.has(c.slug));
       searchInput?.addEventListener('input', applyFilters);
       positionSelect?.addEventListener('change', applyFilters);
       depthSelect?.addEventListener('change', applyFilters);
+      document.addEventListener('click', (event) => {
+        const link = event.target.closest('a[data-slug]');
+        if (!link) return;
+        try {
+          sessionStorage.setItem(returnKey, JSON.stringify({
+            search: searchInput.value, position: positionSelect.value, depth: depthSelect.value,
+            area: activeArea, letter: activeLetter, compact: compactMode, order: order.value,
+            scroll: window.scrollY,
+          }));
+        } catch {}
+      });
+
+      let previous;
+      if (new URLSearchParams(location.search).has('return') ||
+          performance.getEntriesByType('navigation')[0]?.type === 'back_forward') {
+        try { previous = JSON.parse(sessionStorage.getItem(returnKey)); } catch {}
+      }
+      if (previous) {
+        searchInput.value = previous.search;
+        positionSelect.value = previous.position;
+        depthSelect.value = previous.depth;
+        activeArea = previous.area;
+        activeLetter = previous.letter;
+        compactMode = previous.compact;
+        order.value = previous.order;
+        azBtns.forEach((b) => b.classList.toggle('active', b.dataset.az === activeLetter));
+        areaPills.forEach((p) => p.classList.toggle('active', p.dataset.area === activeArea));
+        applyView();
+      }
       applyFilters();
+      if (previous) {
+        document.fonts.ready.then(() => window.scrollTo({ top: previous.scroll, behavior: 'instant' }));
+      }
     })();
   </script>
 </BaseLayout>
