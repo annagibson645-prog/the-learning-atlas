@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import curriculums from '../data/curriculums.json';
+
+const fullCount = curriculums.filter((c) => c.isFullSyllabus).length;
+---
+
+<BaseLayout title="How It’s Built — The Open Grimoire" activeNav="about">
+  <header class="mast">
+    <p class="eyebrow">Build in Public</p>
+    <h1 class="title">How This Atlas Works</h1>
+    <p class="sub">
+      A living experiment in AI-assisted self-education, personal knowledge bases, and open study.
+    </p>
+  </header>
+
+  <div class="container-narrow">
+    <div class="frame" style="margin-bottom: 24px;">
+      <h2 style="font: 600 1.65rem var(--disp); color: var(--gold2); margin: 0 0 12px;">
+        Why Build a Personal Curriculum Archive in Public?
+      </h2>
+      <p>
+        Instead of taking scattered courses or letting reading lists gather dust, each curriculum here
+        was designed as a structured, self-directed syllabus—complete with a guiding question, anchor
+        books, documentaries, podcasts, and weekly practice.
+      </p>
+      <p style="margin-bottom: 0;">
+        Right now the atlas holds <strong>{curriculums.length} curriculums</strong> ({fullCount} full
+        multi-week syllabi and {curriculums.length - fullCount} concept cards). Every syllabus has
+        interactive diamond checkboxes saved locally in your browser, so you can pick up any subject
+        and work through it at your own pace.
+      </p>
+    </div>
+
+    <div class="frame">
+      <h2 style="font: 600 1.65rem var(--disp); color: var(--gold2); margin: 0 0 12px;">
+        Under the Hood
+      </h2>
+      <p>
+        All curriculums live as plain Markdown files inside an Obsidian vault. A build script parses the
+        vault, filters out private/personal notes, strips any private links, and compiles everything into
+        this static Astro site with a unified native tracker.
+      </p>
+      <div style="margin-top: 20px;">
+        <a href={import.meta.env.BASE_URL} class="b solid">Explore the Atlas →</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

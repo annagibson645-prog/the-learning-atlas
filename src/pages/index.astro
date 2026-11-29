@@ -1,0 +1,355 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import curriculums from '../data/curriculums.json';
+
+const totalCount = curriculums.length;
+const fullCount = curriculums.filter((c) => c.isFullSyllabus).length;
+const totalTasks = curriculums.reduce((sum, c) => sum + c.totalTasks, 0);
+
+const areas = Array.from(new Set(curriculums.map((c) => c.area))).sort();
+const positions = Array.from(
+  new Set(curriculums.map((c) => c.position).filter(Boolean))
+).sort();
+
+// Compute available starting letters for A-Z quick jump
+const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const availableLetters = new Set(
+  curriculums.map((c) => (c.title?.[0] || '').toUpperCase()).filter((ch) => /[A-Z]/.test(ch))
+);
+
+// Featured shelf: currently active curriculums
+const featuredSlugs = new Set([
+  'business-of-creativity',
+  'bhairava-video-course',
+  'breath-weather',
+]);
+const featured = curriculums.filter((c) => featuredSlugs.has(c.slug));
+---
+
+<BaseLayout title="The Open Grimoire — A Learning Atlas" activeNav="atlas">
+  <header class="mast">
+    <svg class="rings" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="100" cy="100" r="96" stroke-width=".6" />
+      <circle cx="100" cy="100" r="84" stroke-width=".4" stroke-dasharray="1 3" />
+      <circle cx="100" cy="100" r="66" stroke-width=".6" />
+      <path d="M100 4 180 150H20Z M100 196 20 50h160Z" stroke-width=".5" />
+      <circle cx="100" cy="100" r="36" stroke-width=".6" />
+    </svg>
+    <p class="eyebrow">Build in Public · Personal Study Archive</p>
+    <h1 class="title">The Open Grimoire</h1>
+    <p class="sub">
+      An open atlas of self-directed curriculums—history, mysticism, craft, and strategy—built with AI
+      and turned into interactive trackers you can explore and follow yourself.
+    </p>
+
+    <div class="stats-row">
+      <div class="stat-pill">
+        <strong>{totalCount}</strong>
+        <span>Curriculums</span>
+      </div>
+      <div class="stat-pill">
+        <strong>{fullCount}</strong>
+        <span>Full Syllabi</span>
+      </div>
+      <div class="stat-pill">
+        <strong>{totalTasks.toLocaleString()}</strong>
+        <span>Checkable Steps</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- A-Z Quick-Jump Index right before Currently on the Desk -->
+    <nav class="az-bar" aria-label="Jump to curriculum by letter">
+      <button type="button" class="az-btn active" data-az="all">All</button>
+      {ALPHABET.map((letter) => (
+        <button
+          type="button"
+          class="az-btn"
+          data-az={letter}
+          disabled={!availableLetters.has(letter)}
+          title={availableLetters.has(letter) ? `Jump to ${letter}` : `No curriculums starting with ${letter}`}
+        >
+          {letter}
+        </button>
+      ))}
+    </nav>
+
+    {featured.length > 0 && (
+      <section id="featured-section" aria-label="Featured Curriculums">
+        <h2 class="sec-head">Currently on the Desk</h2>
+        <div class="grid">
+          {featured.map((c) => (
+            <a href={`${import.meta.env.BASE_URL}curriculum/${c.slug}/`} class="card" data-slug={c.slug} data-total={c.totalTasks}>
+              <div>
+                <div class="card-meta">
+                  <span class="badge area">{c.area}</span>
+                  <span class="badge">{c.position || 'Active'}</span>
+                </div>
+                <h3 class="card-title">{c.title}</h3>
+                <p class="card-summary">{c.summary || c.courseQuestion || 'Open curriculum tracker.'}</p>
+              </div>
+              <div class="card-foot">
+                <span>
+                  {c.weekCount > 0 ? `${c.weekCount} Weeks · ` : ''}
+                  {c.totalTasks > 0 ? `${c.totalTasks} Steps` : 'Syllabus'}
+                </span>
+                <span class="card-progress" data-progress-for={c.slug}>Open Tracker →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section id="atlas-section" aria-label="All Curriculums">
+      <h2 class="sec-head">The Complete Atlas</h2>
+
+      <div class="controls-bar">
+        <div class="search-row">
+          <input
+            type="search"
+            id="atlas-search"
+            class="search-input"
+            placeholder="Search by title, topic, book, or question..."
+            aria-label="Search curriculums"
+          />
+          <select id="position-filter" class="select-input" aria-label="Filter by status">
+            <option value="all">All Statuses</option>
+            {positions.map((pos) => (
+              <option value={pos}>{pos}</option>
+            ))}
+          </select>
+          <select id="depth-filter" class="select-input" aria-label="Filter by format">
+            <option value="all">All Formats ({totalCount})</option>
+            <option value="full">Full Syllabi ({fullCount})</option>
+            <option value="summary">Concept Cards ({totalCount - fullCount})</option>
+          </select>
+          <button type="button" id="view-toggle" class="b" title="Switch between Cards and Compact List">
+            Compact List
+          </button>
+        </div>
+
+        <div class="filter-pills" id="area-pills" role="group" aria-label="Filter by Area">
+          <button type="button" class="pill active" data-area="all">All ({totalCount})</button>
+          {areas.map((area) => {
+            const count = curriculums.filter((c) => c.area === area).length;
+            return (
+              <button type="button" class="pill" data-area={area}>
+                {area} ({count})
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 18px;">
+        <p id="result-count" class="sub" style="text-align:left; margin: 0; font-size: 0.95rem;"></p>
+        <button type="button" id="clear-filters" class="b" style="min-height: 32px; padding: 0 12px; display: none;">
+          Clear Filters
+        </button>
+      </div>
+
+      <!-- Cards View -->
+      <div class="grid" id="atlas-grid">
+        {curriculums.map((c) => (
+          <a
+            href={`${import.meta.env.BASE_URL}curriculum/${c.slug}/`}
+            class="card atlas-item"
+            data-slug={c.slug}
+            data-letter={(c.title?.[0] || '').toUpperCase()}
+            data-area={c.area}
+            data-position={c.position}
+            data-depth={c.isFullSyllabus ? 'full' : 'summary'}
+            data-search={`${c.title} ${c.area} ${c.position} ${c.summary} ${c.courseQuestion}`.toLowerCase()}
+            data-total={c.totalTasks}
+          >
+            <div>
+              <div class="card-meta">
+                <span class="badge area">{c.area}</span>
+                {c.position && <span class="badge">{c.position}</span>}
+                {!c.isFullSyllabus && <span class="badge blood">Concept</span>}
+              </div>
+              <h3 class="card-title">{c.title}</h3>
+              <p class="card-summary">
+                {c.summary || c.courseQuestion || 'Curriculum overview and reading direction.'}
+              </p>
+            </div>
+            <div class="card-foot">
+              <span>
+                {c.totalTasks > 0
+                  ? `${c.weekCount > 0 ? `${c.weekCount} Weeks · ` : ''}${c.totalTasks} Steps`
+                  : c.isFullSyllabus
+                    ? 'Full Guide'
+                    : 'Concept Card'}
+              </span>
+              <span class="card-progress" data-progress-for={c.slug}>
+                {c.totalTasks > 0 ? 'Track →' : 'View →'}
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Compact Directory View -->
+      <div class="compact-list" id="atlas-compact" style="display: none;">
+        {curriculums.map((c) => (
+          <a
+            href={`${import.meta.env.BASE_URL}curriculum/${c.slug}/`}
+            class="compact-row atlas-compact-item"
+            data-slug={c.slug}
+            data-letter={(c.title?.[0] || '').toUpperCase()}
+            data-area={c.area}
+            data-position={c.position}
+            data-depth={c.isFullSyllabus ? 'full' : 'summary'}
+            data-search={`${c.title} ${c.area} ${c.position} ${c.summary} ${c.courseQuestion}`.toLowerCase()}
+            data-total={c.totalTasks}
+          >
+            <span class="compact-title">{c.title}</span>
+            <div class="compact-meta">
+              <span class="badge area">{c.area}</span>
+              {c.position && <span class="badge">{c.position}</span>}
+              {!c.isFullSyllabus && <span class="badge blood">Concept</span>}
+            </div>
+            <span class="compact-steps" data-progress-for={c.slug}>
+              {c.totalTasks > 0
+                ? `${c.weekCount > 0 ? `${c.weekCount}W · ` : ''}${c.totalTasks} Steps`
+                : 'View →'}
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    (() => {
+      const STORAGE_KEY = 'og_atlas_progress_v1';
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {}
+
+      document.querySelectorAll('[data-progress-for]').forEach((el) => {
+        const slug = el.getAttribute('data-progress-for');
+        const card = el.closest('[data-total]');
+        const total = Number(card?.getAttribute('data-total') || 0);
+        if (!slug || !total) return;
+
+        const prefix = slug + '::';
+        const done = Object.keys(saved).filter((k) => k.startsWith(prefix) && saved[k]).length;
+        if (done > 0) {
+          const pct = Math.round((done / total) * 100);
+          el.textContent = `${done}/${total} (${pct}%)`;
+          // Set gold progress bar on the card
+          if (card) card.style.setProperty('--card-pct', `${pct}%`);
+        }
+      });
+
+      const searchInput = document.getElementById('atlas-search');
+      const positionSelect = document.getElementById('position-filter');
+      const depthSelect = document.getElementById('depth-filter');
+      const areaPills = Array.from(document.querySelectorAll('#area-pills .pill'));
+      const azBtns = Array.from(document.querySelectorAll('.az-btn'));
+      const viewToggle = document.getElementById('view-toggle');
+      const clearBtn = document.getElementById('clear-filters');
+      const atlasGrid = document.getElementById('atlas-grid');
+      const atlasCompact = document.getElementById('atlas-compact');
+      const cardItems = Array.from(document.querySelectorAll('.atlas-item'));
+      const compactItems = Array.from(document.querySelectorAll('.atlas-compact-item'));
+      const resultCount = document.getElementById('result-count');
+      const featuredSection = document.getElementById('featured-section');
+
+      let activeArea = 'all';
+      let activeLetter = 'all';
+      let compactMode = false;
+
+      function matches(el, q, pos, depth) {
+        const letterOk = activeLetter === 'all' || el.getAttribute('data-letter') === activeLetter;
+        const areaOk = activeArea === 'all' || el.getAttribute('data-area') === activeArea;
+        const posOk = pos === 'all' || el.getAttribute('data-position') === pos;
+        const depthOk = depth === 'all' || el.getAttribute('data-depth') === depth;
+        const searchOk = !q || (el.getAttribute('data-search') || '').includes(q);
+        return letterOk && areaOk && posOk && depthOk && searchOk;
+      }
+
+      function applyFilters() {
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        const pos = positionSelect?.value || 'all';
+        const depth = depthSelect?.value || 'all';
+        let visible = 0;
+
+        cardItems.forEach((el, idx) => {
+          const show = matches(el, q, pos, depth);
+          el.style.display = show ? 'flex' : 'none';
+          if (compactItems[idx]) {
+            compactItems[idx].style.display = show ? 'grid' : 'none';
+          }
+          if (show) visible++;
+        });
+
+        const hasFilter =
+          activeLetter !== 'all' ||
+          activeArea !== 'all' ||
+          pos !== 'all' ||
+          depth !== 'all' ||
+          q.length > 0;
+
+        if (featuredSection) {
+          featuredSection.style.display = hasFilter ? 'none' : 'block';
+        }
+        if (clearBtn) {
+          clearBtn.style.display = hasFilter ? 'inline-flex' : 'none';
+        }
+        if (resultCount) {
+          const letterNote = activeLetter !== 'all' ? ` starting with "${activeLetter}"` : '';
+          resultCount.textContent = `Showing ${visible} of ${cardItems.length} curriculums${letterNote}`;
+        }
+      }
+
+      azBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          azBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeLetter = btn.getAttribute('data-az') || 'all';
+          applyFilters();
+        });
+      });
+
+      areaPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          areaPills.forEach((p) => p.classList.remove('active'));
+          pill.classList.add('active');
+          activeArea = pill.getAttribute('data-area') || 'all';
+          applyFilters();
+        });
+      });
+
+      viewToggle?.addEventListener('click', () => {
+        compactMode = !compactMode;
+        if (atlasGrid && atlasCompact) {
+          atlasGrid.style.display = compactMode ? 'none' : 'grid';
+          atlasCompact.style.display = compactMode ? 'flex' : 'none';
+        }
+        viewToggle.textContent = compactMode ? 'Card Grid' : 'Compact List';
+        viewToggle.classList.toggle('solid', compactMode);
+      });
+
+      clearBtn?.addEventListener('click', () => {
+        activeArea = 'all';
+        activeLetter = 'all';
+        if (searchInput) searchInput.value = '';
+        if (positionSelect) positionSelect.value = 'all';
+        if (depthSelect) depthSelect.value = 'all';
+        azBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-az') === 'all'));
+        areaPills.forEach((p) => p.classList.toggle('active', p.getAttribute('data-area') === 'all'));
+        applyFilters();
+      });
+
+      searchInput?.addEventListener('input', applyFilters);
+      positionSelect?.addEventListener('change', applyFilters);
+      depthSelect?.addEventListener('change', applyFilters);
+      applyFilters();
+    })();
+  </script>
+</BaseLayout>

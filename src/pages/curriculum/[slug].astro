@@ -1,0 +1,321 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import curriculums from '../../data/curriculums.json';
+
+export function getStaticPaths() {
+  return curriculums.map((c) => ({
+    params: { slug: c.slug },
+    props: { curriculum: c },
+  }));
+}
+
+const { curriculum } = Astro.props;
+
+// Split a week's HTML into the focus line (first <p>) and the rest
+function splitWeekHtml(html: string): { focus: string; body: string } {
+  const firstP = html.indexOf('</p>');
+  if (firstP === -1) return { focus: '', body: html };
+  const focus = html.slice(0, firstP + 4);
+  const body = html.slice(firstP + 4).trim();
+  return { focus, body };
+}
+
+// Inject resource-type tags
+function injectResourceTags(html: string): string {
+  const emojiMap: Record<string, string> = {
+    '📚': '<span class="rtag rtag-book">Book</span>',
+    '📖': '<span class="rtag rtag-book">Book</span>',
+    '🎬': '<span class="rtag rtag-video">Video</span>',
+    '🎥': '<span class="rtag rtag-video">Video</span>',
+    '📹': '<span class="rtag rtag-video">Video</span>',
+    '🎧': '<span class="rtag rtag-pod">Podcast</span>',
+    '🎙': '<span class="rtag rtag-pod">Podcast</span>',
+    '✍': '<span class="rtag rtag-essay">Essay</span>',
+    '✍️': '<span class="rtag rtag-essay">Essay</span>',
+    '📝': '<span class="rtag rtag-essay">Essay</span>',
+    '🧘': '<span class="rtag rtag-prac">Practice</span>',
+    '🧘‍♂️': '<span class="rtag rtag-prac">Practice</span>',
+    '🔥': '<span class="rtag rtag-prac">Practice</span>',
+  };
+  for (const [emoji, tag] of Object.entries(emojiMap)) {
+    html = html.replaceAll(emoji, tag);
+  }
+  return html;
+}
+---
+
+<BaseLayout title={`${curriculum.title} — The Open Grimoire`} activeNav="atlas">
+  <header class="mast" style="padding-bottom: 18px;">
+    <svg class="rings" viewBox="0 0 200 200" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="100" cy="100" r="96" stroke-width=".6" />
+      <circle cx="100" cy="100" r="84" stroke-width=".4" stroke-dasharray="1 3" />
+      <circle cx="100" cy="100" r="66" stroke-width=".6" />
+      <path d="M100 4 180 150H20Z M100 196 20 50h160Z" stroke-width=".5" />
+    </svg>
+
+    <div style="margin-bottom: 14px; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap;">
+      <span class="badge area">{curriculum.area}</span>
+      {curriculum.position && <span class="badge">{curriculum.position}</span>}
+      {curriculum.lastUpdated && <span class="badge">Updated {curriculum.lastUpdated}</span>}
+    </div>
+
+    <h1 class="title">{curriculum.title}</h1>
+
+    {curriculum.courseQuestion ? (
+      <p class="sub">{curriculum.courseQuestion}</p>
+    ) : curriculum.summary ? (
+      <p class="sub">{curriculum.summary}</p>
+    ) : null}
+
+    {curriculum.weeks.length > 0 && (
+      <div class="seals" id="week-seals" aria-label="Week navigation">
+        {curriculum.weeks.map((w) => (
+          <a
+            href={`#week-${w.index}`}
+            class="seal"
+            data-seal-week={w.index}
+            title={w.heading}
+            style="--p: 0"
+          >
+            <span>W{w.index}</span>
+          </a>
+        ))}
+      </div>
+    )}
+  </header>
+
+  {curriculum.totalTasks > 0 && (
+    <div class="progress-bar-wrap">
+      <div class="progress-inner">
+        <div class="thread">
+          <div class="fill" id="overall-fill"></div>
+        </div>
+        <span class="progress-label" id="overall-label">0 / {curriculum.totalTasks} (0%)</span>
+        <button type="button" class="b" id="reset-progress" style="min-height: 32px; padding: 0 12px;">
+          Reset
+        </button>
+      </div>
+    </div>
+  )}
+
+  <div class="container-narrow" style="padding-top: 12px;">
+    <div style="margin-bottom: 20px;">
+      <a href={import.meta.env.BASE_URL} class="b" style="min-height: 34px; padding: 0 14px;">← Back to Atlas</a>
+    </div>
+
+    {!curriculum.isFullSyllabus ? (
+      <div class="frame">
+        <p class="eyebrow" style="margin-bottom: 8px;">Concept Card</p>
+        <h2 style="font: 600 1.7rem var(--disp); color: var(--gold2); margin: 0 0 12px;">
+          {curriculum.title}
+        </h2>
+        <p style="margin: 0 0 16px;">
+          {curriculum.summary || 'This curriculum is currently in outline/concept stage in the vault.'}
+        </p>
+        <p class="sub" style="text-align: left; margin: 0; font-size: 0.95rem;">
+          Full weekly readings and interactive checkboxes will appear here automatically once the syllabus
+          note is expanded in Obsidian.
+        </p>
+      </div>
+    ) : (
+      <div class="prose" id="curriculum-body" data-slug={curriculum.slug} data-total={curriculum.totalTasks}>
+
+        {/* introHtml intentionally omitted — the metadata block is not shown */}
+
+        {curriculum.weeks.length > 0 && (
+          <div class="accordion-toolbar">
+            <button type="button" class="b" id="expand-all" style="min-height: 32px; padding: 0 14px;">
+              Expand All
+            </button>
+            <button type="button" class="b" id="collapse-all" style="min-height: 32px; padding: 0 14px;">
+              Collapse All
+            </button>
+            <button type="button" class="jump-btn" id="jump-next">
+              ↓ Jump to Next Unchecked
+            </button>
+          </div>
+        )}
+
+        {curriculum.weeks.map((w) => {
+          const { focus, body } = splitWeekHtml(w.html);
+          return (
+            <section id={`week-${w.index}`} class="week-section" data-week-section={w.index}>
+              {/* Always-visible heading */}
+              <div class="week-head">
+                <h2 class="week-title">{w.heading}</h2>
+                {w.taskCount > 0 && (
+                  <span class="week-count" data-week-count={w.index}>
+                    0 / {w.taskCount}
+                  </span>
+                )}
+              </div>
+
+              {/* Focus line — always visible */}
+              {focus && (
+                <div class="week-focus" set:html={injectResourceTags(focus)} />
+              )}
+
+              {/* Collapsible body */}
+              {body && (
+                <details class="week-details">
+                  <summary class="week-details-toggle">
+                    <svg class="week-chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 8 10 12 14 8" />
+                    </svg>
+                    Show readings & tasks
+                  </summary>
+                  <div class="week-details-body" set:html={injectResourceTags(body)} />
+                </details>
+              )}
+            </section>
+          );
+        })}
+
+        {/* Notes box */}
+        <div class="notes-section">
+          <h3>📋 My Notes</h3>
+          <textarea
+            class="notes-box"
+            id="curriculum-notes"
+            placeholder="Jot down your thoughts, questions, or key takeaways..."
+            aria-label="Personal notes for this curriculum"
+          ></textarea>
+          <p class="notes-hint">Notes are saved automatically in your browser.</p>
+        </div>
+      </div>
+    )}
+  </div>
+
+  <script is:inline>
+    (() => {
+      const STORAGE_KEY = 'og_atlas_progress_v1';
+      const body = document.getElementById('curriculum-body');
+      if (!body) return;
+
+      const slug = body.getAttribute('data-slug');
+
+      // ── Notes persistence ──────────────────────────────────────────
+      const notesBox = document.getElementById('curriculum-notes');
+      if (notesBox) {
+        const notesKey = 'og_notes_' + slug;
+        notesBox.value = localStorage.getItem(notesKey) || '';
+        notesBox.addEventListener('input', () => {
+          localStorage.setItem(notesKey, notesBox.value);
+        });
+      }
+
+      const checkboxes = Array.from(body.querySelectorAll('input.atlas-check'));
+      if (checkboxes.length === 0) return;
+
+      // Open external links in new tab
+      body.querySelectorAll('a[href^="http"]').forEach((a) => {
+        a.setAttribute('target', '_blank');
+        a.setAttribute('rel', 'noopener noreferrer');
+      });
+
+      function loadState() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        } catch {
+          return {};
+        }
+      }
+
+      function saveState(state) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {}
+      }
+
+      let state = loadState();
+
+      function updateUI() {
+        let doneTotal = 0;
+        const weekStats = {};
+
+        for (const cb of checkboxes) {
+          const id = cb.getAttribute('data-item-id');
+          const wk = cb.getAttribute('data-week') || '0';
+          if (!weekStats[wk]) weekStats[wk] = { done: 0, total: 0 };
+          weekStats[wk].total++;
+
+          const checked = Boolean(state[id]);
+          cb.checked = checked;
+          if (checked) {
+            doneTotal++;
+            weekStats[wk].done++;
+          }
+        }
+
+        const total = checkboxes.length;
+        const pct = total ? Math.round((doneTotal / total) * 100) : 0;
+
+        const fill = document.getElementById('overall-fill');
+        const label = document.getElementById('overall-label');
+        if (fill) fill.style.width = `${pct}%`;
+        if (label) label.textContent = `${doneTotal} / ${total} (${pct}%)`;
+
+        for (const [wk, st] of Object.entries(weekStats)) {
+          const wkPct = st.total ? Math.round((st.done / st.total) * 100) : 0;
+          const seal = document.querySelector(`[data-seal-week="${wk}"]`);
+          if (seal) {
+            seal.style.setProperty('--p', String(wkPct));
+            seal.classList.toggle('done', st.done === st.total && st.total > 0);
+          }
+          const countEl = document.querySelector(`[data-week-count="${wk}"]`);
+          if (countEl) {
+            countEl.textContent = `${st.done} / ${st.total}`;
+          }
+        }
+      }
+
+      checkboxes.forEach((cb) => {
+        cb.addEventListener('change', () => {
+          const id = cb.getAttribute('data-item-id');
+          if (!id) return;
+          if (cb.checked) {
+            state[id] = true;
+          } else {
+            delete state[id];
+          }
+          saveState(state);
+          updateUI();
+        });
+      });
+
+      const resetBtn = document.getElementById('reset-progress');
+      resetBtn?.addEventListener('click', () => {
+        const prefix = slug + '::';
+        for (const key of Object.keys(state)) {
+          if (key.startsWith(prefix)) delete state[key];
+        }
+        saveState(state);
+        updateUI();
+      });
+
+      // ── Accordion toolbar ──────────────────────────────────────────
+      const details = Array.from(document.querySelectorAll('.week-details'));
+
+      document.getElementById('expand-all')?.addEventListener('click', () => {
+        details.forEach((d) => d.setAttribute('open', ''));
+      });
+
+      document.getElementById('collapse-all')?.addEventListener('click', () => {
+        details.forEach((d) => d.removeAttribute('open'));
+      });
+
+      // ── Jump to next unchecked ─────────────────────────────────────
+      document.getElementById('jump-next')?.addEventListener('click', () => {
+        const unchecked = checkboxes.find((cb) => !cb.checked);
+        if (!unchecked) return;
+        const parentDetails = unchecked.closest('.week-details');
+        if (parentDetails) parentDetails.setAttribute('open', '');
+        setTimeout(() => {
+          unchecked.closest('label, li')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 80);
+      });
+
+      updateUI();
+    })();
+  </script>
+</BaseLayout>

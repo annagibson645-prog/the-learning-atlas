@@ -1,0 +1,16 @@
+{
+  "name": "the-learning-atlas",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "sync": "node scripts/sync-curriculums.mjs",
+    "dev": "node scripts/sync-curriculums.mjs && astro dev",
+    "build": "node scripts/sync-curriculums.mjs && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.5.0",
+    "gray-matter": "^4.0.3",
+    "marked": "^15.0.0"
+  }
+}
